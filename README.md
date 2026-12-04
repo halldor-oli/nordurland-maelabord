@@ -32,6 +32,14 @@ Handvirk keyrsla: *Actions → innsofnun → Run workflow*. Ef veita bregst er b
 viðvörun skráð í keyrslunni. GitHub gerir tímasettar keyrslur óvirkar eftir 60 daga án virkni í
 geymslunni; þá þarf að smella á *Enable workflow*.
 
+**Spá:** `python -m nit_ingest.cli forecast` reiknar spá um hótelgistinætur á Norðurlandi (Hagstofa
+SAM01102) út næsta almanaksár og áætlun allra gistitegunda (sjá `ingest/nit_ingest/forecast.py`).
+Aðferð: meðaltal þriggja árstíðalíkana, valið með afturvirku mati; óvissubil eru reynslubil.
+
+**Teljaragögn Ferðamálastofu** eru sótt mánaðarlega með CSV-hnappi Mælaborðs ferðaþjónustunnar
+(flipinn Samanburður, ritið „Talinn fjöldi eftir mánuði“, allir staðir og mánuðir, eitt ár í senn)
+og vistuð sem `data/manual/ferdamalastofa/teljarar/<ár>.csv` ásamt `arstolur.csv` til sannprófunar.
+
 Handvirk gögn (t.d. CSV úr Power BI Ferðamálastofu) fara í `data/manual/` eða `data/inbox/` og
 eru lesin inn í næstu keyrslu.
 

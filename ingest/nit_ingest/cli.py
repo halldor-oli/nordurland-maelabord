@@ -14,14 +14,14 @@ import traceback
 
 from . import quality
 from .config import load_geo, load_sources
-from .connectors import (csv_manual, dokk, isavia_pdf, pxweb_conn, teljarar_rmf_pdf, vegagerdin_adu,
+from .connectors import (csv_manual, dokk, fms_teljarar, isavia_pdf, pxweb_conn, teljarar_rmf_pdf, vegagerdin_adu,
                          vegagerdin_hringvegur, vegagerdin_wfs)
 from .store import export_csv, get_store, save_raw
 
 CONNECTORS = {"pxweb": pxweb_conn.run, "vegagerdin_wfs": vegagerdin_wfs.run, "isavia_pdf": isavia_pdf.run,
               "csv_manual": csv_manual.run, "dokk": dokk.run,
               "vegagerdin_adu": vegagerdin_adu.run, "vegagerdin_hringvegur": vegagerdin_hringvegur.run,
-              "teljarar_rmf_pdf": teljarar_rmf_pdf.run}
+              "teljarar_rmf_pdf": teljarar_rmf_pdf.run, "fms_teljarar": fms_teljarar.run}
 
 
 def runnable(ds: dict) -> str | None:
@@ -35,6 +35,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("migrate")
     sub.add_parser("list")
+    sub.add_parser("forecast", help="reikna spá um gistinætur á Norðurlandi")
     ing = sub.add_parser("ingest")
     ing.add_argument("datasets", nargs="*")
     ing.add_argument("--all", action="store_true")
@@ -52,6 +53,12 @@ def main(argv=None) -> int:
         store.migrate()
         store.sync_registry(sources, geo)
         print("Skema uppfært og skrá samstillt.")
+        return 0
+
+    if args.cmd == "forecast":
+        from . import forecast
+        res = forecast.run(store.conn)
+        print(f"Spá: þjálfað til {res['trained_to']}, {res['horizon']} mánuðir, afturvirk MAPE {res['mape']:.1%}, skekkja {res['bias']:+.1%}")
         return 0
 
     if args.cmd == "list":

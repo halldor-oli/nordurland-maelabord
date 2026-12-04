@@ -64,6 +64,12 @@ tbody tr:hover{background:#faf9fd}
 .ok{background:var(--s4)}.unch{background:var(--s3)}.fail{background:#c62828}.none{background:var(--ctx)}
 .tblwrap{max-height:520px;overflow:auto}
 footer{color:var(--ink3);font-size:12px;text-align:center;padding:20px}
+.assume{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:6px 0 14px}
+.assume input[type=range]{width:260px;accent-color:#40347E}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpis .k{background:#f6f5fb;border-radius:10px;padding:12px 14px}.kpis .k .l{font-size:12px;color:#55536a;text-transform:uppercase;letter-spacing:.04em}
+.kpis .k .v{font-size:26px;font-weight:700;color:#40347E;margin:4px 0}.kpis .k .s{font-size:13px;color:#55536a}
+td .tag{font-size:11px;padding:1px 6px;border-radius:8px;background:#eee;color:#55536a;margin-left:4px}
 </style>
 </head>
 <body>
@@ -75,7 +81,7 @@ footer{color:var(--ink3);font-size:12px;text-align:center;padding:20px}
   <nav id="nav">
     <a href="#yfirlit">Yfirlit</a><a href="#gisting">Gisting</a><a href="#arstidir">Árstíðasveiflur</a>
     <a href="#sveitarfelog">Sveitarfélög</a><a href="#stadir">Ferðamannastaðir</a><a href="#flug">Flug og aðgengi</a><a href="#umferd">Umferð</a><a href="#hafnir">Hafnir og skip</a>
-    <a href="#efnahagur">Efnahagur</a><a href="#gogn">Gagnaveitur og gæði</a>
+    <a href="#efnahagur">Efnahagur</a><a href="#spa">Spá</a><a href="#gogn">Gagnaveitur og gæði</a>
   </nav>
 </header>
 <main>
@@ -139,10 +145,16 @@ footer{color:var(--ink3);font-size:12px;text-align:center;padding:20px}
   <!-- STAÐIR -->
   <section class="view" id="v-stadir">
     <h2>Ferðamannastaðir</h2>
-    <div class="note warn">Hér eru talningar sem fáanlegar eru í skýrslum: fimm norðlenskir staðir 2015 til mars 2018 (Rögnvaldur Ólafsson og Gyða Þórhallsdóttir fyrir Markaðsstofu Norðurlands). Nýrri teljaragögn Ferðamálastofu (24 staðir) eru aðeins í Power BI-mælaborði hennar og þarf að sækja með CSV-hnappi þar eða fá með gagnasamningi. Samanlagðar heimsóknir á staði eru ekki fjöldi einstakra ferðamanna.</div>
+    <p class="lead" id="lead-stadir"></p>
+    <div class="note">Ferðamálastofa telur gesti á 12 norðlenskum áfangastöðum (af 49 á landinu). Staðir bætast við á mismunandi tímum, svo fyrsta ár staðar er oft hlutaár. Samanburður milli ára miðast aðeins við sömu mánuði bæði árin. Samanlagðar heimsóknir á staði eru ekki fjöldi einstakra ferðamanna.</div>
     <div class="grid">
-      <div class="card c8"><h3>Gestir á mánuði</h3><p class="q">Kvarðað út frá bifreiðatalningu og meðalfjölda í bifreið. Hverarönd er ókvörðuð (sýnd til samanburðar).</p><div class="chart tall" id="ch-sites"></div><div class="foot" data-src="mn.teljarar_2017"></div></div>
-      <div class="card c4"><h3>Heil ár</h3><p class="q">Aðeins ár þar sem talið var alla 12 mánuðina.</p><div class="tblwrap"><table id="tbl-sites"></table></div><div class="foot" data-src="mn.teljarar_2017"></div></div>
+      <div class="card c8"><h3>Mánaðarleg talning á stað</h3>
+        <div class="row"><select id="f-site"></select></div>
+        <p class="q">Talinn fjöldi gesta á mánuði, eitt ár á línu. Nýjasti mánuður er bráðabirgða.</p><div class="chart tall" id="ch-fms"></div><div class="foot" data-src="fms.teljarar"></div></div>
+      <div class="card c4"><h3>Norðlenskir staðir eftir árum</h3><p class="q">Gestir á ári; yfirstandandi ár aðeins fullgerðir mánuðir.</p><div class="chart tall" id="ch-fms-year"></div><div class="foot" data-src="fms.teljarar"></div></div>
+      <div class="card c12"><h3>Samanburður milli ára</h3><p class="q" id="q-fms"></p><div class="tblwrap"><table id="tbl-fms"></table></div><div class="foot" data-src="fms.teljarar"></div></div>
+      <div class="card c8"><h3>Eldri talningar 2015–2018 (RMF)</h3><p class="q">Kvarðað út frá bifreiðatalningu og meðalfjölda í bifreið. Hverarönd er ókvörðuð (sýnd til samanburðar).</p><div class="chart tall" id="ch-sites"></div><div class="foot" data-src="mn.teljarar_2017"></div></div>
+      <div class="card c4"><h3>Heil ár (RMF)</h3><p class="q">Aðeins ár þar sem talið var alla 12 mánuðina.</p><div class="tblwrap"><table id="tbl-sites"></table></div><div class="foot" data-src="mn.teljarar_2017"></div></div>
     </div>
   </section>
 
@@ -197,6 +209,22 @@ footer{color:var(--ink3);font-size:12px;text-align:center;padding:20px}
   </section>
 
   <!-- GÖGN -->
+  <section class="view" id="v-spa">
+    <h2>Spá um gistinætur á Norðurlandi</h2>
+    <p class="lead" id="lead-spa"></p>
+    <div class="note warn"><b>Spá er ekki mæling.</b> Grunnspáin byggir eingöngu á sögu raðarinnar (árstíðamynstur og nýleg þróun). Hún tekur ekki tillit til breytinga á flugframboði, gengi, efnahag eða óvæntum atburðum nema í gegnum forsenduna hér að neðan. Hótelgistinætur eru nýjasta röðin sem Hagstofan birtir mánaðarlega fyrir Norðurland; gistinætur allra tegunda eru <i>áætlaðar</i> út frá þeim.</div>
+    <div class="grid">
+      <div class="card c12"><h3>Lykilforsenda</h3>
+        <div class="assume"><label for="f-adj">Frávik frá grunnspá: <b id="adj-val">0%</b></label>
+        <input type="range" id="f-adj" min="-20" max="20" step="1" value="0">
+        <span class="q">Dæmi: −10% ef dregið verður úr millilandaflugi til Akureyrar, +5% ef framboð eykst. Breytingin leggst á spámánuði, ekki á mældar tölur.</span></div>
+        <div class="kpis" id="kpi-spa"></div></div>
+      <div class="card c8"><h3>Hótelgistinætur á mánuði – raun og spá</h3><p class="q">Ljósari borði = 80% óvissubil, ljósastur = 95%. Bilin byggja á raunverulegum spávillum í afturvirku mati.</p><div class="chart tall" id="ch-fc-hotel"></div><div class="foot" data-src="SAM01102"></div></div>
+      <div class="card c4"><h3>Ársyfirlit</h3><p class="q">Mælt, bráðabirgða, spá og áætlun eru aðgreind.</p><div class="tblwrap"><table id="tbl-fc"></table></div><div class="foot" data-src="SAM01102"></div></div>
+      <div class="card c8"><h3>Gistinætur allra tegunda – áætlun</h3><p class="q">Mældar til desember 2025. Eftir það áætlaðar: hótelgistinætur deilt með hlut hótela í hverjum mánuði árið 2025. Borði = bil miðað við lægsta og hæsta hlut hótela 2023–2025.</p><div class="chart tall" id="ch-fc-all"></div><div class="foot" data-src="SAM01601"></div></div>
+      <div class="card c4"><h3>Aðferð og nákvæmni</h3><div id="fc-method" class="q"></div></div>
+    </div>
+  </section>
   <section class="view" id="v-gogn">
     <h2>Gagnaveitur og gagnagæði</h2>
     <p class="lead">Allar tölur í mælaborðinu eru raktar til gagnasafns hér að neðan. Gildi sem vantar eru sýnd sem eyður, aldrei sem núll. <span class="badge">bráðabirgða</span> merkir tölur sem útgefandi getur enn endurskoðað.</p>
@@ -221,6 +249,7 @@ const SRC = {
   'vegagerdin.adu':['Vegagerðin – umferðarmeðaltöl á þjóðvegum','https://www.vegagerdin.is/vegagerdin/gagnasafn/umferdartolur/umferdarmedaltol-a-thjodvegum'],
   'vegagerdin.lykilteljarar':['Vegagerðin – umferð á Hringvegi (lykilteljarar)','https://www.vegagerdin.is/media/2024/06/hringvegur-2026_netid.pdf'],
   'dokk.calls':['DOKK – bókunarkerfi hafna','https://portal.dokk.com/embed/calendar'],
+  'fms.teljarar':['Ferðamálastofa – Mælaborð ferðaþjónustunnar, talning á áfangastöðum','https://www.maelabordferdathjonustunnar.is/fjoldi-ferdamanna-a-afangastodum'],
   'mn.teljarar_2017':['RMF / Markaðsstofa Norðurlands – talningar út 2017','https://www.northiceland.is/static/files/Marlabord/2018/dreifing-ferdamanna-talningar.pdf'],
 };
 const GEO = {nordurland:'Norðurland', ne:'Norðurland eystra', nv:'Norðurland vestra', is:'Ísland'};
@@ -248,7 +277,7 @@ const baseOpt = () => ({
 const line = (name,data,color,extra={}) => ({name,type:'line',data,showSymbol:false,symbolSize:8,lineStyle:{width:2,color},itemStyle:{color},connectNulls:false,...extra});
 
 // --- afleidd gögn ---
-let NM, NY, HOT, MUNY, POP, OCC, SUP, WAG, FL, TR, DS, GATES, LYK, RIDX, CR, SITES; let GATE_M='aadt';
+let NM, NY, HOT, MUNY, POP, OCC, SUP, WAG, FL, TR, DS, GATES, LYK, RIDX, CR, SITES, FMS, FCP, FCR, FCA; let ADJ=0; let GATE_M='aadt';
 function prep(){
   NM={}; rows('nights_monthly').forEach(r=>{ if(r.measure!=='overnight_stays')return; (NM[r.geo_id+'|'+r.nationality] ||= {})[r.p]={v:r.value,s:r.status}; });
   NY={}; rows('nights_by_nationality_year').forEach(r=>{ (NY[r.geo_id] ||= {})[r.nationality] ||= {}; NY[r.geo_id][r.nationality][r.year]=r.value; });
@@ -258,7 +287,7 @@ function prep(){
   SUP={}; rows('supply').forEach(r=>{ if(r.measure!=='beds')return; const k=r.geo_id; (SUP[k] ||= {})[r.p]=(SUP[k][r.p]||0)+r.value; });
   WAG={}; rows('wages_monthly').forEach(r=>{ (WAG[r.geo_id+'|'+r.grp+'|'+r.measure] ||= {})[r.p]=r.value; });
   FL=rows('flights'); TR=rows('traffic'); DS=rows('datasets');
-  GATES=rows('road_gates'); LYK=rows('lykil_monthly'); RIDX=rows('region_index'); CR=rows('cruise'); SITES=rows('sites');
+  GATES=rows('road_gates'); LYK=rows('lykil_monthly'); RIDX=rows('region_index'); CR=rows('cruise'); SITES=rows('sites'); FMS=rows('fms_sites'); FCP=rows('fc_points'); FCR=rows('fc_runs'); FCA=rows('fc_actual');
 }
 const yearsOf = obj => [...new Set(Object.keys(obj||{}).map(p=>+p.slice(0,4)))].sort();
 function yearSum(series, y){ let s=0,n=0; for(let m=1;m<=12;m++){ const k=`${y}-${String(m).padStart(2,'0')}`; const o=series?.[k]; if(o&&o.v!=null){s+=o.v;n++;} } return n===12?s:null; }
@@ -561,8 +590,104 @@ function renderHafnir(){
   document.getElementById('lead-hafnir').innerHTML=`Skipakomur á norðlenskar hafnir voru <b>${fmt(n(2023))}</b> árið 2023, ${fmt(n(2024))} 2024, ${fmt(n(2025))} 2025 og ${fmt(n(cy))} ${cy}. Bókaðar eru ${fmt(n(cy+1))} komur ${cy+1}. Innviðagjald á farþega skemmtiferðaskipa tók gildi 1. janúar 2025. * = að hluta bókaðar komur.`;
 }
 
+// --- SPÁ ---
+function renderSpa(){
+  const HM='ensemble(snaive, avg2_growth, hw_covid_adj) v1', AM='ratio_to_hotel v1';
+  const f=1+ADJ/100;
+  const fh=FCP.filter(r=>r.model===HM), fa=FCP.filter(r=>r.model===AM);
+  const ah=FCA.filter(r=>r.measure==='hotel_overnight_stays'), aa=FCA.filter(r=>r.measure==='overnight_stays');
+  if(!fh.length){document.getElementById('lead-spa').textContent='Spá hefur ekki verið reiknuð.';return;}
+  const run=JSON.parse(FCR.find(r=>r.model===HM).detail), runA=JSON.parse(FCR.find(r=>r.model===AM).detail);
+  const firstFc=fh[0].p;
+  // mánaðarrit hótel
+  const from='2023-01'; const ms=[...new Set([...ah.map(r=>r.p),...fh.map(r=>r.p)])].filter(p=>p>=from).sort();
+  const A=p=>ah.find(r=>r.p===p)?.value??null, F=(p,k)=>{const r=fh.find(r=>r.p===p); return r?r[k]*f:null;};
+  const band=(lo,hi,col,name)=>[{name:name,type:'line',stack:name,data:ms.map(p=>F(p,lo)),lineStyle:{opacity:0},symbol:'none',tooltip:{show:false}},
+     {name:name,type:'line',stack:name,data:ms.map(p=>{const a=F(p,lo),b=F(p,hi);return a==null?null:b-a;}),lineStyle:{opacity:0},symbol:'none',areaStyle:{color:col},itemStyle:{color:col},tooltip:{show:false}}];
+  const c=chart('ch-fc-hotel'), o=baseOpt(); o.xAxis={...o.xAxis,type:'category',data:ms}; o.yAxis={...o.yAxis,type:'value'};
+  const lastA=ah[ah.length-1].p;
+  o.series=[...band('lo95','hi95','rgba(242,99,44,.12)','95% bil'),...band('lo80','hi80','rgba(242,99,44,.22)','80% bil'),
+    line('Mælt',ms.map(A),C.s1,{lineStyle:{width:2.5,color:C.s1}}),
+    line('Spá',ms.map(p=>p===lastA?A(p):F(p,'mean')),C.s2,{lineStyle:{width:2.5,color:C.s2,type:'dashed'},showSymbol:true,symbolSize:5})];
+  o.legend={...o.legend,data:['Mælt','Spá','80% bil','95% bil']};
+  c.setOption(o,true);
+  // allar tegundir
+  const ms2=[...new Set([...aa.map(r=>r.p),...fa.map(r=>r.p)])].filter(p=>p>='2022-01').sort();
+  const AA=p=>aa.find(r=>r.p===p)?.value??null, FA=(p,k)=>{const r=fa.find(r=>r.p===p); if(!r)return null; return r[k]*(r.p>=firstFc?f:1);};
+  const c2=chart('ch-fc-all'), o2=baseOpt(); o2.xAxis={...o2.xAxis,type:'category',data:ms2}; o2.yAxis={...o2.yAxis,type:'value'};
+  const lastAA=aa[aa.length-1].p;
+  o2.series=[{name:'bil',type:'line',stack:'b',data:ms2.map(p=>FA(p,'lo80')),lineStyle:{opacity:0},symbol:'none',tooltip:{show:false}},
+    {name:'Bil (hlutur hótela)',type:'line',stack:'b',data:ms2.map(p=>{const a=FA(p,'lo80'),b=FA(p,'hi80');return a==null?null:b-a;}),lineStyle:{opacity:0},symbol:'none',areaStyle:{color:'rgba(91,75,168,.15)'},itemStyle:{color:'rgba(91,75,168,.35)'},tooltip:{show:false}},
+    line('Mælt',ms2.map(AA),C.s1,{lineStyle:{width:2.5,color:C.s1}}),
+    line('Áætlun',ms2.map(p=>p===lastAA?AA(p):FA(p,'mean')),'#9488d0',{lineStyle:{width:2.5,color:'#9488d0',type:'dashed'}})];
+  o2.legend={...o2.legend,data:['Mælt','Áætlun','Bil (hlutur hótela)']};
+  c2.setOption(o2,true);
+  // ársyfirlit
+  const ys=[2023,2024,2025,2026,2027];
+  const yH=y=>{let s=0,na=0,nf=0,prov=false; for(let m=1;m<=12;m++){const p=`${y}-${String(m).padStart(2,'0')}`; const a=ah.find(r=>r.p===p); if(a){s+=a.value;na++; if(a.status!=='measured')prov=true;} else {const v=F(p,'mean'); if(v==null)return null; s+=v;nf++;}}
+    return [s, nf===0?(prov?'bráðab.':'mælt'):(na===0?'spá':'raun + spá')];};
+  const yA=y=>{let s=0,st='mælt'; for(let m=1;m<=12;m++){const p=`${y}-${String(m).padStart(2,'0')}`; const a=aa.find(r=>r.p===p); if(a){s+=a.value; if(a.status!=='measured')st='bráðab.';} else {const v=FA(p,'mean'); if(v==null)return null; s+=v; st='áætlun';}} return [s,st];};
+  let rowsT='', pH=null, pA=null;
+  ys.forEach(y=>{const h=yH(y), a=yA(y); rowsT+=`<tr><td>${y}</td><td class="n">${h?fmt(h[0]):'–'}<span class="tag">${h?h[1]:''}</span></td><td class="n">${h&&pH?pct(h[0]/pH-1):'–'}</td><td class="n">${a?fmt(a[0]):'–'}<span class="tag">${a?a[1]:''}</span></td><td class="n">${a&&pA?pct(a[0]/pA-1):'–'}</td></tr>`; pH=h?h[0]:null; pA=a?a[0]:null;});
+  document.getElementById('tbl-fc').innerHTML=`<thead><tr><th>Ár</th><th class="n">Hótel</th><th class="n">Br.</th><th class="n">Allar teg.</th><th class="n">Br.</th></tr></thead><tbody>${rowsT}</tbody>`;
+  const h25=yH(2025)[0], h26=yH(2026)[0], h27=yH(2027)[0], a25=yA(2025)[0], a26=yA(2026)[0], a27=yA(2027)[0];
+  const sumK=(y,k)=>fh.filter(r=>r.p.startsWith(y)).reduce((s,r)=>s+r[k]*f,0);
+  document.getElementById('kpi-spa').innerHTML=[
+    ['Hótelgistinætur 2026',h26,`${pct(h26/h25-1)} frá 2025 · raun til ${lastA}`],
+    ['Hótelgistinætur 2027 (spá)',h27,`${pct(h27/h26-1)} frá 2026 · 80% bil ${fmt(sumK(2027,'lo80'))}–${fmt(sumK(2027,'hi80'))}`],
+    ['Allar tegundir 2026 (áætlun)',a26,`${pct(a26/a25-1)} frá 2025`],
+    ['Allar tegundir 2027 (áætlun)',a27,`${pct(a27/a26-1)} frá 2026`]].map(k=>`<div class="k"><div class="l">${k[0]}</div><div class="v">${fmt(k[1])}</div><div class="s">${k[2]}</div></div>`).join('');
+  document.getElementById('lead-spa').innerHTML=`Miðað við ${ADJ?`<b>${ADJ>0?'+':''}${ADJ}% frávik</b> frá grunnspá`:'grunnspá'} verða hótelgistinætur á Norðurlandi um <b>${fmt(h26)}</b> árið 2026 (${pct(h26/h25-1)}) og <b>${fmt(h27)}</b> árið 2027. Gistinætur í öllum tegundum gististaða eru áætlaðar um ${fmt(a26)} árið 2026.`;
+  const mh=run.mape_by_horizon;
+  document.getElementById('fc-method').innerHTML=`<p><b>Líkan:</b> meðaltal þriggja einfaldra árstíðalíkana: (1) sami mánuður í fyrra, (2) meðaltal sama mánaðar síðustu tveggja ára með leiðréttingu fyrir vexti, (3) Holt-Winters þar sem faraldursmánuðum 2020–2022 er skipt út fyrir 2019.</p>
+  <p><b>Nákvæmni:</b> í afturvirku mati (spár gerðar frá hverjum mánuði ${run.origins[0]}–${run.origins[1]}, ${run.n_errors} spávillur) var meðalfrávik ${fmt(run.mape*100,1)}% á mánuði og spáin að jafnaði ${fmt(Math.abs(run.bias)*100,1)}% ${run.bias<0?'of lág':'of há'}. Frávik 1 mánuð fram: ${fmt(mh['1']*100,1)}%, 12 mánuði fram: ${fmt((mh['12']||0)*100,1)}%.</p>
+  <p><b>Þjálfað á gögnum til:</b> ${run.trained_to}. Spáin er endurreiknuð sjálfkrafa þegar Hagstofan birtir nýjan mánuð.</p>
+  <p><b>Áætlun allra tegunda:</b> hlutur hótela ${runA.ratio_years[runA.ratio_years.length-1]} eftir mánuðum (frá ${fmt(Math.min(...Object.values(runA.ratio))*100)}% í júlí til ${fmt(Math.max(...Object.values(runA.ratio))*100)}% yfir vetur).</p>`;
+  const sl=document.getElementById('f-adj'); sl.oninput=()=>{ADJ=+sl.value; document.getElementById('adj-val').textContent=(ADJ>0?'+':'')+ADJ+'%'; renderSpa();};
+}
+
 // --- STAÐIR ---
+function renderFms(){
+  const north=FMS.filter(r=>r.in_north);
+  const ids=[...new Set(north.map(r=>r.geo_id))];
+  const name=id=>north.find(r=>r.geo_id===id).geo_name;
+  const tot=id=>north.filter(r=>r.geo_id===id).reduce((a,r)=>a+r.value,0);
+  ids.sort((a,b)=>tot(b)-tot(a));
+  const sel=document.getElementById('f-site');
+  if(!sel.options.length){ sel.innerHTML=ids.map(id=>`<option value="${id}">${name(id)}</option>`).join(''); sel.onchange=renderFms; }
+  const id=sel.value||ids[0];
+  const rs=north.filter(r=>r.geo_id===id); const ys=[...new Set(rs.map(r=>+r.p.slice(0,4)))].sort();
+  const pal=['#d9d4f0','#c9c2ea','#9488d0','#878787','#0072A9','#008541','#F2632C','#5B4BA8','#2c2163'];
+  const c=chart('ch-fms'), o=baseOpt(); o.xAxis={...o.xAxis,type:'category',data:MON}; o.yAxis={...o.yAxis,type:'value'}; o.legend={...o.legend,type:'scroll'};
+  o.series=ys.map((y,i)=>{const col=pal[pal.length-ys.length+i]; const last=i===ys.length-1; return line(String(y),MON.map((_,m)=>rs.find(r=>r.p===`${y}-${String(m+1).padStart(2,'0')}`)?.value??null),col,{showSymbol:last,lineStyle:{width:last?3:1.5,color:col}});});
+  c.setOption(o,true);
+  // ár x staðir (lárétt súlurit síðasta heila ár og yfirstandandi)
+  const allY=[...new Set(north.map(r=>+r.p.slice(0,4)))].sort(); const cy=allY[allY.length-1], py=cy-1;
+  const yr=(id,y)=>{const v=north.filter(r=>r.geo_id===id&&r.p.startsWith(y)); return v.length?{s:v.reduce((a,r)=>a+r.value,0),n:v.length}:null;};
+  const lastMb=Math.max(...north.filter(r=>r.p.startsWith(cy)&&r.status!=='provisional').map(r=>+r.p.slice(5)));
+  const order=[...ids].sort((a,b)=>(yr(a,py)?.s||0)-(yr(b,py)?.s||0));
+  const cb=chart('ch-fms-year'), ob=baseOpt(); ob.tooltip={...ob.tooltip,axisPointer:{type:'shadow'}};
+  ob.yAxis={type:'category',data:order.map(name),axisLabel:{color:C.ink2,fontSize:11},axisLine:{show:false},axisTick:{show:false}};
+  ob.xAxis={type:'value',axisLabel:{color:C.ink3,formatter:v=>v?fmt(v/1000)+' þ.':'0'},splitNumber:3,splitLine:{lineStyle:{color:C.line}}}; ob.grid={left:150,right:16,top:30,bottom:24};
+  ob.series=[{name:String(py),type:'bar',data:order.map(id=>yr(id,py)?.s??null),itemStyle:{color:'#9488d0',borderRadius:[0,3,3,0]},barMaxWidth:9},
+             {name:String(cy)+` (jan.–${MON[lastMb-1]}.)`,type:'bar',data:order.map(id=>{const v=north.filter(r=>r.geo_id===id&&r.p.startsWith(cy)&&+r.p.slice(5)<=lastMb); return v.length?v.reduce((a,r)=>a+r.value,0):null;}),itemStyle:{color:C.s1,borderRadius:[0,3,3,0]},barMaxWidth:9}];
+  cb.setOption(ob,true);
+  // samanburður sömu mánaða
+  const lastM=Math.max(...north.filter(r=>r.p.startsWith(cy)&&r.status!=='provisional').map(r=>+r.p.slice(5)));
+  const ytd=(id,y)=>{const v=north.filter(r=>r.geo_id===id&&r.p.startsWith(y)&&+r.p.slice(5)<=lastM); return v.length===lastM?v.reduce((a,r)=>a+r.value,0):null;};
+  const full=(id,y)=>{const v=yr(id,y); return v&&v.n===12?v.s:null;};
+  document.getElementById('q-fms').textContent=`Jan.–${MON[lastM-1]}. ${cy} borið saman við sömu mánuði ${py}. Heil ár eru aðeins borin saman þegar talið var alla 12 mánuði beggja ára.`;
+  const munName=id=>north.find(r=>r.geo_id===id).mun_name||'';
+  const rowsT=[...ids].sort((a,b)=>(ytd(b,cy)||0)-(ytd(a,cy)||0)).map(id=>{const a=ytd(id,cy), b=ytd(id,py), f1=full(id,py), f0=full(id,py-1);
+    return `<tr><td>${name(id)}</td><td>${munName(id)}</td><td class="n">${fmt(full(id,py-2))}</td><td class="n">${fmt(f0)}</td><td class="n">${fmt(f1)}</td><td class="n">${f1&&f0?pct(f1/f0-1):'–'}</td><td class="n">${fmt(b)}</td><td class="n">${fmt(a)}</td><td class="n">${a&&b?pct(a/b-1):'–'}</td></tr>`;}).join('');
+  const sumYtd=y=>ids.reduce((s,id)=>{const v=ytd(id,y); return s+(v&&ytd(id,cy)&&ytd(id,py)?v:0);},0);
+  const A=sumYtd(cy), B=sumYtd(py);
+  document.getElementById('tbl-fms').innerHTML=`<thead><tr><th>Staður</th><th>Sveitarfélag</th><th class="n">${py-2}</th><th class="n">${py-1}</th><th class="n">${py}</th><th class="n">${py-1}→${py}</th><th class="n">Jan.–${MON[lastM-1]}. ${py}</th><th class="n">Jan.–${MON[lastM-1]}. ${cy}</th><th class="n">Breyting</th></tr></thead><tbody>${rowsT}</tbody>`;
+  document.getElementById('lead-stadir').innerHTML=`Á þeim norðlensku stöðum sem talið var á bæði árin voru gestir jan.–${MON[lastM-1]}. ${cy} samtals <b>${fmt(A)}</b>, ${pct(A/B-1)} miðað við sömu mánuði ${py}. Fjölsóttastur var ${name(ids[0])}.`;
+}
+
 function renderStadir(){
+  renderFms();
   const ids=[...new Set(SITES.map(r=>r.geo_id))];
   const pal={'site.dimmuborgir':C.s1,'site.hverfjall':'#9488d0','site.hverarond':C.ctx,'site.hvitserkur':C.s2,'site.illugastadir':C.s3};
   const ms=[...new Set(SITES.map(r=>r.p))].sort();
@@ -610,7 +735,7 @@ function renderGogn(){
     DS.map(d=>`<tr><td><a href="${d.url}" target="_blank" rel="noopener">${d.title}</a><br><span style="color:var(--ink3);font-size:12px">${d.id}</span></td><td>${d.source}</td><td>${d.access_method}${d.automated?' · sjálfvirkt':''}</td><td>${d.geo_level||''} / ${d.time_grain||''}</td><td>${d.last_period||'–'}</td><td><span class="dot ${cls[d.status]||'none'}"></span>${d.status?lbl[d.status]+' '+(d.finished_at||'').slice(0,10):'Ekki sótt'}</td><td style="font-size:12.5px;color:var(--ink2)">${d.limitations||''}</td></tr>`).join('')+'</tbody>';
 }
 
-const VIEWS={yfirlit:renderYfirlit,gisting:renderGisting,arstidir:renderArstidir,sveitarfelog:renderSveitarfelog,flug:renderFlug,umferd:renderUmferd,hafnir:renderHafnir,stadir:renderStadir,efnahagur:renderEfnahagur,gogn:renderGogn};
+const VIEWS={yfirlit:renderYfirlit,gisting:renderGisting,arstidir:renderArstidir,sveitarfelog:renderSveitarfelog,flug:renderFlug,umferd:renderUmferd,hafnir:renderHafnir,stadir:renderStadir,spa:renderSpa,efnahagur:renderEfnahagur,gogn:renderGogn};
 function route(){
   const v=(location.hash||'#yfirlit').slice(1).split('?')[0]; const view=VIEWS[v]?v:'yfirlit';
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+view));

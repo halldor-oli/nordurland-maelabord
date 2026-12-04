@@ -264,6 +264,17 @@ datasets:
   - {id: isavia.annual, source: isavia, title: "Flugtölur (ársyfirlit) – handskráð úr PDF", url: "https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf", access: pdf, geo_level: airport, time_grain: year, automated: false, ingest: {connector: csv_manual}, limitations: "Tölur slegnar inn úr PDF með heimild á hverri línu (data/manual/isavia.annual.csv)."}
 
   # ---------- B, F, G, H ----------
+  - id: fms.teljarar
+    source: ferdamalastofa
+    title: Talning gesta á áfangastöðum (Ferðamálastofa, Mælaborð ferðaþjónustunnar)
+    url: https://www.maelabordferdathjonustunnar.is/fjoldi-ferdamanna-a-afangastodum
+    access: csv
+    geo_level: site
+    time_grain: month
+    update_freq: monthly
+    automated: false
+    ingest: {connector: fms_teljarar}
+    limitations: "Sótt mánaðarlega með CSV-hnappi Power BI-mælaborðsins (eitt ár í senn) og vistað í data/manual/ferdamalastofa/teljarar/. Staðir bætast við á mismunandi tímum (frá 2018); talning er fjöldi gesta skv. teljurum, ekki einstakir ferðamenn. Nýjasti mánuður er bráðabirgða."
   - id: mn.teljarar_2017
     source: mn
     title: Talningar ferðamanna á áfangastöðum út árið 2017 (RMF fyrir Markaðsstofu Norðurlands)

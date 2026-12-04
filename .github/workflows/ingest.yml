@@ -52,6 +52,9 @@ jobs:
           # Ein bilun (t.d. vefur niðri) á ekki að stöðva birtingu – hún er skráð sem viðvörun
           python -m nit_ingest.cli ingest --all || echo "::warning::Ein eða fleiri gagnaveitur brugðust – sjá skráningu"
 
+      - name: Spá um gistinætur
+        run: python -m nit_ingest.cli forecast || echo "::warning::Spá mistókst"
+
       - name: Útflutningur fyrir mælaborð
         run: python -m nit_ingest.export_web
 

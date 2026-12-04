@@ -79,6 +79,23 @@ Q = {
     "sites": """
         SELECT o.geo_id, o.geo_name, g.parent_id mun, o.dims->>'calibrated' calibrated, to_char(o.period,'YYYY-MM') p, o.value, o.status
         FROM mart.obs o JOIN core.geo g ON g.id=o.geo_id WHERE o.dataset_id='mn.teljarar_2017' ORDER BY o.period""",
+    "fms_sites": """
+        SELECT o.geo_id, o.geo_name, o.in_north, g.parent_id mun, m.name_is mun_name, to_char(o.period,'YYYY-MM') p, o.value, o.status
+        FROM mart.obs o JOIN core.geo g ON g.id=o.geo_id LEFT JOIN core.geo m ON m.id=g.parent_id
+        WHERE o.dataset_id='fms.teljarar' ORDER BY o.period""",
+    "fc_points": """
+        SELECT r.model, to_char(p.period,'YYYY-MM') p, p.mean, p.lo80, p.hi80, p.lo95, p.hi95
+        FROM forecast.point p JOIN forecast.run r ON r.id=p.run_id
+        WHERE r.id IN (SELECT max(id) FROM forecast.run GROUP BY model) ORDER BY 1,2""",
+    "fc_runs": """
+        SELECT model, created_at, backtest_mape, backtest_detail::text detail FROM forecast.run
+        WHERE id IN (SELECT max(id) FROM forecast.run GROUP BY model)""",
+    "fc_actual": """
+        SELECT measure, to_char(period,'YYYY-MM') p, max(value) value, min(status) status FROM mart.obs_with_north
+        WHERE geo_id='nordurland' AND dims->>'nationality'='Alls' AND grain='month' AND value IS NOT NULL
+          AND measure IN ('hotel_overnight_stays','overnight_stays')
+          AND dataset_id IN ('hagstofa.SAM01102','hagstofa.SAM01601') AND period >= '2017-01-01'
+        GROUP BY 1,2 ORDER BY 1,2""",
     "datasets": """
         SELECT d.id, d.title, d.url, d.access_method, d.geo_level, d.time_grain, d.update_freq, d.automated,
                d.limitations, s.name source,
