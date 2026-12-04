@@ -1,0 +1,118 @@
+"""Flytur greiningarlag úr PostgreSQL í JSON fyrir kyrrstætt mælaborð (web/data/dashboard.json).
+
+Mælaborðið þarf þá engan þjón: hver keyrsla innsöfnunar endar á þessum útflutningi og
+skrárnar eru afritaðar á hvaða vefhýsingu sem er.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import sys
+from pathlib import Path
+
+import psycopg
+
+from .config import ROOT
+
+Q = {
+    "nights_monthly": """
+        SELECT geo_id, nationality, measure, to_char(period,'YYYY-MM') p, value, status
+        FROM mart.accommodation_monthly
+        WHERE dataset_id='hagstofa.SAM01601' AND geo_id IN ('nordurland','nv','ne','is')
+          AND nationality IN ('Alls','Ísland','Útlendingar') AND value IS NOT NULL
+        ORDER BY period""",
+    "nights_by_nationality_year": """
+        SELECT geo_id, nationality, year, value FROM mart.accommodation_yearly
+        WHERE dataset_id='hagstofa.SAM01601' AND measure='overnight_stays' AND geo_id IN ('nordurland','is')
+          AND months=12 AND year >= 2010 AND value IS NOT NULL""",
+    "hotel_monthly": """
+        SELECT geo_id, dims->>'nationality' nationality, to_char(period,'YYYY-MM') p, value, status
+        FROM mart.obs WHERE dataset_id='hagstofa.SAM01102' AND grain='month' AND geo_id IN ('nordurland','is')
+          AND value IS NOT NULL ORDER BY period""",
+    "municipality_yearly": """
+        SELECT o.geo_id, o.geo_name, g.parent_id region, extract(year from o.period)::int y, o.measure,
+               o.dims->>'nationality' nationality, o.value, o.status
+        FROM mart.obs o JOIN core.geo g ON g.id=o.geo_id
+        WHERE o.dataset_id='hagstofa.SAM01603' AND o.grain='year' AND o.geo_id LIKE 'mun.%'""",
+    "municipality_monthly": """
+        SELECT geo_id, to_char(period,'YYYY-MM') p, value FROM mart.obs
+        WHERE dataset_id='hagstofa.SAM01603' AND grain='month' AND measure='overnight_stays'
+          AND dims->>'nationality'='Alls' AND geo_id LIKE 'mun.%' AND period >= '2015-01-01' AND value IS NOT NULL""",
+    "population": """
+        SELECT geo_id, extract(year from period)::int y, value FROM mart.obs
+        WHERE dataset_id='hagstofa.MAN02005' AND value IS NOT NULL""",
+    "occupancy": """
+        SELECT geo_id, measure, to_char(period,'YYYY-MM') p, value FROM mart.obs
+        WHERE dataset_id='hagstofa.SAM01104' AND grain='month' AND geo_id IN ('nordurland','is')
+          AND value IS NOT NULL ORDER BY period""",
+    "supply": """
+        SELECT geo_id, dims->>'accommodation_type' t, measure, to_char(period,'YYYY-MM') p, value FROM mart.obs_with_north
+        WHERE dataset_id='hagstofa.SAM01602' AND geo_id IN ('nordurland','nv','ne','is') AND measure IN ('beds','rooms')
+          AND value IS NOT NULL ORDER BY period""",
+    "wages_monthly": """
+        SELECT geo_id, dims->>'industry_group' grp, measure, to_char(period,'YYYY-MM') p, value FROM mart.obs_with_north
+        WHERE dataset_id='hagstofa.TEK02004' AND measure IN ('wages','wage_earners') AND value IS NOT NULL ORDER BY period""",
+    "flights": """
+        SELECT dataset_id, measure, geo_id, to_char(period,'YYYY-MM') p, grain, value, status FROM mart.obs
+        WHERE dataset_id IN ('isavia.annual','isavia.monthly') ORDER BY period""",
+    "traffic": """
+        SELECT o.geo_id, g.name_is, g.parent_id region, (g.notes::jsonb->>'key')::boolean is_key,
+               to_char(o.period,'YYYY-MM-DD') d, sum(o.value) v, count(o.value) n_dirs, count(*) n_total
+        FROM core.observation_latest o JOIN core.series s ON s.id=o.series_id JOIN core.geo g ON g.id=o.geo_id
+        WHERE s.dataset_id='vegagerdin.umferdvika' AND g.in_north AND (s.dims->>'feature')='0'
+        GROUP BY 1,2,3,4,5 ORDER BY 5""",
+    "road_gates": """
+        SELECT o.geo_id, o.geo_name, g.notes::jsonb->>'side' side, o.measure, extract(year from o.period)::int y, o.value
+        FROM mart.obs o JOIN core.geo g ON g.id=o.geo_id
+        WHERE o.dataset_id='vegagerdin.adu' AND o.value IS NOT NULL ORDER BY y""",
+    "lykil_monthly": """
+        SELECT geo_id, geo_name, to_char(period,'YYYY-MM') p, value, status FROM mart.obs
+        WHERE dataset_id='vegagerdin.lykilteljarar' AND measure='vehicles' AND value IS NOT NULL ORDER BY period""",
+    "region_index": """
+        SELECT geo_id, extract(year from period)::int y, value FROM mart.obs
+        WHERE dataset_id='vegagerdin.lykilteljarar' AND measure='traffic_index_2005' ORDER BY y""",
+    "cruise": """
+        SELECT o.geo_id, o.geo_name, o.in_north, g.parent_id mun, o.measure, o.dims->>'booking' booking,
+               to_char(o.period,'YYYY-MM') p, o.value, o.status
+        FROM mart.obs o JOIN core.geo g ON g.id=o.geo_id WHERE o.dataset_id='dokk.calls' ORDER BY o.period""",
+    "sites": """
+        SELECT o.geo_id, o.geo_name, g.parent_id mun, o.dims->>'calibrated' calibrated, to_char(o.period,'YYYY-MM') p, o.value, o.status
+        FROM mart.obs o JOIN core.geo g ON g.id=o.geo_id WHERE o.dataset_id='mn.teljarar_2017' ORDER BY o.period""",
+    "datasets": """
+        SELECT d.id, d.title, d.url, d.access_method, d.geo_level, d.time_grain, d.update_freq, d.automated,
+               d.limitations, s.name source,
+               r.finished_at, r.status, r.rows_loaded, r.publisher_updated_at,
+               (SELECT to_char(max(o.period),'YYYY-MM-DD') FROM core.observation o JOIN core.series se ON se.id=o.series_id
+                 WHERE se.dataset_id=d.id AND o.value IS NOT NULL) last_period
+        FROM core.dataset d JOIN core.source s ON s.id=d.source_id
+        LEFT JOIN LATERAL (SELECT * FROM core.ingest_run r WHERE r.dataset_id=d.id AND r.status IN ('ok','unchanged','failed')
+                           ORDER BY r.started_at DESC LIMIT 1) r ON true
+        ORDER BY d.automated DESC, d.id""",
+}
+
+
+def _jsonable(v):
+    if isinstance(v, (dt.date, dt.datetime)):
+        return v.isoformat()
+    return v
+
+
+def main() -> int:
+    dsn = os.environ["DATABASE_URL"]
+    out = Path(os.environ.get("NIT_WEB_DATA", ROOT / "web" / "data"))
+    out.mkdir(parents=True, exist_ok=True)
+    payload = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+    with psycopg.connect(dsn) as conn, conn.cursor() as cur:
+        for key, sql in Q.items():
+            cur.execute(sql)
+            cols = [c.name for c in cur.description]
+            payload[key] = {"cols": cols, "rows": [[_jsonable(v) for v in r] for r in cur.fetchall()]}
+    (out / "dashboard.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    size = (out / "dashboard.json").stat().st_size
+    print(f"Skrifaði {out / 'dashboard.json'} ({size / 1024:.0f} KB)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

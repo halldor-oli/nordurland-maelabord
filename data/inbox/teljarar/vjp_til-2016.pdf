@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Öryggisathugun – Rafhladan.is</title>
+<style>
+@font-face { font-family: DINish; src: url("/captcha/fonts/DINish-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: DINish; src: url("/captcha/fonts/DINish-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: DINish; src: url("/captcha/fonts/DINish-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* From LBS Foundation's theme.json. */
+:root {
+	--ink: #000000;
+	--red: #c2002d;
+	--red-dark: #9c0024;
+	--muted: #4b4b4b;
+	--panel: #f9f9f9;
+	--hairline: #e2e2e2;
+	--focus: #1a4d8f;
+	--success: #146b3a;
+	--success-surface: #edf5f0;
+	--error: #6b1e5b;
+	--error-surface: #f8eef5;
+	--white: #ffffff;
+	--gutter: 24px;
+	--column: 37.65rem;
+	--radius: 6px;
+}
+@media (max-width: 575.98px) { :root { --gutter: 16px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	font-family: DINish, Roboto, Arial, sans-serif;
+	font-size: 1.125rem;
+	line-height: 1.5556;
+	color: var(--ink);
+	background: var(--white);
+	-webkit-font-smoothing: antialiased;
+	overflow-wrap: break-word;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a { color: inherit; }
+a:hover { color: var(--red); }
+
+.wrap { width: 100%; max-width: calc(var(--column) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* The header's brand only: wordmark | site name, as the theme's "wordmark + name" brand. */
+.top { border-bottom: 1px solid var(--hairline); }
+.brand { display: flex; align-items: flex-end; gap: 16px; margin: 20px 0; text-decoration: none; color: var(--ink); width: fit-content; max-width: 100%; }
+.brand:hover { color: var(--ink); }
+.brand img { display: block; height: 48px; width: auto; flex: none; }
+.brand span { align-self: stretch; display: flex; align-items: center; padding-left: 16px; border-left: 1px solid #595959; font-size: 1.625rem; line-height: 1.15; font-weight: 500; min-width: 0; }
+@media (max-width: 575.98px) {
+	.brand { gap: 12px; margin: 16px 0; }
+	.brand img { height: 32px; }
+	.brand span { padding-left: 12px; font-size: 1.0625rem; }
+}
+
+main { flex: 1; padding: 3rem 0 4rem; }
+@media (max-width: 575.98px) { main { padding: 2rem 0 3rem; } }
+
+h1 { margin: 0 0 1.5rem; font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.5rem); line-height: 1.2; font-weight: 700; text-wrap: balance; hyphens: auto; }
+h1::after { content: ""; display: block; width: 37px; height: 3px; margin-top: 0.75rem; background: var(--red); }
+.en { display: block; color: var(--muted); }
+h1 .en { margin-top: 0.25rem; font-size: 1.375rem; font-weight: 400; }
+p { margin: 0 0 1rem; }
+p .en { font-size: 1rem; line-height: 1.5; }
+
+.notice { position: relative; margin: 0 0 1.5rem; padding: 1rem 1.5rem 1rem calc(1.5rem + 24px + 0.75rem); border-left: 4px solid var(--line); background: var(--ground); }
+.notice::before { content: ""; position: absolute; top: calc(1rem + (1.5556em - 24px) / 2); left: 1.5rem; width: 24px; height: 24px; background: var(--line); mask: var(--icon) center / 24px no-repeat; -webkit-mask: var(--icon) center / 24px no-repeat; }
+.notice p { margin: 0; }
+.notice p + p { margin-top: 0.25rem; }
+.notice--error { --line: var(--error); --ground: var(--error-surface); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.439 3.25L15.561 3.25L20.75 8.439L20.75 15.561L15.561 20.75L8.439 20.75L3.25 15.561L3.25 8.439ZM9.061 4.75L4.75 9.061L4.75 14.939L9.061 19.25L14.939 19.25L19.25 14.939L19.25 9.061L14.939 4.75ZM8.97 10.03L10.03 8.97L15.03 13.97L13.97 15.03ZM13.97 8.97L15.03 10.03L10.03 15.03L8.97 13.97Z'/%3E%3C/svg%3E"); }
+.notice--success { --line: var(--success); --ground: var(--success-surface); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.75 12A8.75 8.75 0 0 1 12 20.75A8.75 8.75 0 0 1 3.25 12A8.75 8.75 0 0 1 12 3.25A8.75 8.75 0 0 1 20.75 12ZM19.25 12A7.25 7.25 0 0 0 12 4.75A7.25 7.25 0 0 0 4.75 12A7.25 7.25 0 0 0 12 19.25A7.25 7.25 0 0 0 19.25 12ZM7.47 12.78L8.53 11.72L11.28 14.47L10.22 15.53ZM11.293 15.518L10.207 14.482L15.457 8.982L16.543 10.018ZM10.75 15L11.293 15.518L10.762 16.073L10.22 15.53Z'/%3E%3C/svg%3E"); }
+.notice strong { font-weight: 700; }
+
+/* The challenge: Turnstile's own box (full width x 65, or 150 x 140 "compact" where 300 does not fit) in a grey panel. */
+.challenge { margin: 2rem 0 1.5rem; padding: 1.5rem; background: var(--panel); border: 1px solid var(--hairline); }
+@media (max-width: 575.98px) { .challenge { padding: 1rem; } }
+.challenge__box { min-height: 65px; }
+.challenge noscript p { margin: 0; }
+
+.button {
+	display: inline-block;
+	min-height: 44px;
+	margin-top: 1.5rem;
+	padding: 0.5rem 1rem;
+	border: 2px solid var(--red);
+	border-radius: var(--radius);
+	background: var(--red);
+	color: var(--white);
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.5;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.button:is(:hover, :focus-visible) { background: var(--red-dark); border-color: var(--red-dark); color: var(--white); }
+/* The check's button waits, greyed out, until Turnstile has passed the visitor. */
+.button:disabled { background: var(--hairline); border-color: var(--hairline); color: var(--muted); cursor: default; }
+.button .en { display: inline; color: inherit; font-weight: 400; }
+.challenge .button { margin-top: 1rem; }
+@media (max-width: 575.98px) { .button { display: block; width: 100%; } }
+
+footer { border-top: 1px solid var(--hairline); padding: 1.25rem 0 1.5rem; font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+footer p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="/">
+			<img src="/captcha/images/lbs-wordmark.svg" alt="Landsbókasafn Íslands – Háskólabókasafn" width="203" height="48">
+			<span>Rafhladan.<wbr>is</span>
+		</a>
+	</div>
+</header>
+
+<main>
+	<div class="wrap">
+	
+
+	
+		<h1>Öryggisathugun <span class="en" lang="en">Security check</span></h1>
+
+		
+
+		<!-- After an error the form is not sent by itself (see the script below), so the text asks for the button. -->
+		<p>Til að verja vefinn fyrir sjálfvirkri umferð athugum við hvort þú sért manneskja. Augnablik, þú ferð sjálfkrafa áfram á vefinn þegar athuguninni er lokið. Staðfestingin gildir í þessum vafra út morgundaginn.
+			<span class="en" lang="en">To protect the website from automated traffic, we check that you are a person. Please wait a moment: you will be taken on to the website automatically once the check is done. The check is valid in this browser through tomorrow.</span></p>
+
+		
+		<form class="challenge" method="post" action="/captcha/">
+			<input type="hidden" name="return_url" value="/bitstream/handle/10802/32661/roletal-fjoldi-gesta-i-vatnajokulsthjodgardi-til-loka-2016pdf.pdf?sequence=1">
+			<div class="challenge__box" id="lbs-captcha"></div>
+			<noscript><p>Til að staðfesta þarf að leyfa JavaScript í vafranum.
+				<span class="en" lang="en">JavaScript must be enabled in your browser for the check.</span></p></noscript>
+			<button type="submit" class="button" id="lbs-captcha-send" disabled>Halda áfram <span class="en" lang="en">· Continue</span></button>
+		</form>
+		<script>
+			// The button stays disabled until Turnstile has passed the visitor, and again once the form is on its
+			// way, so a second click cannot send the same token twice (Cloudflare would refuse it as a duplicate).
+			var lbsSend = document.getElementById('lbs-captcha-send');
+			lbsSend.form.addEventListener('submit', function () { lbsSend.disabled = true; });
+
+			// Turnstile's "flexible" box fills the panel but needs 300px; on narrow phones use its compact form
+			// instead. The widget has no Icelandic: "auto" shows it in the visitor's own language, else English.
+			// It puts the token into a hidden field "cf-turnstile-response" of the form by itself.
+			// When it passes the visitor, the form is sent at once. Not after an error, though: the page would
+			// come back with the same error and a fresh widget, again and again, so then the visitor presses
+			// the button.
+			function lbsCaptchaReady() {
+				var box = document.getElementById('lbs-captcha');
+				var sendAtOnce = true;
+				turnstile.render(box, {
+					sitekey: "0x4AAAAAAFmb-iozgtG7Wqw1",
+					size: box.clientWidth < 300 ? 'compact' : 'flexible',
+					theme: 'light',
+					language: 'auto',
+					callback: function () {
+						lbsSend.disabled = false;
+						if (sendAtOnce) {
+							lbsSend.click();
+						}
+					},
+					'expired-callback': function () { lbsSend.disabled = true; }
+				});
+			}
+		</script>
+		<!-- Turnstile's script comes after ours: it calls lbsCaptchaReady when it has loaded, so that must exist by then. -->
+		<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=lbsCaptchaReady" async defer></script>
+		
+	
+	</div>
+</main>
+
+<footer>
+	<div class="wrap">
+		<p>Landsbókasafn Íslands – Háskólabókasafn · Varið með Cloudflare Turnstile <span lang="en">(protected by Cloudflare Turnstile)</span></p>
+	</div>
+</footer>
+
+</body>
+</html>

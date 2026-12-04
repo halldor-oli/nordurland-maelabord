@@ -1,0 +1,43 @@
+# Vegkaflar sem mynda „gáttir“ inn á Norðurland og milli landshluta.
+# Kaflanúmer úr umferðarmeðaltölum Vegagerðarinnar (ÁDU/SDU/VDU), sannreynd 2026-12-04 í skrám
+# 2000, 2005, 2010, 2015, 2019 og 2025: sömu sýslumörk standa við upphaf/enda kaflans öll árin.
+# side: west | east | internal ; road: vegnúmer ; section: kaflanúmer
+- id: gate.holtavorduheidi
+  name: Holtavörðuheiði (Hringvegur)
+  side: west
+  road: "1"
+  section: j1
+  note: Frá sýslumörkum á Holtavörðuheiði að Miklagili – fyrsti kafli innan Norðurlands vestra (Húnaþing vestra).
+  lykilteljari: 1-j1
+- id: gate.laxardalsheidi
+  name: Laxárdalsheiði (vegur 59)
+  side: west
+  road: "59"
+  section: "11"
+  note: Frá sýslumörkum á Laxárdalsheiði niður í Hrútafjörð.
+- id: gate.holsfjoll
+  name: Hólsfjöll – Biskupsháls (Hringvegur)
+  side: east
+  road: "1"
+  section: r7
+  note: Síðasti kafli innan Norðurlands eystra (Norðurþing) að sýslumörkum á Biskupshálsi.
+- id: gate.sandvikurheidi
+  name: Sandvíkurheiði (Norðausturvegur 85)
+  side: east
+  road: "85"
+  section: "35"
+  note: Milli Bakkafjarðar (Langanesbyggð) og Vopnafjarðar.
+- id: gate.oxnadalsheidi
+  name: Öxnadalsheiði (Hringvegur) – milli NV og NE
+  side: internal
+  road: "1"
+  section: p1
+  note: Frá sýslumörkum við Grjótá að Öxnadalsá.
+  lykilteljari: 1-p2
+- id: gate.modrudalsoraefi
+  name: Möðrudalsöræfi (Hringvegur) – handan austurmarka
+  side: east_outside
+  road: "1"
+  section: s4
+  note: Í Múlaþingi, austan marka. Lykilteljari 1-s4 með mánaðargögnum.
+  lykilteljari: 1-s4

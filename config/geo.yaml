@@ -1,0 +1,78 @@
+# Landfræðilegar einingar. Sveitarfélagaskipan 1. janúar 2026.
+# Heimildir: samband.is (sameiningar 2022), ársreikningur Húnabyggðar 2024 (Skagabyggð 1.8.2024),
+# og samræmi summu sveitarfélaga við landshlutatölur Hagstofu (SAM01603 vs SAM01601).
+# aliases: heiti sem gagnaveitur nota ('*' = allar).
+
+- {id: is, level: country, name_is: Ísland, name_en: Iceland, aliases: {"*": ["Allt landið", "Alls", "Iceland"]}}
+- {id: nordurland, level: north, name_is: Norðurland, name_en: North Iceland, parent: is, in_north: true,
+   aliases: {"*": ["Norðurland", "Norðurland (vestra og eystra)"]}}
+- {id: nv, level: region, name_is: Norðurland vestra, name_en: Northwest, parent: nordurland, in_north: true}
+- {id: ne, level: region, name_is: Norðurland eystra, name_en: Northeast, parent: nordurland, in_north: true}
+
+# Aðrir landshlutar til samanburðar
+- {id: hofudborg, level: region, name_is: Höfuðborgarsvæðið, name_en: Capital region, parent: is,
+   aliases: {"*": ["Höfuðborgarsvæði", "Höfuðborgarsvæðið"]}}
+- {id: sudurnes, level: region, name_is: Suðurnes, parent: is}
+- {id: vesturland, level: region, name_is: Vesturland, parent: is}
+- {id: vestfirdir, level: region, name_is: Vestfirðir, parent: is}
+- {id: austurland, level: region, name_is: Austurland, parent: is}
+- {id: sudurland, level: region, name_is: Suðurland, parent: is}
+
+# Norðurland vestra (SSNV)
+- {id: mun.hunathing_vestra, level: municipality, name_is: Húnaþing vestra, parent: nv, in_north: true}
+- {id: mun.hunabyggd, level: municipality, name_is: Húnabyggð, parent: nv, in_north: true, valid_from: 2022-06-01,
+   notes: "Blönduósbær + Húnavatnshreppur 2022; Skagabyggð sameinuð 1. ágúst 2024. Hagstofa birtir núverandi skipan aftur í tímann."}
+- {id: mun.skagastrond, level: municipality, name_is: Sveitarfélagið Skagaströnd, parent: nv, in_north: true,
+   aliases: {"*": ["Skagaströnd"]}}
+- {id: mun.skagafjordur, level: municipality, name_is: Skagafjörður, parent: nv, in_north: true, valid_from: 2022-06-01,
+   notes: "Sveitarfélagið Skagafjörður + Akrahreppur 2022.", aliases: {"*": ["Sveitarfélagið Skagafjörður"]}}
+
+# Norðurland eystra (SSNE)
+- {id: mun.akureyri, level: municipality, name_is: Akureyrarbær, name_en: Akureyri, parent: ne, in_north: true,
+   aliases: {"*": ["Akureyri", "Akureyrarbær"]}}
+- {id: mun.nordurthing, level: municipality, name_is: Norðurþing, parent: ne, in_north: true}
+- {id: mun.fjallabyggd, level: municipality, name_is: Fjallabyggð, parent: ne, in_north: true}
+- {id: mun.dalvikurbyggd, level: municipality, name_is: Dalvíkurbyggð, parent: ne, in_north: true}
+- {id: mun.eyjafjardarsveit, level: municipality, name_is: Eyjafjarðarsveit, parent: ne, in_north: true}
+- {id: mun.horgarsveit, level: municipality, name_is: Hörgársveit, parent: ne, in_north: true}
+- {id: mun.svalbardsstrandarhreppur, level: municipality, name_is: Svalbarðsstrandarhreppur, parent: ne, in_north: true}
+- {id: mun.grytubakkahreppur, level: municipality, name_is: Grýtubakkahreppur, parent: ne, in_north: true}
+- {id: mun.tjorneshreppur, level: municipality, name_is: Tjörneshreppur, parent: ne, in_north: true}
+- {id: mun.thingeyjarsveit, level: municipality, name_is: Þingeyjarsveit, parent: ne, in_north: true, valid_from: 2022-06-01,
+   notes: "Skútustaðahreppur + Þingeyjarsveit 2022."}
+- {id: mun.langanesbyggd, level: municipality, name_is: Langanesbyggð, parent: ne, in_north: true, valid_from: 2022-06-01,
+   notes: "Langanesbyggð + Svalbarðshreppur 2022."}
+
+# Flugvellir
+- {id: airport.AEY, level: airport, name_is: Akureyrarflugvöllur, name_en: Akureyri Airport, parent: mun.akureyri, in_north: true,
+   lat: 65.6611, lon: -18.0722, aliases: {isavia: ["Akureyri"]}}
+- {id: airport.KEF, level: airport, name_is: Keflavíkurflugvöllur, parent: sudurnes, aliases: {isavia: ["Keflavik", "Keflavík"]}}
+- {id: airport.RKV, level: airport, name_is: Reykjavíkurflugvöllur, parent: hofudborg, aliases: {isavia: ["Reykjavik", "Reykjavík"]}}
+- {id: airport.EGS, level: airport, name_is: Egilsstaðaflugvöllur, parent: austurland, aliases: {isavia: ["Egilsstadir", "Egilsstaðir"]}}
+
+# Hafnir (skemmtiferðaskip). Heiti eins og DOKK birtir þau.
+- {id: port.akureyri, level: port, name_is: Akureyrarhöfn, parent: mun.akureyri, in_north: true, aliases: {dokk: [Akureyri]}}
+- {id: port.grimsey, level: port, name_is: Grímsey, parent: mun.akureyri, in_north: true, aliases: {dokk: [Grímsey]}}
+- {id: port.hrisey, level: port, name_is: Hrísey, parent: mun.akureyri, in_north: true, aliases: {dokk: [Hrísey]}}
+- {id: port.husavik, level: port, name_is: Húsavík, parent: mun.nordurthing, in_north: true, aliases: {dokk: [Húsavík]}}
+- {id: port.raufarhofn, level: port, name_is: Raufarhöfn, parent: mun.nordurthing, in_north: true, aliases: {dokk: [Raufarhöfn]}}
+- {id: port.siglufjordur, level: port, name_is: Siglufjörður, parent: mun.fjallabyggd, in_north: true, aliases: {dokk: [Siglufjörður]}}
+- {id: port.olafsfjordur, level: port, name_is: Ólafsfjörður, parent: mun.fjallabyggd, in_north: true, aliases: {dokk: [Ólafsfjörður]}}
+- {id: port.dalvik, level: port, name_is: Dalvík, parent: mun.dalvikurbyggd, in_north: true, aliases: {dokk: [Dalvík]}}
+- {id: port.saudarkrokur, level: port, name_is: Sauðárkrókur, parent: mun.skagafjordur, in_north: true, aliases: {dokk: [Sauðárkrókur]}}
+- {id: port.hofsos, level: port, name_is: Hofsós, parent: mun.skagafjordur, in_north: true, aliases: {dokk: [Hofsós]}}
+- {id: port.drangey, level: port, name_is: Drangey, parent: mun.skagafjordur, in_north: true, aliases: {dokk: [Drangey]}}
+- {id: port.malmey, level: port, name_is: Málmey, parent: mun.skagafjordur, in_north: true, aliases: {dokk: [Málmey]}}
+- {id: port.skagastrond, level: port, name_is: Skagaströnd, parent: mun.skagastrond, in_north: true, aliases: {dokk: [Skagaströnd]}}
+- {id: port.blonduos, level: port, name_is: Blönduós, parent: mun.hunabyggd, in_north: true, aliases: {dokk: [Blönduós]}}
+- {id: port.hvammstangi, level: port, name_is: Hvammstangi, parent: mun.hunathing_vestra, in_north: true, aliases: {dokk: [Hvammstangi]}}
+- {id: port.thorshofn, level: port, name_is: Þórshöfn, parent: mun.langanesbyggd, in_north: true, aliases: {dokk: [Þórshöfn]}}
+- {id: port.kopasker, level: port, name_is: Kópasker, parent: mun.nordurthing, in_north: true, aliases: {dokk: [Kópasker]}}
+- {id: port.hjalteyri, level: port, name_is: Hjalteyri, parent: mun.horgarsveit, in_north: true, aliases: {dokk: [Hjalteyri]}}
+# Til samanburðar
+- {id: port.reykjavik, level: port, name_is: Reykjavík (Faxaflóahafnir), parent: hofudborg, aliases: {dokk: [Reykjavík]}}
+- {id: port.isafjordur, level: port, name_is: Ísafjörður, parent: vestfirdir, aliases: {dokk: [Ísafjörður]}}
+- {id: port.seydisfjordur, level: port, name_is: Seyðisfjörður, parent: austurland, aliases: {dokk: [Seyðisfjörður]}}
+- {id: port.grundarfjordur, level: port, name_is: Grundarfjörður, parent: vesturland, aliases: {dokk: [Grundarfjörður]}}
+- {id: port.vestmannaeyjar, level: port, name_is: Vestmannaeyjar, parent: sudurland, aliases: {dokk: [Vestmannaeyjar]}}
+- {id: port.djupivogur, level: port, name_is: Djúpivogur, parent: austurland, aliases: {dokk: [Djúpivogur]}}

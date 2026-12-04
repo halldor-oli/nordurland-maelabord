@@ -1,0 +1,29 @@
+# North Iceland Tourism Intelligence – keyrir allt kerfið á einni vél.
+#   docker compose up -d db web          # gagnagrunnur + mælaborð (http://localhost:8080)
+#   docker compose run --rm ingest       # ein innsöfnun + útflutningur
+# Áætlun: cron á þjóni (sjá README) eða GitHub Actions (.github/workflows/ingest.yml).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: nit
+      POSTGRES_USER: nit
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-breyta-mer}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:5432:5432"]
+    restart: unless-stopped
+  ingest:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://nit:${POSTGRES_PASSWORD:-breyta-mer}@db:5432/nit
+    volumes: ["./data:/app/data", "./web/data:/app/web/data", "./config:/app/config:ro"]
+    depends_on: [db]
+    command: ["sh", "-c", "python -m nit_ingest.cli migrate && python -m nit_ingest.cli ingest --all; python -m nit_ingest.export_web"]
+    profiles: ["jobs"]
+  web:
+    image: nginx:alpine
+    volumes: ["./web:/usr/share/nginx/html:ro"]
+    ports: ["8080:80"]
+    restart: unless-stopped
+volumes:
+  pgdata:

@@ -1,0 +1,53 @@
+# Umferðarteljarar Vegagerðarinnar (IDSTOD) innan Norðurlands.
+# Valið handvirkt 2026-12-03 út frá heiti og ISN93-hnitum. Stöðvar á mörkum landshluta
+# (Holtavörðuheiði, Vopnafjarðarheiði, Möðrudalsöræfi, Biskupsháls, Háreksstaðaleið, Laxárdalsheiði,
+# Ennisháls) eru undanskildar. Yfirfarið þennan lista áður en svæðissummur eru birtar.
+# region: nv | ne ; key: true = lykilstöð í mælaborði
+nv:
+  5015: {name: Hrútafjörður, key: true}
+  5032: {name: Valdasteinsstaðir í Hrútafirði}
+  64:   {name: Gauksmýri}
+  5014: {name: Gljúfurá í Húnav.s.}
+  38:   {name: Blönduós, key: true}
+  127:  {name: Refasveit}
+  950:  {name: Refasveit A vegamóta}
+  951:  {name: Refasveit N vegamóta}
+  58:   {name: Þverárfjall}
+  5013: {name: Langidalur}
+  24:   {name: Vatnsskarð, key: true}
+  196:  {name: Kolka (Kjalvegur)}
+  108:  {name: Miðsitja}
+  5033: {name: Sauðárkróksbraut}
+  120:  {name: Saurbæjarás}
+  10:   {name: Siglufjarðarvegur}
+ne:
+  4:    {name: Öxnadalsheiði, key: true}
+  5017: {name: Öxnadalur}
+  91:   {name: Héðinsfjörður, key: true}
+  5041: {name: Héðinsfj./Ólafsfj.}
+  5046: {name: Múlagöng Ólafsfjarðarmegin}
+  5045: {name: Múlagöng Dalvíkurmegin}
+  90:   {name: Ólafsfjarðarmúli}
+  70:   {name: Hámundarstaðaháls}
+  5028: {name: Ólafsfjarðarvegur við Spónsgerði}
+  956:  {name: Norðan gatnamóta við Lónsbakka}
+  957:  {name: Sunnan gatnamóta við Lónsbakka}
+  958:  {name: Lónsvegur}
+  932:  {name: Glerárgata}
+  5047: {name: Vaðlaheiðargöng, key: true}
+  19:   {name: Víkurskarð}
+  99:   {name: Fljótsheiði}
+  915:  {name: Vegamót Hringv./vegar 85 til Húsavíkur}
+  5034: {name: Húsavíkurvegur}
+  45:   {name: Mývatnsheiði, key: true}
+  25:   {name: Hólasandur}
+  40:   {name: Mývatnsöræfi, key: true}
+  123:  {name: Dettifoss, key: true}
+  947:  {name: Dettifossvegur N vegamóta}
+  948:  {name: Dettifossvegur A vegamóta}
+  949:  {name: Miðdegishæð}
+  59:   {name: Tjörnes}
+  5035: {name: Tjörnes}
+  20:   {name: Fremri-Háls}
+  84:   {name: Hófaskarð}
+  33:   {name: Sandvíkurheiði}

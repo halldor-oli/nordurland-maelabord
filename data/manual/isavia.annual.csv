@@ -1,0 +1,14 @@
+measure,unit,geo_id,period,grain,value,status,source
+domestic_passengers,count,airport.AEY,2011-01-01,year,205822,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2012-islenska-(2).pdf
+domestic_passengers,count,airport.AEY,2012-01-01,year,199150,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2012-islenska-(2).pdf
+domestic_passengers,count,airport.AEY,2016-01-01,year,183301,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+domestic_passengers,count,airport.AEY,2017-01-01,year,198946,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+domestic_passengers,count,airport.AEY,2018-01-01,year,190621,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+domestic_passengers,count,airport.AEY,2019-01-01,year,168212,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+domestic_passengers,count,airport.AEY,2020-01-01,year,,unavailable,Talan er brengluð í texta PDF-skjalsins; sótt handvirkt síðar
+domestic_passengers,count,airport.AEY,2021-01-01,year,136863,measured,https://www.innanlandsflugvellir.is/media/1/isavia-flugtolur-2022.pdf
+domestic_passengers,count,airport.AEY,2022-01-01,year,163586,measured,https://www.innanlandsflugvellir.is/media/1/isavia-flugtolur-2022.pdf
+domestic_passengers,count,airport.AEY,2023-01-01,year,168162,measured,https://eu-assets.contentstack.com/v3/assets/bltde8e98ee10782d85/blted9365b8cc00f91a/67920d98a169b95b7dc8033f/Flugtölur_2024_icelandic.pdf
+domestic_passengers,count,airport.AEY,2024-01-01,year,167642,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+domestic_passengers,count,airport.AEY,2025-01-01,year,171732,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_passengers,count,airport.AEY,2025-01-01,year,44536,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf

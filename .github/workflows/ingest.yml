@@ -1,0 +1,81 @@
+# Dagleg innsöfnun og birting mælaborðsins á GitHub Pages.
+#
+# Gagnagrunnurinn (PostgreSQL) keyrir inni í verkferlinu. Staða hans er vistuð sem
+# þjappað afrit (nit.dump) á greininni `gagnastada` og lesin inn í upphafi hverrar keyrslu,
+# þannig að saga sem aðeins fæst einu sinni (t.d. 7 daga umferðartölur Vegagerðarinnar)
+# glatast ekki. Nýjar frumskrár (PDF/Excel) sem tengin sækja eru vistaðar í data/inbox.
+name: innsofnun
+on:
+  schedule: [{cron: "17 6 * * *"}]   # 06:17 UTC alla daga
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["web/**", "ingest/**", "config/**", "db/**", ".github/workflows/**"]
+permissions:
+  contents: write
+concurrency: {group: innsofnun, cancel-in-progress: false}
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_PASSWORD: nit, POSTGRES_DB: nit}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:nit@localhost:5432/nit
+      PYTHONPATH: ingest
+      PGPASSWORD: nit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Postgres-biðlari
+        run: sudo apt-get install -y -qq postgresql-client-16 >/dev/null 2>&1 || sudo apt-get install -y -qq postgresql-client >/dev/null
+
+      - name: Sækja vistaða gagnastöðu
+        run: |
+          if git fetch --depth 1 origin gagnastada; then
+            git show FETCH_HEAD:nit.dump > /tmp/nit.dump
+            pg_restore --no-owner -d "$DATABASE_URL" /tmp/nit.dump || true
+            echo "Gagnastaða lesin inn"
+          else
+            echo "Engin vistuð gagnastaða – byrjað frá grunni"
+          fi
+
+      - name: Innsöfnun
+        run: |
+          python -m nit_ingest.cli migrate
+          # Ein bilun (t.d. vefur niðri) á ekki að stöðva birtingu – hún er skráð sem viðvörun
+          python -m nit_ingest.cli ingest --all || echo "::warning::Ein eða fleiri gagnaveitur brugðust – sjá skráningu"
+
+      - name: Útflutningur fyrir mælaborð
+        run: python -m nit_ingest.export_web
+
+      - name: Vista gagnastöðu
+        run: |
+          pg_dump -Fc -Z9 "$DATABASE_URL" -f /tmp/nit.dump
+          d=$(mktemp -d); cp /tmp/nit.dump "$d/"; cd "$d"
+          git init -q -b gagnastada
+          git -c user.name="innsofnun" -c user.email="actions@github.com" add nit.dump
+          git -c user.name="innsofnun" -c user.email="actions@github.com" commit -qm "Gagnastaða $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gagnastada
+
+      - name: Vista nýjar frumskrár
+        run: |
+          git add data/inbox data/manual
+          if ! git diff --cached --quiet; then
+            git -c user.name="innsofnun" -c user.email="actions@github.com" commit -qm "Nýjar frumskrár $(date -u +%F)"
+            git pull -q --rebase origin main && git push -q origin HEAD:main
+          fi
+
+      - name: Birta mælaborð (gh-pages)
+        run: |
+          d=$(mktemp -d); cp -r web/. "$d/"; touch "$d/.nojekyll"; cd "$d"
+          git init -q -b gh-pages
+          git -c user.name="innsofnun" -c user.email="actions@github.com" add -A
+          git -c user.name="innsofnun" -c user.email="actions@github.com" commit -qm "Mælaborð $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

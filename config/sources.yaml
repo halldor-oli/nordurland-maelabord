@@ -1,0 +1,300 @@
+# Gagnaveituskrá North Iceland Tourism Intelligence.
+# Hver færsla er bæði skráning (fyrir mælaborðshlutann „Gagnaveitur og gæði“) og,
+# þar sem `ingest` er skilgreint, uppskrift sem innsöfnunarkerfið keyrir.
+# Staðfest 2026-12-03 með raunverulegum köllum þar sem access er pxweb eða wfs.
+
+sources:
+  hagstofa:   {name: Hagstofa Íslands, owner: Hagstofa Íslands, homepage: https://hagstofa.is, license: "Opin gögn, geta skal heimildar"}
+  vegagerdin: {name: Vegagerðin, owner: Vegagerðin, homepage: https://www.vegagerdin.is, license: "Skilmálar vefþjónustu Vegagerðarinnar"}
+  isavia:     {name: Isavia Innanlandsflugvellir, owner: Isavia ohf., homepage: https://www.innanlandsflugvellir.is, license: "Birt efni; geta skal heimildar"}
+  ferdamalastofa: {name: Ferðamálastofa, owner: Ferðamálastofa, homepage: https://www.ferdamalastofa.is}
+  hafnir:     {name: Hafnasamlag Norðurlands o.fl., owner: Hafnir á Norðurlandi, homepage: https://port.is}
+  dokk:       {name: DOKK bókunarkerfi hafna, owner: DOKK ehf. / hafnir, homepage: https://www.dokk.com, license: "Opið dagatal; geta skal heimildar"}
+  sedlabanki: {name: Seðlabanki Íslands, owner: Seðlabanki Íslands, homepage: https://www.sedlabanki.is}
+  vedurstofa: {name: Veðurstofa Íslands, owner: Veðurstofa Íslands, homepage: https://api.vedur.is}
+  rsv:        {name: Rannsóknasetur verslunarinnar, owner: RSV, homepage: https://rsv.is}
+  mn:         {name: Markaðsstofa Norðurlands (innri gögn), owner: MN, homepage: https://www.northiceland.is}
+
+datasets:
+
+  # ---------- A. Gisting ----------
+  - id: hagstofa.SAM01603
+    source: hagstofa
+    title: Gistinætur og gestakomur á öllum tegundum gististaða eftir sveitarfélögum
+    url: https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/Gisting/3_allartegundirgististada/SAM01603.px
+    access: pxweb
+    geo_level: municipality
+    time_grain: month
+    update_freq: árlega (september)
+    automated: true
+    definition: Seldar gistinætur á skráðum gististöðum. Gestakomur = innritanir.
+    limitations: Óskráð gisting (t.d. hluti skammtímaleigu) ekki með. Lítil sveitarfélög sveiflast vegna einstakra gististaða.
+    ingest:
+      select:
+        Þjóðerni: [Alls, Ísland, Útlendingar]
+        Sveitarfélag: [Allt landið, Húnaþing vestra, Sveitarfélagið Skagaströnd, Húnabyggð, Skagafjörður, Akureyri,
+                       Norðurþing, Fjallabyggð, Dalvíkurbyggð, Eyjafjarðarsveit, Hörgársveit, Svalbarðsstrandarhreppur,
+                       Grýtubakkahreppur, Tjörneshreppur, Þingeyjarsveit, Langanesbyggð]
+      geo_var: Sveitarfélag
+      time: {year: Ár, month: Mánuður}
+      measure_var: Eining
+      measures: {Gistinætur: overnight_stays, Gestakomur: arrivals}
+      unit: count
+      dims: {Þjóðerni: nationality}
+
+  - id: hagstofa.SAM01601
+    source: hagstofa
+    title: Gistinætur og gestakomur á öllum tegundum skráðra gististaða eftir landshlutum og þjóðerni
+    url: https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/Gisting/3_allartegundirgististada/SAM01601.px
+    access: pxweb
+    geo_level: region
+    time_grain: month
+    update_freq: mánaðarlega (bráðabirgðatölur)
+    automated: true
+    limitations: Nýjustu mánuðir eru bráðabirgðatölur og endurskoðast.
+    ingest:
+      select: {Þjóðerni: "*", Landshluti: "*", Eining: "*", Mánuður: "*", Ár: "*"}
+      geo_var: Landshluti
+      time: {year: Ár, month: Mánuður}
+      measure_var: Eining
+      measures: {Gistinætur: overnight_stays, Gestakomur: arrivals}
+      unit: count
+      dims: {Þjóðerni: nationality}
+      provisional_months: 12   # síðustu 12 mánuðir merktir bráðabirgða þar til Hagstofa staðfestir
+
+  - id: hagstofa.SAM01102
+    source: hagstofa
+    title: Gistinætur á hótelum eftir landshlutum (Norðurland sameinað)
+    url: https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/Gisting/1_hotelgistiheimili/SAM01102.px
+    access: pxweb
+    geo_level: north
+    time_grain: month
+    update_freq: mánaðarlega
+    automated: true
+    definition: Gistinætur á hótelum (ekki gistiheimilum eða öðrum tegundum).
+    limitations: >-
+      Eini mánaðarlegi vísirinn fyrir yfirstandandi ár á Norðurlandi: frá janúar 2026 birtir Hagstofa ekki
+      mánaðartölur allra gistitegunda eftir NV/NE (SAM01601 nær til des. 2025 fyrir landshluta).
+    ingest:
+      select: {Ríkisfang: [Alls, Ísland, Útlendingar], Ár: "*", Landshluti: [Allt landið, Norðurland, Höfuðborgarsvæðið, Suðurland, Austurland], Mánuður: "*"}
+      geo_var: Landshluti
+      time: {year: Ár, month: Mánuður}
+      measure: hotel_overnight_stays
+      unit: count
+      dims: {Ríkisfang: nationality}
+      provisional_months: 12
+
+  - id: hagstofa.SAM01104
+    source: hagstofa
+    title: Nýting herbergja og rúma á hótelum
+    url: https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/Gisting/1_hotelgistiheimili/SAM01104.px
+    access: pxweb
+    geo_level: north
+    time_grain: month
+    update_freq: mánaðarlega
+    automated: true
+    limitations: Norðurland er ekki greint í vestra og eystra.
+    ingest:
+      select: {Mánuður: "*", Landshluti: [Allt landið, Norðurland, Höfuðborgarsvæði, Suðurland, Austurland], Ár: "*", Eining: "*"}
+      geo_var: Landshluti
+      time: {year: Ár, month: Mánuður}
+      measure_var: Eining
+      measures: {Nýting herbergja: room_occupancy, Nýting rúma: bed_occupancy}
+      unit: pct
+
+  - id: hagstofa.SAM01602
+    source: hagstofa
+    title: Framboð gistirýmis á öllum tegundum gistingar
+    url: https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/Gisting/3_allartegundirgististada/SAM01602.px
+    access: pxweb
+    geo_level: region
+    time_grain: month
+    update_freq: árlega
+    automated: true
+    ingest:
+      select: {Mánuður: "*", Landshluti: "*", Tegund: "*", Eining: "*"}
+      geo_var: Landshluti
+      time: {yearmonth: Mánuður}
+      measure_var: Eining
+      measures: {Fjöldi gististaða: establishments, Fjöldi herbergja: rooms, Fjöldi rúma: beds}
+      unit: count
+      dims: {Tegund: accommodation_type}
+
+  - id: hagstofa.SAM01202
+    source: hagstofa
+    title: Fjöldi hótela, herbergja og rúma eftir landsvæðum
+    url: https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/Gisting/1_hotelgistiheimili/SAM01202.px
+    access: pxweb
+    geo_level: region
+    time_grain: month
+    automated: true
+    ingest:
+      select: {Mánuður: "*", Fjöldi: "*", Landshluti: "*"}
+      geo_var: Landshluti
+      time: {yearmonth: Mánuður}
+      measure_var: Fjöldi
+      measures: {Fjöldi hótela: hotels, Fjöldi herbergja: hotel_rooms, Fjöldi rúma: hotel_beds}
+      unit: count
+
+  # ---------- C. Efnahagur ----------
+  - id: hagstofa.TEK02004
+    source: hagstofa
+    title: Staðgreiðsluskyldar launagreiðslur eftir atvinnugreinahópum og búsetu
+    url: https://px.hagstofa.is/pxis/api/v1/is/Samfelag/launogtekjur/3_tekjur/0_stadgreidsla/TEK02004.px
+    access: pxweb
+    geo_level: municipality
+    time_grain: month
+    update_freq: mánaðarlega
+    automated: true
+    definition: Upphæð í milljónum króna á verðlagi hvers mánaðar; fjöldi einstaklinga og launagreiðenda.
+    limitations: Flokkað eftir búsetu launþega, ekki vinnustað. Árstíðarstarfsfólk með lögheimili annars staðar telst ekki með.
+    ingest:
+      select:
+        Búseta: [Alls, Norðurland vestra, Norðurland eystra, Húnaþing vestra, Sveitarfélagið Skagaströnd, Húnabyggð,
+                 Skagafjörður, Akureyrarbær, Norðurþing, Fjallabyggð, Dalvíkurbyggð, Eyjafjarðarsveit, Hörgársveit,
+                 Svalbarðsstrandarhreppur, Grýtubakkahreppur, Tjörneshreppur, Þingeyjarsveit, Langanesbyggð]
+        Atvinnugreinahópar: [Alls, Einkennandi greinar ferðaþjónustu]
+        Eining: "*"
+        Mánuður: "*"
+      geo_var: Búseta
+      time: {yearmonth: Mánuður}
+      measure_var: Eining
+      measures: {Upphæð: wages, Fjöldi einstaklinga: wage_earners, Fjöldi launagreiðenda: employers}
+      units: {wages: isk_m, wage_earners: count, employers: count}
+      dims: {Atvinnugreinahópar: industry_group}
+
+  - id: hagstofa.MAN02005
+    source: hagstofa
+    title: Mannfjöldi eftir sveitarfélögum (skipan 1. janúar 2026)
+    url: https://px.hagstofa.is/pxis/api/v1/is/Ibuar/mannfjoldi/2_byggdir/sveitarfelog/MAN02005.px
+    access: pxweb
+    geo_level: municipality
+    time_grain: year
+    update_freq: árlega (mars)
+    automated: true
+    ingest:
+      select:
+        Sveitarfélag: [Alls, Húnaþing vestra, Sveitarfélagið Skagaströnd, Húnabyggð, Skagafjörður, Akureyrarbær, Norðurþing,
+                       Fjallabyggð, Dalvíkurbyggð, Eyjafjarðarsveit, Hörgársveit, Svalbarðsstrandarhreppur,
+                       Grýtubakkahreppur, Tjörneshreppur, Þingeyjarsveit, Langanesbyggð]
+        Aldur: [Alls]
+        Kyn: [Alls]
+        Ár: "*"
+      geo_var: Sveitarfélag
+      time: {year: Ár}
+      measure: population
+      unit: count
+
+  - id: hagstofa.SAM08050
+    source: hagstofa
+    title: VSK-velta í einkennandi atvinnugreinum ferðaþjónustu
+    url: https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/ferdaidnadurhagvisar/SAM08050.px
+    access: pxweb
+    geo_level: national
+    time_grain: bimonth
+    automated: true
+    limitations: Aðeins landsvísu.
+
+  - {id: hagstofa.TEK02003, source: hagstofa, title: "Launagreiðslur eftir ÍSAT-atvinnugreinum og búsetu", url: "https://px.hagstofa.is/pxis/api/v1/is/Samfelag/launogtekjur/3_tekjur/0_stadgreidsla/TEK02003.px", access: pxweb, geo_level: municipality, time_grain: month, automated: true}
+  - {id: hagstofa.VIN10012, source: hagstofa, title: Fjöldi starfandi eftir búsetu, url: "https://px.hagstofa.is/pxis/api/v1/is/Samfelag/vinnumarkadur/vinnuaflskraargogn/VIN10012.px", access: pxweb, geo_level: municipality, time_grain: month, automated: true}
+  - {id: hagstofa.THJ05331, source: hagstofa, title: Tekjur sveitarfélaga, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/fjaropinber/fjarmal_sveitarf/THJ05331.px", access: pxweb, geo_level: municipality, time_grain: year, automated: true}
+  - {id: hagstofa.SAM08008, source: hagstofa, title: Helstu niðurstöður ferðaþjónustureikninga, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/thjodhagsreikningar/ferdathjonustureikningar/ferdathjonustureikningar/SAM08008.px", access: pxweb, geo_level: national, time_grain: year, automated: true}
+  - {id: hagstofa.VIS01000, source: hagstofa, title: Vísitala neysluverðs, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/visitolur/1_vnv/1_vnv/VIS01000.px", access: pxweb, geo_level: national, time_grain: month, automated: true}
+  - {id: hagstofa.SAM02001, source: hagstofa, title: Farþegar um Keflavíkurflugvöll eftir ríkisfangi, url: "https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/farthegar/1_farthegar/SAM02001.px", access: pxweb, geo_level: national, time_grain: month, automated: true, limitations: "Aðeins Keflavík. Farþegar um Akureyri eru EKKI með."}
+  - {id: hagstofa.SAM08006, source: hagstofa, title: Komur farþega eftir tegund ferða, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/thjodhagsreikningar/ferdathjonustureikningar/ferdathjonustureikningar/SAM08006.px", access: pxweb, geo_level: national, time_grain: year, automated: true}
+  - {id: hagstofa.SAM08049, source: hagstofa, title: Bílaleigubílar eftir mánuðum, url: "https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/ferdaidnadurhagvisar/SAM08049.px", access: pxweb, geo_level: national, time_grain: month, automated: true}
+
+  # ---------- D. Umferð ----------
+  - id: vegagerdin.umferdvika
+    source: vegagerdin
+    title: Dagsumferð á umferðarteljurum (síðustu 7 dagar)
+    url: https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gis:umferdvika_2021_1&outputFormat=application/json
+    access: wfs
+    geo_level: station
+    time_grain: day
+    update_freq: daglega (rúllandi gluggi – sækja daglega)
+    automated: true
+    definition: Fjöldi ökutækja á sólarhring eftir stefnu.
+    limitations: Telur ökutæki, ekki fólk. Bilun = null (ekki fyllt). Aðeins 7 daga gluggi.
+    ingest: {connector: vegagerdin_wfs}
+
+  - {id: vegagerdin.stefnugreint, source: vegagerdin, title: "Umferð á 10 mín fresti eftir stefnu", url: "https://gagnaveita.vegagerdin.is/geoserver/gis/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gis:umf_talningar_stefnugreint&outputFormat=application/json", access: wfs, geo_level: station, time_grain: day, automated: true, limitations: "Frá 16. mars 2026; 7,5 m. raðir – sækja eftir stöð og tímabili"}
+  - id: vegagerdin.adu
+    source: vegagerdin
+    title: Umferðarmeðaltöl á þjóðvegum (ÁDU/SDU/VDU eftir vegköflum)
+    url: https://www.vegagerdin.is/vegagerdin/gagnasafn/umferdartolur/umferdarmedaltol-a-thjodvegum
+    access: xlsx
+    geo_level: road_section
+    time_grain: year
+    update_freq: árlega (endurskoðað nokkrum sinnum)
+    automated: true
+    definition: ÁDU = meðalumferð á dag yfir árið; SDU = júní–sept; VDU = jan–mars og des. Ökutæki, báðar áttir.
+    limitations: >-
+      Kaflar án fasts teljara eru reiknaðir af Vegagerðinni út frá skynditalningum. Kaflaskipting
+      breytist stundum milli ára; gáttir í config/road_gateways.yaml eru sannreyndar á sýslumörkum.
+    ingest: {connector: vegagerdin_adu, download: true}
+  - id: vegagerdin.lykilteljarar
+    source: vegagerdin
+    title: Umferð á 16 lykilteljurum á Hringvegi (mánaðarskýrslur)
+    url: https://www.vegagerdin.is/media/2024/06/hringvegur-2026_netid.pdf
+    access: pdf
+    geo_level: station
+    time_grain: month
+    update_freq: mánaðarlega
+    automated: true
+    definition: Meðalumferð á dag í hverjum mánuði á lykilteljurum; vísitala landssvæða 2005 = 100.
+    limitations: Slóð skýrslu breytist; nýjar skýrslur lagðar í data/inbox/vegagerdin/. Yfirstandandi ár er grófrýnt.
+    ingest: {connector: vegagerdin_hringvegur}
+  - {id: vegagerdin.ferjur, source: vegagerdin, title: "Farþegar Sæfara og Sævars", url: "https://www.vegagerdin.is/samgongukerfid/almenningssamgongur/ferjur", access: request, geo_level: port, time_grain: month, automated: false}
+
+  # ---------- E. Flug ----------
+  - id: isavia.monthly
+    source: isavia
+    title: Mánaðarskýrsla innanlandsflugvalla – farþegar
+    url: https://www.innanlandsflugvellir.is/media/1/04-apr-2026-tolur-fyrir-vefsiduna66.pdf
+    access: pdf
+    geo_level: airport
+    time_grain: month
+    update_freq: mánaðarlega (~1. vika)
+    automated: true
+    definition: Allir komu- og brottfararfarþegar; skiptifarþegar taldir tvisvar frá 1.4.2014.
+    limitations: Slóð breytist hverju sinni (Contentstack); skrár settar í data/inbox/isavia/ og þáttaðar. Íslendingar og útlendingar saman.
+    ingest: {connector: isavia_pdf, inbox: data/inbox/isavia}
+
+  - {id: isavia.annual, source: isavia, title: "Flugtölur (ársyfirlit) – handskráð úr PDF", url: "https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf", access: pdf, geo_level: airport, time_grain: year, automated: false, ingest: {connector: csv_manual}, limitations: "Tölur slegnar inn úr PDF með heimild á hverri línu (data/manual/isavia.annual.csv)."}
+
+  # ---------- B, F, G, H ----------
+  - id: mn.teljarar_2017
+    source: mn
+    title: Talningar ferðamanna á áfangastöðum út árið 2017 (RMF fyrir Markaðsstofu Norðurlands)
+    url: https://www.northiceland.is/static/files/Marlabord/2018/dreifing-ferdamanna-talningar.pdf
+    access: pdf
+    geo_level: site
+    time_grain: month
+    automated: true
+    definition: Gestir á mánuði (kvarðað út frá bifreiðatalningu og meðalfjölda í bifreið; Hverarönd ókvörðuð).
+    limitations: Nær 2015–mars 2018. Mánuðir án talningar eru eyður. Nýrri gögn eru í Power BI Ferðamálastofu.
+    ingest: {connector: teljarar_rmf_pdf, file: mn_dreifing_2017.pdf}
+  - {id: ferdamalastofa.teljarar, source: ferdamalastofa, title: "Gestakomur á 24 áfangastöðum", url: "https://www.maelabordferdathjonustunnar.is/fjoldi-ferdamanna-a-afangastodum", access: csv_manual, geo_level: site, time_grain: day, automated: false, limitations: "Power BI; handvirkt CSV. Mælieining (fólk/ökutæki) þarf að skrá per stað."}
+  - {id: ferdamalastofa.landamaerakonnun, source: ferdamalastofa, title: "Ferðaþjónusta í tölum (landamærakönnun)", url: "https://www.ferdamalastofa.is/static/files/ferdamalastofa/talnaefni/ferdatjonusta-i-tolum/2026/jun/juni-2026.pdf", access: pdf, geo_level: north, time_grain: month, automated: false, limitations: "Byggir eingöngu á Keflavíkurflugvelli."}
+  - id: dokk.calls
+    source: dokk
+    title: Skipakomur skemmtiferðaskipa eftir höfnum (DOKK)
+    url: https://portal.dokk.com/embed/calendar
+    access: api
+    geo_level: port
+    time_grain: month
+    update_freq: daglega (bókanir breytast)
+    automated: true
+    definition: >-
+      Skipakomur, farþegarými skipanna (hámarksfjöldi farþega) og farþegaskipti eftir höfn og komumánuði.
+      Afstaðnar komur (measured) og bókaðar komur fram í tímann (estimate).
+    limitations: >-
+      Gögn frá apríl 2023. Farþegarými er ekki raunfjöldi farþega (skip sigla sjaldnast full og
+      farþegar fara ekki allir í land). Bókanir geta fallið niður.
+    ingest: {connector: dokk, start: "2023-01-01", years_ahead: 3}
+  - {id: hafnir.skemmtiferdaskip, source: hafnir, title: "Raunfarþegar skemmtiferðaskipa eftir höfnum (fyrir 2023 og raunfjöldi)", url: "https://port.is", access: request, geo_level: port, time_grain: year, automated: false}
+  - {id: rsv.kortavelta, source: rsv, title: "Kortavelta erlendra korta", url: "https://rsv.is", access: request, geo_level: region, time_grain: month, automated: false, limitations: "Landshlutar ekki í opnu efni"}
+  - {id: sedlabanki.gengi, source: sedlabanki, title: "Gengi helstu gjaldmiðla", url: "https://www.sedlabanki.is", access: api, geo_level: national, time_grain: day, automated: false}
+  - {id: vedurstofa.vedur, source: vedurstofa, title: "Veðurathuganir", url: "https://api.vedur.is", access: api, geo_level: station, time_grain: day, automated: false}
+  - {id: mn.ga4, source: mn, title: "Vefumferð northiceland.is (GA4/Search Console)", url: "https://analytics.google.com", access: api, geo_level: national, time_grain: day, automated: false}
