@@ -29,11 +29,11 @@ MODEL = "ensemble(snaive, avg2_growth, hw_covid_adj) v1"
 COVID = ("2020-03", "2022-03")
 
 
-def _series(conn, dataset_id: str, measure: str) -> pd.Series:
+def _series(conn, dataset_id: str, measure: str, nat: str = "Alls", geo: str = "nordurland") -> pd.Series:
     rows = conn.execute(
         """SELECT period, max(value) FROM mart.obs_with_north
-           WHERE geo_id='nordurland' AND dataset_id=%s AND measure=%s AND dims->>'nationality'='Alls'
-             AND grain='month' AND value IS NOT NULL GROUP BY 1 ORDER BY 1""", (dataset_id, measure)).fetchall()
+           WHERE geo_id=%s AND dataset_id=%s AND measure=%s AND dims->>'nationality'=%s
+             AND grain='month' AND value IS NOT NULL GROUP BY 1 ORDER BY 1""", (geo, dataset_id, measure, nat)).fetchall()
     return pd.Series([float(v) for _, v in rows], index=pd.PeriodIndex([pd.Period(p, "M") for p, _ in rows]))
 
 
@@ -140,6 +140,62 @@ def run(conn) -> dict:
             m = ratio.loc[p.month]
             conn.execute("INSERT INTO forecast.point VALUES (%s,%s,%s,%s,%s,NULL,NULL)",
                          (rid2, p.to_timestamp().date(), float(v / m["mean"]), float(v / m["max"]), float(v / m["min"])))
+        out.update(_scenarios(conn, hotel, pts, sid("hagstofa.SAM01102", "hotel_overnight_stays")))
     conn.commit()
     out.update(run_hotel=rid, run_all=rid2, horizon=H, trained_to=str(last), mape=bt["mape"], bias=bt["bias"])
     return out
+
+
+def _elasticity(kef: pd.Series, nf: pd.Series) -> dict:
+    """Söguleg teygni: árlegur vöxtur erlendra hótelgistinátta á Norðurlandi á móti vexti erlendra
+    brottfararfarþega um KEF (lína gegnum núllpunkt). Faraldursár 2020–2023 undanskilin."""
+    yk = kef.groupby(kef.index.year).agg(["sum", "count"])
+    yf = nf.groupby(nf.index.year).agg(["sum", "count"])
+    full = [y for y in yk.index if yk.loc[y, "count"] == 12 and y in yf.index and yf.loc[y, "count"] == 12]
+    df = pd.DataFrame({"k": yk.loc[full, "sum"], "f": yf.loc[full, "sum"]}).pct_change().dropna()
+    df = df[(df.index >= 2011) & ~df.index.isin([2020, 2021, 2022, 2023])]
+    b = float((df.k * df.f).sum() / (df.k ** 2).sum())
+    return {"elasticity": round(b, 3), "corr": round(float(df.k.corr(df.f)), 3), "years": [int(y) for y in df.index]}
+
+
+def _scenarios(conn, hotel: pd.Series, pts: pd.DataFrame, series_id: int) -> dict:
+    import yaml
+    from .config import CONFIG
+    cfg = yaml.safe_load((CONFIG / "forecast_benchmarks.yaml").read_text(encoding="utf-8"))
+    nf = _series(conn, "hagstofa.SAM01102", "hotel_overnight_stays", "Útlendingar")
+    nd = _series(conn, "hagstofa.SAM01102", "hotel_overnight_stays", "Ísland")
+    kef = _series(conn, "hagstofa.SAM02001", "kef_departures", "Útlendingar alls", geo="is")
+    el = _elasticity(kef, nf) if len(kef) else {"elasticity": 1.0, "corr": None, "years": []}
+    last_full = max(y for y in set(nf.index.year) if (nf.index.year == y).sum() == 12)
+    yr = pts.index[-1].year            # spáár sviðsmynda (t.d. 2027)
+    base_y = yr - 1
+    # grunnár: raun þar sem til, annars grunnspá skipt í erlent/innlent eftir hlut síðasta heila árs
+    share = {m: nf[pd.Period(f"{last_full}-{m:02d}", "M")] / hotel[pd.Period(f"{last_full}-{m:02d}", "M")] for m in range(1, 13)}
+    f0, d0 = {}, {}
+    for m in range(1, 13):
+        p = pd.Period(f"{base_y}-{m:02d}", "M")
+        if p in nf.index and p in nd.index:
+            f0[m], d0[m] = nf[p], nd[p]
+        else:
+            v = float(pts.loc[p, "mean"])
+            f0[m], d0[m] = v * share[m], v * (1 - share[m])
+    res = {"elasticity": el}
+    for sc in cfg["scenarios"]:
+        if "foreign_growth_from" in sc:
+            sect, key = sc["foreign_growth_from"].split(".")
+            g_in = float(cfg[sect][key])
+        else:
+            g_in = float(sc["foreign_growth"])
+        g = g_in * el["elasticity"] if sc.get("use_elasticity") else g_in
+        detail = {"name": sc["name"], "input_growth": g_in, "foreign_growth_applied": round(g, 4),
+                  "elasticity": el if sc.get("use_elasticity") else None, "domestic_growth": 0.0,
+                  "base_year": base_y, "foreign_base": round(sum(f0.values())), "domestic_base": round(sum(d0.values()))}
+        rid = conn.execute(
+            """INSERT INTO forecast.run (series_id, geo_id, model, horizon_months, backtest_mape, backtest_detail)
+               VALUES (%s,'nordurland',%s,12,NULL,%s) RETURNING id""",
+            (series_id, f"scenario_{sc['id']} v1", json.dumps(detail))).fetchone()[0]
+        for m in range(1, 13):
+            conn.execute("INSERT INTO forecast.point (run_id, period, mean) VALUES (%s,%s,%s)",
+                         (rid, dt.date(yr, m, 1), float(f0[m] * (1 + g) + d0[m])))
+        res[sc["id"]] = round(sum(f0[m] * (1 + g) + d0[m] for m in range(1, 13)))
+    return res

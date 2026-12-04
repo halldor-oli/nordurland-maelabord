@@ -200,7 +200,21 @@ datasets:
   - {id: hagstofa.THJ05331, source: hagstofa, title: Tekjur sveitarfélaga, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/fjaropinber/fjarmal_sveitarf/THJ05331.px", access: pxweb, geo_level: municipality, time_grain: year, automated: true}
   - {id: hagstofa.SAM08008, source: hagstofa, title: Helstu niðurstöður ferðaþjónustureikninga, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/thjodhagsreikningar/ferdathjonustureikningar/ferdathjonustureikningar/SAM08008.px", access: pxweb, geo_level: national, time_grain: year, automated: true}
   - {id: hagstofa.VIS01000, source: hagstofa, title: Vísitala neysluverðs, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/visitolur/1_vnv/1_vnv/VIS01000.px", access: pxweb, geo_level: national, time_grain: month, automated: true}
-  - {id: hagstofa.SAM02001, source: hagstofa, title: Farþegar um Keflavíkurflugvöll eftir ríkisfangi, url: "https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/farthegar/1_farthegar/SAM02001.px", access: pxweb, geo_level: national, time_grain: month, automated: true, limitations: "Aðeins Keflavík. Farþegar um Akureyri eru EKKI með."}
+  - id: hagstofa.SAM02001
+    source: hagstofa
+    title: Brottfararfarþegar um Keflavíkurflugvöll eftir ríkisfangi (talning Ferðamálastofu)
+    url: https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/farthegar/1_farthegar/SAM02001.px
+    access: pxweb
+    geo_level: national
+    time_grain: month
+    automated: true
+    limitations: "Aðeins Keflavík. Farþegar um Akureyri eru EKKI með. Notað sem viðmið fyrir spá (erlendir ferðamenn)."
+    ingest:
+      select: {Ríkisfang: [Farþegar alls, Ísland, Útlendingar alls], Mánuður: "*"}
+      geo_fixed: is
+      time: {yearmonth: Mánuður}
+      measure: kef_departures
+      dims: {Ríkisfang: nationality}
   - {id: hagstofa.SAM08006, source: hagstofa, title: Komur farþega eftir tegund ferða, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/thjodhagsreikningar/ferdathjonustureikningar/ferdathjonustureikningar/SAM08006.px", access: pxweb, geo_level: national, time_grain: year, automated: true}
   - {id: hagstofa.SAM08049, source: hagstofa, title: Bílaleigubílar eftir mánuðum, url: "https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/ferdaidnadurhagvisar/SAM08049.px", access: pxweb, geo_level: national, time_grain: month, automated: true}
 

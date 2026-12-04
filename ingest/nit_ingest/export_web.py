@@ -125,6 +125,10 @@ def main() -> int:
             cur.execute(sql)
             cols = [c.name for c in cur.description]
             payload[key] = {"cols": cols, "rows": [[_jsonable(v) for v in r] for r in cur.fetchall()]}
+    bm = ROOT / "config" / "forecast_benchmarks.yaml"
+    if bm.exists():
+        import yaml
+        payload["benchmarks"] = json.loads(json.dumps(yaml.safe_load(bm.read_text(encoding="utf-8")), default=str))
     (out / "dashboard.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     size = (out / "dashboard.json").stat().st_size
     print(f"Skrifaði {out / 'dashboard.json'} ({size / 1024:.0f} KB)")

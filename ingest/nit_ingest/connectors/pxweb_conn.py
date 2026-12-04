@@ -33,8 +33,11 @@ def run(ds: dict, geo, source_id: str = "hagstofa") -> IngestResult:
     for raw in raws:
         js = json.loads(raw)
         for labels, value, status in pxweb.iter_rows(js):
-            geo_label = labels[spec["geo_var"]]
-            geo_id = geo.resolve(geo_label, source_id)
+            if "geo_fixed" in spec:  # landstafla án landfræðibreytu
+                geo_label, geo_id = spec["geo_fixed"], spec["geo_fixed"]
+            else:
+                geo_label = labels[spec["geo_var"]]
+                geo_id = geo.resolve(geo_label, source_id)
             if geo_id is None:
                 unmapped.add(geo_label)
                 continue

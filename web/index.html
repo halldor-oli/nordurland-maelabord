@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>North Iceland Tourism Intelligence</title>
+<title>North Iceland Tourism Intelligence (Beta)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23F2632C%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
@@ -38,8 +39,8 @@ section.view{display:none} section.view.active{display:block}
 h2{font-size:20px;margin:6px 0 4px;color:var(--brand-purple)}
 .lead{color:var(--ink2);margin:0 0 16px;max-width:860px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
-.c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}
-@media(max-width:980px){.c8,.c6,.c4{grid-column:span 12}.c3{grid-column:span 6}}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}
+@media(max-width:980px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}.c3{grid-column:span 6}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .card h3{margin:0 0 2px;font-size:15px}
 .card .q{color:var(--ink2);font-size:13px;margin:0 0 8px}
@@ -70,12 +71,14 @@ footer{color:var(--ink3);font-size:12px;text-align:center;padding:20px}
 .kpis .k{background:#f6f5fb;border-radius:10px;padding:12px 14px}.kpis .k .l{font-size:12px;color:#55536a;text-transform:uppercase;letter-spacing:.04em}
 .kpis .k .v{font-size:26px;font-weight:700;color:#40347E;margin:4px 0}.kpis .k .s{font-size:13px;color:#55536a}
 td .tag{font-size:11px;padding:1px 6px;border-radius:8px;background:#eee;color:#55536a;margin-left:4px}
+h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spacing:.02em}
+.bm td,.bm th{font-size:13px}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <h1><span class="sun"></span>North Iceland Tourism Intelligence</h1>
+    <h1><span class="sun"></span>North Iceland Tourism Intelligence <span class="beta">(Beta)</span></h1>
     <span class="sub">Gagnadrifið yfirlit yfir ferðaþjónustu á Norðurlandi · Markaðsstofa Norðurlands</span>
   </div>
   <nav id="nav">
@@ -223,6 +226,13 @@ td .tag{font-size:11px;padding:1px 6px;border-radius:8px;background:#eee;color:#
       <div class="card c4"><h3>Ársyfirlit</h3><p class="q">Mælt, bráðabirgða, spá og áætlun eru aðgreind.</p><div class="tblwrap"><table id="tbl-fc"></table></div><div class="foot" data-src="SAM01102"></div></div>
       <div class="card c8"><h3>Gistinætur allra tegunda – áætlun</h3><p class="q">Mældar til desember 2025. Eftir það áætlaðar: hótelgistinætur deilt með hlut hótela í hverjum mánuði árið 2025. Borði = bil miðað við lægsta og hæsta hlut hótela 2023–2025.</p><div class="chart tall" id="ch-fc-all"></div><div class="foot" data-src="SAM01601"></div></div>
       <div class="card c4"><h3>Aðferð og nákvæmni</h3><div id="fc-method" class="q"></div></div>
+      <div class="card c12"><h3>Viðmið: spá Isavia og þróun í Evrópu</h3>
+        <p class="q">Grunnspáin byggir aðeins á sögu gistinátta. Hér er hún borin saman við ytri spár. Í sviðsmyndunum vex erlendi hluti hótelgistinátta 2027 samkvæmt ytri spá, en innlendi hlutinn helst óbreyttur frá 2026.</p>
+        <div class="grid" style="margin:0">
+          <div class="c7"><div class="tblwrap"><table id="tbl-bm" class="bm"></table></div><div id="bm-note" class="q" style="margin-top:8px"></div></div>
+          <div class="c5"><h4 style="margin:0 0 6px">Fyrri spár Isavia um erlenda ferðamenn</h4><div class="tblwrap"><table id="tbl-isavia" class="bm"></table></div><div id="etc-note" class="q" style="margin-top:10px"></div></div>
+        </div>
+        <div class="q" id="bm-src" style="margin-top:10px"></div></div>
     </div>
   </section>
   <section class="view" id="v-gogn">
@@ -231,7 +241,7 @@ td .tag{font-size:11px;padding:1px 6px;border-radius:8px;background:#eee;color:#
     <div class="card"><div class="tblwrap"><table id="tbl-sources"></table></div></div>
   </section>
 </main>
-<footer>North Iceland Tourism Intelligence · Gögn: Hagstofa Íslands, Isavia, Vegagerðin · Markaðsstofa Norðurlands</footer>
+<footer>North Iceland Tourism Intelligence · Gögn: Hagstofa Íslands, Ferðamálastofa, Isavia, Vegagerðin, DOKK · Markaðsstofa Norðurlands</footer>
 
 <script>
 const C = {s1:'#5B4BA8', s2:'#F2632C', s3:'#0072A9', s4:'#008541', ctx:'#878787', ink:'#1d1b2b', ink2:'#55536a', ink3:'#86849a', line:'#e6e4ee', purple:'#40347E'};
@@ -591,6 +601,27 @@ function renderHafnir(){
 }
 
 // --- SPÁ ---
+function renderBenchmarks(f,yH){
+  const B=D.benchmarks; if(!B) return;
+  const run=m=>{const r=FCR.find(x=>x.model===m); return r?JSON.parse(r.detail):null;};
+  const tot=m=>FCP.filter(r=>r.model===m&&r.p.startsWith('2027')).reduce((s,r)=>s+r.mean*f,0);
+  const h26=yH(2026)[0], h27=yH(2027)[0];
+  const si=run('scenario_isavia v1'), se=run('scenario_etc v1');
+  const rows=[['Grunnspá (saga gistinátta)',h27,'Árstíðamynstur og nýleg þróun; ekkert ytra mat'],
+    si?['Isavia-viðmið',tot('scenario_isavia v1'),`Erlendum ferðamönnum um KEF fjölgar um ${pct(si.input_growth)} (Isavia, ${B.isavia.published}) × söguleg teygni ${fmt(si.elasticity.elasticity,2)} = ${pct(si.foreign_growth_applied)} erlendar gistinætur`]:null,
+    se?['Evrópuþróun (ETC)',tot('scenario_etc v1'),`Erlendar gistinætur vaxa eins og gistinætur í Evrópu jan.–maí 2026 (${pct(se.input_growth)})`]:null].filter(Boolean);
+  document.getElementById('tbl-bm').innerHTML='<thead><tr><th>Sviðsmynd 2027</th><th class="n">Hótelgistinætur</th><th class="n">Frá 2026</th><th>Forsenda</th></tr></thead><tbody>'+
+    rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${pct(r[1]/h26-1)}</td><td style="white-space:normal">${r[2]}</td></tr>`).join('')+'</tbody>';
+  const el=si?si.elasticity:null;
+  document.getElementById('bm-note').innerHTML=el?`<b>Teygni:</b> á árunum ${el.years[0]}–2019, 2024 og 2025 jukust erlendar hótelgistinætur á Norðurlandi að jafnaði um ${fmt(el.elasticity,2)}% fyrir hvert 1% sem erlendum brottfararfarþegum um Keflavík fjölgaði (fylgni ${fmt(el.corr,2)}, faraldursár undanskilin). Isavia spáir einnig meiri vexti utan háannar (${pct(B.isavia.winter_growth)} jan.–mars og nóv.–des.) en að sumri (${pct(B.isavia.summer_growth)}), sem hentar Norðurlandi þar sem hlutur erlendra gesta er minnstur yfir vetur. Farþegar sem fljúga beint til Akureyrar eru ekki í tölum Isavia um KEF.`:'';
+  const tr=B.isavia.track_record;
+  document.getElementById('tbl-isavia').innerHTML='<thead><tr><th>Ár</th><th class="n">Spá</th><th class="n">Útkoma</th><th class="n">Frávik</th></tr></thead><tbody>'+
+    tr.map(r=>`<tr title="${r.note}"><td>${r.year}</td><td class="n">${fmt(r.forecast/1e6,2)} m.</td><td class="n">${fmt(r.actual/1e6,2)} m.${r.year>=2026?'*':''}</td><td class="n">${pct(r.forecast/r.actual-1)}</td></tr>`).join('')+'</tbody>';
+  const E=B.etc;
+  document.getElementById('etc-note').innerHTML=`* áætlun Isavia. <b>Evrópa (ETC):</b> jan.–maí 2026 fjölgaði komum um ${pct(E.q2_2026.europe_arrivals_ytd)} og gistinóttum um ${pct(E.q2_2026.europe_nights_ytd)}; í Norður-Evrópu um ${pct(E.q2_2026.northern_europe_arrivals_ytd)} og ${pct(E.q2_2026.northern_europe_nights_ytd)}. Sumarið 2026 jukust gistinætur í Norður-Evrópu um ${pct(E.q3_2026.northern_europe_nights_summer)}. Horfur: ${E.q3_2026.outlook}`;
+  document.getElementById('bm-src').innerHTML=`Heimildir: <a href="${B.isavia.url}" target="_blank" rel="noopener">Isavia – farþegaspá KEF 2027</a> · <a href="${E.q2_2026.url}" target="_blank" rel="noopener">ETC Q2/2026</a> · <a href="${E.q3_2026.url}" target="_blank" rel="noopener">ETC Q3/2026</a> · Hagstofa SAM01102, SAM02001`;
+}
+
 function renderSpa(){
   const HM='ensemble(snaive, avg2_growth, hw_covid_adj) v1', AM='ratio_to_hotel v1';
   const f=1+ADJ/100;
@@ -602,14 +633,16 @@ function renderSpa(){
   // mánaðarrit hótel
   const from='2023-01'; const ms=[...new Set([...ah.map(r=>r.p),...fh.map(r=>r.p)])].filter(p=>p>=from).sort();
   const A=p=>ah.find(r=>r.p===p)?.value??null, F=(p,k)=>{const r=fh.find(r=>r.p===p); return r?r[k]*f:null;};
-  const band=(lo,hi,col,name)=>[{name:name,type:'line',stack:name,data:ms.map(p=>F(p,lo)),lineStyle:{opacity:0},symbol:'none',tooltip:{show:false}},
+  const band=(lo,hi,col,name)=>[{name:name,type:'line',stack:name,data:ms.map(p=>F(p,lo)),lineStyle:{opacity:0},symbol:'none',itemStyle:{color:col},tooltip:{show:false}},
      {name:name,type:'line',stack:name,data:ms.map(p=>{const a=F(p,lo),b=F(p,hi);return a==null?null:b-a;}),lineStyle:{opacity:0},symbol:'none',areaStyle:{color:col},itemStyle:{color:col},tooltip:{show:false}}];
   const c=chart('ch-fc-hotel'), o=baseOpt(); o.xAxis={...o.xAxis,type:'category',data:ms}; o.yAxis={...o.yAxis,type:'value'};
   const lastA=ah[ah.length-1].p;
   o.series=[...band('lo95','hi95','rgba(242,99,44,.12)','95% bil'),...band('lo80','hi80','rgba(242,99,44,.22)','80% bil'),
     line('Mælt',ms.map(A),C.s1,{lineStyle:{width:2.5,color:C.s1}}),
     line('Spá',ms.map(p=>p===lastA?A(p):F(p,'mean')),C.s2,{lineStyle:{width:2.5,color:C.s2,type:'dashed'},showSymbol:true,symbolSize:5})];
-  o.legend={...o.legend,data:['Mælt','Spá','80% bil','95% bil']};
+  const SC=[['scenario_isavia v1','Isavia-viðmið',C.s3,'dotted'],['scenario_etc v1','Evrópuþróun (ETC)',C.s4,'dotted']];
+  SC.forEach(([m,n,col,dash])=>{const rs=FCP.filter(r=>r.model===m); if(rs.length) o.series.push(line(n,ms.map(p=>{const r=rs.find(x=>x.p===p); return r?r.mean*f:null;}),col,{lineStyle:{width:2,color:col,type:dash}}));});
+  o.legend={...o.legend,data:['Mælt','Spá',...SC.filter(([m])=>FCP.some(r=>r.model===m)).map(x=>x[1]),'80% bil','95% bil']};
   c.setOption(o,true);
   // allar tegundir
   const ms2=[...new Set([...aa.map(r=>r.p),...fa.map(r=>r.p)])].filter(p=>p>='2022-01').sort();
@@ -630,6 +663,7 @@ function renderSpa(){
   let rowsT='', pH=null, pA=null;
   ys.forEach(y=>{const h=yH(y), a=yA(y); rowsT+=`<tr><td>${y}</td><td class="n">${h?fmt(h[0]):'–'}<span class="tag">${h?h[1]:''}</span></td><td class="n">${h&&pH?pct(h[0]/pH-1):'–'}</td><td class="n">${a?fmt(a[0]):'–'}<span class="tag">${a?a[1]:''}</span></td><td class="n">${a&&pA?pct(a[0]/pA-1):'–'}</td></tr>`; pH=h?h[0]:null; pA=a?a[0]:null;});
   document.getElementById('tbl-fc').innerHTML=`<thead><tr><th>Ár</th><th class="n">Hótel</th><th class="n">Br.</th><th class="n">Allar teg.</th><th class="n">Br.</th></tr></thead><tbody>${rowsT}</tbody>`;
+  renderBenchmarks(f,yH);
   const h25=yH(2025)[0], h26=yH(2026)[0], h27=yH(2027)[0], a25=yA(2025)[0], a26=yA(2026)[0], a27=yA(2027)[0];
   const sumK=(y,k)=>fh.filter(r=>r.p.startsWith(y)).reduce((s,r)=>s+r[k]*f,0);
   document.getElementById('kpi-spa').innerHTML=[

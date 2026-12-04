@@ -35,6 +35,8 @@ geymslunni; þá þarf að smella á *Enable workflow*.
 **Spá:** `python -m nit_ingest.cli forecast` reiknar spá um hótelgistinætur á Norðurlandi (Hagstofa
 SAM01102) út næsta almanaksár og áætlun allra gistitegunda (sjá `ingest/nit_ingest/forecast.py`).
 Aðferð: meðaltal þriggja árstíðalíkana, valið með afturvirku mati; óvissubil eru reynslubil.
+Viðmiðasviðsmyndir (farþegaspá Isavia og ETC-tölur fyrir Evrópu) eru skráðar í
+`config/forecast_benchmarks.yaml` – uppfærið þegar ný spá Isavia kemur út (yfirleitt í desember).
 
 **Teljaragögn Ferðamálastofu** eru sótt mánaðarlega með CSV-hnappi Mælaborðs ferðaþjónustunnar
 (flipinn Samanburður, ritið „Talinn fjöldi eftir mánuði“, allir staðir og mánuðir, eitt ár í senn)

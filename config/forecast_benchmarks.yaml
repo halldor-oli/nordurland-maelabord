@@ -1,0 +1,50 @@
+# Ytri spár og vísar sem notaðir eru til að meta spá um gistinætur á Norðurlandi.
+# Hvert gildi er handskráð úr birtri heimild; uppfærið þegar ný spá kemur út.
+# Notkun: ingest/nit_ingest/forecast.py (sviðsmyndir) og mælaborðið (flipinn „Spá“).
+
+isavia:
+  # Farþegaspá Keflavíkurflugvallar (KEF) fyrir 2027, birt 3. desember 2026
+  published: 2026-12-03
+  url: https://www.kefairport.com/passenger-forecast
+  url_news: https://travelprnews.com/article/keflavik-airport-forecasts-nearly-eight-million-passengers-and-record-tourism-in-2027/
+  year: 2027
+  foreign_tourists: 2405041
+  foreign_tourists_growth: 0.046        # frá áætlun 2026 (~2,30 millj.)
+  passengers_total: 7962821
+  passengers_growth: 0.039
+  summer_growth: 0.03                   # apríl–október, allir farþegar
+  winter_growth: 0.057                  # jan–mars og nóv–des, allir farþegar
+  icelanders_outbound_growth: 0.015
+  # Fyrri spár Isavia um erlenda ferðamenn borið saman við útkomu (mat á nákvæmni)
+  track_record:
+    - {year: 2024, forecast: 2400000, actual: 2300000, note: "Eldgos á Reykjanesi drógu úr eftirspurn"}
+    - {year: 2025, forecast: 2320000, actual: 2268000, note: "Gjaldþrot Play haustið 2025"}
+    - {year: 2026, forecast: 2240000, actual: 2300000, note: "Útkoma er áætlun Isavia í des. 2026"}
+
+etc:
+  # European Travel Commission – European Tourism: Trends & Prospects
+  q2_2026:
+    published: 2026-07-09
+    url: https://etc-corporate.org/uploads/2026/07/ETC-Q2-2026-report_public-1.pdf
+    europe_arrivals_ytd: 0.050
+    europe_nights_ytd: 0.048
+    northern_europe_arrivals_ytd: 0.100
+    northern_europe_nights_ytd: 0.084
+  q3_2026:
+    published: 2026-11-05
+    url: https://www.hospitalitynet.org/news/4135292/eu-sustainable-tourism-strategy-adopted-against-background-of-increasing-resilience-and-reducing-seasonality
+    europe_arrivals_summer: 0.03
+    northern_europe_arrivals_summer: 0.062
+    northern_europe_nights_summer: 0.072
+    outlook: "Hærra orkuverð, takmarkanir á lofthelgi í Mið-Austurlöndum og þrengri fjárhagur heimila gera ferðamenn verðnæmari í vetur og inn í 2027."
+
+# Sviðsmyndir sem reiknaðar eru (erlendur hluti hótelgistinátta vex, innlendur helst óbreyttur frá 2026)
+scenarios:
+  - id: isavia
+    name: "Isavia-viðmið"
+    foreign_growth_from: isavia.foreign_tourists_growth   # margfaldað með sögulegri teygni
+    use_elasticity: true
+  - id: etc
+    name: "Evrópuþróun (ETC)"
+    foreign_growth: 0.048     # gistinætur í Evrópu jan.–maí 2026
+    use_elasticity: false
