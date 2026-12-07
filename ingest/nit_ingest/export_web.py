@@ -96,6 +96,9 @@ Q = {
           AND measure IN ('hotel_overnight_stays','overnight_stays')
           AND dataset_id IN ('hagstofa.SAM01102','hagstofa.SAM01601') AND period >= '2017-01-01'
         GROUP BY 1,2 ORDER BY 1,2""",
+    "fs_agg": """
+        SELECT geo_id, measure, extract(year from period)::int y, value FROM mart.obs
+        WHERE dataset_id='fms.framkvaemdasjodur' ORDER BY 1,2,3""",
     "datasets": """
         SELECT d.id, d.title, d.url, d.access_method, d.geo_level, d.time_grain, d.update_freq, d.automated,
                d.limitations, s.name source,
@@ -125,6 +128,27 @@ def main() -> int:
             cur.execute(sql)
             cols = [c.name for c in cur.description]
             payload[key] = {"cols": cols, "rows": [[_jsonable(v) for v in r] for r in cur.fetchall()]}
+    try:
+        from . import competitiveness
+        with psycopg.connect(dsn) as c2:
+            payload["comp"] = json.loads(json.dumps(competitiveness.build(c2), default=float))
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! samkeppnishæfni mistókst: {e}")
+    try:
+        from . import nowcast
+        with psycopg.connect(dsn) as c3:
+            payload["nowcast"] = json.loads(json.dumps(nowcast.build(c3), default=str))
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! nowcast mistókst: {e}")
+    # Framkvæmdasjóður: verkefni (öll) og mörk norðlenskra sveitarfélaga fyrir kort
+    fs = ROOT / "data" / "core" / "framkvaemdasjodur_verkefni.json"
+    if fs.exists():
+        proj = json.loads(fs.read_text(encoding="utf-8"))
+        mun = json.loads((ROOT / "config" / "sveitarfelog.geojson").read_text(encoding="utf-8"))
+        north = {"type": "FeatureCollection", "features": [f for f in mun["features"] if f["properties"]["north"]]}
+        (out / "framkvaemdasjodur.json").write_text(json.dumps({"projects": proj, "north_mun": north,
+            "source": "Ferðamálastofa – Framkvæmdasjóður ferðamannastaða (ogc.gis.is, framkvsj_geom); mörk: Landmælingar Íslands IS 50V"},
+            ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rb = ROOT / "config" / "research_beint_akureyri.yaml"
     if rb.exists():
         import yaml
@@ -133,6 +157,10 @@ def main() -> int:
     if bm.exists():
         import yaml
         payload["benchmarks"] = json.loads(json.dumps(yaml.safe_load(bm.read_text(encoding="utf-8")), default=str))
+    lk = ROOT / "config" / "landkynning.yaml"
+    if lk.exists():
+        import yaml
+        payload["landkynning"] = json.loads(json.dumps(yaml.safe_load(lk.read_text(encoding="utf-8")), default=str))
     (out / "dashboard.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     try:
         from . import roadmap

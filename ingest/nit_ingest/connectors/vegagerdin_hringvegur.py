@@ -49,9 +49,13 @@ def station_geo_id(code: str) -> str:
 
 def parse(path: Path):
     monthly, adu, index = {}, {}, {}
-    codes, report_year = None, None
+    codes, report_year, report_month = None, None, None
     with pdfplumber.open(path) as pdf:
         for page in pdf.pages:
+            if report_month is None:
+                mm = re.search(r"lykilteljara í (\w+)", page.extract_text() or "")
+                if mm and mm.group(1).capitalize() in MONTHS:
+                    report_month = MONTHS.index(mm.group(1).capitalize()) + 1
             for tb in page.extract_tables():
                 year, pct = None, False
                 header_years = None
@@ -88,6 +92,12 @@ def parse(path: Path):
                         for code, v in zip(codes, r[2:]):
                             if code and code in STATIONS and _num(v) is not None:
                                 adu[(code, year)] = _num(v)
+    if report_month is None:
+        fm = re.search(r"_(\d{2})\.pdf$", path.name)
+        report_month = int(fm.group(1)) if fm else None
+    if report_year and report_month:
+        # Mánuðir eftir skýrslumánuð í yfirstandandi ári eru námundaðar áætlanir Vegagerðarinnar – ekki mælingar
+        monthly = {k: v for k, v in monthly.items() if not (k[1] == report_year and k[2] > report_month)}
     return report_year, monthly, adu, index
 
 

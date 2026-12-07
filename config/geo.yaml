@@ -45,8 +45,8 @@
 
 # Flugvellir
 - {id: airport.AEY, level: airport, name_is: Akureyrarflugvöllur, name_en: Akureyri Airport, parent: mun.akureyri, in_north: true,
-   lat: 65.6611, lon: -18.0722, aliases: {isavia: ["Akureyri"]}}
-- {id: airport.KEF, level: airport, name_is: Keflavíkurflugvöllur, parent: sudurnes, aliases: {isavia: ["Keflavik", "Keflavík"]}}
+   lat: 65.6611, lon: -18.0722, aliases: {isavia: ["Akureyri"], eurostat: [IS_BIAR]}}
+- {id: airport.KEF, level: airport, name_is: Keflavíkurflugvöllur, parent: sudurnes, aliases: {isavia: ["Keflavik", "Keflavík"], eurostat: [IS_BIKF]}}
 - {id: airport.RKV, level: airport, name_is: Reykjavíkurflugvöllur, parent: hofudborg, aliases: {isavia: ["Reykjavik", "Reykjavík"]}}
 - {id: airport.EGS, level: airport, name_is: Egilsstaðaflugvöllur, parent: austurland, aliases: {isavia: ["Egilsstadir", "Egilsstaðir"]}}
 - {id: airport.HZK, level: airport, name_is: Húsavíkurflugvöllur (Aðaldal), parent: mun.nordurthing, in_north: true, lat: 65.9523, lon: -17.4260, aliases: {isavia: ["Húsavík"]}}
@@ -79,3 +79,24 @@
 - {id: port.grundarfjordur, level: port, name_is: Grundarfjörður, parent: vesturland, aliases: {dokk: [Grundarfjörður]}}
 - {id: port.vestmannaeyjar, level: port, name_is: Vestmannaeyjar, parent: sudurland, aliases: {dokk: [Vestmannaeyjar]}}
 - {id: port.djupivogur, level: port, name_is: Djúpivogur, parent: austurland, aliases: {dokk: [Djúpivogur]}}
+
+# Samanburðarsvæði í Norður-Skandinavíu (samkeppnishæfni)
+- {id: nordic, level: group, name_is: Norður-Skandinavía, name_en: Northern Scandinavia}
+- {id: nordic.nordland, level: nordic_region, name_is: Nordland (Noregi), parent: nordic, aliases: {ssb: ["Nordland - Nordlánnda"], eurostat: [NO071]}}
+- {id: nordic.troms, level: nordic_region, name_is: Troms (Noregi), parent: nordic, aliases: {ssb: ["Troms - Romsa - Tromssa"]}}
+- {id: nordic.finnmark, level: nordic_region, name_is: Finnmark (Noregi), parent: nordic, aliases: {ssb: ["Finnmark - Finnmárku - Finmarkku"]}}
+- {id: nordic.troms_finnmark, level: nordic_region, name_is: Troms og Finnmark (Noregi), parent: nordic, aliases: {eurostat: [NO074]}}
+- {id: nordic.norrbotten, level: nordic_region, name_is: Norrbotten (Svíþjóð), parent: nordic, aliases: {eurostat: [SE332]}}
+- {id: nordic.ovre_norrland, level: nordic_region, name_is: "Övre Norrland (Svíþjóð, NUTS2)", parent: nordic, aliases: {eurostat: [SE33]}}
+- {id: nordic.lappi, level: nordic_region, name_is: Lappland (Finnlandi), parent: nordic, aliases: {statfin: [" Lapland", "Lapland"], eurostat: [FI1D7]}}
+- {id: nordic.is_landsbyggd, level: nordic_region, name_is: Ísland utan höfuðborgarsvæðis (NUTS3), parent: is, aliases: {eurostat: [IS002]}}
+- {id: nordic.is_hofudborg, level: nordic_region, name_is: Höfuðborgarsvæðið (NUTS3), parent: is, aliases: {eurostat: [IS001]}}
+# Flugvellir til samanburðar (Eurostat avia_paoa)
+- {id: airport.TOS, level: airport, name_is: Tromsø, parent: nordic.troms, aliases: {eurostat: [NO_ENTC]}}
+- {id: airport.BOO, level: airport, name_is: Bodø, parent: nordic.nordland, aliases: {eurostat: [NO_ENBO]}}
+- {id: airport.EVE, level: airport, name_is: Harstad/Narvik (Evenes), parent: nordic.nordland, aliases: {eurostat: [NO_ENEV]}}
+- {id: airport.ALF, level: airport, name_is: Alta, parent: nordic.finnmark, aliases: {eurostat: [NO_ENAT]}}
+- {id: airport.RVN, level: airport, name_is: Rovaniemi, parent: nordic.lappi, aliases: {eurostat: [FI_EFRO]}}
+- {id: airport.KTT, level: airport, name_is: Kittilä, parent: nordic.lappi, aliases: {eurostat: [FI_EFKT]}}
+- {id: airport.LLA, level: airport, name_is: Luleå, parent: nordic.norrbotten, aliases: {eurostat: [SE_ESPA]}}
+- {id: airport.KRN, level: airport, name_is: Kiruna, parent: nordic.norrbotten, aliases: {eurostat: [SE_ESNQ]}}

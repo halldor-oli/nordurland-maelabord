@@ -54,6 +54,6 @@ def month_index(label: str) -> int | None:
 
 
 def parse_yearmonth(label: str) -> dt.date:
-    """'2015M01' -> 2015-01-01"""
-    y, m = label.split("M")
+    """'2015M01' -> 2015-01-01. Stjarna (t.d. '2026M09*', bráðabirgðatala hjá Statistics Finland) hunsuð."""
+    y, m = label.strip().rstrip("*").split("M")
     return dt.date(int(y), int(m), 1)

@@ -14,14 +14,15 @@ import traceback
 
 from . import quality
 from .config import load_geo, load_sources
-from .connectors import (csv_manual, dokk, fms_teljarar, isavia_pdf, pxweb_conn, teljarar_rmf_pdf, vegagerdin_adu,
+from .connectors import (csv_manual, dokk, eurostat, fms_teljarar, framkvaemdasjodur, isavia_pdf, pxweb_conn, teljarar_rmf_pdf, vegagerdin_adu,
                          vegagerdin_hringvegur, vegagerdin_wfs)
 from .store import export_csv, get_store, save_raw
 
 CONNECTORS = {"pxweb": pxweb_conn.run, "vegagerdin_wfs": vegagerdin_wfs.run, "isavia_pdf": isavia_pdf.run,
               "csv_manual": csv_manual.run, "dokk": dokk.run,
               "vegagerdin_adu": vegagerdin_adu.run, "vegagerdin_hringvegur": vegagerdin_hringvegur.run,
-              "teljarar_rmf_pdf": teljarar_rmf_pdf.run, "fms_teljarar": fms_teljarar.run}
+              "teljarar_rmf_pdf": teljarar_rmf_pdf.run, "fms_teljarar": fms_teljarar.run,
+              "eurostat": eurostat.run, "framkvaemdasjodur": framkvaemdasjodur.run}
 
 
 def runnable(ds: dict) -> str | None:

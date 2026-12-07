@@ -8,6 +8,7 @@ from .model import IngestResult
 
 
 NON_ADDITIVE = {"employers", "room_occupancy", "bed_occupancy"}
+LUMPY = {"grant_amount", "grant_count"}  # styrkir sveiflast eðlilega milli ára
 
 
 def check(res: IngestResult, geo: GeoRegistry, tol: float = 0.005) -> list[str]:
@@ -43,6 +44,8 @@ def check(res: IngestResult, geo: GeoRegistry, tol: float = 0.005) -> list[str]:
     # 3) Óeðlileg stökk milli ára (>300%) á stærri röðum – til skoðunar, ekki villa
     by = defaultdict(dict)
     for o in res.observations:
+        if o.series.measure in LUMPY:
+            continue
         if o.grain == "year" and o.value and ('"Alls"' in o.series.dims or o.series.dims == "{}"):
             by[(o.series, o.geo_id)][o.period.year] = o.value
     for (s, g), ys in by.items():

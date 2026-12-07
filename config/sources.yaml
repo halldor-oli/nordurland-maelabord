@@ -4,6 +4,9 @@
 # Staðfest 2026-12-03 með raunverulegum köllum þar sem access er pxweb eða wfs.
 
 sources:
+  ssb:        {name: Statistisk sentralbyrå (Noregi), owner: SSB, homepage: https://www.ssb.no, license: "NLOD / CC BY 4.0"}
+  statfin:    {name: Statistics Finland, owner: Tilastokeskus, homepage: https://stat.fi, license: "CC BY 4.0"}
+  eurostat:   {name: Eurostat, owner: Evrópusambandið, homepage: https://ec.europa.eu/eurostat, license: "CC BY 4.0"}
   hagstofa:   {name: Hagstofa Íslands, owner: Hagstofa Íslands, homepage: https://hagstofa.is, license: "Opin gögn, geta skal heimildar"}
   vegagerdin: {name: Vegagerðin, owner: Vegagerðin, homepage: https://www.vegagerdin.is, license: "Skilmálar vefþjónustu Vegagerðarinnar"}
   isavia:     {name: Isavia Innanlandsflugvellir, owner: Isavia ohf., homepage: https://www.innanlandsflugvellir.is, license: "Birt efni; geta skal heimildar"}
@@ -276,6 +279,155 @@ datasets:
     ingest: {connector: isavia_pdf, inbox: data/inbox/isavia}
 
   - {id: isavia.annual, source: isavia, title: "Flugtölur (ársyfirlit) – handskráð úr PDF", url: "https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf", access: pdf, geo_level: airport, time_grain: year, automated: false, ingest: {connector: csv_manual}, limitations: "Tölur slegnar inn úr PDF með heimild á hverri línu (data/manual/isavia.annual.csv)."}
+
+  # ---------- Samkeppnishæfni: Norður-Skandinavía ----------
+  - id: ssb.14162
+    source: ssb
+    title: Gistinætur eftir fylkjum í Noregi (Nordland, Troms, Finnmark)
+    url: https://data.ssb.no/api/v0/en/table/14162
+    access: pxweb
+    geo_level: nordic_region
+    time_grain: month
+    automated: true
+    ingest:
+      select: {Region: ["Nordland - Nordlánnda", "Troms - Romsa - Tromssa", "Finnmark - Finnmárku - Finmarkku"], InnKvartering1: [Total, Hotels and similar establishments], Landkoder2: [Total, Norway, "Foreign national, total"]}
+      geo_var: Region
+      time: {yearmonth: Tid}
+      measure: overnight_stays
+      dims: {Landkoder2: residence, InnKvartering1: accommodation}
+  - id: ssb.14165
+    source: ssb
+    title: Gestakomur eftir fylkjum í Noregi
+    url: https://data.ssb.no/api/v0/en/table/14165
+    access: pxweb
+    geo_level: nordic_region
+    time_grain: month
+    automated: true
+    ingest:
+      select: {Region: ["Nordland - Nordlánnda", "Troms - Romsa - Tromssa", "Finnmark - Finnmárku - Finmarkku"], InnKvartering1: [Total, Hotels and similar establishments], Landkoder2: [Total, Norway, "Foreign national, total"]}
+      geo_var: Region
+      time: {yearmonth: Tid}
+      measure: arrivals
+      dims: {Landkoder2: residence, InnKvartering1: accommodation}
+  - id: statfin.11iz
+    source: statfin
+    title: Gistinætur og gestakomur í Lapplandi (Finnlandi)
+    url: https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/matk/11iz.px
+    access: pxweb
+    geo_level: nordic_region
+    time_grain: month
+    automated: true
+    ingest:
+      select: {maakunta_26_20190101: [" Lapland"], valtio_51_19950101: [Total, Finland, Foreign countries], majoitus_3_20181130: [All accommodation establishments, Hotels], contentscode: [Arrivals, Nights spent], timeperiod_m: "*"}
+      geo_var: maakunta_26_20190101
+      time: {yearmonth: timeperiod_m}
+      measure_var: contentscode
+      measures: {Arrivals: arrivals, "Nights spent": overnight_stays}
+      dims: {valtio_51_19950101: residence, majoitus_3_20181130: accommodation}
+  - id: ssb.14168
+    source: ssb
+    title: Herbergjanýting og verð á hótelum eftir fylkjum í Noregi
+    url: https://data.ssb.no/api/v0/en/table/14168
+    access: pxweb
+    geo_level: nordic_region
+    time_grain: month
+    automated: true
+    ingest:
+      select: {Region: ["Nordland - Nordlánnda", "Troms - Romsa - Tromssa", "Finnmark - Finnmárku - Finmarkku"], ContentsCode: ["Utilisation of rooms (per cent)", "Price per room (NOK)"]}
+      geo_var: Region
+      time: {yearmonth: Tid}
+      measure_var: ContentsCode
+      measures: {"Utilisation of rooms (per cent)": room_occupancy, "Price per room (NOK)": room_price}
+      units: {room_occupancy: percent, room_price: NOK}
+  - id: statfin.11ix
+    source: statfin
+    title: Herbergjanýting og meðalverð gistirýma í Lapplandi
+    url: https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/matk/11ix.px
+    access: pxweb
+    geo_level: nordic_region
+    time_grain: month
+    automated: true
+    ingest:
+      select: {maakunta_26_20190101: [" Lapland"], majoitus_3_20181130: [Hotels], contentscode: ["Occupancy rate of bedrooms, %", "Average room price"], timeperiod_m: "*"}
+      geo_var: maakunta_26_20190101
+      time: {yearmonth: timeperiod_m}
+      measure_var: contentscode
+      measures: {"Occupancy rate of bedrooms, %": room_occupancy, "Average room price": room_price}
+      units: {room_occupancy: percent, room_price: EUR}
+  - id: eurostat.tour_occ_nin3
+    source: eurostat
+    title: Gistinætur eftir NUTS3-svæðum (Eurostat) – samræmdur samanburður
+    url: https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin3/default/table
+    access: api
+    geo_level: nordic_region
+    time_grain: year
+    automated: true
+    limitations: "Árlegar tölur frá 2020; Ísland aðeins skipt í höfuðborgarsvæði og landsbyggð (Norðurland kemur frá Hagstofu)."
+    ingest:
+      connector: eurostat
+      dataset: tour_occ_nin3
+      params: {freq: A, unit: NR, nace_r2: I551-I553, c_resid: [TOTAL, FOR, DOM], geo: [SE332, FI1D7, NO071, NO074, IS001, IS002]}
+      measure: overnight_stays
+      dims: {c_resid: residence}
+  - id: eurostat.tour_occ_arn2
+    source: eurostat
+    title: Gestakomur eftir NUTS2-svæðum (Eurostat) – fyrir dvalarlengd í Norður-Svíþjóð
+    url: https://ec.europa.eu/eurostat/databrowser/view/tour_occ_arn2/default/table
+    access: api
+    geo_level: nordic_region
+    time_grain: year
+    automated: true
+    limitations: "Svíþjóð birtir ekki gestakomur eftir lénum; Övre Norrland (Norrbotten + Västerbotten) notað sem nálgun."
+    ingest:
+      connector: eurostat
+      dataset: tour_occ_arn2
+      params: {freq: A, unit: NR, nace_r2: I551-I553, c_resid: [TOTAL, FOR], geo: [SE33]}
+      since: 2015
+      measure: arrivals
+      dims: {c_resid: residence}
+  - id: eurostat.tour_occ_nin2
+    source: eurostat
+    title: Gistinætur eftir NUTS2-svæðum (Eurostat) – Övre Norrland
+    url: https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table
+    access: api
+    geo_level: nordic_region
+    time_grain: year
+    automated: true
+    ingest:
+      connector: eurostat
+      dataset: tour_occ_nin2
+      params: {freq: A, unit: NR, nace_r2: I551-I553, c_resid: [TOTAL, FOR], geo: [SE33]}
+      since: 2015
+      measure: overnight_stays
+      dims: {c_resid: residence}
+  - id: eurostat.avia_paoa
+    source: eurostat
+    title: Flugfarþegar eftir flugvöllum (Eurostat) – innanlands og millilanda
+    url: https://ec.europa.eu/eurostat/databrowser/view/avia_paoa/default/table
+    access: api
+    geo_level: airport
+    time_grain: year
+    automated: true
+    ingest:
+      connector: eurostat
+      dataset: avia_paoa
+      geo_dim: rep_airp
+      params: {freq: A, unit: PAS, tra_meas: PAS_CRD, schedule: TOTAL, tra_cov: [TOTAL, NAT, INTL], rep_airp: [IS_BIAR, IS_BIKF, NO_ENTC, NO_ENBO, NO_ENEV, NO_ENAT, FI_EFRO, FI_EFKT, SE_ESPA, SE_ESNQ]}
+      since: 2015
+      measure: air_passengers
+      dims: {tra_cov: coverage}
+
+  # ---------- Framkvæmdasjóður ferðamannastaða ----------
+  - id: fms.framkvaemdasjodur
+    source: ferdamalastofa
+    title: Úthlutanir Framkvæmdasjóðs ferðamannastaða 2012–
+    url: https://www.ferdamalastofa.is/is/studningur/framkvaemdasjodur-ferdamannastada/uthlutadir-styrkir
+    access: wfs
+    geo_level: municipality
+    time_grain: year
+    automated: true
+    limitations: "Staðsetning úr kortasjá Ferðamálastofu; sumar úthlutanir eiga við stærri svæði (miðpunktur eða heimilisfang styrkþega). Sveitarfélag fundið út frá hnitum."
+    ingest: {connector: framkvaemdasjodur}
 
   # ---------- B, F, G, H ----------
   - id: fms.teljarar

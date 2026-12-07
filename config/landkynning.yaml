@@ -1,0 +1,38 @@
+# Viðmið um arðsemi landkynningar frá öðrum áfangastöðum – notuð í sviðsmyndareiknivél spár.
+# Ath.: tölurnar eru mat stofnananna sjálfra á eigin markaðsstarfi (landsvísu, stór fjárhagur);
+# svæðisbundin markaðsstofa ætti að nota varfærnari forsendu.
+updated: 2026-12-07
+benchmarks:
+  - id: visitscotland_2425
+    name: "VisitScotland 2024/25"
+    metric: "Útgjöld ferðamanna á hverja krónu í markaðsstarfi"
+    value: 18
+    note: "£18 fyrir hvert £1 (Net Economic Impact af neytendamarkaðssetningu)"
+    url: https://www.visitscotland.org/news/2025/june-tourism-insider
+  - id: visitscotland_2023
+    name: "VisitScotland 2023"
+    metric: "Útgjöld ferðamanna á hverja krónu í markaðsstarfi"
+    value: 11
+    url: https://www.visitscotland.org/binaries/content/assets/dot-org/pdf/annual-reports/appendix-1---visitscotland-impact-measurement-framework-subbed.pdf
+  - id: brandusa_fy24
+    name: "Brand USA FY2024 (Tourism Economics)"
+    metric: "Útgjöld ferðamanna á hvern dollara (með rekstrarkostnaði)"
+    value: 23.37
+    note: "Viðbótarheimsóknir 2,2% allra gesta"
+    url: https://www.thebrandusa.com/archive/brand-usas-fy24-economic-impact-study/
+  - id: brandusa_fy23
+    name: "Brand USA FY2023"
+    metric: "Útgjöld ferðamanna á hvern dollara (með rekstrarkostnaði)"
+    value: 12.97
+    note: "Viðbótarheimsóknir 1,0% allra gesta"
+    url: https://www.thebrandusa.com/archive/brand-usas-fy23-economic-impact-study/
+  - id: lapland_2012_2014
+    name: "Lapland – The North of Finland (2012–2014)"
+    metric: "Átaksverkefni fyrir 7 m. evra; verkefnisstjórn mat 8% fjölgun gesta í finnska Lapplandi"
+    value: null
+    url: https://ec.europa.eu/regional_policy/en/projects/europe/an-award-winning-and-innovative-tourist-campaign-for-lapland-and-koillismaa
+calculator:
+  extra_budget_mkr: 50        # viðbótarfjárveiting til landkynningar (m.kr.)
+  roi: 8                      # FORSENDA: varfærið – undir lægsta viðmiði (11) vegna smæðar og ruðningsáhrifa
+  daily_spend_isk: 31463      # RMF: Beint frá Akureyri (2025)
+  winter_share_target: 0.5    # hlutfall viðbótar sem stefnt er á utan sumars
