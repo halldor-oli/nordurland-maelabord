@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>North Iceland Tourism Intelligence (Beta)</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://cdnjs.cloudflare.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23F2632C%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js" integrity="sha384-o5uz97et3bErHvpKfD4Jz4n0JfhJDWABFuF4NP+iEEDxE1VwMWJ19QGR0lqFZnr6" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
 :root{
   --brand-purple:#40347E; --brand-orange:#F2632C;
@@ -392,6 +394,8 @@ const GEO = {nordurland:'Norðurland', ne:'Norðurland eystra', nv:'Norðurland 
 const NAT = {'Alls':'alls','Útlendingar':'erlendra gesta','Ísland':'Íslendinga'};
 const MON = ['jan','feb','mar','apr','maí','jún','júl','ágú','sep','okt','nóv','des'];
 // Íslenskt talnasnið óháð stuðningi vafra: 1.183.330 og 12,4
+// Texti úr ytri gagnaveitum (WFS, CSV) er hreinsaður áður en hann fer í HTML
+const esc=(t)=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (v,d=0)=>{ if(v==null||isNaN(v))return '–'; const n=Math.abs(+v).toFixed(d); let [i,f]=n.split('.'); i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.'); return (v<0?'−':'')+i+(f?','+f:''); };
 const pct = (v,d=1)=> v==null||!isFinite(v)?'–':(v>0?'+':'')+fmt(v*100,d)+'%';
 const GEO_DAT = {nordurland:'Norðurlandi', ne:'Norðurlandi eystra', nv:'Norðurlandi vestra', is:'Íslandi'};
@@ -448,9 +452,9 @@ function renderYfirlit(){
   const prov=yearProv(ser,y)?' <span class="badge">bráðabirgða</span>':'';
   // hótel YTD
   const h=HOT['nordurland|Alls']; const hk=Object.keys(h).filter(k=>h[k].v!=null).sort(); const last=hk[hk.length-1]; const ly=+last.slice(0,4), lm=+last.slice(5);
-  let hs=0,hs0=0; for(let m=1;m<=lm;m++){ hs+=h[`${ly}-${String(m).padStart(2,'0')}`]?.v||0; hs0+=h[`${ly-1}-${String(m).padStart(2,'0')}`]?.v||0; }
-  const aeyD=FL.filter(r=>r.measure==='domestic_passengers'&&r.value!=null).sort((a,b)=>a.p<b.p?-1:1); const aL=aeyD[aeyD.length-1], aP=aeyD[aeyD.length-2];
-  const aeyI=FL.find(r=>r.measure==='international_passengers');
+  let hs=0,hs0=0; for(let m=1;m<=lm;m++){ const a=h[`${ly}-${String(m).padStart(2,'0')}`]?.v, b=h[`${ly-1}-${String(m).padStart(2,'0')}`]?.v; if(a==null||b==null){ hs=null; hs0=null; break; } hs+=a; hs0+=b; }  // vantar mánuð → enginn samanburður
+  const aeyD=FL.filter(r=>r.measure==='domestic_passengers'&&r.geo_id==='airport.AEY'&&r.value!=null).sort((a,b)=>a.p<b.p?-1:1); const aL=aeyD[aeyD.length-1], aP=aeyD[aeyD.length-2];
+  const aeyI=FL.find(r=>r.measure==='international_passengers'&&r.geo_id==='airport.AEY'&&r.p===aL.p);
   // laun
   const wk=g+'|Einkennandi greinar ferðaþjónustu|wage_earners'; const wa=g+'|Alls|wage_earners';
   const avg=(s,yy)=>{ let t=0,n=0; for(let m=1;m<=12;m++){const x=s?.[`${yy}-${String(m).padStart(2,'0')}`]; if(x!=null){t+=x;n++;}} return n===12?t/12:null; };
@@ -674,7 +678,7 @@ async function renderRoadMap(){
     const J=a0!=null?jumps(s):[]; const jumpy=J.length>0; if(jumpy) nJump++;
     const ch=a0?a1/a0-1:null, col=jumpy&&skipJ?'#9e9e9e':divCol(a0>=20?ch:null), w=1+Math.log10(Math.max(a1,10))*0.9;
     s.g.forEach(g=>L.polyline(g.map(([x,y])=>[y,x]),{color:col,weight:w,opacity:.85,dashArray:jumpy?'5 5':null,interactive:false}).addTo(RLAYER));
-    const tip=`<b>${s.n} (${s.v}-${s.k})</b><br>${s.u} → ${s.e} · ${fmt(s.l,1)} km<br>ÁDU ${y1}: <b>${fmt(a1)}</b>`+(a0!=null?`<br>ÁDU ${y0}: ${fmt(a0)} · breyting <b>${pct(ch)}</b>${a0<20?' (lágur grunnur)':''}`:`<br>Engin tala ${y0}`)+
+    const tip=`<b>${esc(s.n)} (${esc(s.v)}-${esc(s.k)})</b><br>${esc(s.u)} → ${esc(s.e)} · ${fmt(s.l,1)} km<br>ÁDU ${y1}: <b>${fmt(a1)}</b>`+(a0!=null?`<br>ÁDU ${y0}: ${fmt(a0)} · breyting <b>${pct(ch)}</b>${a0<20?' (lágur grunnur)':''}`:`<br>Engin tala ${y0}`)+
       (jumpy?`<br><span style="color:#c04a1a">⚠ Stökk ${J.map(j=>`${j.y-1}→${j.y}: ${fmt(j.p)} → ${fmt(j.c)}`).join(', ')} – líklega ný talning eða endurmat Vegagerðarinnar, ekki raunbreyting á einu ári.</span>`:'');
     L.circleMarker([s.c[1],s.c[0]],{radius:2.5+Math.sqrt(a1)/7,color:'#fff',weight:1,fillColor:col,fillOpacity:.95}).bindTooltip(tip,{className:'rt',sticky:true}).addTo(RLAYER);
     if(a0!=null && !(jumpy&&skipJ)){ sum0+=a0*s.l; sum1+=a1*s.l; len+=s.l; rows.push({s,a0,a1,ch,d:a1-a0}); }
@@ -682,7 +686,7 @@ async function renderRoadMap(){
   const tot=sum0?sum1/sum0-1:null;
   document.getElementById('map-summary').innerHTML=`${rows.length} vegkaflar á Norðurlandi með tölur bæði ${y0} og ${y1}${minA?` (ÁDU ≥ ${minA})`:''}. Eknir kílómetrar á þessum köflum ${y0===y1-1?'milli ára':'frá '+y0}: <b>${pct(tot)}</b>. Mest fjölgun í ökutækjum talið er á köflunum hér að neðan.`+(nJump?` <br><span style="color:#c04a1a">⚠ ${nJump} kaflar sýna stökk upp á meira en 25% á einu ári (aðallega 2023→2024), t.d. í gegnum Húsavík. Það bendir til nýrrar talningar eða endurmats hjá Vegagerðinni frekar en raunbreytingar. ${skipJ?'Þeir eru gráir og strikaðir og ekki með í heildartölunni.':'Þeir eru strikaðir en reiknaðir með.'}</span>`:'');
   const top=rows.slice().sort((a,b)=>b.d-a.d).slice(0,8), bot=rows.slice().sort((a,b)=>a.d-b.d).slice(0,4).filter(r=>r.d<0);
-  const tr=r=>`<tr><td>${r.s.n} (${r.s.v}-${r.s.k})</td><td>${r.s.u} → ${r.s.e}</td><td class="n">${fmt(r.a0)}</td><td class="n">${fmt(r.a1)}</td><td class="n">${r.d>0?'+':''}${fmt(r.d)}</td><td class="n">${pct(r.ch)}</td></tr>`;
+  const tr=r=>`<tr><td>${esc(r.s.n)} (${esc(r.s.v)}-${esc(r.s.k)})</td><td>${esc(r.s.u)} → ${esc(r.s.e)}</td><td class="n">${fmt(r.a0)}</td><td class="n">${fmt(r.a1)}</td><td class="n">${r.d>0?'+':''}${fmt(r.d)}</td><td class="n">${pct(r.ch)}</td></tr>`;
   document.getElementById('tbl-map').innerHTML=`<thead><tr><th>Vegur</th><th>Kafli</th><th class="n">ÁDU ${y0}</th><th class="n">ÁDU ${y1}</th><th class="n">Ökutæki/dag</th><th class="n">Breyting</th></tr></thead><tbody>${top.map(tr).join('')}${bot.length?'<tr><td colspan="6" style="color:var(--ink3);padding-top:10px">Mest fækkun</td></tr>'+bot.map(tr).join(''):''}</tbody>`;
 }
 
@@ -715,8 +719,8 @@ function renderUmferd(){
   document.querySelectorAll('#f-gate-m button').forEach(b=>b.onclick=()=>{GATE_M=b.dataset.v; document.querySelectorAll('#f-gate-m button').forEach(x=>x.classList.toggle('on',x===b)); renderUmferd();});
   // vísitala landshluta
   const regs=[['nordurland','Norðurland',C.s1,3],['vesturland','Vesturland',C.s3,1.5],['austurland','Austurland',C.s4,1.5],['sudurland','Suðurland',C.s2,1.5],['hofudborg','Höfuðborgarsv.',C.ctx,1.5]];
-  const ry=[...new Set(RIDX.map(r=>r.y))].sort();
-  const cr=chart('ch-regidx'), orr=baseOpt(); orr.xAxis={...orr.xAxis,type:'category',data:ry}; orr.yAxis={...orr.yAxis,type:'value',axisLabel:{color:C.ink3}};
+  const ry=[...new Set(RIDX.map(r=>r.y))].sort(); const ridxLbl=y=>RIDX.some(r=>r.y===y&&r.status==='provisional')?y+' (til þessa)':String(y);
+  const cr=chart('ch-regidx'), orr=baseOpt(); orr.xAxis={...orr.xAxis,type:'category',data:ry.map(ridxLbl)}; orr.yAxis={...orr.yAxis,type:'value',axisLabel:{color:C.ink3}};
   orr.tooltip.valueFormatter=v=>fmt(v,1); orr.legend={...orr.legend,type:'scroll'}; orr.grid.top=48;
   orr.series=regs.map(([g,n,col,w])=>line(n,ry.map(y=>RIDX.find(r=>r.geo_id===g&&r.y===y)?.value??null),col,{lineStyle:{width:w,color:col}}));
   cr.setOption(orr,true);
@@ -735,7 +739,7 @@ function renderTraffic7(){
   const ids=[...new Set(TR.map(r=>r.geo_id))];
   const tb=ids.map(id=>{ const rs=TR.filter(r=>r.geo_id===id); const r=rs.find(x=>x.d===lastFull); const vals=rs.filter(x=>x.v!=null&&x.n_dirs===x.n_total).map(x=>x.v); return {name:rs[0].name_is,region:rs[0].region,v:r&&r.n_dirs===r.n_total?r.v:null,avg:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null,n:vals.length}; }).sort((a,b)=>(b.avg||0)-(a.avg||0));
   document.getElementById('tbl-traffic').innerHTML=`<thead><tr><th>Mælistöð</th><th>Landshluti</th><th class="n">${lastFull}</th><th class="n">Meðaltal 7 daga</th><th class="n">Dagar með gögnum</th></tr></thead><tbody>`+
-   tb.map(d=>`<tr><td>${d.name}</td><td>${d.region==='ne'?'NE':'NV'}</td><td class="n">${fmt(d.v)}</td><td class="n">${fmt(d.avg)}</td><td class="n">${d.n}</td></tr>`).join('')+'</tbody>';
+   tb.map(d=>`<tr><td>${esc(d.name)}</td><td>${d.region==='ne'?'NE':'NV'}</td><td class="n">${fmt(d.v)}</td><td class="n">${fmt(d.avg)}</td><td class="n">${d.n}</td></tr>`).join('')+'</tbody>';
 }
 
 // --- HAFNIR ---
@@ -998,7 +1002,7 @@ function renderGogn(){
   const cls={ok:'ok',unchanged:'unch',failed:'fail'};
   const lbl={ok:'Uppfært',unchanged:'Óbreytt',failed:'Villa'};
   document.getElementById('tbl-sources').innerHTML='<thead><tr><th>Gagnasafn</th><th>Eigandi</th><th>Aðgangur</th><th>Upplausn</th><th>Síðasta tímabil</th><th>Síðasta keyrsla</th><th>Takmarkanir</th></tr></thead><tbody>'+
-    DS.map(d=>`<tr><td><a href="${d.url}" target="_blank" rel="noopener">${d.title}</a><br><span style="color:var(--ink3);font-size:12px">${d.id}</span></td><td>${d.source}</td><td>${d.access_method}${d.automated?' · sjálfvirkt':''}</td><td>${d.geo_level||''} / ${d.time_grain||''}</td><td>${d.last_period||'–'}</td><td><span class="dot ${cls[d.status]||'none'}"></span>${d.status?lbl[d.status]+' '+(d.finished_at||'').slice(0,10):'Ekki sótt'}</td><td style="font-size:12.5px;color:var(--ink2)">${d.limitations||''}</td></tr>`).join('')+'</tbody>';
+    DS.map(d=>`<tr><td><a href="${d.url}" target="_blank" rel="noopener">${d.title}</a><br><span style="color:var(--ink3);font-size:12px">${d.id}</span></td><td>${d.source}</td><td>${d.access_method}${d.status?(d.automated?' · sjálfvirkt':' · handvirkt'):' · <span style="color:var(--prov)">skráð, ekki sótt enn</span>'}</td><td>${d.geo_level||''} / ${d.time_grain||''}</td><td>${d.last_period||'–'}</td><td><span class="dot ${cls[d.status]||'none'}"></span>${d.status?lbl[d.status]+' '+(d.finished_at||'').slice(0,10):'Ekki sótt'}</td><td style="font-size:12.5px;color:var(--ink2)">${d.limitations||''}</td></tr>`).join('')+'</tbody>';
 }
 
 // --- SAMKEPPNISHÆFNI ---
@@ -1076,9 +1080,9 @@ function renderSamkeppni(){
   const ctr=chart('ch-comp-tr');
   if(dom){
     document.getElementById('h-comp-tr').textContent='Samgöngur: umferð á Hringvegi eftir landshlutum';
-    document.getElementById('q-comp-tr').textContent='Vísitala meðalumferðar á lykilteljurum, 2005 = 100. Ökutæki, ekki ferðamenn.';
+    document.getElementById('q-comp-tr').textContent='Vísitala meðalumferðar á lykilteljurum, 2005 = 100. Ökutæki, ekki ferðamenn. * = árið til þessa (bráðabirgða).';
     const by={}; RIDX.forEach(r=>{(by[r.geo_id] ||= {})[r.y]=r.value;}); const ys=[...new Set(RIDX.map(r=>r.y))].filter(y=>y>=2015).sort();
-    const o=baseOpt(); o.xAxis={...o.xAxis,type:'category',data:ys.map(String)}; o.yAxis={...o.yAxis,type:'value',min:v=>Math.floor(v.min/10)*10}; o.tooltip.valueFormatter=v=>fmt(v,1); k=0;
+    const o=baseOpt(); o.xAxis={...o.xAxis,type:'category',data:ys.map(y=>RIDX.some(r=>r.y===y&&r.status==='provisional')?y+'*':String(y))}; o.yAxis={...o.yAxis,type:'value',min:v=>Math.floor(v.min/10)*10}; o.tooltip.valueFormatter=v=>fmt(v,1); k=0;
     const nm={nordurland:'Norðurland',sudurland:'Suðurland',hofudborg:'Höfuðborgarsvæðið',vesturland:'Vesturland',austurland:'Austurland'};
     o.series=Object.keys(by).map(g=>{ const col=hi(g)?C.s2:pal[k++%pal.length]; return line(nm[g]||g,ys.map(y=>by[g][y]??null),col,{lineStyle:{width:hi(g)?3:1.6,color:col}}); });
     ctr.setOption(o,true); document.getElementById('foot-comp-tr').dataset.src='vegagerdin.lykilteljarar';
@@ -1218,16 +1222,16 @@ async function renderFramkv(){
   const ramp=['#f1eff8','#d9d4ee','#b9b1e3','#8f82cc','#5B4BA8','#40347E'];
   const colOf=v=>v?ramp[Math.min(5,1+Math.floor(Math.sqrt(v/mx)*5))]:ramp[0];
   L.geoJSON(FS.north_mun,{style:f=>({color:'#fff',weight:1.2,fillColor:colOf(mun[f.properties.geo_id]?.kr),fillOpacity:.75}),
-    onEachFeature:(f,l)=>{ const m=mun[f.properties.geo_id]; l.bindTooltip(`<b>${f.properties.name}</b><br>${m?fmt(m.kr/1e6,1)+' m.kr. · '+m.n+' verkefni':'Engin úthlutun á tímabilinu'}`,{className:'rt',sticky:true}); }}).addTo(FSLAYER);
+    onEachFeature:(f,l)=>{ const m=mun[f.properties.geo_id]; l.bindTooltip(`<b>${esc(f.properties.name)}</b><br>${m?fmt(m.kr/1e6,1)+' m.kr. · '+m.n+' verkefni':'Engin úthlutun á tímabilinu'}`,{className:'rt',sticky:true}); }}).addTo(FSLAYER);
   P.slice().sort((a,b)=>(b.kr||0)-(a.kr||0)).forEach(p=>{ if(p.lat==null) return;
     L.circleMarker([p.lat,p.lon],{radius:2.5+Math.sqrt((p.kr||0)/1e6)*1.3,color:'#fff',weight:1,fillColor:C.s2,fillOpacity:.85})
-      .bindTooltip(`<b>${p.stadur||''}</b> (${p.ar})<br>${p.styrkthegi||''}<br>${(p.lysing||p.verk||'').slice(0,160)}<br><b>${fmt((p.kr||0)/1e6,1)} m.kr.</b>`,{className:'rt',sticky:true}).addTo(FSLAYER); });
+      .bindTooltip(`<b>${esc(p.stadur)}</b> (${p.ar})<br>${esc(p.styrkthegi)}<br>${esc((p.lysing||p.verk||'').slice(0,160))}<br><b>${fmt((p.kr||0)/1e6,1)} m.kr.</b>`,{className:'rt',sticky:true}).addTo(FSLAYER); });
   setTimeout(()=>{ FSMAP.invalidateSize(); if(firstFs) FSMAP.fitBounds(L.geoJSON(FS.north_mun).getBounds(),{padding:[8,8]}); },60);
   document.getElementById('fs-legend').innerHTML=`<span>Samanlögð úthlutun:</span>${ramp.slice(1).map(c=>`<span style="display:inline-block;width:22px;height:10px;background:${c}"></span>`).join('')}<span>0 → ${fmt(mx/1e6)} m.kr.</span><span style="margin-left:14px"><span class="dot" style="background:${C.s2}"></span>verkefni (stærð = upphæð)</span>`;
   const ml=Object.values(mun).sort((a,b)=>b.kr-a.kr), mt=ml.reduce((a,m)=>a+m.kr,0);
-  document.getElementById('tbl-fs-mun').innerHTML='<thead><tr><th>Sveitarfélag</th><th class="n">Verkefni</th><th class="n">m.kr.</th><th class="n">Hlutdeild</th></tr></thead><tbody>'+ml.map(m=>`<tr><td>${m.name}</td><td class="n">${m.n}</td><td class="n">${fmt(m.kr/1e6,1)}</td><td class="n">${fmt(m.kr/mt*100,0)}%</td></tr>`).join('')+`<tr style="font-weight:700"><td>Samtals</td><td class="n">${P.length}</td><td class="n">${fmt(mt/1e6,1)}</td><td></td></tr></tbody>`;
+  document.getElementById('tbl-fs-mun').innerHTML='<thead><tr><th>Sveitarfélag</th><th class="n">Verkefni</th><th class="n">m.kr.</th><th class="n">Hlutdeild</th></tr></thead><tbody>'+ml.map(m=>`<tr><td>${esc(m.name)}</td><td class="n">${m.n}</td><td class="n">${fmt(m.kr/1e6,1)}</td><td class="n">${fmt(m.kr/mt*100,0)}%</td></tr>`).join('')+`<tr style="font-weight:700"><td>Samtals</td><td class="n">${P.length}</td><td class="n">${fmt(mt/1e6,1)}</td><td></td></tr></tbody>`;
   document.getElementById('tbl-fs-proj').innerHTML='<thead><tr><th>Ár</th><th>Staður</th><th>Styrkþegi</th><th>Sveitarfélag</th><th class="n">m.kr.</th></tr></thead><tbody>'+
-    P.slice().sort((a,b)=>(b.kr||0)-(a.kr||0)).slice(0,25).map(p=>`<tr><td>${p.ar}</td><td title="${(p.lysing||'').replace(/"/g,'&quot;')}">${p.stadur||''}</td><td>${p.styrkthegi||''}</td><td>${p.sveitarfelag||''}</td><td class="n">${fmt((p.kr||0)/1e6,1)}</td></tr>`).join('')+'</tbody>';
+    P.slice().sort((a,b)=>(b.kr||0)-(a.kr||0)).slice(0,25).map(p=>`<tr><td>${p.ar}</td><td title="${esc(p.lysing)}">${esc(p.stadur)}</td><td>${esc(p.styrkthegi)}</td><td>${esc(p.sveitarfelag)}</td><td class="n">${fmt((p.kr||0)/1e6,1)}</td></tr>`).join('')+'</tbody>';
 }
 
 // --- FERÐAMENN OG MARKAÐSMÁL ---

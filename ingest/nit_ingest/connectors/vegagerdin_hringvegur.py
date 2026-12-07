@@ -150,7 +150,7 @@ def run(ds: dict, geo, source_id: str = "vegagerdin") -> IngestResult:
         for (region, y), v in index.items():
             k = ("traffic_index_2005", region, dt.date(y, 1, 1), "year")
             if k not in best or best[k][0] <= ry:
-                best[k] = (ry, v, False)
+                best[k] = (ry, v, y == ry)  # vísitala skýrsluársins nær aðeins til þessa → bráðabirgða
     units = {"vehicles": "vehicles_per_day", "aadt_approx": "vehicles_per_day", "traffic_index_2005": "index"}
     obs = [Obs(SeriesKey.make(ds["id"], m, units[m]), g, p, grain, v, "provisional" if prov else "measured")
            for (m, g, p, grain), (_, v, prov) in best.items()]

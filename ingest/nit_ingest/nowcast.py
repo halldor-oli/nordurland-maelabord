@@ -96,12 +96,23 @@ def build(conn) -> dict:
                       AND grain='month' AND value IS NOT NULL GROUP BY 1""")
     ind.append(_ratio_indicator("Erlendir brottfararfarþegar um Keflavík", "farþegar", kef, "Ferðamálastofa/Hagstofa SAM02001",
                                 "Isavia áætlar um 2,30 milljónir erlendra ferðamanna 2026."))
-    fms = _m(conn, """SELECT o.period, sum(o.value) FROM mart.obs o JOIN core.geo g ON g.id=o.geo_id WHERE o.dataset_id='fms.teljarar'
-                      AND g.in_north AND o.grain='month' AND o.status<>'provisional' AND o.geo_id IN (
-                        SELECT geo_id FROM mart.obs WHERE dataset_id='fms.teljarar' AND extract(year from period)=2025 GROUP BY 1 HAVING count(*)=12)
-                      GROUP BY 1""")
+    # Teljarar á einstökum stöðum: staður-mánuður þar sem 2026 er undir 20% eða yfir 5× sama mánaðar 2025
+    # er líklega bilun í teljara (t.d. Hvítserkur feb.–mars 2026) og er tekinn út úr BÁÐUM árum.
+    rows = conn.execute("""SELECT o.geo_id, o.period, o.value FROM mart.obs o JOIN core.geo g ON g.id=o.geo_id
+                      WHERE o.dataset_id='fms.teljarar' AND g.in_north AND o.grain='month' AND o.status<>'provisional'
+                        AND o.value IS NOT NULL AND extract(year from o.period) IN (2025, 2026) AND o.geo_id IN (
+                        SELECT geo_id FROM mart.obs WHERE dataset_id='fms.teljarar' AND extract(year from period)=2025 GROUP BY 1 HAVING count(*)=12)""").fetchall()
+    sv = {(g, p.year, p.month): float(v) for g, p, v in rows}
+    drop = {(g, mo) for (g, y, mo), v in sv.items() if y == 2026 and (sv.get((g, 2025, mo)) or 0) > 0
+            and not (0.2 <= v / sv[(g, 2025, mo)] <= 5)}
+    fms: dict = {}
+    for (g, y, mo), v in sv.items():
+        if (g, mo) in drop:
+            continue
+        fms[(y, mo)] = fms.get((y, mo), 0.0) + v
     ind.append(_ratio_indicator("Gestir á talningarstöðum Ferðamálastofu (Norðurland)", "heimsóknir", fms, "Ferðamálastofa – teljarar",
-                                "Aðeins staðir með talningu alla 12 mánuði 2025; bilaðir teljarar geta skekkt."))
+                                f"Aðeins staðir með talningu alla 12 mánuði 2025. {len(drop)} staður-mánuðir með líklegri teljarabilun "
+                                f"(2026 undir 20% eða yfir 5× sama mánaðar 2025) teknir út úr báðum árum."))
     lyk = _m(conn, """SELECT period, sum(value) FROM mart.obs WHERE dataset_id='vegagerdin.lykilteljarar' AND measure='vehicles'
                       AND geo_id IN ('lyk.1-j1','lyk.1-k7','lyk.1-p2','lyk.1-q9','lyk.1-r3') AND grain='month' GROUP BY 1""")
     ind.append(_ratio_indicator("Umferð á lykilteljurum á Norðurlandi", "ökutæki/dag (summa)", lyk, "Vegagerðin – Hringvegur"))

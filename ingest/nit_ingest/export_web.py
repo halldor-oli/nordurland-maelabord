@@ -70,7 +70,9 @@ Q = {
         SELECT geo_id, geo_name, to_char(period,'YYYY-MM') p, value, status FROM mart.obs
         WHERE dataset_id='vegagerdin.lykilteljarar' AND measure='vehicles' AND value IS NOT NULL ORDER BY period""",
     "region_index": """
-        SELECT geo_id, extract(year from period)::int y, value FROM mart.obs
+        SELECT geo_id, extract(year from period)::int y, value,
+               CASE WHEN period >= (SELECT max(period) FROM mart.obs WHERE dataset_id='vegagerdin.lykilteljarar' AND measure='traffic_index_2005') THEN 'provisional' ELSE status END status
+        FROM mart.obs
         WHERE dataset_id='vegagerdin.lykilteljarar' AND measure='traffic_index_2005' ORDER BY y""",
     "cruise": """
         SELECT o.geo_id, o.geo_name, o.in_north, g.parent_id mun, o.measure, o.dims->>'booking' booking,
