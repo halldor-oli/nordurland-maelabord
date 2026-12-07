@@ -31,6 +31,8 @@ nav a:hover{opacity:1}
 nav a.active{opacity:1;border-bottom-color:var(--brand-orange)}
 main{max-width:1280px;margin:0 auto;padding:20px 28px 60px}
 .filters{display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:18px;position:sticky;top:0;z-index:5}
+.filters label.off{opacity:.32;pointer-events:none}
+.filters .fnote{font-size:12px;color:var(--ink3);flex-basis:100%;margin-top:-4px}
 .filters label{font-size:12px;color:var(--ink2);font-weight:700;text-transform:uppercase;letter-spacing:.4px;display:flex;gap:8px;align-items:center}
 select,button{font-family:inherit;font-size:14px;border:1px solid var(--line);border-radius:7px;padding:6px 10px;background:#fff;color:var(--ink)}
 button{cursor:pointer} button:hover{border-color:var(--s1)}
@@ -113,6 +115,7 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
     <label>Frá <select id="f-from"></select></label>
     <span style="flex:1"></span>
     <span class="sub" id="gen" style="font-size:12px;color:var(--ink3)"></span>
+    <span class="fnote" id="f-note"></span>
   </div>
 
   <!-- YFIRLIT -->
@@ -241,7 +244,8 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
       <div class="card c12"><h3>Kort: umferð á norðlenskum vegum og breyting milli ára</h3>
         <p class="q">Hver punktur er vegkafli (miðja kaflans). Stærð punkts sýnir meðalumferð á dag (ÁDU) og litur breytingu milli valinna ára. Línurnar sýna vegakerfið í sömu litum. Smelltu eða færðu bendil yfir punkt til að sjá tölur.</p>
         <div class="map-ctl">
-          <label>Samanburður <select id="f-map-cmp"><option value="1">Síðasta ár</option><option value="2019" selected>Frá 2019 (fyrir faraldur)</option><option value="2015">Frá 2015</option><option value="2010">Frá 2010</option></select></label>
+          <label>Samanburður <select id="f-map-cmp"><option value="1">Síðasta ár (2024 → 2025)</option><option value="2023">Frá 2023</option><option value="2022">Frá 2022</option><option value="2019" selected>Frá 2019 (fyrir faraldur)</option><option value="2015">Frá 2015</option><option value="2010">Frá 2010</option></select></label>
+          <label><input type="checkbox" id="f-map-jump" checked> Sleppa köflum með endurmati</label>
           <label>Vegir <select id="f-map-min"><option value="0">Allir</option><option value="100" selected>ÁDU ≥ 100</option><option value="500">ÁDU ≥ 500</option></select></label>
           <span class="map-legend"><span>Fækkun</span><span class="bar"></span><span>Fjölgun</span><span style="margin-left:6px">(±30% eða meira)</span></span>
         </div>
@@ -614,14 +618,14 @@ function renderFlug(){
   try{ renderRmf(); }catch(e){ console.error(e); }
   const A=(m,g)=>FL.filter(r=>r.dataset_id==='isavia.annual'&&r.measure===m&&r.geo_id===g&&r.value!=null).sort((a,b)=>a.p<b.p?-1:1);
   const dom=A('domestic_passengers','airport.AEY'), intl=A('international_passengers','airport.AEY'), mov=A('international_movements','airport.AEY');
-  const years=[]; for(let y=2011; y<=+dom[dom.length-1].p.slice(0,4); y++) years.push(y);
+  const years=[]; for(let y=Math.max(2011,S.from); y<=+dom[dom.length-1].p.slice(0,4); y++) years.push(y);
   const val=(arr,y)=>arr.find(r=>+r.p.slice(0,4)===y);
   const c=chart('ch-aey-year'), o=baseOpt(); o.tooltip={...o.tooltip,axisPointer:{type:'shadow'}};
   o.xAxis={...o.xAxis,type:'category',data:years}; o.yAxis={...o.yAxis,type:'value'};
   o.series=[{name:'Innanlandsfarþegar',type:'bar',stack:'a',data:years.map(y=>val(dom,y)?.value??null),barMaxWidth:22,itemStyle:{color:C.s1}},
     {name:'Millilandafarþegar',type:'bar',stack:'a',data:years.map(y=>{const r=val(intl,y); return r?{value:r.value,itemStyle:{color:C.s2,opacity:r.status==='estimate'?0.5:1,borderRadius:[4,4,0,0]}}:null;}),barMaxWidth:22,itemStyle:{color:C.s2}}];
   c.setOption(o,true);
-  const yi=years.filter(y=>y>=2012);
+  const yi=years.filter(y=>y>=Math.max(2012,S.from));
   const ci=chart('ch-aey-intl'), oi=baseOpt(); oi.tooltip={...oi.tooltip,axisPointer:{type:'shadow'}};
   oi.xAxis={...oi.xAxis,type:'category',data:yi}; oi.yAxis={...oi.yAxis,type:'value'}; oi.legend.show=false;
   oi.tooltip={...oi.tooltip,formatter:ps=>{const p=ps[0]; const m=val(mov,+p.name); return `<b>${p.name}</b><br>Millilandafarþegar: ${p.value!=null?fmt(p.value):'–'}${m?`<br>Millilandaflughreyfingar: ${fmt(m.value)}`:''}`;}};
@@ -657,22 +661,26 @@ async function renderRoadMap(){
     RMAP=L.map('map-roads',{scrollWheelZoom:false,zoomSnap:0.25}).fitBounds([[64.85,-21.3],[66.6,-14.5]]);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Vegagerðin',maxZoom:13,className:'osm-gray'}).addTo(RMAP);
     L.geoJSON(RDATA.outline,{style:{color:'#40347E',weight:1,dashArray:'4 4',fill:false,opacity:.5},interactive:false}).addTo(RMAP);
-    ['f-map-cmp','f-map-min'].forEach(id=>document.getElementById(id).onchange=renderRoadMap);
+    ['f-map-cmp','f-map-min','f-map-jump'].forEach(id=>document.getElementById(id).onchange=renderRoadMap);
   }
   setTimeout(()=>RMAP.invalidateSize(),50);
   const Y=RDATA.years, y1=Y[Y.length-1], cmpSel=document.getElementById('f-map-cmp').value, y0=cmpSel==='1'?y1-1:+cmpSel, minA=+document.getElementById('f-map-min').value;
   if(RLAYER) RLAYER.remove(); RLAYER=L.layerGroup().addTo(RMAP);
-  const rows=[]; let sum0=0,sum1=0,len=0;
+  const rows=[]; let sum0=0,sum1=0,len=0, nJump=0; const skipJ=document.getElementById('f-map-jump').checked;
+  // Stökk: ≥25% breyting á einu ári (utan faraldursára) þar sem grunnur ≥ 200 – merki um nýja talningu/endurmat Vegagerðarinnar
+  const jumps=s=>{ const out=[]; for(let y=y0+1;y<=y1;y++){ if(y>=2020&&y<=2022) continue; const p=s.a[y-1], c=s.a[y]; if(p>=200&&c!=null&&Math.abs(c/p-1)>0.25) out.push({y,p,c}); } return out; };
   RDATA.sections.forEach(s=>{
     const a1=s.a[y1], a0=s.a[y0]; if(a1==null||a1<minA) return;
-    const ch=a0?a1/a0-1:null, col=divCol(a0>=20?ch:null), w=1+Math.log10(Math.max(a1,10))*0.9;
-    s.g.forEach(g=>L.polyline(g.map(([x,y])=>[y,x]),{color:col,weight:w,opacity:.85,interactive:false}).addTo(RLAYER));
-    const tip=`<b>${s.n} (${s.v}-${s.k})</b><br>${s.u} → ${s.e} · ${fmt(s.l,1)} km<br>ÁDU ${y1}: <b>${fmt(a1)}</b>`+(a0!=null?`<br>ÁDU ${y0}: ${fmt(a0)} · breyting <b>${pct(ch)}</b>${a0<20?' (lágur grunnur)':''}`:`<br>Engin tala ${y0}`);
+    const J=a0!=null?jumps(s):[]; const jumpy=J.length>0; if(jumpy) nJump++;
+    const ch=a0?a1/a0-1:null, col=jumpy&&skipJ?'#9e9e9e':divCol(a0>=20?ch:null), w=1+Math.log10(Math.max(a1,10))*0.9;
+    s.g.forEach(g=>L.polyline(g.map(([x,y])=>[y,x]),{color:col,weight:w,opacity:.85,dashArray:jumpy?'5 5':null,interactive:false}).addTo(RLAYER));
+    const tip=`<b>${s.n} (${s.v}-${s.k})</b><br>${s.u} → ${s.e} · ${fmt(s.l,1)} km<br>ÁDU ${y1}: <b>${fmt(a1)}</b>`+(a0!=null?`<br>ÁDU ${y0}: ${fmt(a0)} · breyting <b>${pct(ch)}</b>${a0<20?' (lágur grunnur)':''}`:`<br>Engin tala ${y0}`)+
+      (jumpy?`<br><span style="color:#c04a1a">⚠ Stökk ${J.map(j=>`${j.y-1}→${j.y}: ${fmt(j.p)} → ${fmt(j.c)}`).join(', ')} – líklega ný talning eða endurmat Vegagerðarinnar, ekki raunbreyting á einu ári.</span>`:'');
     L.circleMarker([s.c[1],s.c[0]],{radius:2.5+Math.sqrt(a1)/7,color:'#fff',weight:1,fillColor:col,fillOpacity:.95}).bindTooltip(tip,{className:'rt',sticky:true}).addTo(RLAYER);
-    if(a0!=null){ sum0+=a0*s.l; sum1+=a1*s.l; len+=s.l; rows.push({s,a0,a1,ch,d:a1-a0}); }
+    if(a0!=null && !(jumpy&&skipJ)){ sum0+=a0*s.l; sum1+=a1*s.l; len+=s.l; rows.push({s,a0,a1,ch,d:a1-a0}); }
   });
   const tot=sum0?sum1/sum0-1:null;
-  document.getElementById('map-summary').innerHTML=`${rows.length} vegkaflar á Norðurlandi með tölur bæði ${y0} og ${y1}${minA?` (ÁDU ≥ ${minA})`:''}. Eknir kílómetrar á þessum köflum ${y0===y1-1?'milli ára':'frá '+y0}: <b>${pct(tot)}</b>. Mest fjölgun í ökutækjum talið er á köflunum hér að neðan.`;
+  document.getElementById('map-summary').innerHTML=`${rows.length} vegkaflar á Norðurlandi með tölur bæði ${y0} og ${y1}${minA?` (ÁDU ≥ ${minA})`:''}. Eknir kílómetrar á þessum köflum ${y0===y1-1?'milli ára':'frá '+y0}: <b>${pct(tot)}</b>. Mest fjölgun í ökutækjum talið er á köflunum hér að neðan.`+(nJump?` <br><span style="color:#c04a1a">⚠ ${nJump} kaflar sýna stökk upp á meira en 25% á einu ári (aðallega 2023→2024), t.d. í gegnum Húsavík. Það bendir til nýrrar talningar eða endurmats hjá Vegagerðinni frekar en raunbreytingar. ${skipJ?'Þeir eru gráir og strikaðir og ekki með í heildartölunni.':'Þeir eru strikaðir en reiknaðir með.'}</span>`:'');
   const top=rows.slice().sort((a,b)=>b.d-a.d).slice(0,8), bot=rows.slice().sort((a,b)=>a.d-b.d).slice(0,4).filter(r=>r.d<0);
   const tr=r=>`<tr><td>${r.s.n} (${r.s.v}-${r.s.k})</td><td>${r.s.u} → ${r.s.e}</td><td class="n">${fmt(r.a0)}</td><td class="n">${fmt(r.a1)}</td><td class="n">${r.d>0?'+':''}${fmt(r.d)}</td><td class="n">${pct(r.ch)}</td></tr>`;
   document.getElementById('tbl-map').innerHTML=`<thead><tr><th>Vegur</th><th>Kafli</th><th class="n">ÁDU ${y0}</th><th class="n">ÁDU ${y1}</th><th class="n">Ökutæki/dag</th><th class="n">Breyting</th></tr></thead><tbody>${top.map(tr).join('')}${bot.length?'<tr><td colspan="6" style="color:var(--ink3);padding-top:10px">Mest fækkun</td></tr>'+bot.map(tr).join(''):''}</tbody>`;
@@ -1008,7 +1016,7 @@ function hbar(id,items,{fmtv=v=>fmt(v),prev=null,extra=null,unit=''}={}){
   o.series=[];
   if(prev) o.series.push({name:prev,type:'bar',data:it.map(d=>d.v0),barMaxWidth:9,barGap:'15%',itemStyle:{color:'#cfcde0',borderRadius:[0,3,3,0]}});
   if(extra) o.series.push({name:extra,type:'bar',data:it.map(d=>d.v2),barMaxWidth:9,itemStyle:{color:'#b9b1e3',borderRadius:[0,3,3,0]}});
-  o.series.push({name:'2025',type:'bar',data:it.map(d=>({value:d.v,itemStyle:{color:col(d)}})),barMaxWidth:prev||extra?9:14,itemStyle:{borderRadius:[0,3,3,0]},
+  o.series.push({name:window.COMP_Y||'2025',type:'bar',data:it.map(d=>({value:d.v,itemStyle:{color:col(d)}})),barMaxWidth:prev||extra?9:14,itemStyle:{borderRadius:[0,3,3,0]},
     label:{show:true,position:'right',color:C.ink2,fontSize:11,formatter:p=>fmtv(p.value)}});
   o.legend.show=!!(prev||extra); o.grid.right=56;
   c.setOption(o,true);
@@ -1017,10 +1025,15 @@ function renderSamkeppni(){
   const c=D.comp; if(!c){ document.getElementById('lead-comp').textContent='Samkeppnisgögn vantar í útflutning.'; return; }
   const sel=document.getElementById('f-comp');
   if(!sel.dataset.bound){ sel.dataset.bound=1; sel.querySelectorAll('button').forEach(b=>b.onclick=()=>{ COMP_TAB=b.dataset.v; sel.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); renderSamkeppni(); setTimeout(()=>Object.values(charts).forEach(ch=>ch.resize()),0); }); }
-  const dom=COMP_TAB==='dom', L=compList(), Y='2025';
+  const dom=COMP_TAB==='dom', L=compList(), Y=String(Math.min(2025,Math.max(2015,S.year||2025)));
+  const NK=S.nat==='Útlendingar'?'f':S.nat==='Ísland'?'d':'a';
+  const NV=(r)=>!r?null:NK==='a'?r.nights:NK==='f'?r.nights_foreign:(r.nights!=null&&r.nights_foreign!=null?r.nights-r.nights_foreign:null);
+  const LV=(r)=>!r?null:NK==='f'?r.los_foreign:NK==='d'?(r.arrivals!=null&&r.arrivals_foreign!=null&&r.arrivals-r.arrivals_foreign>0?(r.nights-r.nights_foreign)/(r.arrivals-r.arrivals_foreign):null):r.los;
+  window.COMP_Y=Y;
+  const NL=NK==='a'?'':NK==='f'?' (erlendir)':' (íslenskir)';
   const nn=L.find(x=>x.geo==='nordurland').years[Y];
   document.getElementById('lead-comp').innerHTML=dom
-    ? `Hvernig stendur Norðurland sig í samanburði við aðra landshluta? Árið 2025 voru <b>${fmt(nn.nights)}</b> gistinætur á Norðurlandi, dvalarlengd <b>${fmt(nn.los,2)}</b> nætur og <b>${fmt(nn.winter_share*100,0)}%</b> gistinátta utan sumars.`
+    ? `Hvernig stendur Norðurland sig í samanburði við aðra landshluta? Árið ${Y} voru <b>${fmt(nn.nights)}</b> gistinætur á Norðurlandi, dvalarlengd <b>${fmt(nn.los,2)}</b> nætur og <b>${fmt(nn.winter_share*100,0)}%</b> gistinátta utan sumars.`
     : `Norðurland borið saman við norðurhéruð Noregs, Svíþjóðar og Finnlands – svæði sem selja sambærilega vöru (norðurljós, vetur, náttúru) á sömu mörkuðum. Allar tegundir gististaða nema annað sé tekið fram.`;
   document.getElementById('comp-scope').textContent=dom?'8 landshlutar Íslands (Hagstofa)':'Norðurland, Nordland, Troms, Finnmark, Lappland, Norrbotten';
   const srcKeys=dom?'SAM01601':'SAM01601 + ssb + statfin + eurostat';
@@ -1031,19 +1044,19 @@ function renderSamkeppni(){
   document.getElementById('comp-ins').innerHTML=ins.map(i=>`<div class="in ${i.tone}"><span class="t">${i.tone==='pos'?'▲':'▼'} ${i.topic}</span>${i.text}</div>`).join('');
   const hi=g=>g==='nordurland';
   const short=n=>n.replace('Höfuðborgarsvæðið','Höfuðborgarsv.');
-  document.getElementById('q-comp-total').textContent=dom?'Ársgistinætur 2025 eftir landshlutum. Grátt = 2019.':'Ársgistinætur 2025. Grátt = 2019 (Norrbotten frá 2020, Finnmark frá 2022 vegna breyttrar svæðaskipunar).';
+  document.getElementById('q-comp-total').textContent=(dom?`Ársgistinætur${NL} ${Y} eftir landshlutum. Grátt = 2019.`:`Ársgistinætur${NL} ${Y}. Grátt = 2019 (Norrbotten frá 2020, Finnmark frá 2022 vegna breyttrar svæðaskipunar).`);
   const L2=L.filter(x=>x.geo!=='is');
-  hbar('ch-comp-total',L2.map(x=>({name:short(x.name),v:x.years[Y]?.nights,v0:x.years['2019']?.nights,hi:hi(x.geo)})),{prev:'2019'});
+  hbar('ch-comp-total',L2.map(x=>({name:short(x.name),v:NV(x.years[Y]),v0:NV(x.years['2019']),hi:hi(x.geo)})),{prev:'2019'});
   // vísitala
   const ci=chart('ch-comp-idx'), oi=baseOpt(); const yrs=[]; for(let y=2019;y<=2025;y++) yrs.push(String(y));
   oi.xAxis={...oi.xAxis,type:'category',data:yrs}; oi.yAxis={...oi.yAxis,type:'value',min:v=>Math.floor(v.min/20)*20}; oi.grid.top=64;
   oi.tooltip.valueFormatter=v=>fmt(v,0);
   const pal=[C.s1,C.s3,C.s4,'#7F5F41','#F0C838',C.ctx,'#b9b1e3'];
   let k=0;
-  oi.series=L.filter(x=>x.years['2019']?.nights).map(x=>{ const b=x.years['2019'].nights; const col=hi(x.geo)?C.s2:(x.geo==='is'?C.ink:pal[k++%pal.length]);
-    return line(x.name,yrs.map(y=>x.years[y]?.nights?+(x.years[y].nights/b*100).toFixed(1):null),col,{lineStyle:{width:hi(x.geo)?3:1.6,color:col,type:x.geo==='is'?'dashed':'solid'},endLabel:{show:hi(x.geo),formatter:'{a}',color:C.s2,fontSize:11}}); });
+  oi.series=L.filter(x=>NV(x.years['2019'])).map(x=>{ const b=NV(x.years['2019']); const col=hi(x.geo)?C.s2:(x.geo==='is'?C.ink:pal[k++%pal.length]);
+    return line(x.name,yrs.map(y=>NV(x.years[y])?+(NV(x.years[y])/b*100).toFixed(1):null),col,{lineStyle:{width:hi(x.geo)?3:1.6,color:col,type:x.geo==='is'?'dashed':'solid'},endLabel:{show:hi(x.geo),formatter:'{a}',color:C.s2,fontSize:11}}); });
   oi.grid.right=70; ci.setOption(oi,true);
-  hbar('ch-comp-los',L.map(x=>({name:short(x.name),v:x.years[Y]?.los,v0:x.years['2019']?.los,hi:hi(x.geo)})),{prev:'2019',fmtv:v=>fmt(v,2)});
+  hbar('ch-comp-los',L.map(x=>({name:short(x.name),v:LV(x.years[Y]),v0:LV(x.years['2019']),hi:hi(x.geo)})),{prev:'2019',fmtv:v=>fmt(v,2)});
   hbar('ch-comp-winter',L.map(x=>({name:short(x.name),v:x.years[Y]?.winter_share!=null?x.years[Y].winter_share*100:null,hi:hi(x.geo)})),{fmtv:v=>fmt(v,0)+'%'});
   hbar('ch-comp-foreign',L.map(x=>({name:short(x.name),v:x.years[Y]?.foreign_share!=null?x.years[Y].foreign_share*100:null,v0:x.years['2019']?.foreign_share!=null?x.years['2019'].foreign_share*100:null,hi:hi(x.geo)})),{prev:'2019',fmtv:v=>fmt(v,0)+'%'});
   // árstíðamynstur: Skandinavía úr comp, innanlands úr mánaðargögnum
@@ -1057,7 +1070,7 @@ function renderSamkeppni(){
   document.querySelector('#card-comp-season .q').textContent=dom?'Hlutfall ársgistinátta í hverjum mánuði, 2025. Landshlutar þar sem allir mánuðir eru birtir.':'Hlutfall ársgistinátta í hverjum mánuði, 2025. Norrbotten vantar (aðeins árstölur).';
   // nýting
   const occ=c.occupancy.filter(o=>dom?!o.geo.startsWith('nordic.'):(o.geo.startsWith('nordic.')||o.geo==='nordurland'));
-  hbar('ch-comp-occ',occ.map(o=>({name:short(o.name),v:o['2025'],v0:o['2019'],v2:o.winter2025,hi:hi(o.geo)})),{prev:'2019',extra:'Vetur 2025',fmtv:v=>fmt(v,0)+'%'});
+  window.COMP_Y='2025'; hbar('ch-comp-occ',occ.map(o=>({name:short(o.name),v:o['2025'],v0:o['2019'],v2:o.winter2025,hi:hi(o.geo)})),{prev:'2019',extra:'Vetur 2025',fmtv:v=>fmt(v,0)+'%'});
   const fo=document.getElementById('foot-comp-occ'); fo.dataset.src=dom?'SAM01104':'SAM01104 + ssb + statfin';
   // samgöngur
   const ctr=chart('ch-comp-tr');
@@ -1073,13 +1086,13 @@ function renderSamkeppni(){
     document.getElementById('h-comp-tr').textContent='Samgöngur: millilandafarþegar á flugvöllum';
     document.getElementById('q-comp-tr').textContent='Komu- og brottfararfarþegar í millilandaflugi 2025 (grátt = 2019). Akureyri í samanburði við flugvelli norðurhéraða Skandinavíu.';
     const ap=c.airports.filter(a=>a.geo!=='airport.KEF');
-    hbar('ch-comp-tr',ap.map(a=>({name:a.name.replace('Akureyrarflugvöllur','Akureyri'),v:a.y['2025']?.intl,v0:a.y['2019']?.intl,hi:a.geo==='airport.AEY'})),{prev:'2019'});
+    window.COMP_Y='2025'; hbar('ch-comp-tr',ap.map(a=>({name:a.name.replace('Akureyrarflugvöllur','Akureyri'),v:a.y['2025']?.intl,v0:a.y['2019']?.intl,hi:a.geo==='airport.AEY'})),{prev:'2019'});
     document.getElementById('foot-comp-tr').dataset.src='eurostat.avia + isavia.annual';
   }
   // tafla
   const T=document.getElementById('tbl-comp');
   if(dom){
-    document.getElementById('h-comp-tbl').textContent='Landshlutar í tölum, 2025';
+    document.getElementById('h-comp-tbl').textContent='Landshlutar í tölum, '+Y;
     document.getElementById('q-comp-tbl').textContent='Breyting frá 2019 í gistinóttum. Launþegar í ferðaþjónustu eru aðeins reiknaðir fyrir Norðurland og landið í heild.';
     const J=Object.fromEntries(c.jobs.map(j=>[j.geo,j]));
     T.innerHTML='<thead><tr><th>Landshluti</th><th class="n">Gistinætur</th><th class="n">Frá 2019</th><th class="n">Erlendir</th><th class="n">Dvalarlengd</th><th class="n">Utan sumars</th><th class="n">Herbergjanýting</th><th class="n">Launþegar í ferðaþj.</th></tr></thead><tbody>'+
@@ -1262,11 +1275,32 @@ function renderFerdamenn(){
 }
 
 const VIEWS={ferdamenn:renderFerdamenn,samkeppni:renderSamkeppni,yfirlit:renderYfirlit,gisting:renderGisting,arstidir:renderArstidir,sveitarfelog:renderSveitarfelog,flug:renderFlug,umferd:renderUmferd,hafnir:renderHafnir,stadir:renderStadir,spa:renderSpa,efnahagur:renderEfnahagur,gogn:renderGogn};
+// Hvaða síur virka á hverri síðu (g=svæði, n=þjóðerni, y=ár, f=frá) og skýring á hinum
+const FILT={
+  yfirlit:{on:'gyf',why:'Þjóðerni: yfirlitið sýnir alla gesti og hlutföll erlendra.'},
+  gisting:{on:'gnyf'},
+  arstidir:{on:'gnf',why:'Ár: myndirnar bera saman öll ár frá „Frá“.'},
+  sveitarfelog:{on:'gny',why:'Svæði og þjóðerni stýra gistitölum; Framkvæmdasjóður hefur sitt eigið tímabilsval.'},
+  stadir:{on:'',why:'Teljarar Ferðamálastofu eru eftir stöðum; þjóðerni er ekki mælt.'},
+  ferdamenn:{on:'',why:'Landamærarannsóknin nær aðeins til erlendra ferðamanna á landinu öllu.'},
+  flug:{on:'f',why:'Flugtölur eru eftir flugvöllum, ekki landshlutum eða þjóðerni.'},
+  umferd:{on:'f',why:'Umferðartölur eru ökutæki, án þjóðernis; kortið hefur sitt eigið samanburðarval.'},
+  hafnir:{on:'',why:'Skipakomur eru eftir höfnum; tölur ná aðeins frá 2023.'},
+  efnahagur:{on:'gf',why:'Þjóðerni á ekki við um efnahagstölur.'},
+  samkeppni:{on:'ny',why:'Svæði: síðan ber Norðurland í heild saman við aðra; þjóðerni stýrir gistináttamyndum og dvalarlengd.'},
+  spa:{on:'',why:'Spáin er fyrir hótelgistinætur á Norðurlandi í heild; hún hefur sínar eigin forsendur.'},
+  gogn:{on:'',why:''},
+};
+function applyFilterScope(view){
+  const f=FILT[view]||{on:'gnyf'}, map={g:'f-geo',n:'f-nat',y:'f-year',f:'f-from'}, nm={g:'Svæði',n:'Þjóðerni',y:'Ár',f:'Frá'};
+  const off=[]; Object.entries(map).forEach(([k,id])=>{ const lab=document.getElementById(id).closest('label'); const on=f.on.includes(k); lab.classList.toggle('off',!on); lab.title=on?'':'Á ekki við á þessari síðu'; if(!on) off.push(nm[k]); });
+  document.getElementById('f-note').textContent=off.length?(off.length===4?'Síurnar eiga ekki við á þessari síðu. ':`Á ekki við hér: ${off.join(', ')}. `)+(f.why||''):'';
+}
 function route(){
   const v=(location.hash||'#yfirlit').slice(1).split('?')[0]; const view=VIEWS[v]?v:'yfirlit';
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+view));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+view));
-  VIEWS[view](); setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),0);
+  applyFilterScope(view); VIEWS[view](); setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),0);
 }
 function syncUrl(){ try{ const q=new URLSearchParams({geo:S.geo,nat:S.nat,ar:S.year,fra:S.from}); history.replaceState(null,'',location.pathname+'?'+q+location.hash); }catch(e){} }
 
