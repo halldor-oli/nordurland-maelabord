@@ -1,0 +1,36 @@
+# Forsendur fyrir tekjumat skemmtiferðaskipa á Norðurlandi.
+# Allt hér er FORSENDA eða útreikningur úr birtum könnunum – ekki mæling á raunútgjöldum.
+updated: 2026-12-07
+capacity_note: >-
+  DOKK skráir farþegarými skips (pláss/kojur), ekki seldar káetur eða raunfjölda farþega. Fjöldi farþega er því
+  áætlaður sem rými × nýting.
+occupancy:
+  value: 0.90
+  range: [0.80, 1.00]
+  source: >-
+    Forsenda. Alþjóðleg nýting skemmtiferðaskipa er gefin upp sem um eða yfir 100% af neðri kojum (CLIA), en
+    leiðangursskip og skráning hámarksrýmis gera það að verkum að 90% af skráðu rými er varfærið miðgildi.
+ashore_share:
+  value: 0.80
+  range: [0.60, 0.90]
+  source: >-
+    Forsenda. Rannsókn Bergen-borgar (2023) fann að allt að 40% farþega fara ekki í land; í minni höfnum
+    norðanlands eru skipulagðar ferðir algengar og hlutfallið líklega hærra.
+spending:
+  # Meðalútgjöld í landi á hvern farþega sem svaraði við brottför (núll meðtalin), verðlag júlí 2023 (RMF 2023, bls. 20)
+  price_base: "2023-07"
+  cpi_dataset: hagstofa.VIS01000
+  ports:
+    port.akureyri: {isk: 14082, survey: "RMF – Akureyri 2018"}
+    port.husavik: {isk: 15624, survey: "RMF – Húsavík 2019"}
+    port.siglufjordur: {isk: 4210, survey: "RMF – Siglufjörður 2019"}
+  default: {isk: 4210, survey: "Engin könnun – notað gildi Siglufjarðar (lítil höfn)"}
+sources:
+  - {name: "RMF (2023): Könnun meðal farþega skemmtiferðaskipa, Reykjavík sumar 2023 – samanburður við Akureyri, Húsavík og Siglufjörð", url: "https://www.ferdamalastofa.is/static/research/files/farthegakonnun-rvik-2023-lokaskyrsla.pdf"}
+  - {name: "RMF (2019): Skemmtiferðaskip á Norðurlandi – könnun á Húsavík og Siglufirði", url: "https://rmf.is/static/research/files/farthegakonnun-hus-sigl-2019.pdf"}
+  - {name: "Skatturinn: gjöld á skemmtiferðaskip (innviðagjald 2.500 kr. 2025, 1.600 kr. 2026)", url: "https://www.skatturinn.is/atvinnurekstur/skattar-og-gjold/skemmtiferdaskip/"}
+caveats:
+  - Útgjöld áhafnar, hafnargjöld, kostur, olía og innviðagjald ríkisins eru ekki með.
+  - Skiptifarþegar (upphaf/endir ferðar) eyða mun meira en farþegar í viðkomu en eru ekki aðgreindir í rýmistölum DOKK.
+  - Kannanir á Norðurlandi eru frá 2018–2019; neyslumynstur getur hafa breyst. Upphæðir eru færðar á nýjasta verðlag með vísitölu neysluverðs.
+  - Bókanir framtíðar geta fallið niður; rými vantar í bókunum 2028 og síðar og þar er ekki áætlað.

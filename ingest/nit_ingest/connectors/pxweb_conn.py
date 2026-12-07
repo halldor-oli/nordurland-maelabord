@@ -12,6 +12,12 @@ def _period(labels: dict, tspec: dict) -> tuple[dt.date, str] | None:
     if "yearmonth" in tspec:
         return parse_yearmonth(labels[tspec["yearmonth"]]), "month"
     year = int(labels[tspec["year"]])
+    if "bimonth" in tspec:  # tveggja mánaða VSK-tímabil: Jan.-feb. = 1 … Nóv.-des. = 6
+        order = tspec.get("bimonth_order") or ["Jan.-feb.", "Mars-apríl", "Maí-júní", "Júlí-ágúst", "Sept.-okt.", "Nóv.-des."]
+        lab = labels[tspec["bimonth"]]
+        if lab not in order:
+            return None
+        return dt.date(year, 2 * order.index(lab) + 1, 1), "bimonth"
     if "month" in tspec:
         m = month_index(labels[tspec["month"]])
         if m is None:

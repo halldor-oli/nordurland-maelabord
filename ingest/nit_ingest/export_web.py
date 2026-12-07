@@ -137,6 +137,12 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001
         print(f"  ! samkeppnishæfni mistókst: {e}")
     try:
+        from . import cruise_econ
+        with psycopg.connect(dsn) as c4:
+            payload["cruise_econ"] = json.loads(json.dumps(cruise_econ.build(c4), default=str))
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! tekjumat skemmtiskipa mistókst: {e}")
+    try:
         from . import nowcast
         with psycopg.connect(dsn) as c3:
             payload["nowcast"] = json.loads(json.dumps(nowcast.build(c3), default=str))
@@ -179,6 +185,13 @@ def main() -> int:
     if lk.exists():
         import yaml
         payload["landkynning"] = json.loads(json.dumps(yaml.safe_load(lk.read_text(encoding="utf-8")), default=str))
+    try:
+        from . import findings
+        with psycopg.connect(dsn) as c5:
+            payload["findings"] = json.loads(json.dumps(findings.build(c5, payload), default=str))
+    except Exception as e:  # noqa: BLE001
+        import traceback; traceback.print_exc()
+        print(f"  ! lykilniðurstöður mistókust: {e}")
     (out / "dashboard.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     try:
         from . import roadmap

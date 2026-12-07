@@ -196,13 +196,52 @@ datasets:
     geo_level: national
     time_grain: bimonth
     automated: true
-    limitations: Aðeins landsvísu.
+    limitations: "Aðeins landsvísu; Hagstofa birtir ekki VSK-veltu eftir landshlutum. Tveggja mánaða tímabil."
+    ingest:
+      select: {Ár: "*", Tímabil: "*", Velta/Breyting milli ára: [Velta (milljónir króna)], Atvinnugrein (ÍSAT2008): "*"}
+      geo_fixed: is
+      time: {year: Ár, bimonth: Tímabil}
+      measure: vat_turnover
+      unit: isk_million
+      dims: {Atvinnugrein (ÍSAT2008): industry}
 
   - {id: hagstofa.TEK02003, source: hagstofa, title: "Launagreiðslur eftir ÍSAT-atvinnugreinum og búsetu", url: "https://px.hagstofa.is/pxis/api/v1/is/Samfelag/launogtekjur/3_tekjur/0_stadgreidsla/TEK02003.px", access: pxweb, geo_level: municipality, time_grain: month, automated: true}
   - {id: hagstofa.VIN10012, source: hagstofa, title: Fjöldi starfandi eftir búsetu, url: "https://px.hagstofa.is/pxis/api/v1/is/Samfelag/vinnumarkadur/vinnuaflskraargogn/VIN10012.px", access: pxweb, geo_level: municipality, time_grain: month, automated: true}
   - {id: hagstofa.THJ05331, source: hagstofa, title: Tekjur sveitarfélaga, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/fjaropinber/fjarmal_sveitarf/THJ05331.px", access: pxweb, geo_level: municipality, time_grain: year, automated: true}
-  - {id: hagstofa.SAM08008, source: hagstofa, title: Helstu niðurstöður ferðaþjónustureikninga, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/thjodhagsreikningar/ferdathjonustureikningar/ferdathjonustureikningar/SAM08008.px", access: pxweb, geo_level: national, time_grain: year, automated: true}
-  - {id: hagstofa.VIS01000, source: hagstofa, title: Vísitala neysluverðs, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/visitolur/1_vnv/1_vnv/VIS01000.px", access: pxweb, geo_level: national, time_grain: month, automated: true}
+  - id: hagstofa.SAM08008
+    source: hagstofa
+    title: Helstu niðurstöður ferðaþjónustureikninga
+    url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/thjodhagsreikningar/ferdathjonustureikningar/ferdathjonustureikningar/SAM08008.px"
+    access: pxweb
+    geo_level: national
+    time_grain: year
+    automated: true
+    limitations: "Aðeins landsvísu. Nýjasta ár er oft bráðabirgðamat Hagstofu."
+    ingest:
+      select: {Ár: "*", Eining: "*"}
+      geo_fixed: is
+      time: {year: Ár}
+      measure_var: Eining
+      measures:
+        "Hlutfall ferðaþjónustu af vergri landsframleiðslu (%)": tsa_gdp_share
+        "Hlutfall ferðaþjónustu af heildarvinnustundum (%)": tsa_hours_share
+        "Hlutur ferðaþjónustu í vergri landsframleiðslu": tsa_gdp_isk
+      units: {tsa_gdp_share: percent, tsa_hours_share: percent, tsa_gdp_isk: isk_million}
+  - id: hagstofa.VIS01000
+    source: hagstofa
+    title: Vísitala neysluverðs
+    url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/visitolur/1_vnv/1_vnv/VIS01000.px"
+    access: pxweb
+    geo_level: national
+    time_grain: month
+    automated: true
+    limitations: "Notuð til að færa eldri útgjaldatölur (t.d. RMF-kannanir) á nýjasta verðlag."
+    ingest:
+      select: {Mánuður: "*", Vísitala: [CPI], Liður: [index]}
+      geo_fixed: is
+      time: {yearmonth: Mánuður}
+      measure: cpi
+      unit: index
   - id: hagstofa.SAM02001
     source: hagstofa
     title: Brottfararfarþegar um Keflavíkurflugvöll eftir ríkisfangi (talning Ferðamálastofu)
@@ -219,7 +258,20 @@ datasets:
       measure: kef_departures
       dims: {Ríkisfang: nationality}
   - {id: hagstofa.SAM08006, source: hagstofa, title: Komur farþega eftir tegund ferða, url: "https://px.hagstofa.is/pxis/api/v1/is/Efnahagur/thjodhagsreikningar/ferdathjonustureikningar/ferdathjonustureikningar/SAM08006.px", access: pxweb, geo_level: national, time_grain: year, automated: true}
-  - {id: hagstofa.SAM08049, source: hagstofa, title: Bílaleigubílar eftir mánuðum, url: "https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/ferdaidnadurhagvisar/SAM08049.px", access: pxweb, geo_level: national, time_grain: month, automated: true}
+  - id: hagstofa.SAM08049
+    source: hagstofa
+    title: Bílaleigubílar eftir skráningu og mánuðum
+    url: "https://px.hagstofa.is/pxis/api/v1/is/Atvinnuvegir/ferdathjonusta/ferdaidnadurhagvisar/SAM08049.px"
+    access: pxweb
+    geo_level: national
+    time_grain: month
+    automated: true
+    limitations: "Aðeins landsvísu (bílaleigubílar í umferð). Segir til um ferðamáta en ekki hvert er ekið."
+    ingest:
+      select: {Mánuður: "*", Eining: [Fjöldi], Skráning: [Í umferð]}
+      geo_fixed: is
+      time: {yearmonth: Mánuður}
+      measure: rental_cars_in_use
 
   # ---------- D. Umferð ----------
   - id: vegagerdin.umferdvika

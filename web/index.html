@@ -95,6 +95,19 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
 .ins .in.pos{border-left-color:#008541;background:#eef7f1}.ins .in.neg{border-left-color:#F2632C;background:#fff4ee}
 .ins .in .t{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin-bottom:2px}
 .ins .in.pos .t{color:#008541}.ins .in.neg .t{color:#c04a1a}
+.kf .kfh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.kf .kfh h3{margin:0}
+.kf .aud{display:inline-flex;gap:4px}
+.kf .aud button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;color:var(--ink2);cursor:pointer}
+.kf .aud button.on{background:var(--brand-purple,#40347E);border-color:var(--brand-purple,#40347E);color:#fff}
+.kf ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kf li{border-left:3px solid var(--ctx);background:#f7f6fb;border-radius:8px;padding:9px 12px;font-size:14px;color:var(--ink)}
+.kf li.pos{border-left-color:#008541;background:#eef7f1}.kf li.neg{border-left-color:#F2632C;background:#fff4ee}
+.kf li .tags{display:inline-flex;gap:4px;margin-left:6px;vertical-align:1px}
+.kf li .tags span{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:0 5px;background:#fff}
+.kf li .act{display:block;margin-top:4px;font-size:12.5px;color:var(--ink2)}
+.kf li .act b{color:var(--ink)}
+.kf .kfn{font-size:12px;color:var(--ink3);margin-top:8px}
 </style>
 </head>
 <body>
@@ -273,6 +286,15 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
       <div class="card c6"><h3>Farþegarými skipa – Norðurland og samanburður</h3><p class="q">Summa farþegarýmis afstaðinna koma á ári.</p><div class="chart" id="ch-capacity"></div><div class="foot" data-src="dokk.calls"></div></div>
       <div class="card c6"><h3>Árstíð skipakoma á Norðurlandi</h3><p class="q">Skipakomur á norðlenskum höfnum eftir mánuðum.</p><div class="chart" id="ch-cruise-season"></div><div class="foot" data-src="dokk.calls"></div></div>
       <div class="card c12"><h3>Yfirlit eftir höfnum</h3><div class="tblwrap"><table id="tbl-cruise"></table></div><div class="foot" data-src="dokk.calls"></div></div>
+      <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Áætluð útgjöld farþega í landi</h3>
+        <p class="q" id="q-ce"></p>
+        <div class="kpis" id="kpi-ce"></div>
+        <h4 style="margin:14px 0 6px">Forsendur – breyttu til að sjá áhrifin</h4>
+        <div class="assume-grid" id="ce-inputs"></div></div>
+      <div class="card c7"><h3>Fjöldi koma, stærð skipa og áætluð útgjöld eftir árum</h3><p class="q">Breyting milli ára greind í fjölda koma og meðalstærð skipa (rými á komu). Ljóst = bókað, ekki afstaðið.</p><div class="chart" id="ch-ce-year"></div><div class="foot" data-src="dokk.calls + skemmtiskip"></div></div>
+      <div class="card c5"><h3>Hvað skýrir breytinguna?</h3><p class="q" id="q-ce-decomp"></p><div class="tblwrap"><table id="tbl-ce-decomp" class="bm"></table></div></div>
+      <div class="card c12"><h3>Eftir höfnum</h3><p class="q">Útgjöld á farþega í landi koma úr könnunum RMF og eru færð á nýjasta verðlag. Hafnir án könnunar fá gildi Siglufjarðar (lítil höfn) og eru merktar.</p><div class="tblwrap"><table id="tbl-ce-ports"></table></div><div class="q" id="ce-notes" style="margin-top:10px"></div><div class="foot" data-src="dokk.calls + skemmtiskip"></div></div>
+
     </div>
   </section>
 
@@ -388,6 +410,7 @@ const SRC = {
   'eurostat.avia':['Eurostat – avia_paoa','https://ec.europa.eu/eurostat/databrowser/view/avia_paoa/default/table'],
   'fms.framkvaemdasjodur':['Ferðamálastofa – Framkvæmdasjóður ferðamannastaða','https://www.ferdamalastofa.is/is/um-ferdamalastofu/framkvaemdasjodur-ferdamannastada'],
   'fms.konnun':['Ferðamálastofa – landamærarannsókn (Mælaborð ferðaþjónustunnar)','https://www.maelabordferdathjonustunnar.is/dvalarlengd-og-gistimati'],
+  'skemmtiskip':['Tekjumat: forsendur í config/skemmtiskip.yaml (RMF-kannanir, vísitala neysluverðs)','https://github.com/halldor-oli/nordurland-maelabord/blob/main/config/skemmtiskip.yaml'],
   'lmi':['Landmælingar Íslands – IS 50V sveitarfélagamörk','https://gatt.lmi.is/'],
 };
 const GEO = {nordurland:'Norðurland', ne:'Norðurland eystra', nv:'Norðurland vestra', is:'Ísland'};
@@ -746,6 +769,7 @@ function renderTraffic7(){
 const NPORTS=[['port.akureyri',C.s1],['port.grimsey','#9488d0'],['port.hrisey','#c9c2ea'],['port.husavik',C.s2],['port.siglufjordur',C.s3],['port.saudarkrokur',C.s4],['port.raufarhofn','#7F5F41'],['port.drangey','#F0C838']];
 function cruiseAgg(measure){ const a={}; CR.filter(r=>r.measure===measure).forEach(r=>{ const y=+r.p.slice(0,4); const k=r.geo_id; (a[k] ||= {name:r.geo_name,north:r.in_north,y:{}}); (a[k].y[y] ||= {done:0,sched:0,na:false}); if(r.value==null){a[k].y[y].na=true;return;} a[k].y[y][r.booking==='completed'?'done':'sched']+=r.value; }); return a; }
 function renderHafnir(){
+  try{ renderCruiseEcon(); }catch(e){ console.error('cruise_econ',e); }
   const calls=cruiseAgg('ship_calls'), cap=cruiseAgg('passenger_capacity');
   const years=[...new Set(CR.map(r=>+r.p.slice(0,4)))].sort();
   const c=chart('ch-calls'), o=baseOpt();
@@ -1278,7 +1302,64 @@ function renderFerdamenn(){
   setFoot();
 }
 
+// --- TEKJUMAT SKEMMTISKIPA ---
+let CE=null;
+function renderCruiseEcon(){
+  const E=D.cruise_econ; if(!E) return; const A=E.assumptions;
+  if(!CE) CE={occ:Math.round(A.occupancy.value*100), ash:Math.round(A.ashore_share.value*100), mult:100};
+  const box=document.getElementById('ce-inputs');
+  if(!box.children.length){
+    const defs=[['occ','Nýting rýmis (%)',1,`Forsenda: ${Math.round(A.occupancy.range[0]*100)}–${Math.round(A.occupancy.range[1]*100)}% raunhæft bil. DOKK skráir pláss, ekki seldar káetur.`],
+      ['ash','Hlutfall farþega sem fer í land (%)',1,`Forsenda: ${Math.round(A.ashore_share.range[0]*100)}–${Math.round(A.ashore_share.range[1]*100)}%`],
+      ['mult','Útgjöld miðað við kannanir RMF (%)',5,'100% = könnunargildi á núvirði; hækkaðu ef þú telur neyslu hafa aukist']];
+    box.innerHTML=defs.map(([k,l,st,src])=>`<div><label for="ce-${k}">${l}</label><input type="number" id="ce-${k}" step="${st}" value="${CE[k]}"><div class="src">${src}</div></div>`).join('');
+    defs.forEach(([k])=>document.getElementById('ce-'+k).oninput=e=>{CE[k]=+e.target.value||0; renderCruiseEcon();});
+  }
+  const f=(CE.occ/100)*(CE.ash/100)*(CE.mult/100)/((A.occupancy.value)*(A.ashore_share.value)); // kvarði miðað við sjálfgefið
+  const Y=E.years.filter(r=>r.calls>0), done=Y.filter(r=>r.booking==='completed'), last=done[done.length-1], prev=done[done.length-2];
+  const S=r=>r?.spend_isk!=null?r.spend_isk*f:null, P=r=>r?.capacity!=null?r.capacity*CE.occ/100:null;
+  document.getElementById('q-ce').innerHTML=`Gróf áætlun á því hvað farþegar skemmtiferðaskipa eyða í landi á norðlenskum höfnum: <b>farþegarými × nýting × hlutfall í land × útgjöld á farþega</b>. ${esc(E.capacity_note)} Upphæðir á verðlagi ${A.price_to.replace('-','/')} (vísitala neysluverðs, ×${fmt(A.cpi_factor,3)} frá ${A.price_base.replace('-','/')}). <b>Þetta er áætlun, ekki mæling.</b>`;
+  const lo=S(last)*(0.8*0.6)/(CE.occ/100*CE.ash/100), hi=S(last)*(1.0*0.9)/(CE.occ/100*CE.ash/100);
+  const k=(l,v,s)=>`<div class="k"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  document.getElementById('kpi-ce').innerHTML=
+    k(`Skipakomur ${last.y}`,fmt(last.calls),`${pct(last.calls/prev.calls-1)} frá ${prev.y}`)+
+    k(`Farþegarými ${last.y}`,fmt(last.capacity),`${pct(last.capacity/prev.capacity-1)} · meðalskip ${fmt(last.avg_size)} pláss`)+
+    k(`Áætlaðir farþegar ${last.y}`,fmt(P(last)),`rými × ${CE.occ}% nýting`)+
+    k(`Áætluð útgjöld í landi ${last.y}`,fmt(S(last)/1e6)+' m.kr.',`${pct(S(last)/S(prev)-1)} frá ${prev.y} · bil ${fmt(lo/1e6)}–${fmt(hi/1e6)} m.kr.`);
+  const YC=Y.filter(r=>r.spend_isk!=null); const c=chart('ch-ce-year'), o=baseOpt(); o.xAxis={...o.xAxis,type:'category',data:YC.map(r=>r.y+(r.booking==='scheduled'?' (bókað)':''))};
+  o.yAxis={...o.yAxis,type:'value',axisLabel:{color:C.ink3,formatter:v=>fmt(v)}};
+  o.tooltip={...o.tooltip,axisPointer:{type:'shadow'},formatter:ps=>{ const r=YC[ps[0].dataIndex]; return `<b>${r.y}${r.booking==='scheduled'?' (bókað)':''}</b><br>Komur: ${fmt(r.calls)}<br>Rými: ${fmt(r.capacity)}<br>Meðalstærð: ${fmt(r.avg_size)} pláss<br>Áætluð útgjöld: ${S(r)!=null?fmt(S(r)/1e6)+' m.kr.':'rými óþekkt'}`; }};
+  o.series=[{name:'Áætluð útgjöld í landi (m.kr.)',type:'bar',barMaxWidth:34,data:YC.map(r=>S(r)!=null?{value:Math.round(S(r)/1e6),itemStyle:{color:r.booking==='scheduled'?'#b9b1e3':C.s1,borderRadius:[3,3,0,0]}}:null),
+    label:{show:true,position:'top',fontSize:11,color:C.ink2,formatter:p=>fmt(p.value)}}];
+  o.legend.show=false; c.setOption(o,true);
+  // sundurliðun breytingar: komur × meðalstærð
+  const rowsD=[]; for(let i=1;i<Y.length;i++){ const a=Y[i-1], b=Y[i]; if(!a.avg_size||!b.avg_size) continue;
+    const dCalls=(b.calls/a.calls-1), dSize=(b.avg_size/a.avg_size-1), dCap=b.capacity/a.capacity-1;
+    rowsD.push(`<tr><td>${a.y} → ${b.y}${b.booking==='scheduled'?' (bókað)':''}</td><td class="n">${pct(dCalls)}</td><td class="n">${pct(dSize)}</td><td class="n"><b>${pct(dCap)}</b></td></tr>`); }
+  document.getElementById('q-ce-decomp').textContent='Rými (og þar með áætluð útgjöld) = fjöldi koma × meðalstærð skips. Taflan sýnir hvort breytingin stafar af færri komum eða minni/stærri skipum.';
+  document.getElementById('tbl-ce-decomp').innerHTML='<thead><tr><th>Tímabil</th><th class="n">Komur</th><th class="n">Meðalstærð</th><th class="n">Rými alls</th></tr></thead><tbody>'+rowsD.join('')+'</tbody>';
+  const ys=[...new Set(Y.filter(r=>r.spend_isk!=null).map(r=>r.y))];
+  document.getElementById('tbl-ce-ports').innerHTML=`<thead><tr><th>Höfn</th><th class="n">Útgjöld á farþega í landi</th><th>Heimild</th>${ys.map(y=>`<th class="n">${y}${Y.find(r=>r.y===y)?.booking==='scheduled'?'*':''}</th>`).join('')}</tr></thead><tbody>`+
+    E.ports.map(p=>`<tr><td>${esc(p.name)}</td><td class="n">${fmt(p.spend_per_pax*CE.mult/100)} kr.</td><td style="${p.survey.startsWith('Engin')?'color:var(--prov)':''}">${esc(p.survey)}</td>${ys.map(y=>{ const r=(p.years[y]||[]).find(x=>x.spend_isk!=null); return `<td class="n">${r?fmt(r.spend_isk*f/1e6,1)+' m.kr.<br><span style="color:var(--ink3);font-size:11px">'+fmt(r.calls)+' komur</span>':'–'}</td>`; }).join('')}</tr>`).join('')+'</tbody>';
+  document.getElementById('ce-notes').innerHTML='<b>Fyrirvarar:</b><ul style="margin:4px 0 0;padding-left:18px">'+E.caveats.map(c=>`<li>${esc(c)}</li>`).join('')+`<li>* = bókað, ekki afstaðið.</li></ul><b>Heimildir:</b> `+E.sources.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(' · ');
+}
+
 const VIEWS={ferdamenn:renderFerdamenn,samkeppni:renderSamkeppni,yfirlit:renderYfirlit,gisting:renderGisting,arstidir:renderArstidir,sveitarfelog:renderSveitarfelog,flug:renderFlug,umferd:renderUmferd,hafnir:renderHafnir,stadir:renderStadir,spa:renderSpa,efnahagur:renderEfnahagur,gogn:renderGogn};
+// --- LYKILNIÐURSTÖÐUR (3 markhópar) ---
+const AUDN={f:'Fyrirtæki',s:'Sveitarfélög',r:'Ríki'}; let AUD='all';
+try{ AUD=localStorage.getItem('nit_aud')||'all'; }catch(e){}
+const PAGEN={gisting:'Gisting',arstidir:'Árstíðasveiflur',flug:'Flug og aðgengi',hafnir:'Hafnir og skip',efnahagur:'Efnahagur',sveitarfelog:'Sveitarfélög'};
+function renderFindings(view){
+  const F=(D.findings||{})[view]; const sec=document.getElementById('v-'+view); if(!sec) return;
+  let box=sec.querySelector('.kf');
+  if(!F||!F.length||view==='samkeppni'){ if(box) box.remove(); return; }
+  if(!box){ box=document.createElement('div'); box.className='card c12 kf'; const g=sec.querySelector('.grid'); if(g) g.prepend(box); else sec.appendChild(box); }
+  const list=F.filter(i=>AUD==='all'||i.aud.includes(AUD));
+  box.innerHTML=`<div class="kfh"><h3>${view==='yfirlit'?'Mikilvægustu niðurstöðurnar':'Lykilniðurstöður'}</h3><span class="aud">${[['all','Allir'],...Object.entries(AUDN)].map(([k,l])=>`<button data-a="${k}" class="${AUD===k?'on':''}">${l}</button>`).join('')}</span></div>
+    <ul>${list.map(i=>`<li class="${i.tone}">${i.tone==='pos'?'▲ ':i.tone==='neg'?'▼ ':''}${esc(i.text)}<span class="tags">${i.aud.map(a=>`<span>${AUDN[a]}</span>`).join('')}</span>${i.page?` <a href="#${i.page}" style="font-size:12px">${PAGEN[i.page]||''} →</a>`:''}${i.act?`<span class="act"><b>Hvað þýðir þetta?</b> ${esc(i.act)}</span>`:''}</li>`).join('')||'<li>Engin niðurstaða fyrir þennan markhóp á þessari síðu.</li>'}</ul>
+    <div class="kfn">Reiknað sjálfkrafa úr nýjustu gögnum. ▲ = jákvæð þróun, ▼ = neikvæð eða áhætta. „Hvað þýðir þetta?“ eru tillögur til umræðu, ekki niðurstöður greiningar; fylgni segir ekki til um orsök.</div>`;
+  box.querySelectorAll('.aud button').forEach(b=>b.onclick=()=>{ AUD=b.dataset.a; try{ localStorage.setItem('nit_aud',AUD); }catch(e){} renderFindings(view); });
+}
 // Hvaða síur virka á hverri síðu (g=svæði, n=þjóðerni, y=ár, f=frá) og skýring á hinum
 const FILT={
   yfirlit:{on:'gyf',why:'Þjóðerni: yfirlitið sýnir alla gesti og hlutföll erlendra.'},
@@ -1304,7 +1385,7 @@ function route(){
   const v=(location.hash||'#yfirlit').slice(1).split('?')[0]; const view=VIEWS[v]?v:'yfirlit';
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+view));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+view));
-  applyFilterScope(view); VIEWS[view](); setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),0);
+  applyFilterScope(view); VIEWS[view](); try{ renderFindings(view); }catch(e){ console.error('findings',e); } setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),0);
 }
 function syncUrl(){ try{ const q=new URLSearchParams({geo:S.geo,nat:S.nat,ar:S.year,fra:S.from}); history.replaceState(null,'',location.pathname+'?'+q+location.hash); }catch(e){} }
 
