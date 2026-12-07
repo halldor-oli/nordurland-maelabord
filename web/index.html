@@ -204,6 +204,9 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
       <div class="card c4"><h3>Ársmeðaltal</h3><p class="q">Einfalt meðaltal mánaða með mælingu. Ár með eyðum eru merkt.</p><div class="chart" id="ch-ferd-yr"></div><div class="foot" data-src="fms.konnun"></div></div>
       <div class="card c6"><h3>Dvalarlengd eftir aldri</h3><p class="q">Meðaldvalarlengd (súla) og miðgildi, öll ár 2017–2026. Eldri ferðamenn dvelja lengur.</p><div class="chart" id="ch-ferd-age"></div><div class="foot" data-src="fms.konnun"></div></div>
       <div class="card c6"><h3>Hvað þýðir þetta fyrir Norðurland?</h3><div class="q" id="ferd-north"></div><div class="foot" data-src="fms.konnun + SAM01601"></div></div>
+      <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Áhugi á nordurland.is (Google Analytics)</h3><p class="q" id="q-ga4"></p><div class="kpis" id="kpi-ga4"></div></div>
+      <div class="card c7"><h3>Heimsóknir á nordurland.is eftir mánuðum</h3><p class="q">Íslenskar og erlendar heimsóknir; líkleg vélmennaumferð tekin út.</p><div class="chart" id="ch-ga4"></div><div class="foot" data-src="ga4"></div></div>
+      <div class="card c5"><h3>Markaðir: heimsóknir á árinu</h3><p class="q" id="q-ga4-mk"></p><div class="tblwrap" style="max-height:360px"><table id="tbl-ga4" class="bm"></table></div><div class="foot" data-src="ga4"></div></div>
       <div class="card c12"><h3>Fyrirvarar</h3><div class="q" id="ferd-notes"></div></div>
     </div>
   </section>
@@ -411,6 +414,7 @@ const SRC = {
   'fms.framkvaemdasjodur':['Ferðamálastofa – Framkvæmdasjóður ferðamannastaða','https://www.ferdamalastofa.is/is/um-ferdamalastofu/framkvaemdasjodur-ferdamannastada'],
   'fms.konnun':['Ferðamálastofa – landamærarannsókn (Mælaborð ferðaþjónustunnar)','https://www.maelabordferdathjonustunnar.is/dvalarlengd-og-gistimati'],
   'skemmtiskip':['Tekjumat: forsendur í config/skemmtiskip.yaml (RMF-kannanir, vísitala neysluverðs)','https://github.com/halldor-oli/nordurland-maelabord/blob/main/config/skemmtiskip.yaml'],
+  'ga4':['Google Analytics 4 – nordurland.is (sótt um Windsor.ai)','https://analytics.google.com/'],
   'lmi':['Landmælingar Íslands – IS 50V sveitarfélagamörk','https://gatt.lmi.is/'],
 };
 const GEO = {nordurland:'Norðurland', ne:'Norðurland eystra', nv:'Norðurland vestra', is:'Ísland'};
@@ -1258,8 +1262,23 @@ async function renderFramkv(){
     P.slice().sort((a,b)=>(b.kr||0)-(a.kr||0)).slice(0,25).map(p=>`<tr><td>${p.ar}</td><td title="${esc(p.lysing)}">${esc(p.stadur)}</td><td>${esc(p.styrkthegi)}</td><td>${esc(p.sveitarfelag)}</td><td class="n">${fmt((p.kr||0)/1e6,1)}</td></tr>`).join('')+'</tbody>';
 }
 
+// --- GA4 ---
+function renderGa4(){
+  const G=D.ga4; if(!G) return; const lm=G.months_ytd, ly=+G.last.slice(0,4), Y=G.ytd;
+  const tot=Y.is+Y.intl, totp=Y.is_prev+Y.intl_prev;
+  document.getElementById('q-ga4').innerHTML=`Heimsóknir á vef Markaðsstofunnar sem vísbending um áhuga eftir mörkuðum. ${esc(G.bot_rule)} ${G.notes.map(esc).join(' ')}`;
+  const k=(l,v,s)=>`<div class="k"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  document.getElementById('kpi-ga4').innerHTML=k(`Heimsóknir jan.–${MON[lm-1]}. ${ly}`,fmt(tot),`${pct(tot/totp-1)} frá sama tíma ${ly-1}`)+k('Erlendar heimsóknir',fmt(Y.intl),`${pct(Y.intl/Y.intl_prev-1)} · ${fmt(Y.intl/tot*100,0)}% af heild`)+k('Íslenskar heimsóknir',fmt(Y.is),`${pct(Y.is/Y.is_prev-1)}`);
+  const M=G.monthly, c=chart('ch-ga4'), o=baseOpt(); o.xAxis={...o.xAxis,type:'category',data:M.map(r=>r.p)}; o.yAxis={...o.yAxis,type:'value'};
+  o.tooltip={...o.tooltip,axisPointer:{type:'shadow'}};
+  o.series=[{name:'Erlendar',type:'bar',stack:'a',barMaxWidth:16,data:M.map(r=>r.intl),itemStyle:{color:C.s1}},{name:'Íslenskar',type:'bar',stack:'a',barMaxWidth:16,data:M.map(r=>r.is),itemStyle:{color:'#b9b1e3',borderRadius:[3,3,0,0]}}];
+  c.setOption(o,true);
+  document.getElementById('q-ga4-mk').textContent=`Jan.–${MON[lm-1]}. ${ly} borið saman við sama tíma ${ly-1}. Mikil aukning frá Bretlandi fellur saman við borðaauglýsingar og beint flug; það er ekki sönnun um orsök.`;
+  document.getElementById('tbl-ga4').innerHTML=`<thead><tr><th>Land</th><th class="n">${ly}</th><th class="n">${ly-1}</th><th class="n">Breyting</th></tr></thead><tbody>`+G.markets.map(m=>`<tr><td>${esc(m.country)}</td><td class="n">${fmt(m.ytd)}</td><td class="n">${fmt(m.ytd_prev)}</td><td class="n" style="color:${m.ch>=0?C.s4:C.s2}">${pct(m.ch)}</td></tr>`).join('')+'</tbody>';
+}
 // --- FERÐAMENN OG MARKAÐSMÁL ---
 function renderFerdamenn(){
+  try{ renderGa4(); }catch(e){ console.error('ga4',e); }
   const S=D.fms_survey; if(!S){ document.getElementById('lead-ferd').textContent='Könnunargögn Ferðamálastofu hafa ekki verið sótt.'; return; }
   const M=S.los_monthly, by={}; M.forEach(r=>{ (by[r.y] ||= Array(12).fill(null))[r.m-1]=r.v; });
   const yrs=Object.keys(by).map(Number).sort();
@@ -1367,7 +1386,7 @@ const FILT={
   arstidir:{on:'gnf',why:'Ár: myndirnar bera saman öll ár frá „Frá“.'},
   sveitarfelog:{on:'gny',why:'Svæði og þjóðerni stýra gistitölum; Framkvæmdasjóður hefur sitt eigið tímabilsval.'},
   stadir:{on:'',why:'Teljarar Ferðamálastofu eru eftir stöðum; þjóðerni er ekki mælt.'},
-  ferdamenn:{on:'',why:'Landamærarannsóknin nær aðeins til erlendra ferðamanna á landinu öllu.'},
+  ferdamenn:{on:'',why:'Landamærarannsóknin nær aðeins til erlendra ferðamanna á landinu öllu; vefgögn eru eftir löndum gesta.'},
   flug:{on:'f',why:'Flugtölur eru eftir flugvöllum, ekki landshlutum eða þjóðerni.'},
   umferd:{on:'f',why:'Umferðartölur eru ökutæki, án þjóðernis; kortið hefur sitt eigið samanburðarval.'},
   hafnir:{on:'',why:'Skipakomur eru eftir höfnum; tölur ná aðeins frá 2023.'},

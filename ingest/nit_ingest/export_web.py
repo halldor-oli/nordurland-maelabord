@@ -186,6 +186,11 @@ def main() -> int:
         import yaml
         payload["landkynning"] = json.loads(json.dumps(yaml.safe_load(lk.read_text(encoding="utf-8")), default=str))
     try:
+        from . import ga4
+        payload["ga4"] = ga4.build()
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! GA4 mistókst: {e}")
+    try:
         from . import findings
         with psycopg.connect(dsn) as c5:
             payload["findings"] = json.loads(json.dumps(findings.build(c5, payload), default=str))

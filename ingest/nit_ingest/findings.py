@@ -255,6 +255,19 @@ def build(conn, payload: dict) -> dict:
                 ["f", "r"], "Lengri dvöl á landinu er forsenda þess að ferðamenn komist út á land; Norðurland þarf að vera hluti af ferðaáætlun "
                 "strax við bókun.", "fms.konnun")
 
+    g4 = payload.get("ga4") or {}
+    if g4.get("ytd"):
+        Y = g4["ytd"]; lm = g4["months_ytd"]; ly = int(g4["last"][:4])
+        add("ferdamenn", _tone(Y["intl"] / Y["intl_prev"] - 1), f"Erlendar heimsóknir á nordurland.is jan.–{MON[lm - 1]} {ly}: {_f(Y['intl'])} "
+            f"({_p(Y['intl'] / Y['intl_prev'] - 1)}); íslenskar {_p(Y['is'] / Y['is_prev'] - 1)}.", ["f"],
+            "Vefáhugi er snemmbær vísbending; fækkun á flestum mörkuðum gæti einnig stafað af breyttri leitarhegðun (t.d. gervigreindarleit) "
+            "frekar en minni eftirspurn.", "ga4")
+        mk = [m for m in g4.get("markets", []) if m["en"] != "Iceland" and m.get("ch") is not None]
+        if mk:
+            up = max(mk, key=lambda m: m["ch"])
+            add("ferdamenn", "neu", f"Mest aukning í vefheimsóknum frá {up['country']} ({_p(up['ch'], 0)}); flestir aðrir markaðir drógust saman.",
+                ["f"], "Gott að bera saman við gistinætur eftir þjóðerni og staðsetningu auglýsinga áður en ályktað er.", "ga4")
+
     # ---------- Samkeppnishæfni ----------
     comp = payload.get("comp") or {}
     aud_by_topic = {"Störf": ["s", "r"], "Hótelnýting": ["f"], "Millilandaflug": ["f", "s", "r"], "Árstíðasveifla": ["f", "s"],

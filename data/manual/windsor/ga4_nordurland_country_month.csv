@@ -1,0 +1,4744 @@
+year_month,country,sessions,active_users
+202305,Ireland,4344,4347
+202305,Iceland,154,143
+202305,United States,72,67
+202305,United Kingdom,26,24
+202305,Italy,25,22
+202305,Germany,18,16
+202305,Canada,9,7
+202305,France,9,8
+202305,Spain,9,7
+202305,Czech Republic,7,6
+202305,Netherlands,7,7
+202305,Switzerland,3,3
+202305,Argentina,2,2
+202305,Australia,2,2
+202305,Hungary,2,2
+202305,Romania,2,2
+202305,Slovenia,2,2
+202305,Türkiye,2,2
+202305,Austria,1,1
+202305,Belgium,1,1
+202305,Denmark,1,1
+202305,Finland,1,1
+202305,Greece,1,1
+202305,India,1,1
+202305,Israel,1,1
+202305,Luxembourg,1,1
+202305,Poland,1,1
+202305,Russia,1,1
+202305,Singapore,1,1
+202305,Slovakia,1,1
+202305,United Arab Emirates,1,1
+202306,Iceland,14365,10488
+202306,United States,3762,2895
+202306,Ireland,3576,3495
+202306,United Kingdom,1667,1267
+202306,Germany,1499,1151
+202306,Netherlands,740,565
+202306,France,643,476
+202306,Italy,638,447
+202306,Canada,610,472
+202306,Denmark,504,369
+202306,Spain,431,343
+202306,Switzerland,425,323
+202306,Belgium,318,240
+202306,Norway,310,219
+202306,Sweden,301,233
+202306,Finland,276,177
+202306,Poland,249,194
+202306,Australia,234,189
+202306,Czech Republic,216,160
+202306,Austria,159,112
+202306,Israel,150,98
+202306,Singapore,110,78
+202306,Portugal,101,76
+202306,India,91,75
+202306,Hungary,90,73
+202306,Greece,83,60
+202306,Brazil,78,54
+202306,Hong Kong,61,51
+202306,Slovenia,57,33
+202306,Romania,54,32
+202306,Indonesia,53,41
+202306,Taiwan,51,40
+202306,Slovakia,50,36
+202306,China,44,27
+202306,Luxembourg,44,31
+202306,Malta,41,26
+202306,Croatia,40,28
+202306,Lithuania,39,28
+202306,Mexico,39,25
+202306,Philippines,37,23
+202306,Bulgaria,35,19
+202306,Malaysia,34,28
+202306,Faeroe Islands,33,22
+202306,Thailand,31,23
+202306,(not set),28,22
+202306,Latvia,28,23
+202306,Russia,28,17
+202306,South Korea,25,21
+202306,Estonia,24,14
+202306,Japan,24,21
+202306,United Arab Emirates,23,18
+202306,South Africa,21,15
+202306,Türkiye,21,17
+202306,New Zealand,14,14
+202306,Argentina,13,9
+202306,Colombia,12,6
+202306,Costa Rica,10,7
+202306,Nigeria,10,6
+202306,Saudi Arabia,10,8
+202306,Bahrain,9,4
+202306,Isle of Man,9,5
+202306,North Macedonia,9,4
+202306,Puerto Rico,9,5
+202306,Reunion,7,4
+202306,Bhutan,6,5
+202306,Cyprus,6,6
+202306,Pakistan,6,6
+202306,Serbia,6,5
+202306,Jersey,5,2
+202306,Qatar,5,3
+202306,Bangladesh,4,4
+202306,Belarus,4,4
+202306,Chile,4,3
+202306,Greenland,4,4
+202306,Monaco,4,1
+202306,Sri Lanka,4,3
+202306,Georgia,3,2
+202306,Iran,3,2
+202306,Myanmar,3,2
+202306,Uruguay,3,3
+202306,Vietnam,3,2
+202306,Algeria,2,2
+202306,Curacao,2,1
+202306,Cote d'Ivoire,2,2
+202306,Kazakhstan,2,2
+202306,Kenya,2,2
+202306,Kuwait,2,1
+202306,Mauritius,2,1
+202306,Oman,2,1
+202306,St. Vincent and the Grenadines,2,1
+202306,Ukraine,2,1
+202306,Andorra,1,1
+202306,Armenia,1,1
+202306,Azerbaijan,1,1
+202306,Bahamas,1,1
+202306,Bolivia,1,1
+202306,Ecuador,1,1
+202306,Egypt,1,1
+202306,French Guiana,1,1
+202306,Ghana,1,1
+202306,Gibraltar,1,1
+202306,Guernsey,1,1
+202306,Iraq,1,1
+202306,Jordan,1,1
+202306,Kosovo,1,1
+202306,Laos,1,1
+202306,Lebanon,1,1
+202306,Libya,1,1
+202306,Liechtenstein,1,1
+202306,Malawi,1,1
+202306,Moldova,1,1
+202306,New Caledonia,1,1
+202306,Nicaragua,1,1
+202306,Panama,1,1
+202306,Paraguay,1,1
+202306,Senegal,1,1
+202306,St. Kitts and Nevis,1,1
+202306,Tunisia,1,1
+202306,Uganda,1,1
+202306,Vanuatu,1,1
+202307,Iceland,17828,12748
+202307,United States,4217,3135
+202307,Ireland,3542,3528
+202307,United Kingdom,2152,1664
+202307,Germany,1610,1250
+202307,Netherlands,970,672
+202307,Denmark,825,571
+202307,France,811,627
+202307,Italy,778,577
+202307,Canada,717,529
+202307,Switzerland,711,504
+202307,Spain,627,443
+202307,Belgium,521,369
+202307,Sweden,482,338
+202307,Norway,445,318
+202307,Czech Republic,322,214
+202307,Poland,279,216
+202307,Australia,273,206
+202307,Finland,217,144
+202307,Austria,213,167
+202307,Israel,203,156
+202307,Portugal,149,99
+202307,Hungary,126,85
+202307,Singapore,105,72
+202307,Slovenia,94,62
+202307,Greece,84,63
+202307,Taiwan,80,46
+202307,India,74,65
+202307,Hong Kong,73,60
+202307,China,65,31
+202307,Slovakia,58,42
+202307,Indonesia,56,56
+202307,Romania,51,40
+202307,Croatia,50,38
+202307,Lithuania,45,35
+202307,Malaysia,38,32
+202307,Brazil,37,33
+202307,Latvia,37,29
+202307,Mexico,35,29
+202307,Bulgaria,34,17
+202307,(not set),31,31
+202307,Luxembourg,31,29
+202307,Thailand,31,26
+202307,Japan,30,32
+202307,Estonia,29,26
+202307,Malta,29,25
+202307,Faeroe Islands,24,16
+202307,South Korea,23,24
+202307,Chile,22,11
+202307,Puerto Rico,22,13
+202307,United Arab Emirates,22,17
+202307,Türkiye,21,16
+202307,New Zealand,19,16
+202307,Philippines,19,16
+202307,Russia,19,15
+202307,Serbia,17,13
+202307,South Africa,14,14
+202307,Kuwait,11,3
+202307,Pakistan,10,10
+202307,Argentina,9,8
+202307,Isle of Man,9,6
+202307,Ukraine,8,9
+202307,Kenya,7,4
+202307,Morocco,7,6
+202307,Saudi Arabia,7,6
+202307,Vietnam,7,7
+202307,Georgia,6,3
+202307,Jordan,6,3
+202307,Monaco,6,6
+202307,Albania,5,5
+202307,Belarus,5,5
+202307,Bermuda,5,2
+202307,Colombia,5,5
+202307,Costa Rica,5,3
+202307,Egypt,5,7
+202307,Azerbaijan,4,1
+202307,Bangladesh,4,9
+202307,Iran,4,5
+202307,Peru,4,4
+202307,Bhutan,3,2
+202307,Cambodia,3,2
+202307,Greenland,3,3
+202307,Andorra,2,2
+202307,Barbados,2,1
+202307,Ghana,2,2
+202307,Gibraltar,2,2
+202307,Guadeloupe,2,1
+202307,Jamaica,2,1
+202307,Macau,2,2
+202307,Martinique,2,1
+202307,Montenegro,2,2
+202307,Nigeria,2,2
+202307,North Macedonia,2,2
+202307,Qatar,2,2
+202307,Tanzania,2,3
+202307,Trinidad and Tobago,2,1
+202307,Uruguay,2,1
+202307,Bahrain,1,1
+202307,Bosnia and Herzegovina,1,1
+202307,Brunei Darussalam,1,1
+202307,Honduras,1,1
+202307,Iraq,1,2
+202307,Jersey,1,1
+202307,Kazakhstan,1,1
+202307,Liechtenstein,1,1
+202307,Mauritius,1,1
+202307,Myanmar,1,1
+202307,Nauru,1,1
+202307,Nicaragua,1,1
+202307,Panama,1,1
+202307,Sierra Leone,1,1
+202307,Somalia,1,1
+202307,Togo,1,1
+202307,Tunisia,1,1
+202307,Uzbekistan,1,1
+202307,Afghanistan,0,1
+202307,Algeria,0,1
+202307,Ecuador,0,2
+202307,Ethiopia,0,1
+202307,Palestine,0,1
+202307,Sri Lanka,0,1
+202307,Zambia,0,1
+202308,Iceland,15798,11437
+202308,United States,4224,3260
+202308,Ireland,3590,3544
+202308,United Kingdom,2721,2155
+202308,Germany,1888,1442
+202308,Italy,1148,865
+202308,France,956,713
+202308,Spain,932,690
+202308,Netherlands,905,652
+202308,Canada,827,623
+202308,Switzerland,525,377
+202308,Denmark,479,340
+202308,Belgium,396,279
+202308,Poland,339,249
+202308,Sweden,324,241
+202308,Norway,314,243
+202308,Czech Republic,304,214
+202308,Austria,287,216
+202308,Australia,241,189
+202308,Israel,196,150
+202308,Portugal,179,127
+202308,Finland,143,104
+202308,Greece,114,96
+202308,Singapore,103,87
+202308,Hong Kong,99,58
+202308,Hungary,99,74
+202308,India,95,84
+202308,Taiwan,85,54
+202308,Mexico,79,48
+202308,Slovakia,71,52
+202308,Romania,70,53
+202308,Brazil,69,59
+202308,Slovenia,66,47
+202308,China,64,41
+202308,Luxembourg,60,42
+202308,Croatia,57,42
+202308,Lithuania,54,46
+202308,Malaysia,47,36
+202308,Indonesia,41,37
+202308,Estonia,40,27
+202308,Faeroe Islands,38,28
+202308,Latvia,36,27
+202308,New Zealand,34,29
+202308,Malta,31,22
+202308,Thailand,31,26
+202308,Philippines,30,17
+202308,(not set),29,26
+202308,Japan,28,33
+202308,South Korea,20,21
+202308,Bulgaria,19,15
+202308,Russia,19,20
+202308,South Africa,19,17
+202308,United Arab Emirates,17,15
+202308,Cyprus,16,14
+202308,Türkiye,16,19
+202308,Argentina,13,11
+202308,Colombia,11,12
+202308,Puerto Rico,11,8
+202308,Serbia,11,12
+202308,Chile,10,9
+202308,Pakistan,9,8
+202308,Nigeria,8,7
+202308,Greenland,7,6
+202308,Isle of Man,7,5
+202308,Bhutan,6,4
+202308,Jersey,6,5
+202308,Laos,6,1
+202308,Albania,5,7
+202308,Egypt,5,5
+202308,Ukraine,5,6
+202308,Vietnam,5,3
+202308,Bahamas,4,4
+202308,Belarus,4,3
+202308,Bosnia and Herzegovina,4,4
+202308,Ecuador,4,3
+202308,Montenegro,4,2
+202308,Morocco,4,5
+202308,North Macedonia,4,4
+202308,Saudi Arabia,4,4
+202308,Venezuela,4,5
+202308,Armenia,3,3
+202308,Georgia,3,4
+202308,Ghana,3,3
+202308,Guernsey,3,3
+202308,Nepal,3,3
+202308,Panama,3,3
+202308,Andorra,2,1
+202308,Bangladesh,2,9
+202308,"Bonaire, Saint Eustatius and Saba",2,1
+202308,Cote d'Ivoire,2,2
+202308,Guatemala,2,3
+202308,Iran,2,5
+202308,Iraq,2,2
+202308,Kenya,2,3
+202308,Kuwait,2,2
+202308,Maldives,2,2
+202308,Mayotte,2,1
+202308,Paraguay,2,2
+202308,Reunion,2,2
+202308,Sri Lanka,2,2
+202308,Bermuda,1,1
+202308,Cameroon,1,1
+202308,DR Congo,1,1
+202308,Costa Rica,1,1
+202308,Dominican Republic,1,2
+202308,Jordan,1,2
+202308,Kazakhstan,1,1
+202308,Lebanon,1,2
+202308,Macau,1,1
+202308,Mauritania,1,1
+202308,Mauritius,1,1
+202308,Peru,1,1
+202308,South Sudan,1,1
+202308,Svalbard and Jan Mayen Islands,1,1
+202308,Togo,1,1
+202308,Tunisia,1,1
+202308,Uzbekistan,1,2
+202308,Azerbaijan,0,1
+202308,Bolivia,0,1
+202308,Burkina Faso,0,1
+202308,Ethiopia,0,1
+202308,Mozambique,0,1
+202308,Niger,0,1
+202308,Oman,0,1
+202308,Qatar,0,1
+202308,Rwanda,0,1
+202308,Sierra Leone,0,1
+202309,Iceland,11530,8469
+202309,United States,3683,2824
+202309,Ireland,3326,3269
+202309,United Kingdom,2241,1798
+202309,Germany,1053,843
+202309,Netherlands,640,457
+202309,France,598,455
+202309,Spain,493,360
+202309,Canada,470,381
+202309,Italy,408,317
+202309,Switzerland,369,261
+202309,Denmark,342,248
+202309,Belgium,258,180
+202309,Norway,198,146
+202309,Poland,193,154
+202309,Austria,187,139
+202309,Australia,186,152
+202309,Czech Republic,162,115
+202309,Sweden,156,136
+202309,Finland,139,100
+202309,Israel,137,105
+202309,Portugal,106,80
+202309,Hungary,97,72
+202309,India,90,73
+202309,Greece,84,70
+202309,Hong Kong,72,55
+202309,Slovakia,71,57
+202309,Taiwan,70,57
+202309,Singapore,63,55
+202309,Indonesia,61,54
+202309,Slovenia,57,47
+202309,Romania,55,41
+202309,Thailand,53,28
+202309,Mexico,51,37
+202309,Brazil,49,39
+202309,Croatia,44,40
+202309,Japan,44,34
+202309,Malaysia,42,33
+202309,China,37,23
+202309,Luxembourg,29,21
+202309,Lithuania,28,20
+202309,Latvia,26,21
+202309,Türkiye,24,19
+202309,Philippines,22,19
+202309,United Arab Emirates,22,13
+202309,(not set),21,18
+202309,Estonia,20,14
+202309,Malta,20,17
+202309,New Zealand,20,18
+202309,South Korea,20,12
+202309,South Africa,19,16
+202309,Faeroe Islands,17,15
+202309,Bulgaria,15,12
+202309,Russia,15,13
+202309,Argentina,12,8
+202309,Colombia,11,9
+202309,Pakistan,11,10
+202309,Ukraine,10,8
+202309,Belarus,8,4
+202309,Cyprus,8,6
+202309,Kazakhstan,8,2
+202309,Saudi Arabia,8,8
+202309,Isle of Man,7,7
+202309,Puerto Rico,7,7
+202309,North Macedonia,6,5
+202309,Costa Rica,5,4
+202309,Kuwait,5,4
+202309,Serbia,5,3
+202309,Egypt,4,4
+202309,Ghana,4,4
+202309,Iran,4,4
+202309,Nigeria,4,4
+202309,Angola,3,2
+202309,Bangladesh,3,2
+202309,Chile,3,3
+202309,Guatemala,3,2
+202309,Guernsey,3,3
+202309,Iraq,3,2
+202309,Uzbekistan,3,2
+202309,Vietnam,3,3
+202309,Algeria,2,1
+202309,Bhutan,2,1
+202309,Cote d'Ivoire,2,2
+202309,Ethiopia,2,1
+202309,Guyana,2,2
+202309,Kenya,2,2
+202309,Mauritius,2,2
+202309,Moldova,2,1
+202309,Myanmar,2,1
+202309,Senegal,2,2
+202309,Trinidad and Tobago,2,2
+202309,Albania,1,1
+202309,Andorra,1,1
+202309,Belize,1,1
+202309,Bermuda,1,1
+202309,Ecuador,1,1
+202309,El Salvador,1,1
+202309,Gibraltar,1,1
+202309,Greenland,1,1
+202309,Grenada,1,1
+202309,Jamaica,1,1
+202309,Jersey,1,1
+202309,Kosovo,1,1
+202309,Kyrgyz Republic,1,1
+202309,Laos,1,1
+202309,Malawi,1,1
+202309,Montenegro,1,1
+202309,Morocco,1,1
+202309,Oman,1,1
+202309,Peru,1,1
+202309,Sri Lanka,1,1
+202309,Tanzania,1,1
+202309,Tunisia,1,1
+202309,Uruguay,1,1
+202309,Venezuela,1,1
+202310,Iceland,12923,8909
+202310,Ireland,3177,3191
+202310,United States,2415,1870
+202310,United Kingdom,2018,1560
+202310,Germany,780,642
+202310,Netherlands,469,356
+202310,Spain,460,350
+202310,Canada,373,279
+202310,France,338,260
+202310,Denmark,320,242
+202310,Switzerland,308,220
+202310,Italy,254,204
+202310,Australia,197,146
+202310,Norway,169,130
+202310,Belgium,158,111
+202310,Sweden,144,114
+202310,Poland,142,115
+202310,Austria,122,87
+202310,Portugal,122,90
+202310,Czech Republic,119,91
+202310,Finland,98,76
+202310,Singapore,95,71
+202310,Greece,77,69
+202310,Hong Kong,72,53
+202310,India,59,43
+202310,Slovakia,53,40
+202310,Indonesia,52,42
+202310,Hungary,50,42
+202310,Israel,46,31
+202310,New Zealand,46,32
+202310,Taiwan,46,33
+202310,Croatia,45,37
+202310,Faeroe Islands,43,32
+202310,Japan,42,34
+202310,Slovenia,40,32
+202310,Brazil,35,25
+202310,Romania,31,24
+202310,Malaysia,28,22
+202310,Lithuania,27,24
+202310,Thailand,25,20
+202310,Estonia,24,20
+202310,Bulgaria,23,15
+202310,China,22,16
+202310,Mexico,20,18
+202310,South Korea,20,18
+202310,Russia,19,16
+202310,Latvia,18,16
+202310,Philippines,18,13
+202310,United Arab Emirates,16,13
+202310,Türkiye,14,11
+202310,South Africa,12,11
+202310,Luxembourg,11,9
+202310,Malta,11,10
+202310,Saudi Arabia,9,7
+202310,Cyprus,8,6
+202310,Serbia,8,7
+202310,Greenland,7,6
+202310,Argentina,6,5
+202310,Colombia,6,6
+202310,Costa Rica,6,4
+202310,Egypt,6,6
+202310,Lebanon,6,3
+202310,Pakistan,6,5
+202310,Puerto Rico,6,6
+202310,Qatar,6,5
+202310,Vietnam,6,6
+202310,Kuwait,5,2
+202310,Nigeria,5,5
+202310,Belarus,4,2
+202310,Ecuador,4,2
+202310,Gibraltar,4,3
+202310,Jersey,4,2
+202310,Venezuela,4,4
+202310,Bangladesh,3,3
+202310,Chile,3,2
+202310,Isle of Man,3,3
+202310,Morocco,3,2
+202310,Nepal,3,3
+202310,North Macedonia,3,2
+202310,Peru,3,2
+202310,Ukraine,3,3
+202310,Uzbekistan,3,2
+202310,Algeria,2,1
+202310,Burkina Faso,2,1
+202310,Curacao,2,1
+202310,Gambia,2,1
+202310,Guatemala,2,2
+202310,Mauritius,2,2
+202310,Uganda,2,2
+202310,(not set),1,1
+202310,Albania,1,1
+202310,Andorra,1,1
+202310,Azerbaijan,1,1
+202310,Bhutan,1,1
+202310,Bosnia and Herzegovina,1,1
+202310,Cambodia,1,1
+202310,Cameroon,1,1
+202310,Cuba,1,0
+202310,Cote d'Ivoire,1,1
+202310,Georgia,1,1
+202310,Ghana,1,1
+202310,Guadeloupe,1,1
+202310,Guernsey,1,1
+202310,Guyana,1,1
+202310,Honduras,1,1
+202310,Iran,1,1
+202310,Iraq,1,0
+202310,Jordan,1,1
+202310,Kenya,1,1
+202310,Laos,1,1
+202310,Montenegro,1,1
+202310,Reunion,1,1
+202310,Sri Lanka,1,1
+202310,Turkmenistan,1,1
+202310,Uruguay,1,1
+202311,Iceland,8015,5345
+202311,Ireland,3534,3563
+202311,United Kingdom,1992,1505
+202311,United States,1916,1534
+202311,Germany,656,497
+202311,Netherlands,407,310
+202311,Canada,352,285
+202311,France,271,224
+202311,Spain,260,211
+202311,Denmark,209,166
+202311,Switzerland,197,159
+202311,Australia,194,144
+202311,Italy,181,150
+202311,Belgium,169,124
+202311,Poland,148,114
+202311,Sweden,116,106
+202311,Norway,104,88
+202311,Czech Republic,84,64
+202311,Austria,77,66
+202311,India,72,55
+202311,Finland,71,59
+202311,Singapore,70,48
+202311,Portugal,57,50
+202311,Hong Kong,50,30
+202311,Thailand,49,29
+202311,Greece,45,33
+202311,Hungary,44,41
+202311,Taiwan,40,29
+202311,Brazil,39,39
+202311,Indonesia,39,43
+202311,Japan,34,36
+202311,Mexico,30,24
+202311,Israel,29,18
+202311,South Korea,29,26
+202311,Romania,28,21
+202311,Slovenia,28,20
+202311,Slovakia,27,23
+202311,Lithuania,26,20
+202311,China,24,26
+202311,Latvia,24,15
+202311,New Zealand,22,18
+202311,Philippines,21,20
+202311,Bulgaria,19,7
+202311,Türkiye,19,22
+202311,United Arab Emirates,19,18
+202311,Malaysia,18,16
+202311,Estonia,17,10
+202311,South Africa,15,10
+202311,Faeroe Islands,14,11
+202311,Luxembourg,14,10
+202311,Russia,14,13
+202311,Serbia,14,13
+202311,Pakistan,13,12
+202311,Malta,12,9
+202311,Croatia,11,11
+202311,Ukraine,11,7
+202311,Peru,10,4
+202311,Jersey,9,5
+202311,Argentina,8,8
+202311,Colombia,7,8
+202311,Cyprus,7,3
+202311,Nigeria,7,10
+202311,Nepal,6,2
+202311,Bangladesh,5,7
+202311,Belarus,5,4
+202311,Bosnia and Herzegovina,5,4
+202311,Egypt,5,5
+202311,Saudi Arabia,5,6
+202311,Costa Rica,4,5
+202311,Morocco,4,3
+202311,Vietnam,4,5
+202311,North Macedonia,3,3
+202311,Puerto Rico,3,3
+202311,Qatar,3,3
+202311,Tunisia,3,3
+202311,Aruba,2,2
+202311,Barbados,2,1
+202311,Bhutan,2,1
+202311,Chile,2,2
+202311,Ecuador,2,3
+202311,Georgia,2,2
+202311,Gibraltar,2,2
+202311,Greenland,2,2
+202311,Guernsey,2,2
+202311,Kazakhstan,2,2
+202311,Mauritius,2,2
+202311,Myanmar,2,1
+202311,Reunion,2,2
+202311,Sri Lanka,2,3
+202311,Tanzania,2,1
+202311,(not set),1,2
+202311,Armenia,1,1
+202311,Bahamas,1,1
+202311,Bahrain,1,1
+202311,Cayman Islands,1,1
+202311,Curacao,1,1
+202311,Gambia,1,1
+202311,Ghana,1,1
+202311,Guatemala,1,1
+202311,Iran,1,2
+202311,Isle of Man,1,1
+202311,Jordan,1,2
+202311,Kenya,1,1
+202311,Kuwait,1,1
+202311,Laos,1,1
+202311,Liberia,1,1
+202311,Macau,1,1
+202311,Malawi,1,1
+202311,Martinique,1,1
+202311,Moldova,1,1
+202311,Montenegro,1,1
+202311,Oman,1,1
+202311,Panama,1,1
+202311,San Marino,1,1
+202311,Svalbard and Jan Mayen Islands,1,1
+202311,Togo,1,2
+202311,Turks and Caicos Islands,1,1
+202311,United States Virgin Islands,1,1
+202311,Uganda,1,2
+202311,Algeria,0,4
+202311,Angola,0,1
+202311,Cameroon,0,2
+202311,Cote d'Ivoire,0,1
+202311,Guinea,0,1
+202311,Honduras,0,1
+202311,Kosovo,0,1
+202311,Venezuela,0,1
+202312,Iceland,4472,3289
+202312,Ireland,3585,3544
+202312,United States,2105,1670
+202312,United Kingdom,1970,1643
+202312,Germany,536,460
+202312,Netherlands,351,269
+202312,Canada,333,262
+202312,France,231,194
+202312,Switzerland,222,186
+202312,Denmark,210,159
+202312,Italy,207,148
+202312,Australia,160,119
+202312,Belgium,145,115
+202312,Spain,145,118
+202312,Poland,140,104
+202312,Sweden,100,79
+202312,Norway,92,79
+202312,Czech Republic,85,67
+202312,Austria,76,67
+202312,India,74,59
+202312,Finland,69,54
+202312,Portugal,51,36
+202312,Hungary,46,40
+202312,Singapore,44,35
+202312,Hong Kong,36,33
+202312,Taiwan,35,30
+202312,China,34,19
+202312,New Zealand,32,24
+202312,Indonesia,29,27
+202312,Brazil,28,29
+202312,Thailand,27,19
+202312,Greece,26,21
+202312,Romania,26,22
+202312,Slovakia,25,21
+202312,Japan,24,25
+202312,Malaysia,24,15
+202312,Slovenia,24,21
+202312,Estonia,20,17
+202312,Israel,20,13
+202312,Lithuania,20,16
+202312,Mexico,20,18
+202312,South Korea,16,16
+202312,Russia,15,16
+202312,Pakistan,14,13
+202312,Philippines,14,15
+202312,(not set),13,13
+202312,Serbia,12,10
+202312,South Africa,12,13
+202312,Türkiye,10,8
+202312,United Arab Emirates,10,9
+202312,Croatia,9,8
+202312,Latvia,9,9
+202312,Luxembourg,9,7
+202312,Argentina,8,7
+202312,Ukraine,7,8
+202312,Armenia,6,2
+202312,Cyprus,6,5
+202312,Saudi Arabia,6,8
+202312,Bulgaria,5,4
+202312,Chile,5,5
+202312,Egypt,5,4
+202312,Malta,5,4
+202312,Moldova,5,3
+202312,Sri Lanka,5,3
+202312,Colombia,4,6
+202312,Costa Rica,4,5
+202312,Kenya,4,3
+202312,Puerto Rico,4,4
+202312,Bahamas,3,3
+202312,Faeroe Islands,3,3
+202312,Georgia,3,2
+202312,Isle of Man,3,3
+202312,Jersey,3,3
+202312,Nigeria,3,5
+202312,North Macedonia,3,3
+202312,Vietnam,3,5
+202312,Algeria,2,2
+202312,Bangladesh,2,5
+202312,Cambodia,2,2
+202312,Dominican Republic,2,3
+202312,Ghana,2,2
+202312,Greenland,2,2
+202312,Guatemala,2,2
+202312,Lebanon,2,3
+202312,Peru,2,3
+202312,Albania,1,2
+202312,Belize,1,1
+202312,Bermuda,1,1
+202312,Bosnia and Herzegovina,1,1
+202312,Cote d'Ivoire,1,1
+202312,Ecuador,1,2
+202312,Ethiopia,1,1
+202312,Gibraltar,1,1
+202312,Guernsey,1,1
+202312,Iran,1,5
+202312,Iraq,1,1
+202312,Jordan,1,1
+202312,Kazakhstan,1,3
+202312,Liechtenstein,1,1
+202312,Maldives,1,1
+202312,Mauritania,1,1
+202312,Mongolia,1,1
+202312,Montenegro,1,1
+202312,Morocco,1,1
+202312,Myanmar,1,2
+202312,Namibia,1,1
+202312,Nepal,1,1
+202312,New Caledonia,1,1
+202312,Panama,1,0
+202312,Qatar,1,1
+202312,Reunion,1,1
+202312,Afghanistan,0,1
+202312,Angola,0,2
+202312,Cuba,0,1
+202312,Honduras,0,1
+202312,Malawi,0,1
+202312,Marshall Islands,0,1
+202312,Oman,0,1
+202312,Rwanda,0,1
+202312,Sudan,0,1
+202312,Tajikistan,0,1
+202312,Uganda,0,1
+202312,Uruguay,0,1
+202401,Iceland,4794,3355
+202401,Ireland,3580,3530
+202401,United States,3044,2426
+202401,United Kingdom,2402,1830
+202401,Germany,960,738
+202401,Canada,572,427
+202401,Netherlands,505,384
+202401,France,403,325
+202401,Switzerland,382,288
+202401,Italy,300,222
+202401,Denmark,290,223
+202401,Australia,275,179
+202401,Belgium,249,175
+202401,Poland,219,150
+202401,Spain,203,156
+202401,Sweden,165,147
+202401,Austria,133,109
+202401,Norway,118,94
+202401,Czech Republic,110,85
+202401,Finland,95,79
+202401,Singapore,81,52
+202401,India,79,65
+202401,Portugal,76,59
+202401,Greece,67,50
+202401,Hungary,57,48
+202401,Indonesia,56,54
+202401,Slovakia,40,37
+202401,Taiwan,38,30
+202401,(not set),37,38
+202401,Brazil,37,39
+202401,Mexico,37,39
+202401,New Zealand,34,26
+202401,Romania,33,28
+202401,China,32,27
+202401,Hong Kong,31,28
+202401,Philippines,30,22
+202401,Slovenia,30,19
+202401,Thailand,30,25
+202401,Croatia,27,21
+202401,Bulgaria,24,17
+202401,Lithuania,24,17
+202401,South Korea,24,25
+202401,South Africa,23,21
+202401,Israel,21,18
+202401,Japan,21,32
+202401,Türkiye,20,17
+202401,Liechtenstein,18,2
+202401,Latvia,17,15
+202401,United Arab Emirates,17,14
+202401,Malaysia,16,15
+202401,Luxembourg,15,12
+202401,Argentina,14,10
+202401,Malta,14,8
+202401,Serbia,14,14
+202401,Estonia,12,10
+202401,Faeroe Islands,12,9
+202401,Russia,12,21
+202401,Egypt,11,9
+202401,Colombia,10,8
+202401,Panama,9,3
+202401,Ukraine,9,13
+202401,Bosnia and Herzegovina,8,7
+202401,Chile,8,10
+202401,Puerto Rico,7,4
+202401,Bahrain,6,2
+202401,Isle of Man,6,4
+202401,Nigeria,6,10
+202401,Vietnam,6,10
+202401,Bermuda,5,2
+202401,Moldova,5,4
+202401,Saudi Arabia,5,8
+202401,Albania,4,3
+202401,North Macedonia,4,4
+202401,Belarus,3,4
+202401,Cyprus,3,3
+202401,Iran,3,3
+202401,Jersey,3,2
+202401,Kuwait,3,3
+202401,Peru,3,6
+202401,Qatar,3,3
+202401,Bangladesh,2,6
+202401,Georgia,2,2
+202401,Guernsey,2,1
+202401,Kazakhstan,2,2
+202401,Kenya,2,2
+202401,Morocco,2,4
+202401,Pakistan,2,6
+202401,Reunion,2,2
+202401,Suriname,2,2
+202401,Trinidad and Tobago,2,1
+202401,Uganda,2,4
+202401,Algeria,1,3
+202401,Aruba,1,1
+202401,Cambodia,1,1
+202401,"Bonaire, Saint Eustatius and Saba",1,1
+202401,Cayman Islands,1,1
+202401,Costa Rica,1,1
+202401,Cote d'Ivoire,1,4
+202401,Fiji,1,1
+202401,Ghana,1,1
+202401,Greenland,1,1
+202401,Jordan,1,1
+202401,Montenegro,1,1
+202401,Myanmar,1,3
+202401,Nepal,1,1
+202401,Rwanda,1,2
+202401,Saint-Martin,1,1
+202401,United States Virgin Islands,1,1
+202401,Uzbekistan,1,2
+202401,Venezuela,1,4
+202401,Burkina Faso,0,1
+202401,DR Congo,0,1
+202401,Ethiopia,0,2
+202401,Guatemala,0,1
+202401,Honduras,0,2
+202401,Madagascar,0,2
+202401,Mali,0,1
+202401,Oman,0,1
+202401,Syria,0,1
+202401,Tanzania,0,1
+202401,Yemen,0,3
+202402,Iceland,5639,4032
+202402,Poland,5049,4974
+202402,Ireland,3505,3519
+202402,United States,2803,2081
+202402,United Kingdom,1717,1276
+202402,Germany,839,625
+202402,France,510,414
+202402,Canada,497,369
+202402,Netherlands,472,368
+202402,Switzerland,376,254
+202402,Italy,369,266
+202402,Denmark,276,203
+202402,Spain,276,192
+202402,Australia,212,148
+202402,Belgium,190,132
+202402,Austria,163,120
+202402,Sweden,146,117
+202402,Czech Republic,120,82
+202402,Norway,100,88
+202402,Finland,92,70
+202402,India,75,59
+202402,Greece,74,55
+202402,Brazil,65,41
+202402,Singapore,61,53
+202402,Hong Kong,60,41
+202402,Portugal,57,50
+202402,Hungary,52,41
+202402,Indonesia,44,37
+202402,Mexico,43,27
+202402,Israel,40,25
+202402,Slovakia,40,30
+202402,Faeroe Islands,31,18
+202402,New Zealand,30,21
+202402,Slovenia,30,25
+202402,Malaysia,29,22
+202402,Philippines,29,14
+202402,Taiwan,29,24
+202402,(not set),26,26
+202402,Estonia,25,19
+202402,Luxembourg,25,16
+202402,Japan,24,19
+202402,Thailand,21,15
+202402,United Arab Emirates,21,20
+202402,Croatia,20,15
+202402,Russia,20,14
+202402,Lithuania,18,13
+202402,Romania,18,15
+202402,South Korea,17,13
+202402,Argentina,15,10
+202402,South Africa,14,13
+202402,Malta,12,10
+202402,China,11,6
+202402,Ukraine,9,6
+202402,Latvia,8,8
+202402,Georgia,6,2
+202402,Isle of Man,6,3
+202402,Jersey,6,3
+202402,North Macedonia,6,5
+202402,Pakistan,6,3
+202402,Peru,6,1
+202402,Serbia,6,4
+202402,Andorra,5,4
+202402,Bulgaria,5,5
+202402,Colombia,5,5
+202402,Costa Rica,5,5
+202402,Puerto Rico,5,4
+202402,Vietnam,5,3
+202402,Kuwait,4,4
+202402,Türkiye,4,4
+202402,Armenia,3,2
+202402,Bosnia and Herzegovina,3,3
+202402,Chile,3,3
+202402,Cyprus,3,2
+202402,Ecuador,3,2
+202402,Guatemala,3,1
+202402,Liechtenstein,3,1
+202402,Belarus,2,2
+202402,Egypt,2,2
+202402,Ghana,2,1
+202402,Moldova,2,2
+202402,Morocco,2,2
+202402,Namibia,2,1
+202402,Paraguay,2,2
+202402,Reunion,2,1
+202402,Saudi Arabia,2,2
+202402,Sri Lanka,2,1
+202402,Tunisia,2,1
+202402,Algeria,1,1
+202402,Bahrain,1,1
+202402,Bangladesh,1,1
+202402,Botswana,1,1
+202402,Cambodia,1,1
+202402,Cameroon,1,1
+202402,Ethiopia,1,1
+202402,Jordan,1,1
+202402,Kazakhstan,1,1
+202402,Laos,1,1
+202402,Macau,1,1
+202402,Maldives,1,1
+202402,Montenegro,1,1
+202402,Myanmar,1,1
+202402,Nepal,1,1
+202402,Nigeria,1,1
+202402,Oman,1,1
+202402,Qatar,1,1
+202402,Uruguay,1,1
+202403,Iceland,7775,5406
+202403,Ireland,3422,3442
+202403,United States,3150,2385
+202403,United Kingdom,1672,1272
+202403,Germany,848,662
+202403,Poland,707,631
+202403,Canada,621,466
+202403,Netherlands,457,356
+202403,France,416,338
+202403,Italy,408,296
+202403,Denmark,347,279
+202403,Spain,322,260
+202403,Switzerland,306,211
+202403,Australia,232,161
+202403,Sweden,212,159
+202403,Belgium,199,132
+202403,Norway,167,125
+202403,Austria,157,113
+202403,Czech Republic,131,100
+202403,Finland,128,104
+202403,Singapore,111,59
+202403,India,106,83
+202403,Portugal,93,71
+202403,Greece,82,49
+202403,Taiwan,81,57
+202403,Indonesia,56,44
+202403,Brazil,50,39
+202403,Slovakia,49,30
+202403,Hungary,47,39
+202403,Israel,39,33
+202403,(not set),37,37
+202403,Hong Kong,35,29
+202403,Japan,35,31
+202403,New Zealand,35,30
+202403,Slovenia,33,26
+202403,China,32,29
+202403,Thailand,32,28
+202403,Croatia,30,26
+202403,South Korea,29,21
+202403,Romania,28,25
+202403,Mexico,27,24
+202403,Latvia,26,22
+202403,Faeroe Islands,25,19
+202403,Philippines,23,23
+202403,Bulgaria,22,16
+202403,Luxembourg,22,16
+202403,South Africa,22,15
+202403,Malaysia,21,20
+202403,Lithuania,18,16
+202403,Estonia,17,14
+202403,Morocco,16,6
+202403,Türkiye,16,17
+202403,Pakistan,15,10
+202403,Russia,14,15
+202403,United Arab Emirates,14,9
+202403,Cyprus,13,5
+202403,Malta,13,8
+202403,Puerto Rico,13,6
+202403,Serbia,13,8
+202403,Sri Lanka,9,8
+202403,Ukraine,8,7
+202403,Argentina,7,7
+202403,Panama,7,5
+202403,Colombia,6,7
+202403,Egypt,5,5
+202403,Guatemala,5,3
+202403,Nigeria,5,7
+202403,Andorra,4,2
+202403,Belarus,4,2
+202403,Bosnia and Herzegovina,4,4
+202403,Chile,4,3
+202403,Costa Rica,4,3
+202403,Isle of Man,4,4
+202403,Jersey,4,4
+202403,Qatar,4,4
+202403,Guernsey,3,2
+202403,Kuwait,3,2
+202403,North Macedonia,3,3
+202403,Peru,3,3
+202403,Trinidad and Tobago,3,2
+202403,Bangladesh,2,4
+202403,Bermuda,2,2
+202403,Cayman Islands,2,1
+202403,Iran,2,2
+202403,Jamaica,2,1
+202403,Jordan,2,1
+202403,Moldova,2,2
+202403,Myanmar,2,2
+202403,Saudi Arabia,2,1
+202403,Seychelles,2,1
+202403,Tunisia,2,2
+202403,Vietnam,2,2
+202403,Albania,1,1
+202403,Bahrain,1,1
+202403,Bhutan,1,1
+202403,Botswana,1,1
+202403,Brunei Darussalam,1,1
+202403,Cambodia,1,1
+202403,Cote d'Ivoire,1,1
+202403,Dominican Republic,1,1
+202403,Falkland Islands,1,1
+202403,Greenland,1,1
+202403,Guadeloupe,1,1
+202403,Iraq,1,2
+202403,Kazakhstan,1,1
+202403,Kyrgyz Republic,1,1
+202403,Liechtenstein,1,0
+202403,Macau,1,1
+202403,Mauritius,1,1
+202403,Mongolia,1,1
+202403,Montenegro,1,1
+202403,Nepal,1,1
+202403,San Marino,1,1
+202403,Svalbard and Jan Mayen Islands,1,1
+202403,Syria,1,1
+202403,Tanzania,1,1
+202403,Turkmenistan,1,1
+202403,Uganda,1,1
+202403,Uruguay,1,1
+202403,Venezuela,1,2
+202403,Algeria,0,1
+202403,Cameroon,0,1
+202403,Ethiopia,0,2
+202403,Guinea,0,1
+202403,Honduras,0,1
+202403,Oman,0,1
+202404,Iceland,6995,4944
+202404,Ireland,3494,3420
+202404,United States,3095,2346
+202404,United Kingdom,1415,1070
+202404,Germany,920,664
+202404,Canada,735,549
+202404,Netherlands,412,327
+202404,Italy,405,297
+202404,France,404,336
+202404,Switzerland,338,242
+202404,Spain,288,216
+202404,Denmark,285,222
+202404,Belgium,251,152
+202404,Australia,229,161
+202404,Poland,229,144
+202404,Sweden,181,136
+202404,Norway,142,109
+202404,Czech Republic,126,83
+202404,Austria,114,82
+202404,Finland,101,80
+202404,Portugal,98,70
+202404,Singapore,97,71
+202404,Greece,86,68
+202404,Slovakia,74,45
+202404,Hungary,70,48
+202404,India,60,48
+202404,Brazil,59,49
+202404,Hong Kong,59,38
+202404,Taiwan,49,36
+202404,Israel,47,37
+202404,Indonesia,44,36
+202404,Bulgaria,42,12
+202404,Mexico,38,29
+202404,Malaysia,37,25
+202404,Romania,37,20
+202404,Slovenia,37,26
+202404,China,33,28
+202404,Thailand,31,25
+202404,New Zealand,30,25
+202404,Croatia,28,24
+202404,Lithuania,28,22
+202404,Japan,22,19
+202404,Estonia,21,20
+202404,Faeroe Islands,21,20
+202404,Serbia,20,14
+202404,Luxembourg,19,15
+202404,Philippines,18,15
+202404,Chile,17,6
+202404,Russia,17,11
+202404,South Korea,17,14
+202404,(not set),14,14
+202404,Puerto Rico,14,7
+202404,Latvia,13,13
+202404,Pakistan,13,8
+202404,Türkiye,13,11
+202404,United Arab Emirates,11,8
+202404,Malta,10,7
+202404,Saudi Arabia,10,6
+202404,Ukraine,9,8
+202404,Argentina,8,6
+202404,Nigeria,8,5
+202404,South Africa,7,6
+202404,Costa Rica,6,5
+202404,Cyprus,6,5
+202404,Egypt,6,6
+202404,Reunion,4,1
+202404,Tunisia,4,3
+202404,Andorra,3,3
+202404,Belarus,3,3
+202404,Colombia,3,3
+202404,Ghana,3,1
+202404,Greenland,3,3
+202404,Isle of Man,3,3
+202404,Kenya,3,2
+202404,Kuwait,3,3
+202404,Montenegro,3,2
+202404,Morocco,3,1
+202404,Peru,3,1
+202404,Vietnam,3,3
+202404,Algeria,2,2
+202404,Bosnia and Herzegovina,2,2
+202404,Ecuador,2,1
+202404,Georgia,2,2
+202404,Guernsey,2,2
+202404,Honduras,2,2
+202404,Jersey,2,1
+202404,Jordan,2,2
+202404,Liechtenstein,2,1
+202404,Oman,2,1
+202404,Sri Lanka,2,2
+202404,Albania,1,1
+202404,Bermuda,1,1
+202404,El Salvador,1,1
+202404,Grenada,1,1
+202404,Guadeloupe,1,1
+202404,Iran,1,1
+202404,Jamaica,1,1
+202404,Laos,1,1
+202404,Malawi,1,1
+202404,Nepal,1,1
+202404,North Macedonia,1,1
+202404,Panama,1,1
+202404,San Marino,1,1
+202404,Senegal,1,1
+202404,United States Virgin Islands,1,1
+202404,Zimbabwe,1,1
+202405,Iceland,9562,6743
+202405,United States,3879,2864
+202405,Ireland,3367,3311
+202405,United Kingdom,1466,1089
+202405,Germany,1172,871
+202405,Netherlands,746,527
+202405,Canada,715,540
+202405,France,567,438
+202405,Italy,427,329
+202405,Spain,376,277
+202405,Switzerland,368,267
+202405,Denmark,336,252
+202405,Belgium,292,204
+202405,Australia,256,187
+202405,Poland,251,165
+202405,Norway,215,164
+202405,Sweden,175,138
+202405,Czech Republic,161,119
+202405,Finland,149,100
+202405,Austria,126,96
+202405,India,108,83
+202405,Taiwan,100,62
+202405,Portugal,89,59
+202405,Greece,87,57
+202405,Singapore,84,49
+202405,Israel,76,45
+202405,Hong Kong,68,49
+202405,Hungary,67,53
+202405,Slovakia,50,36
+202405,Malaysia,46,29
+202405,Brazil,45,37
+202405,Indonesia,44,35
+202405,Slovenia,44,33
+202405,Mexico,41,34
+202405,Lithuania,36,23
+202405,Luxembourg,36,14
+202405,New Zealand,36,24
+202405,South Korea,34,30
+202405,Thailand,34,22
+202405,Estonia,32,21
+202405,Romania,28,23
+202405,Bulgaria,26,18
+202405,Faeroe Islands,25,24
+202405,Japan,25,21
+202405,Argentina,24,16
+202405,Russia,23,18
+202405,China,21,18
+202405,Philippines,20,16
+202405,Croatia,19,18
+202405,Türkiye,19,17
+202405,Latvia,18,18
+202405,Malta,15,12
+202405,Puerto Rico,14,9
+202405,South Africa,14,13
+202405,Nigeria,13,10
+202405,Chile,12,8
+202405,United Arab Emirates,11,9
+202405,Colombia,10,8
+202405,Serbia,10,7
+202405,Ukraine,9,7
+202405,Greenland,8,6
+202405,Pakistan,7,4
+202405,Isle of Man,6,4
+202405,Morocco,6,3
+202405,United States Virgin Islands,6,2
+202405,Costa Rica,5,4
+202405,Egypt,5,5
+202405,Cyprus,4,4
+202405,Montenegro,4,1
+202405,Albania,3,2
+202405,Kazakhstan,3,3
+202405,Nepal,3,2
+202405,Panama,3,3
+202405,Vietnam,3,3
+202405,Algeria,2,2
+202405,Angola,2,2
+202405,Bangladesh,2,2
+202405,Bolivia,2,1
+202405,Dominican Republic,2,1
+202405,Ecuador,2,1
+202405,Gibraltar,2,1
+202405,Guadeloupe,2,2
+202405,Jamaica,2,1
+202405,Jordan,2,2
+202405,Kuwait,2,1
+202405,Qatar,2,2
+202405,Saudi Arabia,2,2
+202405,Senegal,2,1
+202405,Tunisia,2,2
+202405,Uruguay,2,2
+202405,(not set),1,1
+202405,Andorra,1,1
+202405,Armenia,1,1
+202405,Bahamas,1,1
+202405,Barbados,1,1
+202405,Belarus,1,1
+202405,Bermuda,1,1
+202405,Bosnia and Herzegovina,1,1
+202405,Cambodia,1,1
+202405,Cameroon,1,1
+202405,"Bonaire, Saint Eustatius and Saba",1,1
+202405,Cote d'Ivoire,1,1
+202405,El Salvador,1,1
+202405,Guernsey,1,1
+202405,Iran,1,1
+202405,Kenya,1,1
+202405,Lebanon,1,1
+202405,Liechtenstein,1,1
+202405,Macau,1,1
+202405,Martinique,1,1
+202405,Moldova,1,1
+202405,North Macedonia,1,1
+202405,Peru,1,1
+202405,Sri Lanka,1,1
+202405,Venezuela,1,1
+202406,Iceland,14006,9661
+202406,United States,4502,3295
+202406,(not set),3511,3503
+202406,United Kingdom,3032,2476
+202406,Germany,1469,1036
+202406,Netherlands,998,708
+202406,Canada,740,556
+202406,France,719,534
+202406,Italy,564,446
+202406,Spain,521,416
+202406,Switzerland,501,335
+202406,Denmark,410,296
+202406,Belgium,358,254
+202406,Poland,287,224
+202406,Sweden,286,208
+202406,Australia,281,212
+202406,Norway,263,200
+202406,Czech Republic,239,156
+202406,Austria,200,145
+202406,Finland,175,112
+202406,India,153,120
+202406,Portugal,125,79
+202406,Singapore,102,76
+202406,Israel,90,63
+202406,Greece,85,66
+202406,Hungary,73,56
+202406,Ireland,73,60
+202406,Brazil,66,51
+202406,Mexico,61,48
+202406,Hong Kong,59,47
+202406,Indonesia,59,55
+202406,Taiwan,58,36
+202406,Latvia,48,38
+202406,Slovenia,48,34
+202406,Lithuania,43,34
+202406,Slovakia,42,35
+202406,Estonia,41,30
+202406,Japan,40,39
+202406,Türkiye,39,37
+202406,Romania,36,33
+202406,Thailand,36,21
+202406,New Zealand,34,30
+202406,Russia,32,34
+202406,China,31,31
+202406,Croatia,30,26
+202406,Faeroe Islands,29,20
+202406,United Arab Emirates,28,23
+202406,Malaysia,27,21
+202406,Philippines,27,23
+202406,Bulgaria,24,14
+202406,Luxembourg,23,16
+202406,Malta,22,13
+202406,Argentina,20,14
+202406,Chile,15,11
+202406,Costa Rica,13,7
+202406,Colombia,12,10
+202406,Isle of Man,11,10
+202406,Nigeria,10,10
+202406,South Korea,10,12
+202406,Ukraine,10,11
+202406,Greenland,7,6
+202406,Cyprus,6,6
+202406,Moldova,6,5
+202406,Puerto Rico,6,6
+202406,South Africa,6,10
+202406,Uruguay,6,3
+202406,Egypt,5,7
+202406,Iran,5,8
+202406,Svalbard and Jan Mayen Islands,5,4
+202406,Vietnam,5,7
+202406,Ecuador,4,1
+202406,North Macedonia,4,3
+202406,Serbia,4,4
+202406,Bosnia and Herzegovina,3,3
+202406,Guernsey,3,3
+202406,Morocco,3,4
+202406,Nepal,3,3
+202406,Pakistan,3,4
+202406,Reunion,3,3
+202406,Albania,2,2
+202406,Bangladesh,2,7
+202406,Guatemala,2,2
+202406,Jersey,2,2
+202406,Jordan,2,3
+202406,Kenya,2,2
+202406,Kosovo,2,1
+202406,Kuwait,2,2
+202406,Lebanon,2,1
+202406,Monaco,2,2
+202406,Nicaragua,2,1
+202406,Qatar,2,3
+202406,Saudi Arabia,2,4
+202406,South Sudan,2,1
+202406,Sri Lanka,2,1
+202406,Tanzania,2,3
+202406,Trinidad and Tobago,2,2
+202406,Aruba,1,1
+202406,Bahrain,1,1
+202406,Belarus,1,1
+202406,Brunei Darussalam,1,1
+202406,Burundi,1,1
+202406,Cameroon,1,1
+202406,Cayman Islands,1,1
+202406,Ethiopia,1,2
+202406,Guadeloupe,1,1
+202406,Iraq,1,2
+202406,Kyrgyz Republic,1,1
+202406,Liechtenstein,1,1
+202406,Montenegro,1,1
+202406,Panama,1,1
+202406,Saint-Martin,1,1
+202406,Tunisia,1,2
+202406,Turks and Caicos Islands,1,1
+202406,United States Virgin Islands,1,1
+202406,Uganda,1,1
+202406,Uzbekistan,1,1
+202406,Venezuela,1,1
+202406,Burkina Faso,0,1
+202406,DR Congo,0,2
+202406,Cuba,0,1
+202406,Dominican Republic,0,1
+202406,Georgia,0,1
+202406,Malawi,0,1
+202406,Myanmar,0,1
+202406,Sudan,0,1
+202406,Yemen,0,1
+202406,Zambia,0,1
+202407,Iceland,20774,14037
+202407,United States,4840,3620
+202407,(not set),3484,3493
+202407,United Kingdom,3287,2663
+202407,Germany,1509,1105
+202407,France,1046,747
+202407,Netherlands,994,700
+202407,Canada,955,692
+202407,Italy,786,598
+202407,Spain,695,522
+202407,Switzerland,691,486
+202407,Denmark,682,465
+202407,Belgium,539,357
+202407,Sweden,379,275
+202407,Norway,378,289
+202407,Czech Republic,355,248
+202407,Poland,342,258
+202407,Austria,314,229
+202407,Australia,265,215
+202407,Finland,234,157
+202407,India,179,149
+202407,Greece,123,92
+202407,Singapore,121,78
+202407,Portugal,108,78
+202407,Ireland,103,86
+202407,Hungary,100,79
+202407,Brazil,90,77
+202407,Israel,85,70
+202407,Indonesia,78,66
+202407,Taiwan,75,61
+202407,Türkiye,73,56
+202407,Slovenia,68,49
+202407,Lithuania,65,44
+202407,Estonia,64,39
+202407,Romania,62,51
+202407,Slovakia,61,50
+202407,Mexico,57,44
+202407,Croatia,56,44
+202407,Hong Kong,51,35
+202407,Philippines,50,25
+202407,South Korea,50,44
+202407,Luxembourg,49,26
+202407,Thailand,49,38
+202407,Japan,47,44
+202407,New Zealand,47,38
+202407,Malta,44,29
+202407,Malaysia,36,26
+202407,Latvia,33,26
+202407,South Africa,30,23
+202407,China,29,34
+202407,United Arab Emirates,28,17
+202407,Bulgaria,25,21
+202407,Russia,25,19
+202407,Faeroe Islands,22,20
+202407,Chile,17,16
+202407,Puerto Rico,14,11
+202407,Cyprus,13,9
+202407,Colombia,12,13
+202407,Belarus,11,8
+202407,Nigeria,11,19
+202407,Ukraine,10,11
+202407,Costa Rica,9,7
+202407,Egypt,9,10
+202407,Pakistan,9,11
+202407,Uruguay,9,7
+202407,Saudi Arabia,8,9
+202407,Argentina,7,6
+202407,Moldova,7,2
+202407,Tunisia,7,9
+202407,Gibraltar,6,4
+202407,Guernsey,6,6
+202407,Qatar,6,6
+202407,Greenland,5,4
+202407,Jersey,5,4
+202407,Montenegro,5,5
+202407,Serbia,5,4
+202407,Vietnam,5,7
+202407,Bangladesh,4,9
+202407,Kenya,4,4
+202407,Morocco,4,6
+202407,Albania,3,4
+202407,Algeria,3,5
+202407,Bahrain,3,3
+202407,Bosnia and Herzegovina,3,3
+202407,Cambodia,3,4
+202407,El Salvador,3,1
+202407,Isle of Man,3,2
+202407,Lebanon,3,3
+202407,Macau,3,3
+202407,Mongolia,3,2
+202407,Svalbard and Jan Mayen Islands,3,3
+202407,United States Virgin Islands,3,2
+202407,Uganda,3,5
+202407,Andorra,2,2
+202407,Bahamas,2,1
+202407,Guatemala,2,2
+202407,Libya,2,1
+202407,Nepal,2,2
+202407,Peru,2,3
+202407,Reunion,2,2
+202407,Tanzania,2,1
+202407,Venezuela,2,2
+202407,Zambia,2,2
+202407,Bolivia,1,1
+202407,Cabo Verde,1,1
+202407,Cayman Islands,1,1
+202407,Ecuador,1,1
+202407,Georgia,1,1
+202407,Iran,1,3
+202407,Jamaica,1,1
+202407,Kuwait,1,2
+202407,Martinique,1,1
+202407,New Caledonia,1,1
+202407,North Macedonia,1,1
+202407,Panama,1,2
+202407,Paraguay,1,1
+202407,San Marino,1,1
+202407,Angola,0,1
+202407,Antigua and Barbuda,0,1
+202407,Azerbaijan,0,1
+202407,Benin,0,1
+202407,Burkina Faso,0,1
+202407,Cameroon,0,1
+202407,DR Congo,0,1
+202407,Cuba,0,1
+202407,Dominican Republic,0,2
+202407,Ethiopia,0,3
+202407,Iraq,0,2
+202407,Myanmar,0,3
+202407,Sierra Leone,0,1
+202407,Sri Lanka,0,2
+202407,Syria,0,1
+202407,Uzbekistan,0,1
+202407,Yemen,0,2
+202408,Iceland,13754,9803
+202408,United States,4348,3165
+202408,(not set),3396,3364
+202408,United Kingdom,1938,1463
+202408,Germany,1565,1144
+202408,France,1119,796
+202408,Italy,1053,793
+202408,Netherlands,874,631
+202408,Spain,858,629
+202408,Canada,778,581
+202408,Switzerland,540,365
+202408,Denmark,486,347
+202408,Belgium,387,278
+202408,Poland,262,212
+202408,Czech Republic,257,190
+202408,Austria,252,174
+202408,Sweden,245,184
+202408,Norway,237,181
+202408,Australia,212,161
+202408,Finland,153,105
+202408,Portugal,143,103
+202408,Greece,131,92
+202408,Singapore,107,77
+202408,India,103,80
+202408,Hong Kong,94,44
+202408,Israel,87,58
+202408,Ireland,85,61
+202408,Hungary,82,66
+202408,Romania,80,53
+202408,Brazil,79,59
+202408,Slovakia,67,45
+202408,Taiwan,55,45
+202408,Slovenia,48,42
+202408,Croatia,47,32
+202408,Luxembourg,46,32
+202408,Malta,44,27
+202408,Indonesia,43,39
+202408,Bulgaria,42,31
+202408,Japan,42,33
+202408,Mexico,41,34
+202408,Philippines,39,27
+202408,Latvia,38,31
+202408,Estonia,37,29
+202408,New Zealand,34,24
+202408,China,33,24
+202408,Malaysia,32,25
+202408,Lithuania,31,25
+202408,Faeroe Islands,26,20
+202408,South Korea,25,18
+202408,Thailand,23,18
+202408,United Arab Emirates,18,14
+202408,Pakistan,16,13
+202408,Russia,16,16
+202408,Chile,14,10
+202408,Türkiye,13,12
+202408,Puerto Rico,12,6
+202408,Argentina,11,8
+202408,Colombia,11,10
+202408,Cyprus,11,9
+202408,Ukraine,11,9
+202408,South Africa,10,9
+202408,Vietnam,9,7
+202408,Guatemala,7,4
+202408,Qatar,7,4
+202408,Serbia,7,7
+202408,Bosnia and Herzegovina,6,5
+202408,Belarus,5,2
+202408,Egypt,5,5
+202408,Ghana,5,4
+202408,Lebanon,5,3
+202408,Greenland,4,2
+202408,Kuwait,4,3
+202408,Nigeria,4,4
+202408,North Macedonia,4,3
+202408,Reunion,4,4
+202408,Uruguay,4,4
+202408,Azerbaijan,3,2
+202408,Costa Rica,3,2
+202408,Dominican Republic,3,3
+202408,Isle of Man,3,3
+202408,Jordan,3,3
+202408,Kazakhstan,3,3
+202408,Kenya,3,2
+202408,Saudi Arabia,3,3
+202408,Trinidad and Tobago,3,3
+202408,Albania,2,2
+202408,Cambodia,2,2
+202408,Cabo Verde,2,1
+202408,Fiji,2,1
+202408,Georgia,2,1
+202408,Grenada,2,1
+202408,Liechtenstein,2,1
+202408,Panama,2,2
+202408,Paraguay,2,2
+202408,Peru,2,2
+202408,Sri Lanka,2,2
+202408,Turks and Caicos Islands,2,1
+202408,Uganda,2,1
+202408,Venezuela,2,2
+202408,Andorra,1,1
+202408,Armenia,1,1
+202408,Bangladesh,1,1
+202408,Bolivia,1,1
+202408,Cayman Islands,1,1
+202408,Cote d'Ivoire,1,1
+202408,Ecuador,1,1
+202408,Ethiopia,1,1
+202408,Gibraltar,1,1
+202408,Guam,1,1
+202408,Guernsey,1,1
+202408,Jersey,1,1
+202408,Macau,1,1
+202408,Moldova,1,1
+202408,Monaco,1,1
+202408,Montenegro,1,1
+202408,Nicaragua,1,1
+202408,Sudan,1,1
+202408,Tunisia,1,1
+202408,Zambia,1,1
+202409,Iceland,10259,7232
+202409,(not set),3484,3478
+202409,United States,3447,2553
+202409,United Kingdom,1933,1445
+202409,Germany,1150,857
+202409,France,644,494
+202409,Netherlands,593,412
+202409,Canada,550,422
+202409,Italy,519,372
+202409,Spain,495,380
+202409,Switzerland,357,255
+202409,Denmark,290,204
+202409,Belgium,285,198
+202409,Poland,276,200
+202409,Czech Republic,202,138
+202409,Australia,176,131
+202409,Sweden,170,122
+202409,Austria,166,118
+202409,Norway,136,111
+202409,Finland,134,82
+202409,Portugal,125,99
+202409,Ireland,110,83
+202409,India,98,84
+202409,Singapore,91,65
+202409,Greece,82,71
+202409,Brazil,67,54
+202409,Hong Kong,67,53
+202409,Hungary,66,52
+202409,Taiwan,51,41
+202409,Estonia,50,34
+202409,Israel,50,38
+202409,Romania,48,33
+202409,Croatia,47,41
+202409,Slovakia,46,35
+202409,Mexico,44,35
+202409,Thailand,43,33
+202409,Japan,42,37
+202409,Indonesia,39,29
+202409,Slovenia,38,32
+202409,Lithuania,34,24
+202409,Malaysia,30,24
+202409,China,27,24
+202409,Malta,26,19
+202409,Latvia,25,20
+202409,New Zealand,23,20
+202409,Faeroe Islands,22,16
+202409,Philippines,21,18
+202409,South Korea,21,15
+202409,South Africa,19,14
+202409,Türkiye,16,14
+202409,Luxembourg,15,14
+202409,Russia,14,11
+202409,Costa Rica,13,11
+202409,United Arab Emirates,13,10
+202409,Bulgaria,12,10
+202409,Argentina,10,7
+202409,Chile,10,7
+202409,Egypt,10,8
+202409,Colombia,9,6
+202409,Pakistan,9,8
+202409,Puerto Rico,9,8
+202409,Vietnam,8,7
+202409,Cyprus,7,5
+202409,Nigeria,7,7
+202409,Ukraine,7,4
+202409,Lebanon,6,4
+202409,Panama,6,4
+202409,Saudi Arabia,6,5
+202409,Serbia,6,5
+202409,Ghana,5,4
+202409,Isle of Man,5,3
+202409,Qatar,5,3
+202409,Bangladesh,4,4
+202409,Greenland,4,3
+202409,Moldova,4,3
+202409,North Macedonia,4,2
+202409,Sri Lanka,4,4
+202409,Bosnia and Herzegovina,3,3
+202409,Ecuador,3,2
+202409,Kazakhstan,3,3
+202409,Kenya,3,3
+202409,Togo,3,2
+202409,Gibraltar,2,2
+202409,Guatemala,2,2
+202409,Iraq,2,2
+202409,Jordan,2,2
+202409,Kosovo,2,2
+202409,Macau,2,2
+202409,Monaco,2,1
+202409,Venezuela,2,1
+202409,Armenia,1,1
+202409,Bahrain,1,1
+202409,Barbados,1,1
+202409,Benin,1,1
+202409,Brunei Darussalam,1,1
+202409,Cabo Verde,1,1
+202409,Cote d'Ivoire,1,1
+202409,Grenada,1,1
+202409,Guernsey,1,1
+202409,Honduras,1,1
+202409,Iran,1,1
+202409,Jersey,1,1
+202409,Kuwait,1,1
+202409,Maldives,1,1
+202409,Morocco,1,1
+202409,Nepal,1,1
+202409,Peru,1,1
+202409,Rwanda,1,1
+202409,Reunion,1,1
+202409,Sudan,1,1
+202409,Svalbard and Jan Mayen Islands,1,0
+202409,Tanzania,1,1
+202410,Iceland,7410,5086
+202410,(not set),3487,3475
+202410,United States,2789,2201
+202410,United Kingdom,1971,1454
+202410,Germany,808,625
+202410,Netherlands,461,357
+202410,France,432,327
+202410,Canada,424,300
+202410,Spain,330,252
+202410,Switzerland,301,203
+202410,Denmark,235,176
+202410,Italy,224,178
+202410,Australia,177,130
+202410,Belgium,173,123
+202410,Poland,155,117
+202410,Sweden,139,116
+202410,Czech Republic,137,92
+202410,Portugal,107,73
+202410,Austria,105,84
+202410,Norway,95,80
+202410,Greece,90,70
+202410,Finland,78,59
+202410,Ireland,78,63
+202410,India,74,63
+202410,Singapore,67,55
+202410,Taiwan,61,48
+202410,Brazil,55,38
+202410,Hong Kong,53,35
+202410,Thailand,48,43
+202410,Malaysia,44,40
+202410,Hungary,42,36
+202410,Japan,42,35
+202410,Israel,37,25
+202410,China,35,20
+202410,Mexico,35,32
+202410,Indonesia,34,27
+202410,Russia,31,26
+202410,Slovenia,31,28
+202410,Croatia,30,28
+202410,Romania,30,25
+202410,Slovakia,29,25
+202410,South Korea,26,22
+202410,Faeroe Islands,21,18
+202410,Philippines,21,14
+202410,New Zealand,18,17
+202410,Latvia,17,16
+202410,Pakistan,16,14
+202410,United Arab Emirates,16,13
+202410,Argentina,15,8
+202410,Estonia,14,11
+202410,Puerto Rico,13,8
+202410,Türkiye,13,10
+202410,Lithuania,11,9
+202410,Bulgaria,10,9
+202410,Malta,10,7
+202410,Serbia,10,9
+202410,Colombia,9,6
+202410,South Africa,9,8
+202410,Cyprus,7,6
+202410,Guernsey,6,3
+202410,Nigeria,6,5
+202410,Chile,5,4
+202410,Greenland,5,3
+202410,Luxembourg,5,5
+202410,Moldova,5,3
+202410,Saudi Arabia,5,4
+202410,Bangladesh,4,4
+202410,Costa Rica,4,4
+202410,Cote d'Ivoire,4,2
+202410,Egypt,4,3
+202410,Jersey,4,3
+202410,Morocco,4,3
+202410,Nepal,4,3
+202410,North Macedonia,4,3
+202410,Uganda,4,4
+202410,Vietnam,4,3
+202410,Bosnia and Herzegovina,3,3
+202410,El Salvador,3,2
+202410,Iran,3,3
+202410,Kenya,3,2
+202410,Peru,3,3
+202410,Sri Lanka,3,2
+202410,Albania,2,2
+202410,Algeria,2,2
+202410,Andorra,2,1
+202410,Armenia,2,1
+202410,Azerbaijan,2,1
+202410,Ecuador,2,2
+202410,Iraq,2,1
+202410,Isle of Man,2,2
+202410,Macau,2,1
+202410,Madagascar,2,1
+202410,Montenegro,2,2
+202410,Oman,2,2
+202410,Qatar,2,2
+202410,Saint-Martin,2,1
+202410,Ukraine,2,2
+202410,Bahrain,1,1
+202410,Belarus,1,1
+202410,Benin,1,1
+202410,Cambodia,1,1
+202410,Cayman Islands,1,1
+202410,Dominican Republic,1,1
+202410,Ghana,1,1
+202410,Gibraltar,1,1
+202410,Guadeloupe,1,1
+202410,Kosovo,1,1
+202410,Kuwait,1,1
+202410,Lebanon,1,0
+202410,Maldives,1,1
+202410,Mauritius,1,1
+202410,Panama,1,1
+202410,Reunion,1,1
+202410,Tanzania,1,1
+202410,Trinidad and Tobago,1,1
+202410,Tunisia,1,1
+202410,Uruguay,1,1
+202410,Venezuela,1,1
+202410,Zimbabwe,1,1
+202411,Iceland,6069,3947
+202411,(not set),3395,3457
+202411,United Kingdom,1980,1509
+202411,United States,1892,1482
+202411,Germany,569,447
+202411,Canada,341,275
+202411,Netherlands,306,219
+202411,France,258,208
+202411,Spain,235,154
+202411,Denmark,177,135
+202411,Italy,177,144
+202411,Switzerland,167,119
+202411,Poland,150,101
+202411,Belgium,131,94
+202411,Australia,130,111
+202411,Norway,113,85
+202411,Sweden,98,82
+202411,Pakistan,85,80
+202411,Austria,81,69
+202411,Ireland,75,51
+202411,Finland,69,54
+202411,Czech Republic,67,50
+202411,Singapore,58,44
+202411,Portugal,55,38
+202411,Brazil,53,44
+202411,India,50,41
+202411,Greece,46,30
+202411,Malaysia,42,34
+202411,Slovakia,38,29
+202411,Hungary,34,24
+202411,Japan,33,34
+202411,Hong Kong,32,24
+202411,Israel,32,22
+202411,Thailand,32,27
+202411,Romania,30,25
+202411,South Korea,30,25
+202411,Croatia,29,14
+202411,China,28,17
+202411,Indonesia,28,22
+202411,Taiwan,28,25
+202411,Mexico,25,24
+202411,Slovenia,22,15
+202411,Bulgaria,21,16
+202411,Türkiye,20,21
+202411,Latvia,19,17
+202411,New Zealand,18,15
+202411,Saudi Arabia,17,14
+202411,Estonia,16,12
+202411,Faeroe Islands,15,13
+202411,Luxembourg,15,13
+202411,Philippines,14,15
+202411,Vietnam,12,13
+202411,Lithuania,11,9
+202411,Russia,11,11
+202411,United Arab Emirates,10,10
+202411,South Africa,9,7
+202411,Cyprus,8,5
+202411,Argentina,7,6
+202411,Puerto Rico,7,5
+202411,Bangladesh,6,8
+202411,Colombia,6,8
+202411,Nigeria,6,5
+202411,Ukraine,6,7
+202411,Belarus,5,5
+202411,Greenland,5,3
+202411,Malta,5,5
+202411,Panama,5,1
+202411,Qatar,5,5
+202411,Bahrain,4,3
+202411,Bosnia and Herzegovina,4,4
+202411,Jersey,4,3
+202411,Albania,3,3
+202411,Ecuador,3,2
+202411,Moldova,3,3
+202411,Mongolia,3,2
+202411,Montenegro,3,2
+202411,Serbia,3,3
+202411,Andorra,2,2
+202411,Costa Rica,2,1
+202411,Jordan,2,3
+202411,Kenya,2,2
+202411,Morocco,2,2
+202411,Oman,2,2
+202411,St. Vincent and the Grenadines,2,1
+202411,Suriname,2,1
+202411,Tunisia,2,2
+202411,Algeria,1,2
+202411,Armenia,1,1
+202411,Azerbaijan,1,1
+202411,Benin,1,1
+202411,Bermuda,1,1
+202411,Cameroon,1,2
+202411,Cabo Verde,1,1
+202411,Cuba,1,1
+202411,Egypt,1,3
+202411,Georgia,1,1
+202411,Gibraltar,1,1
+202411,Iran,1,2
+202411,Isle of Man,1,1
+202411,Kuwait,1,1
+202411,Lebanon,1,1
+202411,Macau,1,0
+202411,Maldives,1,1
+202411,Mayotte,1,1
+202411,Namibia,1,1
+202411,Nepal,1,2
+202411,North Macedonia,1,1
+202411,Peru,1,1
+202411,Sri Lanka,1,1
+202411,Saint-Martin,1,1
+202411,Uganda,1,2
+202411,Zambia,1,1
+202411,Chile,0,3
+202411,Cote d'Ivoire,0,1
+202411,Ethiopia,0,2
+202411,Guinea,0,1
+202411,Iraq,0,1
+202411,Kazakhstan,0,1
+202411,Laos,0,1
+202411,Uzbekistan,0,1
+202411,Venezuela,0,3
+202412,Iceland,3652,2485
+202412,(not set),3519,3499
+202412,United States,2051,1609
+202412,United Kingdom,1965,1472
+202412,Germany,483,398
+202412,Canada,371,280
+202412,Netherlands,304,237
+202412,France,247,187
+202412,Spain,203,130
+202412,Switzerland,175,133
+202412,Poland,149,106
+202412,Italy,141,110
+202412,Denmark,139,120
+202412,Australia,125,101
+202412,Belgium,124,99
+202412,India,119,99
+202412,Norway,111,80
+202412,Sweden,105,86
+202412,Austria,81,65
+202412,Czech Republic,71,50
+202412,Finland,60,53
+202412,Brazil,57,55
+202412,Singapore,56,44
+202412,Taiwan,56,32
+202412,Portugal,51,40
+202412,Hong Kong,48,28
+202412,Slovenia,45,27
+202412,Ireland,44,40
+202412,Israel,44,29
+202412,Malaysia,44,33
+202412,Romania,42,24
+202412,Hungary,39,27
+202412,Greece,37,31
+202412,China,34,25
+202412,Slovakia,29,25
+202412,Indonesia,26,21
+202412,Thailand,26,23
+202412,New Zealand,24,19
+202412,Mexico,23,19
+202412,Bulgaria,22,17
+202412,Türkiye,19,21
+202412,Croatia,18,12
+202412,Lithuania,17,16
+202412,Japan,16,17
+202412,Estonia,15,12
+202412,Pakistan,15,14
+202412,Latvia,13,7
+202412,Russia,13,13
+202412,Egypt,12,10
+202412,Philippines,12,14
+202412,Cyprus,11,6
+202412,Serbia,11,11
+202412,South Korea,11,14
+202412,United Arab Emirates,11,9
+202412,Faeroe Islands,10,9
+202412,Puerto Rico,10,5
+202412,South Africa,10,10
+202412,Bangladesh,8,10
+202412,Saudi Arabia,8,9
+202412,Argentina,7,6
+202412,Isle of Man,7,5
+202412,Malta,6,5
+202412,Ukraine,6,3
+202412,Vietnam,6,4
+202412,Nigeria,5,7
+202412,Andorra,4,4
+202412,Luxembourg,4,3
+202412,Bosnia and Herzegovina,3,3
+202412,Colombia,3,4
+202412,Costa Rica,3,2
+202412,Dominican Republic,3,2
+202412,Gibraltar,3,2
+202412,Kenya,3,3
+202412,Liechtenstein,3,1
+202412,Sri Lanka,3,3
+202412,Albania,2,2
+202412,Belarus,2,3
+202412,Chile,2,3
+202412,Georgia,2,2
+202412,Ghana,2,3
+202412,Iran,2,4
+202412,Jordan,2,2
+202412,Kuwait,2,2
+202412,Morocco,2,3
+202412,Nepal,2,2
+202412,Oman,2,3
+202412,Trinidad and Tobago,2,2
+202412,Uruguay,2,1
+202412,Uzbekistan,2,2
+202412,Algeria,1,1
+202412,Antigua and Barbuda,1,1
+202412,Bahrain,1,1
+202412,Bolivia,1,2
+202412,Cayman Islands,1,1
+202412,Cuba,1,1
+202412,Cote d'Ivoire,1,1
+202412,Ethiopia,1,3
+202412,Greenland,1,1
+202412,Guernsey,1,1
+202412,Guyana,1,1
+202412,Myanmar,1,2
+202412,North Macedonia,1,1
+202412,Palestine,1,1
+202412,Panama,1,1
+202412,Qatar,1,1
+202412,Venezuela,1,2
+202412,Ecuador,0,1
+202412,Kazakhstan,0,1
+202412,Malawi,0,1
+202412,Niger,0,1
+202412,Peru,0,1
+202412,Syria,0,1
+202501,Iceland,4520,3111
+202501,(not set),3534,3474
+202501,United States,2849,2113
+202501,United Kingdom,2482,1780
+202501,Germany,739,553
+202501,Canada,550,380
+202501,Netherlands,451,317
+202501,France,380,291
+202501,Italy,318,221
+202501,Switzerland,288,204
+202501,Spain,277,203
+202501,Denmark,261,199
+202501,Poland,257,155
+202501,Australia,211,161
+202501,Norway,179,120
+202501,Belgium,171,119
+202501,Austria,161,113
+202501,Sweden,126,104
+202501,Czech Republic,117,77
+202501,India,85,65
+202501,Finland,81,62
+202501,Singapore,71,53
+202501,Portugal,64,55
+202501,Brazil,62,50
+202501,Ireland,61,47
+202501,Greece,55,41
+202501,Israel,53,33
+202501,Japan,48,22
+202501,Thailand,46,28
+202501,Hong Kong,43,30
+202501,Indonesia,42,34
+202501,Hungary,39,32
+202501,Romania,38,22
+202501,Taiwan,36,29
+202501,Estonia,35,19
+202501,Slovakia,33,28
+202501,Slovenia,31,26
+202501,Faeroe Islands,28,20
+202501,Puerto Rico,28,9
+202501,New Zealand,25,18
+202501,United Arab Emirates,25,12
+202501,Mexico,24,19
+202501,Croatia,21,14
+202501,China,19,11
+202501,Latvia,19,12
+202501,Malaysia,19,12
+202501,South Africa,19,13
+202501,Bulgaria,18,14
+202501,Guernsey,16,7
+202501,Lithuania,16,14
+202501,Luxembourg,16,12
+202501,Türkiye,16,13
+202501,Argentina,15,13
+202501,Philippines,15,11
+202501,South Korea,11,9
+202501,Pakistan,10,10
+202501,Vietnam,10,9
+202501,Cyprus,9,6
+202501,Ghana,8,6
+202501,Malta,8,7
+202501,Russia,8,7
+202501,Colombia,7,6
+202501,Egypt,7,5
+202501,Namibia,7,1
+202501,Ukraine,7,7
+202501,Belarus,6,3
+202501,Serbia,6,6
+202501,Jersey,5,4
+202501,Isle of Man,4,1
+202501,Nicaragua,4,1
+202501,Saudi Arabia,4,4
+202501,Belize,3,3
+202501,Costa Rica,3,3
+202501,Maldives,3,2
+202501,Sri Lanka,3,3
+202501,Aruba,2,2
+202501,Bahrain,2,1
+202501,Bangladesh,2,2
+202501,Bosnia and Herzegovina,2,1
+202501,Cambodia,2,2
+202501,Ecuador,2,2
+202501,Guyana,2,1
+202501,Iran,2,1
+202501,Iraq,2,1
+202501,Kazakhstan,2,1
+202501,Kuwait,2,2
+202501,Liechtenstein,2,1
+202501,Macau,2,2
+202501,Morocco,2,2
+202501,Nigeria,2,2
+202501,North Macedonia,2,2
+202501,Bahamas,1,1
+202501,Cote d'Ivoire,1,1
+202501,Dominican Republic,1,1
+202501,French Guiana,1,1
+202501,Georgia,1,1
+202501,Grenada,1,1
+202501,Guatemala,1,1
+202501,Kenya,1,1
+202501,Laos,1,1
+202501,Malawi,1,1
+202501,Oman,1,1
+202501,Panama,1,1
+202501,Paraguay,1,1
+202501,Peru,1,0
+202501,Tanzania,1,1
+202501,Uruguay,1,1
+202501,Uzbekistan,1,1
+202502,Iceland,4894,3449
+202502,(not set),3382,3447
+202502,United States,2535,1901
+202502,United Kingdom,1874,1351
+202502,Germany,612,447
+202502,Canada,468,350
+202502,Netherlands,396,298
+202502,France,379,293
+202502,Switzerland,303,247
+202502,Italy,292,225
+202502,Denmark,248,179
+202502,Poland,238,154
+202502,Spain,228,173
+202502,Australia,178,127
+202502,Belgium,178,120
+202502,Czech Republic,141,96
+202502,Norway,141,102
+202502,Austria,131,92
+202502,Sweden,121,95
+202502,Finland,101,78
+202502,Singapore,83,50
+202502,India,74,60
+202502,Portugal,73,56
+202502,Ireland,67,55
+202502,Taiwan,62,40
+202502,Israel,55,26
+202502,Hong Kong,54,42
+202502,Indonesia,46,35
+202502,Greece,43,33
+202502,Malaysia,41,30
+202502,Slovakia,40,32
+202502,Hungary,39,29
+202502,Slovenia,39,25
+202502,Brazil,38,29
+202502,New Zealand,34,25
+202502,Romania,33,21
+202502,Thailand,33,24
+202502,China,30,20
+202502,Mexico,29,18
+202502,Croatia,27,14
+202502,Latvia,27,19
+202502,Estonia,25,17
+202502,Faeroe Islands,23,20
+202502,Lithuania,21,14
+202502,Japan,20,18
+202502,Kenya,18,3
+202502,United Arab Emirates,18,14
+202502,Bulgaria,16,11
+202502,Luxembourg,15,13
+202502,South Korea,15,12
+202502,Malta,13,9
+202502,Namibia,13,2
+202502,Ukraine,13,10
+202502,Guernsey,12,5
+202502,Philippines,11,11
+202502,Argentina,10,8
+202502,Türkiye,10,7
+202502,South Africa,9,7
+202502,Vietnam,9,6
+202502,Nigeria,8,5
+202502,Pakistan,8,7
+202502,Russia,8,7
+202502,Serbia,7,6
+202502,Chile,6,4
+202502,Colombia,6,6
+202502,Egypt,6,4
+202502,Puerto Rico,6,5
+202502,Qatar,5,5
+202502,Georgia,4,3
+202502,Greenland,4,3
+202502,Isle of Man,4,4
+202502,Macau,4,2
+202502,Saudi Arabia,4,3
+202502,Armenia,3,2
+202502,Bangladesh,3,3
+202502,Bolivia,3,2
+202502,Bosnia and Herzegovina,3,3
+202502,Costa Rica,3,3
+202502,Cyprus,3,2
+202502,Dominican Republic,3,3
+202502,Moldova,3,2
+202502,North Macedonia,3,3
+202502,Uganda,2,2
+202502,Zambia,2,1
+202502,Albania,1,1
+202502,Aruba,1,1
+202502,Azerbaijan,1,1
+202502,Bermuda,1,1
+202502,Cayman Islands,1,1
+202502,Dominica,1,1
+202502,Gambia,1,1
+202502,Jersey,1,1
+202502,Kosovo,1,1
+202502,Lebanon,1,1
+202502,Liechtenstein,1,1
+202502,Monaco,1,1
+202502,Myanmar,1,1
+202502,Peru,1,1
+202502,Reunion,1,1
+202502,Senegal,1,1
+202502,Sri Lanka,1,1
+202502,St. Lucia,1,1
+202502,Tanzania,1,1
+202502,Togo,1,1
+202502,Tunisia,1,1
+202502,Uruguay,1,1
+202502,Uzbekistan,1,1
+202502,Venezuela,1,1
+202503,Iceland,6129,4265
+202503,United States,2701,2014
+202503,United Kingdom,1584,1121
+202503,Germany,704,522
+202503,Canada,577,432
+202503,Netherlands,383,260
+202503,France,381,295
+202503,Spain,375,251
+202503,Italy,363,276
+202503,Switzerland,302,223
+202503,Poland,245,147
+202503,Denmark,235,173
+202503,Australia,171,131
+202503,Belgium,163,128
+202503,Austria,159,120
+202503,Sweden,122,91
+202503,Singapore,118,76
+202503,Czech Republic,116,90
+202503,Norway,101,89
+202503,Portugal,97,67
+202503,Finland,90,67
+202503,India,89,71
+202503,Taiwan,80,56
+202503,Greece,62,49
+202503,Hungary,60,41
+202503,Hong Kong,59,49
+202503,Israel,59,37
+202503,Slovakia,52,38
+202503,Ireland,48,44
+202503,Thailand,47,33
+202503,Indonesia,38,34
+202503,Slovenia,37,27
+202503,Lithuania,35,25
+202503,Romania,35,20
+202503,Mexico,34,25
+202503,Malaysia,32,24
+202503,Argentina,27,11
+202503,Estonia,27,20
+202503,Japan,27,31
+202503,Ukraine,27,17
+202503,Brazil,26,23
+202503,China,24,23
+202503,New Zealand,24,17
+202503,Faeroe Islands,21,17
+202503,Philippines,20,16
+202503,Croatia,16,13
+202503,Latvia,16,15
+202503,Türkiye,15,12
+202503,Bulgaria,13,12
+202503,Malta,13,9
+202503,South Korea,12,11
+202503,Pakistan,11,11
+202503,Russia,11,11
+202503,United Arab Emirates,11,7
+202503,Colombia,10,10
+202503,Greenland,10,5
+202503,South Africa,10,5
+202503,Costa Rica,9,8
+202503,Cyprus,8,6
+202503,Uruguay,8,4
+202503,Luxembourg,7,6
+202503,Nigeria,7,8
+202503,Chile,6,7
+202503,Madagascar,6,2
+202503,Serbia,6,5
+202503,Vietnam,6,7
+202503,Ecuador,5,3
+202503,Egypt,5,4
+202503,Morocco,5,4
+202503,Sri Lanka,5,4
+202503,Bahamas,4,1
+202503,Bosnia and Herzegovina,4,3
+202503,Guernsey,4,2
+202503,Jersey,4,3
+202503,Puerto Rico,4,3
+202503,Albania,3,3
+202503,Ethiopia,3,3
+202503,Kosovo,3,3
+202503,Lebanon,3,3
+202503,North Macedonia,3,2
+202503,Panama,3,3
+202503,Peru,3,3
+202503,Qatar,3,3
+202503,Saudi Arabia,3,4
+202503,Andorra,2,2
+202503,Armenia,2,3
+202503,Bangladesh,2,2
+202503,Cambodia,2,2
+202503,Iran,2,2
+202503,Kuwait,2,3
+202503,Macau,2,2
+202503,Montenegro,2,1
+202503,Namibia,2,2
+202503,Nepal,2,2
+202503,Trinidad and Tobago,2,2
+202503,Venezuela,2,2
+202503,Algeria,1,2
+202503,Antigua and Barbuda,1,1
+202503,Azerbaijan,1,1
+202503,Burkina Faso,1,1
+202503,Cabo Verde,1,1
+202503,Cote d'Ivoire,1,1
+202503,Dominican Republic,1,1
+202503,El Salvador,1,1
+202503,Ghana,1,1
+202503,Gibraltar,1,1
+202503,Guatemala,1,1
+202503,Iraq,1,1
+202503,Isle of Man,1,1
+202503,Kazakhstan,1,1
+202503,Kenya,1,0
+202503,Libya,1,1
+202503,Liechtenstein,1,1
+202503,Mauritius,1,1
+202503,Moldova,1,1
+202503,Mozambique,1,1
+202503,Myanmar,1,2
+202503,Nicaragua,1,1
+202503,Reunion,1,1
+202503,Tanzania,1,3
+202503,Timor-Leste,1,1
+202503,Turks and Caicos Islands,1,1
+202503,Uganda,1,3
+202503,Uzbekistan,1,2
+202503,(not set),0,2
+202503,Cameroon,0,1
+202503,DR Congo,0,1
+202504,Iceland,7176,5009
+202504,United States,2982,2245
+202504,United Kingdom,1223,896
+202504,Germany,738,572
+202504,Canada,672,468
+202504,Spain,434,304
+202504,France,420,315
+202504,Netherlands,390,282
+202504,Italy,367,290
+202504,Denmark,295,219
+202504,Switzerland,290,204
+202504,Poland,276,167
+202504,Australia,201,158
+202504,Belgium,181,130
+202504,Sweden,178,127
+202504,Norway,145,115
+202504,Austria,143,105
+202504,Finland,130,89
+202504,Czech Republic,112,80
+202504,Portugal,91,70
+202504,India,90,67
+202504,Greece,80,68
+202504,Ireland,72,51
+202504,Slovenia,70,54
+202504,Singapore,69,59
+202504,Hungary,61,46
+202504,Hong Kong,60,50
+202504,Taiwan,53,41
+202504,Slovakia,52,40
+202504,Israel,49,37
+202504,Lithuania,47,26
+202504,Malaysia,42,27
+202504,Brazil,40,34
+202504,China,39,26
+202504,Ukraine,39,5
+202504,Latvia,36,24
+202504,Indonesia,33,28
+202504,New Zealand,32,23
+202504,Croatia,31,21
+202504,Thailand,31,23
+202504,Romania,30,19
+202504,Philippines,27,16
+202504,Estonia,25,21
+202504,Japan,25,21
+202504,Mexico,23,20
+202504,Bulgaria,21,16
+202504,Luxembourg,21,16
+202504,Malta,19,13
+202504,South Korea,17,12
+202504,Türkiye,14,13
+202504,United Arab Emirates,14,8
+202504,Saudi Arabia,12,10
+202504,Faeroe Islands,11,10
+202504,Russia,11,9
+202504,Cyprus,9,7
+202504,South Africa,9,8
+202504,Uruguay,9,2
+202504,Argentina,7,6
+202504,Montenegro,7,3
+202504,Colombia,6,4
+202504,Pakistan,6,5
+202504,Puerto Rico,6,5
+202504,Egypt,5,4
+202504,Greenland,5,4
+202504,Isle of Man,5,4
+202504,Kenya,5,1
+202504,Vietnam,5,5
+202504,Chile,4,4
+202504,North Macedonia,4,4
+202504,Trinidad and Tobago,4,4
+202504,Belarus,3,3
+202504,Georgia,3,2
+202504,Guernsey,3,3
+202504,Monaco,3,2
+202504,Peru,3,2
+202504,Serbia,3,3
+202504,Tanzania,3,1
+202504,(not set),2,2
+202504,Albania,2,2
+202504,Barbados,2,2
+202504,Bermuda,2,1
+202504,Bosnia and Herzegovina,2,1
+202504,Cambodia,2,2
+202504,Dominican Republic,2,2
+202504,Honduras,2,2
+202504,Iraq,2,2
+202504,Lebanon,2,1
+202504,Morocco,2,2
+202504,Namibia,2,1
+202504,Nepal,2,1
+202504,Nigeria,2,2
+202504,Qatar,2,1
+202504,American Samoa,1,1
+202504,Andorra,1,1
+202504,Antigua and Barbuda,1,1
+202504,Armenia,1,1
+202504,Azerbaijan,1,1
+202504,Bahamas,1,1
+202504,Bahrain,1,1
+202504,Bolivia,1,1
+202504,Costa Rica,1,1
+202504,Ecuador,1,1
+202504,El Salvador,1,1
+202504,Equatorial Guinea,1,1
+202504,Ghana,1,1
+202504,Gibraltar,1,1
+202504,Guadeloupe,1,1
+202504,Iran,1,1
+202504,Kuwait,1,1
+202504,Oman,1,1
+202504,Panama,1,1
+202504,Reunion,1,1
+202504,San Marino,1,1
+202504,Sri Lanka,1,1
+202504,Uganda,1,1
+202504,Zimbabwe,1,1
+202505,Iceland,8716,6122
+202505,United States,3502,2564
+202505,United Kingdom,1449,1071
+202505,Germany,1093,805
+202505,Canada,788,560
+202505,France,672,472
+202505,Netherlands,575,395
+202505,Spain,430,283
+202505,Italy,407,301
+202505,Switzerland,403,280
+202505,Denmark,349,246
+202505,Belgium,332,218
+202505,Poland,320,209
+202505,Australia,236,177
+202505,Sweden,209,143
+202505,Norway,185,137
+202505,Austria,164,111
+202505,Finland,140,109
+202505,Czech Republic,138,102
+202505,Singapore,98,73
+202505,India,97,72
+202505,Portugal,85,62
+202505,Israel,73,36
+202505,Indonesia,70,56
+202505,Türkiye,69,25
+202505,Hong Kong,68,46
+202505,Hungary,65,44
+202505,Brazil,57,37
+202505,Malaysia,55,27
+202505,Taiwan,54,42
+202505,Greece,51,38
+202505,Ireland,51,41
+202505,Estonia,50,37
+202505,Lithuania,46,31
+202505,Japan,41,28
+202505,Romania,40,29
+202505,China,37,22
+202505,Croatia,37,31
+202505,Slovakia,36,26
+202505,South Korea,36,27
+202505,Slovenia,33,24
+202505,Bulgaria,30,19
+202505,New Zealand,28,24
+202505,Thailand,27,20
+202505,Mexico,26,23
+202505,Namibia,26,2
+202505,Russia,25,14
+202505,United Arab Emirates,22,17
+202505,Latvia,20,16
+202505,Philippines,20,13
+202505,South Africa,20,16
+202505,Ukraine,19,14
+202505,Argentina,18,13
+202505,Malta,17,13
+202505,Faeroe Islands,13,11
+202505,Nigeria,13,5
+202505,Serbia,13,11
+202505,Luxembourg,12,11
+202505,Puerto Rico,12,8
+202505,Isle of Man,9,3
+202505,Pakistan,9,5
+202505,Qatar,8,4
+202505,Belarus,7,4
+202505,Greenland,7,6
+202505,Chile,6,6
+202505,Costa Rica,6,5
+202505,Ghana,6,5
+202505,Guatemala,6,5
+202505,Morocco,5,3
+202505,Saudi Arabia,5,5
+202505,Vietnam,5,2
+202505,Cyprus,4,3
+202505,Mauritius,4,3
+202505,Uruguay,4,2
+202505,(not set),3,3
+202505,Andorra,3,1
+202505,Bahamas,3,1
+202505,Egypt,3,3
+202505,Libya,3,3
+202505,Oman,3,1
+202505,Venezuela,3,2
+202505,Aruba,2,1
+202505,Bermuda,2,1
+202505,Colombia,2,2
+202505,Ethiopia,2,2
+202505,Gambia,2,2
+202505,Liechtenstein,2,1
+202505,Panama,2,2
+202505,Reunion,2,1
+202505,Algeria,1,1
+202505,Bahrain,1,1
+202505,Bangladesh,1,1
+202505,Cambodia,1,1
+202505,Cameroon,1,1
+202505,Ecuador,1,1
+202505,Georgia,1,1
+202505,Guernsey,1,1
+202505,Iran,1,1
+202505,Jordan,1,1
+202505,Kenya,1,1
+202505,Macau,1,1
+202505,Moldova,1,1
+202505,Monaco,1,1
+202505,Montenegro,1,1
+202505,Sri Lanka,1,1
+202505,Suriname,1,1
+202505,Tanzania,1,1
+202505,Tonga,1,1
+202505,Uganda,1,1
+202506,Iceland,12381,8698
+202506,United States,3826,2791
+202506,United Kingdom,1604,1154
+202506,Germany,1361,972
+202506,France,791,549
+202506,Canada,778,537
+202506,Netherlands,700,486
+202506,Italy,466,353
+202506,Spain,419,292
+202506,Switzerland,406,287
+202506,Poland,367,239
+202506,Belgium,333,242
+202506,Denmark,332,231
+202506,Sweden,252,179
+202506,Norway,231,167
+202506,Austria,221,148
+202506,Australia,204,164
+202506,Czech Republic,197,137
+202506,Finland,142,100
+202506,India,116,88
+202506,Singapore,103,72
+202506,Hungary,85,59
+202506,Hong Kong,77,52
+202506,Israel,77,52
+202506,Ireland,76,52
+202506,Portugal,76,54
+202506,Slovenia,58,38
+202506,Taiwan,58,43
+202506,Greece,57,50
+202506,Indonesia,57,53
+202506,Lithuania,56,36
+202506,Estonia,54,38
+202506,Brazil,52,40
+202506,Romania,50,34
+202506,Malaysia,48,29
+202506,Slovakia,39,29
+202506,Croatia,35,29
+202506,Latvia,33,23
+202506,New Zealand,31,23
+202506,United Arab Emirates,30,19
+202506,Luxembourg,29,16
+202506,South Korea,29,24
+202506,Colombia,28,15
+202506,Japan,26,22
+202506,Thailand,26,18
+202506,Bulgaria,25,16
+202506,Malta,21,12
+202506,Philippines,21,18
+202506,Türkiye,21,16
+202506,China,20,15
+202506,South Africa,20,15
+202506,Mexico,19,19
+202506,Namibia,17,1
+202506,Saudi Arabia,15,8
+202506,Pakistan,14,10
+202506,Cyprus,12,8
+202506,Faeroe Islands,12,10
+202506,Russia,12,11
+202506,Libya,11,8
+202506,Nigeria,11,8
+202506,Puerto Rico,9,8
+202506,Ukraine,8,8
+202506,Argentina,7,4
+202506,Costa Rica,7,5
+202506,Ghana,7,4
+202506,Uruguay,7,4
+202506,Bangladesh,6,6
+202506,Chile,6,5
+202506,Kenya,6,5
+202506,Belarus,5,3
+202506,Greenland,5,5
+202506,Guatemala,5,1
+202506,Jersey,5,2
+202506,Vietnam,5,4
+202506,(not set),4,4
+202506,Albania,4,3
+202506,Bosnia and Herzegovina,4,4
+202506,Kosovo,4,1
+202506,Madagascar,4,1
+202506,Bolivia,3,1
+202506,Cayman Islands,3,3
+202506,Serbia,3,3
+202506,Bahamas,2,2
+202506,Brunei Darussalam,2,2
+202506,Cuba,2,1
+202506,Egypt,2,2
+202506,Guernsey,2,2
+202506,Honduras,2,1
+202506,Kazakhstan,2,2
+202506,Liechtenstein,2,2
+202506,Macau,2,2
+202506,Morocco,2,2
+202506,Oman,2,1
+202506,Peru,2,2
+202506,Qatar,2,2
+202506,Armenia,1,1
+202506,Azerbaijan,1,1
+202506,Bermuda,1,1
+202506,Cambodia,1,1
+202506,Cameroon,1,1
+202506,Curacao,1,1
+202506,Dominican Republic,1,1
+202506,Georgia,1,1
+202506,Gibraltar,1,1
+202506,Grenada,1,1
+202506,Iran,1,1
+202506,Isle of Man,1,1
+202506,Kuwait,1,1
+202506,Moldova,1,1
+202506,Monaco,1,1
+202506,Mozambique,1,1
+202506,North Macedonia,1,1
+202506,Sint Maarten,1,1
+202506,Svalbard and Jan Mayen Islands,1,1
+202506,Uganda,1,1
+202506,Uzbekistan,1,1
+202507,Iceland,21682,14116
+202507,United States,4110,2920
+202507,United Kingdom,1778,1327
+202507,Germany,1542,1141
+202507,France,1034,735
+202507,Canada,762,536
+202507,Netherlands,708,493
+202507,Italy,677,490
+202507,Denmark,649,417
+202507,Switzerland,622,438
+202507,Spain,570,433
+202507,Belgium,459,313
+202507,Poland,396,274
+202507,Sweden,328,204
+202507,Norway,325,234
+202507,Austria,304,220
+202507,Czech Republic,297,215
+202507,Australia,221,162
+202507,Finland,146,97
+202507,Hungary,119,80
+202507,Ireland,99,64
+202507,India,95,78
+202507,Slovenia,89,58
+202507,Singapore,88,70
+202507,Portugal,87,54
+202507,Greece,77,54
+202507,Israel,77,53
+202507,Indonesia,74,54
+202507,Taiwan,73,49
+202507,Estonia,71,49
+202507,Hong Kong,71,53
+202507,Romania,68,50
+202507,Brazil,64,41
+202507,Japan,52,44
+202507,Luxembourg,49,31
+202507,Latvia,47,28
+202507,Slovakia,45,36
+202507,Croatia,43,33
+202507,Lithuania,37,31
+202507,China,35,27
+202507,Malaysia,31,22
+202507,New Zealand,30,21
+202507,South Korea,30,27
+202507,Russia,29,15
+202507,Thailand,29,22
+202507,Mexico,27,17
+202507,Faeroe Islands,26,17
+202507,Philippines,26,17
+202507,South Africa,20,17
+202507,Bulgaria,19,14
+202507,United Arab Emirates,19,13
+202507,Argentina,17,8
+202507,Malta,16,13
+202507,Pakistan,15,11
+202507,Türkiye,13,10
+202507,Costa Rica,11,7
+202507,Colombia,10,7
+202507,Cyprus,10,6
+202507,Serbia,10,10
+202507,Bangladesh,9,5
+202507,Chile,9,6
+202507,Nigeria,9,6
+202507,Puerto Rico,9,7
+202507,Moldova,7,4
+202507,Saudi Arabia,6,5
+202507,Egypt,5,3
+202507,Morocco,5,5
+202507,North Macedonia,5,2
+202507,Peru,5,3
+202507,Ukraine,5,4
+202507,Greenland,4,3
+202507,Kenya,4,2
+202507,Macau,4,2
+202507,Sri Lanka,4,4
+202507,Svalbard and Jan Mayen Islands,4,4
+202507,(not set),3,3
+202507,Andorra,3,2
+202507,Bahamas,3,2
+202507,Oman,3,2
+202507,Panama,3,2
+202507,Uganda,3,3
+202507,Algeria,2,1
+202507,Belarus,2,2
+202507,Bermuda,2,2
+202507,Jersey,2,2
+202507,Kyrgyz Republic,2,2
+202507,Mozambique,2,1
+202507,Qatar,2,2
+202507,Reunion,2,2
+202507,San Marino,2,2
+202507,Vietnam,2,2
+202507,Albania,1,1
+202507,Azerbaijan,1,1
+202507,Barbados,1,1
+202507,Bosnia and Herzegovina,1,1
+202507,Botswana,1,1
+202507,Dominican Republic,1,1
+202507,Ethiopia,1,1
+202507,French Polynesia,1,1
+202507,Gibraltar,1,1
+202507,Guam,1,1
+202507,Guernsey,1,1
+202507,Jordan,1,1
+202507,Kosovo,1,1
+202507,Kuwait,1,1
+202507,Liechtenstein,1,1
+202507,Martinique,1,1
+202507,Mauritius,1,1
+202507,Monaco,1,1
+202507,Montenegro,1,1
+202507,Paraguay,1,0
+202507,Tanzania,1,1
+202507,Tunisia,1,1
+202507,Uruguay,1,0
+202507,Uzbekistan,1,1
+202508,Iceland,14437,9699
+202508,United States,3697,2752
+202508,United Kingdom,1828,1341
+202508,Germany,1608,1179
+202508,France,1095,802
+202508,Italy,1007,716
+202508,Canada,756,552
+202508,Spain,665,482
+202508,Netherlands,645,451
+202508,Switzerland,454,315
+202508,Poland,386,266
+202508,Denmark,383,250
+202508,Belgium,323,224
+202508,Australia,301,208
+202508,Austria,253,186
+202508,Czech Republic,233,159
+202508,Sweden,213,163
+202508,Norway,198,153
+202508,Israel,118,89
+202508,Brazil,101,61
+202508,Portugal,101,74
+202508,Finland,96,71
+202508,Hungary,96,54
+202508,India,93,73
+202508,Ireland,86,68
+202508,Taiwan,86,51
+202508,Greece,85,68
+202508,Romania,83,59
+202508,Singapore,83,63
+202508,Luxembourg,73,55
+202508,Slovenia,69,50
+202508,Slovakia,58,45
+202508,Hong Kong,57,37
+202508,Indonesia,47,35
+202508,Estonia,45,38
+202508,Croatia,39,34
+202508,Lithuania,39,28
+202508,Japan,38,38
+202508,Russia,32,26
+202508,Latvia,31,26
+202508,Argentina,29,14
+202508,Malta,27,19
+202508,Faeroe Islands,26,19
+202508,South Korea,26,22
+202508,Malaysia,25,22
+202508,Mexico,25,25
+202508,United Arab Emirates,25,21
+202508,China,21,16
+202508,South Africa,21,19
+202508,Philippines,19,15
+202508,Thailand,19,16
+202508,New Zealand,18,15
+202508,Türkiye,18,21
+202508,Bulgaria,17,17
+202508,Costa Rica,11,7
+202508,Cyprus,10,9
+202508,Pakistan,9,7
+202508,Egypt,8,8
+202508,Nigeria,8,4
+202508,Colombia,6,6
+202508,Isle of Man,6,5
+202508,Puerto Rico,6,5
+202508,Greenland,5,5
+202508,Serbia,5,4
+202508,Albania,4,2
+202508,Chile,4,3
+202508,Jersey,4,4
+202508,Oman,4,3
+202508,Sri Lanka,4,3
+202508,Ukraine,4,4
+202508,Bahamas,3,3
+202508,Bermuda,3,3
+202508,Bosnia and Herzegovina,3,2
+202508,Ghana,3,3
+202508,Guadeloupe,3,3
+202508,Macau,3,3
+202508,Moldova,3,3
+202508,Monaco,3,2
+202508,Mongolia,3,2
+202508,North Macedonia,3,3
+202508,Peru,3,2
+202508,(not set),2,2
+202508,Cayman Islands,2,2
+202508,Gibraltar,2,2
+202508,Guernsey,2,2
+202508,Iran,2,2
+202508,Kenya,2,2
+202508,Morocco,2,2
+202508,Saudi Arabia,2,2
+202508,Vietnam,2,6
+202508,Algeria,1,2
+202508,Armenia,1,1
+202508,Bahrain,1,1
+202508,Bangladesh,1,3
+202508,Cambodia,1,1
+202508,Georgia,1,1
+202508,Guatemala,1,1
+202508,Haiti,1,1
+202508,Kuwait,1,1
+202508,Kyrgyz Republic,1,1
+202508,Laos,1,1
+202508,Liechtenstein,1,1
+202508,Martinique,1,0
+202508,Nepal,1,1
+202508,Panama,1,1
+202508,Reunion,1,1
+202508,San Marino,1,1
+202508,Seychelles,1,1
+202508,Sierra Leone,1,1
+202508,Sudan,1,2
+202508,Tunisia,1,1
+202508,Uganda,1,3
+202508,Uruguay,1,1
+202508,Ecuador,0,1
+202508,Guinea,0,1
+202508,Myanmar,0,1
+202508,Venezuela,0,1
+202509,Iceland,7923,5364
+202509,United States,2630,1849
+202509,(not set),2315,2311
+202509,United Kingdom,1472,1093
+202509,Germany,880,649
+202509,France,562,410
+202509,Canada,460,313
+202509,Netherlands,400,298
+202509,Switzerland,376,246
+202509,Spain,364,284
+202509,Italy,290,224
+202509,Denmark,234,170
+202509,Poland,230,162
+202509,Belgium,193,140
+202509,Australia,154,114
+202509,Sweden,151,108
+202509,Norway,138,96
+202509,India,127,73
+202509,Czech Republic,125,86
+202509,Austria,108,82
+202509,Singapore,99,63
+202509,Hungary,70,44
+202509,Israel,65,44
+202509,Hong Kong,61,43
+202509,Ireland,61,44
+202509,Portugal,60,47
+202509,Finland,59,45
+202509,Brazil,57,34
+202509,Greece,56,49
+202509,Taiwan,46,33
+202509,Malaysia,42,30
+202509,Indonesia,36,34
+202509,Japan,29,27
+202509,Slovakia,27,26
+202509,Thailand,27,21
+202509,Mexico,26,17
+202509,Lithuania,25,16
+202509,Slovenia,24,19
+202509,South Korea,24,14
+202509,Croatia,23,17
+202509,Estonia,22,16
+202509,Luxembourg,20,14
+202509,Philippines,19,13
+202509,Faeroe Islands,18,13
+202509,South Africa,18,8
+202509,Romania,17,16
+202509,China,16,13
+202509,Bulgaria,14,11
+202509,New Zealand,14,9
+202509,Türkiye,13,12
+202509,Russia,12,10
+202509,Malta,11,10
+202509,Cyprus,9,7
+202509,Ukraine,8,5
+202509,Greenland,7,6
+202509,Latvia,7,7
+202509,Nigeria,7,6
+202509,Costa Rica,6,3
+202509,Isle of Man,6,5
+202509,Puerto Rico,6,4
+202509,Argentina,4,4
+202509,Egypt,4,3
+202509,Ghana,4,4
+202509,Morocco,4,4
+202509,Pakistan,4,4
+202509,Qatar,4,3
+202509,United Arab Emirates,4,4
+202509,Albania,3,3
+202509,Andorra,3,1
+202509,Bangladesh,3,2
+202509,North Macedonia,3,3
+202509,Uruguay,3,3
+202509,Armenia,2,0
+202509,Bahamas,2,1
+202509,Bosnia and Herzegovina,2,2
+202509,Chile,2,2
+202509,Colombia,2,2
+202509,Panama,2,2
+202509,Papua New Guinea,2,2
+202509,Peru,2,2
+202509,Saudi Arabia,2,2
+202509,Serbia,2,1
+202509,Tanzania,2,2
+202509,Angola,1,1
+202509,Belarus,1,1
+202509,Bermuda,1,1
+202509,Cambodia,1,1
+202509,Cote d'Ivoire,1,1
+202509,Ecuador,1,1
+202509,Guadeloupe,1,1
+202509,Guatemala,1,1
+202509,Iran,1,1
+202509,Jordan,1,1
+202509,Kazakhstan,1,1
+202509,Kyrgyz Republic,1,1
+202509,Macau,1,1
+202509,Mauritania,1,1
+202509,Mauritius,1,1
+202509,Moldova,1,1
+202509,Mongolia,1,1
+202509,Montenegro,1,1
+202509,Namibia,1,1
+202509,Nicaragua,1,1
+202509,Oman,1,1
+202509,Sri Lanka,1,1
+202509,Uzbekistan,1,1
+202509,Vietnam,1,1
+202509,Zambia,1,0
+202510,Iceland,5915,3957
+202510,(not set),2018,2016
+202510,United States,1600,1175
+202510,United Kingdom,1375,1058
+202510,Germany,557,421
+202510,France,294,230
+202510,Switzerland,244,152
+202510,Netherlands,243,178
+202510,Spain,233,166
+202510,Canada,229,182
+202510,Denmark,184,139
+202510,Italy,163,125
+202510,Poland,160,113
+202510,Australia,110,85
+202510,Sweden,106,84
+202510,Belgium,102,79
+202510,Czech Republic,101,73
+202510,Norway,93,73
+202510,Austria,85,61
+202510,India,70,52
+202510,Finland,52,46
+202510,Singapore,52,37
+202510,Ireland,49,41
+202510,Israel,46,29
+202510,Greece,45,31
+202510,Portugal,45,34
+202510,Japan,41,24
+202510,Hungary,38,18
+202510,Taiwan,38,31
+202510,Brazil,36,24
+202510,Malaysia,32,28
+202510,Hong Kong,31,28
+202510,Croatia,27,22
+202510,Latvia,27,19
+202510,New Zealand,24,18
+202510,Romania,24,22
+202510,Slovakia,24,16
+202510,Slovenia,23,15
+202510,Russia,20,12
+202510,Türkiye,20,15
+202510,Estonia,16,13
+202510,Indonesia,16,16
+202510,South Korea,16,14
+202510,Ukraine,16,11
+202510,Colombia,15,11
+202510,Luxembourg,15,10
+202510,Thailand,15,13
+202510,Bulgaria,11,7
+202510,Faeroe Islands,10,9
+202510,Mexico,10,10
+202510,Argentina,9,7
+202510,Lithuania,8,8
+202510,China,7,6
+202510,Serbia,7,6
+202510,Malta,6,5
+202510,Pakistan,6,6
+202510,South Africa,6,6
+202510,United Arab Emirates,6,6
+202510,Costa Rica,5,3
+202510,Kazakhstan,5,4
+202510,Philippines,5,5
+202510,Puerto Rico,4,3
+202510,Saudi Arabia,4,3
+202510,Cyprus,3,3
+202510,Isle of Man,3,3
+202510,Kyrgyz Republic,3,1
+202510,Macau,3,3
+202510,Qatar,3,1
+202510,Azerbaijan,2,2
+202510,Egypt,2,2
+202510,Jersey,2,2
+202510,Moldova,2,2
+202510,Namibia,2,1
+202510,Nicaragua,2,2
+202510,North Macedonia,2,2
+202510,Peru,2,1
+202510,Uganda,2,2
+202510,Bhutan,1,1
+202510,Cabo Verde,1,1
+202510,Chile,1,1
+202510,Georgia,1,1
+202510,Greenland,1,1
+202510,Guam,1,1
+202510,Guatemala,1,1
+202510,Honduras,1,1
+202510,Iraq,1,1
+202510,Jamaica,1,1
+202510,Jordan,1,1
+202510,Mauritius,1,1
+202510,Montenegro,1,1
+202510,Morocco,1,1
+202510,Nigeria,1,1
+202510,Oman,1,1
+202510,Paraguay,1,1
+202510,Tanzania,1,1
+202510,Trinidad and Tobago,1,1
+202511,Iceland,3576,2435
+202511,United Kingdom,1680,1250
+202511,United States,1209,898
+202511,Germany,477,370
+202511,France,240,192
+202511,Canada,222,164
+202511,Netherlands,200,145
+202511,Switzerland,184,137
+202511,Spain,159,105
+202511,Italy,134,102
+202511,Belgium,129,81
+202511,Australia,128,86
+202511,Denmark,114,93
+202511,Poland,98,69
+202511,Norway,83,69
+202511,Sweden,79,58
+202511,Austria,74,52
+202511,Czech Republic,63,44
+202511,Finland,59,44
+202511,Israel,53,27
+202511,Greece,50,37
+202511,Ireland,45,33
+202511,Singapore,45,32
+202511,Hungary,38,24
+202511,India,38,30
+202511,Brazil,34,28
+202511,Taiwan,32,26
+202511,Hong Kong,31,24
+202511,Indonesia,30,27
+202511,Slovakia,30,20
+202511,Japan,26,13
+202511,Malaysia,25,17
+202511,South Korea,23,17
+202511,Estonia,19,10
+202511,China,17,16
+202511,Portugal,17,12
+202511,Türkiye,15,11
+202511,Lithuania,14,12
+202511,Slovenia,13,12
+202511,United Arab Emirates,13,8
+202511,Croatia,12,10
+202511,Romania,12,11
+202511,South Africa,12,10
+202511,Thailand,11,11
+202511,Faeroe Islands,10,6
+202511,(not set),9,9
+202511,Colombia,9,5
+202511,Latvia,9,7
+202511,Mexico,8,7
+202511,Russia,8,6
+202511,Argentina,7,6
+202511,New Zealand,7,7
+202511,Isle of Man,6,3
+202511,Nigeria,6,4
+202511,Pakistan,6,5
+202511,Puerto Rico,6,4
+202511,Serbia,6,5
+202511,Ukraine,6,4
+202511,Bulgaria,5,5
+202511,Luxembourg,5,5
+202511,Philippines,5,5
+202511,Chile,4,2
+202511,Iran,4,4
+202511,Armenia,3,2
+202511,Madagascar,3,2
+202511,Morocco,3,3
+202511,Qatar,3,3
+202511,Sri Lanka,3,2
+202511,Vietnam,3,3
+202511,Bosnia and Herzegovina,2,2
+202511,Cyprus,2,2
+202511,Ethiopia,2,2
+202511,Ghana,2,2
+202511,Greenland,2,2
+202511,Guatemala,2,1
+202511,Jersey,2,2
+202511,Lebanon,2,1
+202511,Malta,2,2
+202511,North Macedonia,2,1
+202511,Algeria,1,1
+202511,Bahamas,1,1
+202511,Bangladesh,1,1
+202511,Cayman Islands,1,1
+202511,Costa Rica,1,1
+202511,Guernsey,1,1
+202511,Jamaica,1,0
+202511,Kazakhstan,1,1
+202511,Kuwait,1,1
+202511,Liechtenstein,1,1
+202511,Peru,1,1
+202511,Rwanda,1,1
+202511,Samoa,1,1
+202511,San Marino,1,1
+202511,Suriname,1,1
+202511,Tunisia,1,1
+202511,Uganda,1,1
+202512,United Kingdom,3983,3562
+202512,Iceland,3074,2177
+202512,United States,1036,785
+202512,Germany,330,253
+202512,Canada,219,170
+202512,Netherlands,185,130
+202512,France,181,142
+202512,Switzerland,147,113
+202512,Italy,125,100
+202512,Poland,113,74
+202512,Australia,101,75
+202512,Denmark,98,81
+202512,Spain,96,74
+202512,Belgium,85,67
+202512,Sweden,77,63
+202512,Norway,71,54
+202512,Austria,68,52
+202512,Czech Republic,48,38
+202512,Finland,48,36
+202512,Taiwan,43,24
+202512,Israel,42,22
+202512,Ireland,38,29
+202512,Greece,37,23
+202512,Japan,37,27
+202512,Philippines,37,13
+202512,Singapore,34,28
+202512,Brazil,28,21
+202512,Hungary,27,20
+202512,India,26,24
+202512,Portugal,26,23
+202512,Hong Kong,25,20
+202512,Romania,22,10
+202512,Indonesia,20,17
+202512,Thailand,20,15
+202512,Lithuania,19,13
+202512,Slovakia,17,13
+202512,Malaysia,16,11
+202512,New Zealand,16,11
+202512,China,15,14
+202512,Estonia,14,11
+202512,Latvia,13,8
+202512,South Africa,13,8
+202512,Mexico,12,12
+202512,Faeroe Islands,11,9
+202512,Croatia,10,9
+202512,Slovenia,10,10
+202512,Serbia,9,7
+202512,Luxembourg,8,7
+202512,South Korea,8,5
+202512,Bulgaria,7,6
+202512,Puerto Rico,7,4
+202512,Türkiye,7,6
+202512,Isle of Man,6,4
+202512,Argentina,5,3
+202512,Nigeria,5,4
+202512,Ukraine,5,4
+202512,United Arab Emirates,5,5
+202512,Bosnia and Herzegovina,4,2
+202512,Chile,4,4
+202512,Costa Rica,4,2
+202512,Malta,4,3
+202512,Vietnam,4,4
+202512,Bangladesh,3,3
+202512,Colombia,3,2
+202512,Cyprus,3,2
+202512,Egypt,3,2
+202512,Morocco,3,2
+202512,Pakistan,3,3
+202512,Saudi Arabia,3,3
+202512,Uruguay,3,2
+202512,Armenia,2,2
+202512,Liberia,2,2
+202512,Russia,2,2
+202512,Sri Lanka,2,1
+202512,(not set),1,1
+202512,Bahamas,1,1
+202512,Botswana,1,1
+202512,Ecuador,1,1
+202512,Ethiopia,1,1
+202512,Georgia,1,1
+202512,Kuwait,1,1
+202512,Kyrgyz Republic,1,1
+202512,Liechtenstein,1,1
+202512,Monaco,1,1
+202512,Montenegro,1,1
+202512,Nepal,1,1
+202512,North Macedonia,1,1
+202512,Oman,1,1
+202512,Palestine,1,1
+202512,St. Lucia,1,1
+202512,Uzbekistan,1,1
+202512,Venezuela,1,1
+202601,United Kingdom,4996,4400
+202601,Iceland,4023,2765
+202601,United States,1701,1221
+202601,Germany,499,375
+202601,Canada,452,334
+202601,France,328,251
+202601,Netherlands,300,219
+202601,Switzerland,259,180
+202601,Poland,223,129
+202601,Spain,221,145
+202601,Italy,181,150
+202601,Australia,156,109
+202601,Denmark,140,103
+202601,Sweden,131,97
+202601,Belgium,129,94
+202601,Czech Republic,111,60
+202601,Austria,96,75
+202601,Singapore,72,45
+202601,Norway,67,60
+202601,Finland,63,57
+202601,Ireland,60,48
+202601,Israel,51,31
+202601,Philippines,50,11
+202601,Hungary,49,34
+202601,Greece,40,24
+202601,India,40,32
+202601,Taiwan,40,27
+202601,Hong Kong,38,25
+202601,Brazil,35,28
+202601,Japan,34,21
+202601,Indonesia,32,23
+202601,Portugal,31,22
+202601,Slovakia,26,21
+202601,New Zealand,25,14
+202601,Croatia,23,17
+202601,Malaysia,19,16
+202601,Estonia,18,14
+202601,Mexico,18,17
+202601,South Korea,18,10
+202601,China,17,11
+202601,Romania,17,15
+202601,Thailand,17,12
+202601,Türkiye,16,13
+202601,Lithuania,14,11
+202601,South Africa,14,14
+202601,United Arab Emirates,14,10
+202601,Slovenia,13,10
+202601,Ukraine,13,11
+202601,Bulgaria,12,10
+202601,Russia,11,9
+202601,Colombia,10,5
+202601,Latvia,10,8
+202601,Faeroe Islands,8,8
+202601,Jersey,8,3
+202601,Luxembourg,7,4
+202601,Serbia,6,5
+202601,(not set),5,5
+202601,Argentina,5,5
+202601,Bosnia and Herzegovina,5,3
+202601,Nigeria,4,4
+202601,Albania,3,2
+202601,Curacao,3,1
+202601,Cyprus,3,3
+202601,Kazakhstan,3,2
+202601,Andorra,2,2
+202601,"Bonaire, Saint Eustatius and Saba",2,0
+202601,Egypt,2,1
+202601,Isle of Man,2,2
+202601,Kenya,2,2
+202601,Kuwait,2,1
+202601,Liechtenstein,2,1
+202601,Malta,2,2
+202601,Oman,2,1
+202601,Pakistan,2,2
+202601,Paraguay,2,1
+202601,Puerto Rico,2,1
+202601,Sri Lanka,2,2
+202601,Tanzania,2,1
+202601,Trinidad and Tobago,2,2
+202601,Uruguay,2,1
+202601,Vietnam,2,2
+202601,Aruba,1,1
+202601,Bangladesh,1,1
+202601,Barbados,1,1
+202601,Belarus,1,1
+202601,Botswana,1,1
+202601,Chile,1,1
+202601,Costa Rica,1,1
+202601,French Polynesia,1,1
+202601,Ghana,1,1
+202601,Greenland,1,1
+202601,Guatemala,1,1
+202601,Guernsey,1,1
+202601,Jordan,1,1
+202601,Maldives,1,1
+202601,Mauritius,1,1
+202601,Montenegro,1,1
+202601,Morocco,1,1
+202601,North Macedonia,1,1
+202601,Papua New Guinea,1,1
+202601,Reunion,1,1
+202602,Iceland,4480,3034
+202602,United Kingdom,4215,3725
+202602,United States,1542,1136
+202602,Germany,487,364
+202602,Canada,365,252
+202602,Netherlands,310,222
+202602,Switzerland,276,201
+202602,France,268,187
+202602,Spain,222,148
+202602,Italy,214,170
+202602,Poland,206,119
+202602,Australia,149,102
+202602,Denmark,123,102
+202602,Norway,119,92
+202602,Belgium,112,83
+202602,Czech Republic,98,72
+202602,Sweden,98,77
+202602,Austria,84,70
+202602,Philippines,67,14
+202602,Finland,66,46
+202602,Israel,51,25
+202602,Singapore,49,33
+202602,Hong Kong,48,28
+202602,India,46,39
+202602,Ireland,46,30
+202602,Hungary,41,27
+202602,Greece,39,21
+202602,Japan,36,26
+202602,Portugal,35,25
+202602,Taiwan,34,24
+202602,Brazil,30,22
+202602,Indonesia,30,22
+202602,Malaysia,25,17
+202602,Romania,23,18
+202602,Slovenia,18,14
+202602,Lithuania,17,12
+202602,Mexico,17,13
+202602,China,16,13
+202602,Slovakia,16,14
+202602,New Zealand,14,13
+202602,South Korea,14,11
+202602,Thailand,14,10
+202602,Colombia,13,11
+202602,Latvia,12,11
+202602,Türkiye,12,3
+202602,(not set),11,8
+202602,Estonia,11,10
+202602,Bulgaria,10,5
+202602,Faeroe Islands,10,8
+202602,United Arab Emirates,10,8
+202602,Croatia,9,7
+202602,Cyprus,9,5
+202602,Sri Lanka,8,2
+202602,Luxembourg,7,5
+202602,South Africa,7,6
+202602,Serbia,6,6
+202602,Argentina,5,5
+202602,Chile,5,4
+202602,Malta,5,4
+202602,Morocco,5,3
+202602,North Macedonia,5,3
+202602,Ukraine,5,3
+202602,Greenland,4,4
+202602,Jersey,4,2
+202602,Macau,4,3
+202602,Pakistan,4,4
+202602,Russia,4,4
+202602,Bosnia and Herzegovina,3,3
+202602,Nepal,3,2
+202602,Algeria,2,2
+202602,Armenia,2,2
+202602,Costa Rica,2,1
+202602,Egypt,2,2
+202602,Ghana,2,2
+202602,Iran,2,1
+202602,Kuwait,2,2
+202602,Puerto Rico,2,2
+202602,Saudi Arabia,2,2
+202602,Trinidad and Tobago,2,1
+202602,Vietnam,2,1
+202602,Albania,1,1
+202602,Andorra,1,1
+202602,Aruba,1,1
+202602,Belarus,1,1
+202602,Cote d'Ivoire,1,1
+202602,Dominica,1,1
+202602,Guernsey,1,1
+202602,Guinea,1,0
+202602,Isle of Man,1,1
+202602,Jordan,1,1
+202602,Kazakhstan,1,1
+202602,Kenya,1,1
+202602,Kosovo,1,1
+202602,Laos,1,1
+202602,Liechtenstein,1,1
+202602,Martinique,1,1
+202602,Montenegro,1,1
+202602,Nigeria,1,1
+202602,Peru,1,1
+202602,Qatar,1,1
+202602,Reunion,1,1
+202602,Saint-Martin,1,1
+202602,Syria,1,1
+202602,Tanzania,1,1
+202602,Uruguay,1,1
+202603,Iceland,5145,3670
+202603,United Kingdom,3685,3254
+202603,United States,1619,1191
+202603,Canada,480,352
+202603,Germany,427,335
+202603,France,276,216
+202603,Netherlands,247,168
+202603,Switzerland,246,141
+202603,Italy,224,177
+202603,Spain,215,160
+202603,Poland,173,110
+202603,Denmark,168,122
+202603,Sweden,139,106
+202603,Norway,135,102
+202603,Belgium,113,80
+202603,Czech Republic,100,68
+202603,Austria,92,78
+202603,Australia,89,64
+202603,Finland,70,54
+202603,Greece,46,32
+202603,Hong Kong,43,32
+202603,Portugal,43,26
+202603,Ireland,40,34
+202603,Singapore,39,32
+202603,India,35,31
+202603,Philippines,34,10
+202603,Brazil,32,21
+202603,Japan,31,24
+202603,Indonesia,30,25
+202603,Israel,28,19
+202603,Hungary,27,25
+202603,Thailand,25,19
+202603,Romania,24,17
+202603,Taiwan,24,19
+202603,New Zealand,23,17
+202603,Mexico,21,19
+202603,Slovakia,21,17
+202603,Croatia,19,12
+202603,Luxembourg,18,12
+202603,Slovenia,18,15
+202603,China,16,11
+202603,Latvia,16,12
+202603,South Korea,16,10
+202603,Lithuania,13,11
+202603,Estonia,12,10
+202603,Malaysia,12,9
+202603,Chile,11,5
+202603,Malta,10,6
+202603,Türkiye,10,9
+202603,(not set),9,9
+202603,Bulgaria,9,9
+202603,"Bonaire, Saint Eustatius and Saba",7,2
+202603,Costa Rica,7,7
+202603,Serbia,7,7
+202603,Faeroe Islands,6,6
+202603,Greenland,6,4
+202603,Nigeria,6,5
+202603,Puerto Rico,6,6
+202603,Sri Lanka,6,1
+202603,Ukraine,6,6
+202603,Vietnam,6,6
+202603,Argentina,5,4
+202603,Egypt,5,4
+202603,South Africa,5,3
+202603,Algeria,4,2
+202603,Cyprus,4,4
+202603,Guernsey,4,3
+202603,Kenya,4,2
+202603,Russia,4,4
+202603,Dominican Republic,3,2
+202603,Macau,3,2
+202603,Bangladesh,2,2
+202603,Colombia,2,2
+202603,Guatemala,2,1
+202603,Morocco,2,2
+202603,North Macedonia,2,2
+202603,Pakistan,2,2
+202603,United Arab Emirates,2,2
+202603,Andorra,1,1
+202603,Antigua and Barbuda,1,0
+202603,Bahamas,1,1
+202603,Belarus,1,1
+202603,Belize,1,1
+202603,Bermuda,1,1
+202603,Bosnia and Herzegovina,1,1
+202603,Georgia,1,1
+202603,Ghana,1,1
+202603,Gibraltar,1,1
+202603,Iran,1,1
+202603,Iraq,1,1
+202603,Isle of Man,1,1
+202603,Jamaica,1,1
+202603,Jersey,1,1
+202603,Kazakhstan,1,1
+202603,Liechtenstein,1,1
+202603,Moldova,1,1
+202603,Nepal,1,1
+202603,Nicaragua,1,1
+202603,Oman,1,1
+202603,Panama,1,1
+202603,Peru,1,1
+202603,Qatar,1,1
+202603,Saudi Arabia,1,1
+202603,Seychelles,1,1
+202603,St. Lucia,1,1
+202603,Trinidad and Tobago,1,1
+202603,Uganda,1,1
+202603,Uzbekistan,1,1
+202603,Zimbabwe,1,1
+202604,Iceland,4829,3341
+202604,United Kingdom,3349,2844
+202604,United States,1640,1201
+202604,Germany,514,381
+202604,Canada,441,314
+202604,France,334,244
+202604,Netherlands,288,199
+202604,Italy,238,176
+202604,Spain,221,164
+202604,Switzerland,207,145
+202604,Poland,167,104
+202604,Denmark,144,104
+202604,Belgium,140,95
+202604,Sweden,130,84
+202604,Australia,116,85
+202604,Austria,89,64
+202604,Norway,89,72
+202604,Finland,85,68
+202604,Czech Republic,83,62
+202604,Greece,60,44
+202604,Taiwan,56,39
+202604,Ireland,54,34
+202604,India,53,37
+202604,Singapore,51,39
+202604,Slovenia,46,35
+202604,Hong Kong,36,33
+202604,Israel,36,23
+202604,Portugal,36,30
+202604,Brazil,35,25
+202604,Hungary,31,25
+202604,Lithuania,29,20
+202604,Slovakia,27,20
+202604,Croatia,25,21
+202604,China,23,21
+202604,New Zealand,22,18
+202604,Estonia,21,15
+202604,Thailand,21,14
+202604,Bulgaria,20,13
+202604,Mexico,20,15
+202604,Philippines,20,8
+202604,Japan,19,17
+202604,(not set),17,16
+202604,Indonesia,17,15
+202604,Romania,15,12
+202604,Malaysia,13,6
+202604,Luxembourg,12,6
+202604,Argentina,11,10
+202604,South Africa,10,8
+202604,South Korea,8,8
+202604,Latvia,7,4
+202604,Serbia,7,6
+202604,Russia,6,5
+202604,Sri Lanka,6,2
+202604,Ukraine,6,5
+202604,United Arab Emirates,6,5
+202604,Costa Rica,5,4
+202604,Georgia,5,2
+202604,Malta,5,5
+202604,Peru,5,4
+202604,Puerto Rico,5,5
+202604,Egypt,4,4
+202604,Faeroe Islands,4,4
+202604,Moldova,4,4
+202604,Pakistan,4,2
+202604,Saudi Arabia,4,3
+202604,Türkiye,4,4
+202604,Vietnam,4,3
+202604,Bermuda,3,1
+202604,Chile,3,3
+202604,Maldives,3,1
+202604,Morocco,3,2
+202604,Albania,2,2
+202604,Bahamas,2,1
+202604,Colombia,2,2
+202604,Cyprus,2,2
+202604,Greenland,2,1
+202604,Nigeria,2,2
+202604,Paraguay,2,2
+202604,Qatar,2,2
+202604,Algeria,1,1
+202604,Armenia,1,1
+202604,Bolivia,1,1
+202604,Cambodia,1,1
+202604,Dominican Republic,1,1
+202604,Guadeloupe,1,1
+202604,Guam,1,1
+202604,Guernsey,1,1
+202604,Haiti,1,1
+202604,Honduras,1,1
+202604,Iraq,1,1
+202604,Liechtenstein,1,1
+202604,Macau,1,1
+202604,Nicaragua,1,1
+202604,North Macedonia,1,1
+202604,Panama,1,1
+202604,Reunion,1,1
+202604,Venezuela,1,1
+202605,Iceland,8152,5664
+202605,United States,2090,1586
+202605,United Kingdom,1376,1052
+202605,Germany,803,607
+202605,Canada,547,403
+202605,France,532,392
+202605,Netherlands,477,309
+202605,Italy,327,238
+202605,Switzerland,280,191
+202605,Spain,270,206
+202605,Denmark,251,175
+202605,Belgium,250,160
+202605,Poland,228,169
+202605,Sweden,186,123
+202605,Australia,169,132
+202605,Czech Republic,141,93
+202605,Norway,128,102
+202605,Finland,120,78
+202605,Austria,107,85
+202605,Hungary,88,56
+202605,Singapore,81,50
+202605,India,63,52
+202605,Israel,46,31
+202605,Slovenia,41,24
+202605,Taiwan,40,34
+202605,Hong Kong,37,30
+202605,Brazil,36,28
+202605,Ireland,35,29
+202605,Slovakia,34,28
+202605,Lithuania,31,24
+202605,Thailand,31,24
+202605,Portugal,29,25
+202605,(not set),27,24
+202605,China,27,20
+202605,Indonesia,26,12
+202605,Argentina,24,10
+202605,Croatia,24,18
+202605,Greece,23,18
+202605,New Zealand,20,15
+202605,Mexico,19,16
+202605,South Korea,19,14
+202605,Bulgaria,18,13
+202605,Japan,18,14
+202605,Latvia,17,16
+202605,Estonia,16,11
+202605,Ukraine,16,10
+202605,Romania,15,12
+202605,Malta,14,10
+202605,Philippines,14,9
+202605,Russia,14,11
+202605,Colombia,13,9
+202605,Faeroe Islands,13,12
+202605,Türkiye,13,7
+202605,Malaysia,12,11
+202605,Serbia,12,9
+202605,Chile,11,6
+202605,South Africa,8,7
+202605,United Arab Emirates,8,5
+202605,Albania,7,3
+202605,Luxembourg,7,6
+202605,Cyprus,5,5
+202605,Andorra,4,3
+202605,Pakistan,4,3
+202605,Uruguay,4,2
+202605,Vietnam,4,4
+202605,Bangladesh,3,2
+202605,Cote d'Ivoire,3,3
+202605,Greenland,3,3
+202605,Isle of Man,3,2
+202605,North Macedonia,3,2
+202605,Peru,3,3
+202605,Puerto Rico,3,3
+202605,Saudi Arabia,3,3
+202605,Bermuda,2,2
+202605,Guatemala,2,2
+202605,Kenya,2,2
+202605,Sri Lanka,2,1
+202605,Aruba,1,1
+202605,Bahrain,1,1
+202605,Barbados,1,1
+202605,Cambodia,1,1
+202605,Egypt,1,1
+202605,Guadeloupe,1,1
+202605,Honduras,1,1
+202605,Kazakhstan,1,1
+202605,Macau,1,1
+202605,Maldives,1,1
+202605,Mauritius,1,1
+202605,Moldova,1,1
+202605,Monaco,1,1
+202605,Morocco,1,1
+202605,Namibia,1,1
+202605,Nepal,1,1
+202605,Nigeria,1,1
+202605,Qatar,1,1
+202605,Saint-Martin,1,1
+202605,Svalbard and Jan Mayen Islands,1,1
+202605,Uzbekistan,1,1
+202606,Iceland,10919,7377
+202606,United States,2556,1851
+202606,Germany,1080,793
+202606,United Kingdom,1022,759
+202606,France,738,525
+202606,Netherlands,582,411
+202606,Canada,557,416
+202606,Italy,368,301
+202606,Switzerland,359,268
+202606,Spain,337,268
+202606,Belgium,270,194
+202606,Sweden,259,170
+202606,Denmark,243,160
+202606,Poland,215,179
+202606,Norway,171,129
+202606,Finland,169,112
+202606,Czech Republic,159,108
+202606,Australia,154,116
+202606,Austria,151,112
+202606,Ireland,65,44
+202606,Israel,65,40
+202606,Hungary,64,46
+202606,(not set),54,42
+202606,Singapore,50,37
+202606,India,47,38
+202606,Lithuania,44,27
+202606,Greece,43,37
+202606,Taiwan,41,31
+202606,Japan,36,29
+202606,Portugal,36,26
+202606,Hong Kong,35,29
+202606,Slovakia,35,28
+202606,China,34,14
+202606,Brazil,33,24
+202606,Romania,33,26
+202606,Slovenia,29,27
+202606,Faeroe Islands,27,18
+202606,Malaysia,27,20
+202606,Bulgaria,26,16
+202606,Thailand,26,16
+202606,Croatia,24,20
+202606,Estonia,22,17
+202606,Mexico,22,18
+202606,New Zealand,21,20
+202606,Malta,20,17
+202606,South Korea,18,14
+202606,United Arab Emirates,16,12
+202606,Luxembourg,15,13
+202606,Serbia,15,8
+202606,Türkiye,15,15
+202606,Indonesia,14,11
+202606,Ukraine,14,10
+202606,South Africa,13,10
+202606,Latvia,12,11
+202606,Argentina,11,10
+202606,Philippines,11,10
+202606,Trinidad and Tobago,11,4
+202606,Albania,9,7
+202606,Peru,9,2
+202606,Russia,9,6
+202606,Vietnam,5,4
+202606,Colombia,4,4
+202606,Jersey,4,3
+202606,Saudi Arabia,4,3
+202606,Bermuda,3,2
+202606,Cyprus,3,2
+202606,Georgia,3,3
+202606,Greenland,3,3
+202606,Kazakhstan,3,2
+202606,Kenya,3,3
+202606,Macau,3,2
+202606,Puerto Rico,3,2
+202606,United States Virgin Islands,3,2
+202606,Aruba,2,1
+202606,Bangladesh,2,2
+202606,Belarus,2,1
+202606,Chile,2,2
+202606,Costa Rica,2,2
+202606,El Salvador,2,2
+202606,Isle of Man,2,2
+202606,Kuwait,2,2
+202606,Moldova,2,2
+202606,Nicaragua,2,2
+202606,Nigeria,2,1
+202606,Pakistan,2,2
+202606,Qatar,2,2
+202606,Uruguay,2,2
+202606,Afghanistan,1,1
+202606,Andorra,1,1
+202606,Bahamas,1,1
+202606,Bahrain,1,1
+202606,Benin,1,1
+202606,Ecuador,1,1
+202606,Egypt,1,1
+202606,Gibraltar,1,1
+202606,Grenada,1,1
+202606,Honduras,1,0
+202606,Jordan,1,1
+202606,Madagascar,1,1
+202606,Malawi,1,1
+202606,Morocco,1,1
+202606,Panama,1,1
+202606,Paraguay,1,1
+202606,Svalbard and Jan Mayen Islands,1,1
+202606,Tanzania,1,1
+202606,Venezuela,1,1
+202607,Iceland,19067,12610
+202607,United States,3095,2211
+202607,Germany,1267,932
+202607,United Kingdom,1084,785
+202607,France,807,577
+202607,Canada,704,529
+202607,Netherlands,589,410
+202607,Switzerland,562,400
+202607,Italy,491,362
+202607,Belgium,375,262
+202607,Spain,371,276
+202607,Denmark,361,226
+202607,Poland,311,232
+202607,Norway,286,202
+202607,Sweden,243,186
+202607,Austria,221,167
+202607,Czech Republic,211,157
+202607,Australia,190,141
+202607,Finland,189,127
+202607,Israel,109,76
+202607,Hungary,96,66
+202607,Ireland,90,61
+202607,Singapore,78,46
+202607,India,72,55
+202607,Taiwan,72,41
+202607,Hong Kong,61,45
+202607,(not set),56,44
+202607,Slovenia,53,39
+202607,Lithuania,51,35
+202607,Brazil,50,35
+202607,Japan,43,32
+202607,Greece,40,36
+202607,Portugal,40,34
+202607,Slovakia,34,25
+202607,Bulgaria,32,18
+202607,Romania,32,24
+202607,Luxembourg,28,23
+202607,South Korea,27,21
+202607,China,26,20
+202607,Malaysia,24,20
+202607,Thailand,24,17
+202607,Estonia,23,18
+202607,Mexico,23,20
+202607,Faeroe Islands,22,20
+202607,Philippines,22,13
+202607,Latvia,21,17
+202607,New Zealand,20,14
+202607,Croatia,18,18
+202607,Ukraine,17,13
+202607,United Arab Emirates,17,12
+202607,Türkiye,13,13
+202607,Cyprus,9,5
+202607,Moldova,9,6
+202607,Chile,8,8
+202607,Indonesia,8,8
+202607,Malta,7,7
+202607,Colombia,6,6
+202607,Pakistan,6,6
+202607,Russia,5,4
+202607,Egypt,4,4
+202607,Liechtenstein,4,4
+202607,South Africa,4,4
+202607,Vietnam,4,3
+202607,Albania,3,2
+202607,Andorra,3,3
+202607,Argentina,3,3
+202607,Greenland,3,3
+202607,Isle of Man,3,2
+202607,Kazakhstan,3,2
+202607,Monaco,3,3
+202607,Morocco,3,3
+202607,Qatar,3,3
+202607,Saudi Arabia,3,3
+202607,Sri Lanka,3,3
+202607,Bangladesh,2,2
+202607,Belarus,2,2
+202607,Guernsey,2,1
+202607,Kenya,2,1
+202607,Kuwait,2,2
+202607,Montenegro,2,2
+202607,North Macedonia,2,2
+202607,Puerto Rico,2,2
+202607,Serbia,2,2
+202607,Azerbaijan,1,1
+202607,Bahamas,1,1
+202607,Bermuda,1,1
+202607,Bosnia and Herzegovina,1,1
+202607,DR Congo,1,1
+202607,Costa Rica,1,1
+202607,Cote d'Ivoire,1,1
+202607,Dominican Republic,1,1
+202607,Ecuador,1,1
+202607,Ethiopia,1,1
+202607,Georgia,1,1
+202607,Ghana,1,1
+202607,Guatemala,1,1
+202607,Guinea,1,1
+202607,Iran,1,1
+202607,Myanmar,1,1
+202607,Nepal,1,1
+202607,Nigeria,1,1
+202607,United States Virgin Islands,1,1
+202607,Venezuela,1,1
+202608,Iceland,10893,7262
+202608,United States,2659,1916
+202608,Germany,1186,864
+202608,United Kingdom,1042,795
+202608,France,782,568
+202608,Italy,676,509
+202608,Canada,549,394
+202608,Netherlands,540,396
+202608,Spain,406,312
+202608,Switzerland,399,278
+202608,Belgium,305,215
+202608,Poland,281,192
+202608,Denmark,265,192
+202608,Austria,223,162
+202608,Norway,207,158
+202608,Czech Republic,178,128
+202608,Sweden,165,131
+202608,Australia,137,103
+202608,Israel,97,70
+202608,Finland,79,64
+202608,Singapore,73,36
+202608,Hungary,71,53
+202608,Greece,68,58
+202608,(not set),67,51
+202608,India,65,51
+202608,Slovenia,61,44
+202608,Ireland,53,40
+202608,Japan,50,41
+202608,Brazil,49,37
+202608,Taiwan,49,40
+202608,Portugal,48,37
+202608,Lithuania,46,35
+202608,Luxembourg,44,32
+202608,Türkiye,44,40
+202608,Hong Kong,43,31
+202608,Bulgaria,33,28
+202608,Slovakia,31,24
+202608,Romania,30,28
+202608,Croatia,28,20
+202608,Estonia,26,17
+202608,Thailand,26,19
+202608,Ukraine,26,18
+202608,China,25,19
+202608,Malaysia,24,21
+202608,South Korea,22,19
+202608,Faeroe Islands,21,15
+202608,Mexico,21,17
+202608,New Zealand,21,18
+202608,Cyprus,20,13
+202608,Latvia,20,16
+202608,Malta,14,12
+202608,Pakistan,14,9
+202608,United Arab Emirates,13,11
+202608,Nigeria,12,5
+202608,Philippines,10,8
+202608,Argentina,9,9
+202608,Russia,9,8
+202608,Saudi Arabia,9,7
+202608,Chile,7,5
+202608,Costa Rica,7,5
+202608,Colombia,6,3
+202608,Liechtenstein,6,4
+202608,Serbia,6,6
+202608,South Africa,6,5
+202608,Bosnia and Herzegovina,5,3
+202608,Greenland,5,5
+202608,Albania,4,3
+202608,Egypt,4,4
+202608,Guernsey,4,2
+202608,Kuwait,4,4
+202608,Indonesia,3,3
+202608,Jersey,3,2
+202608,Kenya,3,3
+202608,Montenegro,3,3
+202608,Qatar,3,2
+202608,Syria,3,2
+202608,Vietnam,3,3
+202608,Andorra,2,2
+202608,Iran,2,2
+202608,Isle of Man,2,2
+202608,Kosovo,2,1
+202608,Moldova,2,2
+202608,Morocco,2,2
+202608,Myanmar,2,2
+202608,Togo,2,2
+202608,Uzbekistan,2,1
+202608,Algeria,1,1
+202608,Bangladesh,1,1
+202608,Botswana,1,1
+202608,Brunei Darussalam,1,1
+202608,"Bonaire, Saint Eustatius and Saba",1,1
+202608,Georgia,1,1
+202608,Gibraltar,1,1
+202608,Jamaica,1,1
+202608,Kazakhstan,1,1
+202608,Kyrgyz Republic,1,1
+202608,Lebanon,1,1
+202608,Macau,1,1
+202608,Mongolia,1,1
+202608,North Macedonia,1,1
+202608,Oman,1,1
+202608,Papua New Guinea,1,1
+202608,Puerto Rico,1,1
+202608,Senegal,1,1
+202608,Sri Lanka,1,1
+202608,Svalbard and Jan Mayen Islands,1,1
+202608,Trinidad and Tobago,1,1
+202608,Zimbabwe,1,1
+202609,Iceland,7458,4930
+202609,United Kingdom,4043,3667
+202609,United States,2205,1663
+202609,Germany,885,653
+202609,India,549,532
+202609,France,433,320
+202609,Canada,404,311
+202609,Netherlands,404,295
+202609,Switzerland,341,241
+202609,Italy,340,267
+202609,Spain,335,265
+202609,Poland,230,149
+202609,Belgium,191,125
+202609,Norway,188,141
+202609,Denmark,169,117
+202609,Sweden,136,108
+202609,Austria,118,88
+202609,Czech Republic,102,82
+202609,Australia,94,72
+202609,Hong Kong,82,75
+202609,Israel,77,49
+202609,Ireland,73,60
+202609,Finland,72,53
+202609,Slovakia,70,37
+202609,Taiwan,57,43
+202609,Singapore,56,41
+202609,Greece,52,45
+202609,Hungary,48,34
+202609,(not set),43,37
+202609,Lithuania,41,26
+202609,Portugal,40,33
+202609,Japan,39,30
+202609,Romania,35,29
+202609,Brazil,34,30
+202609,Slovenia,33,26
+202609,South Korea,31,24
+202609,Malaysia,29,24
+202609,Thailand,26,18
+202609,Croatia,25,19
+202609,China,24,20
+202609,New Zealand,23,19
+202609,Cyprus,20,13
+202609,Bulgaria,19,13
+202609,Luxembourg,18,16
+202609,Malta,18,16
+202609,Isle of Man,17,14
+202609,Philippines,17,10
+202609,Latvia,16,14
+202609,Mexico,15,14
+202609,Türkiye,15,10
+202609,Russia,14,9
+202609,Estonia,13,8
+202609,Ukraine,11,9
+202609,Chile,9,5
+202609,Colombia,9,9
+202609,Puerto Rico,9,8
+202609,United Arab Emirates,9,9
+202609,Faeroe Islands,8,6
+202609,Moldova,8,4
+202609,Pakistan,8,7
+202609,South Africa,7,6
+202609,Greenland,5,2
+202609,Saudi Arabia,5,3
+202609,Argentina,4,3
+202609,Indonesia,4,4
+202609,Peru,4,4
+202609,Armenia,3,2
+202609,Morocco,3,2
+202609,Nigeria,3,2
+202609,Serbia,3,3
+202609,Vietnam,3,3
+202609,Algeria,2,2
+202609,Bahrain,2,2
+202609,Bangladesh,2,2
+202609,Costa Rica,2,2
+202609,Dominican Republic,2,1
+202609,Egypt,2,2
+202609,Kazakhstan,2,2
+202609,Kosovo,2,2
+202609,Monaco,2,1
+202609,Albania,1,1
+202609,Aruba,1,1
+202609,Belarus,1,1
+202609,Benin,1,1
+202609,Bosnia and Herzegovina,1,1
+202609,Brunei Darussalam,1,1
+202609,Fiji,1,1
+202609,Guatemala,1,1
+202609,Guernsey,1,1
+202609,Iran,1,1
+202609,Iraq,1,1
+202609,Jersey,1,1
+202609,Jordan,1,1
+202609,Kenya,1,1
+202609,Mongolia,1,1
+202609,Nicaragua,1,1
+202609,North Macedonia,1,1
+202609,Qatar,1,1
+202609,Senegal,1,1
+202609,Sri Lanka,1,1
+202609,Sudan,1,1
+202609,Syria,1,1
+202609,Trinidad and Tobago,1,1
+202609,Tunisia,1,1
+202609,United States Virgin Islands,1,1
+202609,Zimbabwe,1,1
+202610,Iceland,4868,3244
+202610,United Kingdom,4641,4175
+202610,United States,1152,874
+202610,Germany,524,385
+202610,France,245,205
+202610,Canada,232,182
+202610,Netherlands,212,164
+202610,Switzerland,210,136
+202610,Spain,200,159
+202610,Italy,174,130
+202610,Denmark,129,93
+202610,Norway,125,93
+202610,Poland,122,78
+202610,Sweden,113,87
+202610,Australia,98,78
+202610,Belgium,87,57
+202610,Czech Republic,76,49
+202610,India,74,72
+202610,Greece,70,57
+202610,Finland,65,51
+202610,Austria,59,47
+202610,Israel,46,32
+202610,Slovakia,38,17
+202610,Portugal,34,30
+202610,Japan,31,24
+202610,Taiwan,30,30
+202610,Ireland,29,24
+202610,Hungary,27,24
+202610,Singapore,27,22
+202610,Romania,26,21
+202610,Slovenia,26,20
+202610,China,24,19
+202610,South Korea,24,17
+202610,Brazil,23,23
+202610,Lithuania,23,15
+202610,Croatia,22,18
+202610,Malta,21,19
+202610,Thailand,20,12
+202610,Hong Kong,18,15
+202610,Mexico,18,17
+202610,New Zealand,18,14
+202610,Malaysia,17,14
+202610,Bulgaria,15,12
+202610,Türkiye,14,13
+202610,Albania,12,9
+202610,Philippines,10,8
+202610,Cyprus,9,8
+202610,Latvia,9,8
+202610,United Arab Emirates,9,8
+202610,Argentina,8,7
+202610,Egypt,8,8
+202610,Estonia,8,7
+202610,Faeroe Islands,8,6
+202610,Indonesia,8,8
+202610,Nigeria,8,6
+202610,Pakistan,8,8
+202610,Serbia,8,8
+202610,Ukraine,8,8
+202610,Isle of Man,7,4
+202610,Luxembourg,7,4
+202610,North Macedonia,7,5
+202610,Panama,7,5
+202610,Bangladesh,6,4
+202610,Peru,6,4
+202610,South Africa,6,6
+202610,Bosnia and Herzegovina,4,3
+202610,Colombia,4,4
+202610,Morocco,4,3
+202610,Russia,4,3
+202610,Chile,3,2
+202610,Ghana,3,1
+202610,Iran,3,3
+202610,Qatar,3,2
+202610,Togo,3,1
+202610,(not set),2,2
+202610,Andorra,2,1
+202610,Guernsey,2,2
+202610,Jersey,2,2
+202610,Kenya,2,2
+202610,Moldova,2,2
+202610,Mongolia,2,1
+202610,Puerto Rico,2,2
+202610,Saudi Arabia,2,2
+202610,Venezuela,2,2
+202610,Vietnam,2,2
+202610,Algeria,1,1
+202610,Armenia,1,1
+202610,Bahrain,1,1
+202610,Belarus,1,1
+202610,Bermuda,1,1
+202610,Cambodia,1,1
+202610,Cameroon,1,1
+202610,Cote d'Ivoire,1,1
+202610,El Salvador,1,1
+202610,Ethiopia,1,1
+202610,Georgia,1,1
+202610,Greenland,1,1
+202610,Jordan,1,1
+202610,Kazakhstan,1,1
+202610,Martinique,1,1
+202610,Sint Maarten,1,1
+202610,South Sudan,1,1
+202610,Saint-Martin,1,1
+202610,St. Vincent and the Grenadines,1,1
+202610,Svalbard and Jan Mayen Islands,1,1
+202610,Trinidad and Tobago,1,1
+202610,Uganda,1,1
+202610,Uzbekistan,1,1
+202611,Iceland,4155,2885
+202611,United Kingdom,3995,3601
+202611,United States,898,709
+202611,Germany,374,282
+202611,France,232,153
+202611,Canada,219,165
+202611,Netherlands,194,145
+202611,Switzerland,148,109
+202611,Italy,132,100
+202611,Spain,129,101
+202611,Denmark,100,76
+202611,Sweden,91,74
+202611,Australia,90,60
+202611,Belgium,85,51
+202611,Poland,84,63
+202611,Norway,76,67
+202611,Austria,55,42
+202611,Finland,45,40
+202611,Czech Republic,43,33
+202611,Ireland,42,36
+202611,Portugal,40,26
+202611,Israel,38,27
+202611,Taiwan,35,28
+202611,China,34,20
+202611,Japan,33,25
+202611,India,30,25
+202611,Philippines,30,17
+202611,Greece,28,22
+202611,Romania,27,19
+202611,Slovakia,24,19
+202611,Hungary,23,18
+202611,Singapore,22,18
+202611,South Korea,22,18
+202611,Thailand,18,14
+202611,Türkiye,18,12
+202611,Brazil,16,14
+202611,Croatia,16,12
+202611,Mexico,16,8
+202611,Pakistan,16,10
+202611,Lithuania,15,12
+202611,Slovenia,15,13
+202611,Hong Kong,14,13
+202611,Estonia,12,10
+202611,Faeroe Islands,12,12
+202611,Russia,12,9
+202611,Argentina,9,8
+202611,Latvia,9,8
+202611,Malaysia,9,8
+202611,Malta,9,6
+202611,Ukraine,9,7
+202611,Bulgaria,8,8
+202611,South Africa,8,8
+202611,Luxembourg,7,4
+202611,New Zealand,7,6
+202611,Serbia,6,2
+202611,Morocco,5,5
+202611,Albania,4,3
+202611,Indonesia,4,4
+202611,Bangladesh,3,3
+202611,Cyprus,3,3
+202611,Egypt,3,3
+202611,Nepal,3,3
+202611,Nigeria,3,3
+202611,Qatar,3,3
+202611,Saudi Arabia,3,3
+202611,Andorra,2,2
+202611,Armenia,2,2
+202611,Chile,2,2
+202611,Gibraltar,2,2
+202611,Guadeloupe,2,2
+202611,Kazakhstan,2,2
+202611,Puerto Rico,2,2
+202611,Afghanistan,1,1
+202611,Antarctica,1,1
+202611,Barbados,1,1
+202611,Burkina Faso,1,1
+202611,Colombia,1,1
+202611,Dominican Republic,1,1
+202611,Ecuador,1,1
+202611,Ethiopia,1,1
+202611,Georgia,1,1
+202611,Guernsey,1,1
+202611,Iran,1,1
+202611,Isle of Man,1,1
+202611,Jersey,1,1
+202611,Kuwait,1,1
+202611,Kyrgyz Republic,1,1
+202611,Lebanon,1,0
+202611,Montenegro,1,1
+202611,Myanmar,1,1
+202611,Paraguay,1,1
+202611,Sierra Leone,1,1
+202611,Svalbard and Jan Mayen Islands,1,1
+202611,Trinidad and Tobago,1,1
+202611,Uganda,1,1
+202611,Vietnam,1,1
