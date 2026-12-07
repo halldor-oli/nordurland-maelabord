@@ -192,7 +192,7 @@ ol.case{margin:0;padding-left:20px} ol.case li{margin-bottom:8px;font-size:14px;
     <div class="grid">
       <div class="card c6"><h3>Gistinætur eftir sveitarfélögum</h3><p class="q" id="q-mun"></p><div class="chart tall" id="ch-mun"></div><div class="foot" data-src="SAM01603"></div></div>
       <div class="card c6"><h3>Gistinætur á hvern íbúa</h3><p class="q">Hlutfallslegt vægi ferðaþjónustu í gistingu. Íbúafjöldi 1. janúar sama árs.</p><div class="chart tall" id="ch-percap"></div><div class="foot" data-src="SAM01603 + MAN02005"></div></div>
-      <div class="card c12"><h3>Samanburðartafla</h3><div class="tblwrap"><table id="tbl-mun"></table></div><div class="foot" data-src="SAM01603 + MAN02005"></div></div>
+      <div class="card c12"><h3>Samanburðartafla</h3><div class="tblwrap"><table id="tbl-mun"></table></div><div class="q" id="note-fament" style="margin-top:10px"></div><div class="foot" data-src="SAM01603 + MAN02005"></div></div>
       <div class="card c12"><h3>Þróun í einu sveitarfélagi <select id="f-mun" style="margin-left:8px"></select></h3><p class="q">Gistinætur eftir mánuðum frá 2015.</p><div class="chart" id="ch-mun-detail"></div><div class="foot" data-src="SAM01603"></div></div>
       <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Framkvæmdasjóður ferðamannastaða</h3><p class="q" id="q-fs"></p></div>
       <div class="card c6"><h3>Úthlutanir til Norðurlands eftir árum</h3><p class="q">Úthlutaðar styrkupphæðir (m.kr., á verðlagi hvers árs) eftir landshlutum Norðurlands.</p><div class="chart" id="ch-fs-amt"></div><div class="foot" data-src="fms.framkvaemdasjodur"></div></div>
@@ -644,6 +644,10 @@ function munData(y){
 }
 function renderSveitarfelog(){
   const y=S.year; const list=munData(y).sort((a,b)=>(b.cur||0)-(a.cur||0));
+  try{ const sm=list.filter(d=>d.pop!=null&&d.pop<500&&d.cur);
+    document.getElementById('note-fament').innerHTML=sm.length?'<b>Fámenn sveitarfélög:</b> '+sm.map(d=>{ const base=[2015,2016,2017,2018].map(z=>d.v[z]).filter(v=>v!=null); const b=base.length?base.reduce((a,c)=>a+c,0)/base.length:null;
+      return `${esc(d.name)} (${fmt(d.pop)} íbúar): ${fmt(d.cur)} gistinætur ${y}, um ${fmt(d.cur/d.pop)} á hvern íbúa${b?`; meðaltal 2015–2018 var ${fmt(b)}`:''}`; }).join('. ')+
+      '. Í svona litlum sveitarfélögum getur einn gististaður ráðið öllum tölunum: opnun, stækkun eða lokun eins staðar birtist sem margföldun eða hrun. Hagstofa birtir ekki tölur fyrir mánuði þar sem gististaðir eru of fáir eða lokaðir (eyður), og þá vantar líka heilt ár í samanburð. Hlutfallsbreytingar og tölur á íbúa eru því ekki sambærilegar við stærri sveitarfélög.':''; }catch(e){}
   document.getElementById('q-mun').textContent=`${GEO[S.geo]}, ${y}, gistinætur ${NAT[S.nat]}. Grátt = ${y-1}.`;
   const rev=[...list].reverse();
   const c=chart('ch-mun'), o=baseOpt();
@@ -1069,7 +1073,7 @@ function renderGogn(){
 // --- SAMKEPPNISHÆFNI ---
 let COMP_TAB='dom';
 const COMP_COL={nordurland:C.s2};
-function compList(){ const c=D.comp; return COMP_TAB==='dom'?c.domestic:c.nordic; }
+function compList(){ const c=D.comp; if(COMP_TAB==='dom') return c.domestic; const is=c.domestic.find(x=>x.geo==='is'); return is?c.nordic.concat([{...is,name:'Ísland alls',country:'IS'}]):c.nordic; }
 function hbar(id,items,{fmtv=v=>fmt(v),prev=null,extra=null,unit=''}={}){
   // items: [{name, v, v0?, v2?, hi?}] – raðað hæst efst
   const it=items.filter(d=>d.v!=null).sort((a,b)=>a.v-b.v);
@@ -1077,7 +1081,7 @@ function hbar(id,items,{fmtv=v=>fmt(v),prev=null,extra=null,unit=''}={}){
   o.tooltip={...o.tooltip,axisPointer:{type:'shadow'},valueFormatter:fmtv};
   o.xAxis={...o.xAxis,type:'value',axisLabel:{color:C.ink3,formatter:fmtv},splitLine:{lineStyle:{color:'#f0eef5'}}};
   o.yAxis={type:'category',data:it.map(d=>d.name),axisTick:{show:false},axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.ink2}};
-  const col=d=>d.hi?C.s2:C.s1;
+  const col=d=>d.hi?C.s2:(d.isl?'#878787':C.s1);
   o.series=[];
   if(prev) o.series.push({name:prev,type:'bar',data:it.map(d=>d.v0),barMaxWidth:9,barGap:'15%',itemStyle:{color:'#cfcde0',borderRadius:[0,3,3,0]}});
   if(extra) o.series.push({name:extra,type:'bar',data:it.map(d=>d.v2),barMaxWidth:9,itemStyle:{color:'#b9b1e3',borderRadius:[0,3,3,0]}});
@@ -1100,18 +1104,17 @@ function renderSamkeppni(){
   document.getElementById('lead-comp').innerHTML=dom
     ? `Hvernig stendur Norðurland sig í samanburði við aðra landshluta? Árið ${Y} voru <b>${fmt(nn.nights)}</b> gistinætur á Norðurlandi, dvalarlengd <b>${fmt(nn.los,2)}</b> nætur og <b>${fmt(nn.winter_share*100,0)}%</b> gistinátta utan sumars.`
     : `Norðurland borið saman við norðurhéruð Noregs, Svíþjóðar og Finnlands – svæði sem selja sambærilega vöru (norðurljós, vetur, náttúru) á sömu mörkuðum. Allar tegundir gististaða nema annað sé tekið fram.`;
-  document.getElementById('comp-scope').textContent=dom?'8 landshlutar Íslands (Hagstofa)':'Norðurland, Nordland, Troms, Finnmark, Lappland, Norrbotten';
+  document.getElementById('comp-scope').textContent=dom?'8 landshlutar og Ísland alls (Hagstofa)':'Norðurland, Nordland, Troms, Finnmark, Lappland, Norrbotten – og Ísland alls til viðmiðunar';
   const srcKeys=dom?'SAM01601':'SAM01601 + ssb + statfin + eurostat';
   document.querySelectorAll('#v-samkeppni .comp-src').forEach(el=>el.dataset.src=srcKeys);
   // Lykiltölur – innanlands sýnir innlendar, Skandinavía norrænar; hvort tveggja sýnir hinar líka
   const nordTopics=new Set(['Norður-Skandinavía','Vöxtur erlendra','Dvalarlengd erlendra','2026 til þessa','Millilandaflug']);
   const ins=c.insights.slice().sort((a,b)=>(nordTopics.has(a.topic)===!dom?-1:1)-(nordTopics.has(b.topic)===!dom?-1:1));
   document.getElementById('comp-ins').innerHTML=ins.map(i=>`<div class="in ${i.tone}"><span class="t">${i.tone==='pos'?'▲':'▼'} ${i.topic}</span>${i.text}</div>`).join('');
-  const hi=g=>g==='nordurland';
+  const hi=g=>g==='nordurland'; const isl=g=>g==='is';
   const short=n=>n.replace('Höfuðborgarsvæðið','Höfuðborgarsv.');
   document.getElementById('q-comp-total').textContent=(dom?`Ársgistinætur${NL} ${Y} eftir landshlutum. Grátt = 2019.`:`Ársgistinætur${NL} ${Y}. Grátt = 2019 (Norrbotten frá 2020, Finnmark frá 2022 vegna breyttrar svæðaskipunar).`);
-  const L2=L.filter(x=>x.geo!=='is');
-  hbar('ch-comp-total',L2.map(x=>({name:short(x.name),v:NV(x.years[Y]),v0:NV(x.years['2019']),hi:hi(x.geo)})),{prev:'2019'});
+  hbar('ch-comp-total',L.map(x=>({name:short(x.name),v:NV(x.years[Y]),v0:NV(x.years['2019']),hi:hi(x.geo),isl:isl(x.geo)})),{prev:'2019'});
   // vísitala
   const ci=chart('ch-comp-idx'), oi=baseOpt(); const yrs=[]; for(let y=2019;y<=2025;y++) yrs.push(String(y));
   oi.xAxis={...oi.xAxis,type:'category',data:yrs}; oi.yAxis={...oi.yAxis,type:'value',min:v=>Math.floor(v.min/20)*20}; oi.grid.top=64;
@@ -1121,21 +1124,21 @@ function renderSamkeppni(){
   oi.series=L.filter(x=>NV(x.years['2019'])).map(x=>{ const b=NV(x.years['2019']); const col=hi(x.geo)?C.s2:(x.geo==='is'?C.ink:pal[k++%pal.length]);
     return line(x.name,yrs.map(y=>NV(x.years[y])?+(NV(x.years[y])/b*100).toFixed(1):null),col,{lineStyle:{width:hi(x.geo)?3:1.6,color:col,type:x.geo==='is'?'dashed':'solid'},endLabel:{show:hi(x.geo),formatter:'{a}',color:C.s2,fontSize:11}}); });
   oi.grid.right=70; ci.setOption(oi,true);
-  hbar('ch-comp-los',L.map(x=>({name:short(x.name),v:LV(x.years[Y]),v0:LV(x.years['2019']),hi:hi(x.geo)})),{prev:'2019',fmtv:v=>fmt(v,2)});
-  hbar('ch-comp-winter',L.map(x=>({name:short(x.name),v:x.years[Y]?.winter_share!=null?x.years[Y].winter_share*100:null,hi:hi(x.geo)})),{fmtv:v=>fmt(v,0)+'%'});
-  hbar('ch-comp-foreign',L.map(x=>({name:short(x.name),v:x.years[Y]?.foreign_share!=null?x.years[Y].foreign_share*100:null,v0:x.years['2019']?.foreign_share!=null?x.years['2019'].foreign_share*100:null,hi:hi(x.geo)})),{prev:'2019',fmtv:v=>fmt(v,0)+'%'});
+  hbar('ch-comp-los',L.map(x=>({name:short(x.name),v:LV(x.years[Y]),v0:LV(x.years['2019']),hi:hi(x.geo),isl:isl(x.geo)})),{prev:'2019',fmtv:v=>fmt(v,2)});
+  hbar('ch-comp-winter',L.map(x=>({name:short(x.name),v:x.years[Y]?.winter_share!=null?x.years[Y].winter_share*100:null,hi:hi(x.geo),isl:isl(x.geo)})),{fmtv:v=>fmt(v,0)+'%'});
+  hbar('ch-comp-foreign',L.map(x=>({name:short(x.name),v:x.years[Y]?.foreign_share!=null?x.years[Y].foreign_share*100:null,v0:x.years['2019']?.foreign_share!=null?x.years['2019'].foreign_share*100:null,hi:hi(x.geo),isl:isl(x.geo)})),{prev:'2019',fmtv:v=>fmt(v,0)+'%'});
   // árstíðamynstur: Skandinavía úr comp, innanlands úr mánaðargögnum
   const cs=chart('ch-comp-season'), os=baseOpt(); os.xAxis={...os.xAxis,type:'category',data:MON}; os.yAxis={...os.yAxis,type:'value',axisLabel:{color:C.ink3,formatter:v=>fmt(v,0)+'%'}};
   os.tooltip.valueFormatter=v=>fmt(v,1)+'%'; k=0;
   let seas;
   if(dom){ seas=['nordurland','is','sudurland','austurland','hofudborg'].map(g=>{ const s=NM[g+'|Alls']; if(!s) return null; const v=MON.map((_,i)=>s[`2025-${String(i+1).padStart(2,'0')}`]?.v); const t=v.reduce((a,b)=>a+(b||0),0); return v.every(x=>x!=null)?{geo:g,name:L.find(x=>x.geo===g)?.name||GEO[g],shares:v.map(x=>x/t)}:null; }).filter(Boolean); }
-  else seas=c.seasonality;
+  else { seas=c.seasonality.slice(); const s0=NM['is|Alls']; if(s0){ const v=MON.map((_,i)=>s0[`2025-${String(i+1).padStart(2,'0')}`]?.v); const t=v.reduce((a,b)=>a+(b||0),0); if(v.every(x=>x!=null)) seas.push({geo:'is',name:'Ísland alls',shares:v.map(x=>x/t)}); } }
   os.series=seas.map(s=>{ const col=hi(s.geo)?C.s2:(s.geo==='is'?C.ink:pal[k++%pal.length]); return line(s.name,s.shares.map(x=>+(x*100).toFixed(1)),col,{lineStyle:{width:hi(s.geo)?3:1.6,color:col,type:s.geo==='is'?'dashed':'solid'}}); });
   cs.setOption(os,true);
   document.querySelector('#card-comp-season .q').textContent=dom?'Hlutfall ársgistinátta í hverjum mánuði, 2025. Landshlutar þar sem allir mánuðir eru birtir.':'Hlutfall ársgistinátta í hverjum mánuði, 2025. Norrbotten vantar (aðeins árstölur).';
   // nýting
-  const occ=c.occupancy.filter(o=>dom?!o.geo.startsWith('nordic.'):(o.geo.startsWith('nordic.')||o.geo==='nordurland'));
-  window.COMP_Y='2025'; hbar('ch-comp-occ',occ.map(o=>({name:short(o.name),v:o['2025'],v0:o['2019'],v2:o.winter2025,hi:hi(o.geo)})),{prev:'2019',extra:'Vetur 2025',fmtv:v=>fmt(v,0)+'%'});
+  const occ=c.occupancy.filter(o=>dom?!o.geo.startsWith('nordic.'):(o.geo.startsWith('nordic.')||o.geo==='nordurland'||o.geo==='is'));
+  window.COMP_Y='2025'; hbar('ch-comp-occ',occ.map(o=>({name:short(o.name),v:o['2025'],v0:o['2019'],v2:o.winter2025,hi:hi(o.geo),isl:isl(o.geo)})),{prev:'2019',extra:'Vetur 2025',fmtv:v=>fmt(v,0)+'%'});
   const fo=document.getElementById('foot-comp-occ'); fo.dataset.src=dom?'SAM01104':'SAM01104 + ssb + statfin';
   // samgöngur
   const ctr=chart('ch-comp-tr');
@@ -1149,7 +1152,7 @@ function renderSamkeppni(){
     ctr.setOption(o,true); document.getElementById('foot-comp-tr').dataset.src='vegagerdin.lykilteljarar';
   } else {
     document.getElementById('h-comp-tr').textContent='Samgöngur: millilandafarþegar á flugvöllum';
-    document.getElementById('q-comp-tr').textContent='Komu- og brottfararfarþegar í millilandaflugi 2025 (grátt = 2019). Akureyri í samanburði við flugvelli norðurhéraða Skandinavíu.';
+    document.getElementById('q-comp-tr').textContent='Komu- og brottfararfarþegar í millilandaflugi 2025 (grátt = 2019). Akureyri í samanburði við flugvelli norðurhéraða Skandinavíu. Keflavík (Ísland alls) er ekki sýnd þar sem hún er margfalt stærri og myndi fela samanburðinn.';
     const ap=c.airports.filter(a=>a.geo!=='airport.KEF');
     window.COMP_Y='2025'; hbar('ch-comp-tr',ap.map(a=>({name:a.name.replace('Akureyrarflugvöllur','Akureyri'),v:a.y['2025']?.intl,v0:a.y['2019']?.intl,hi:a.geo==='airport.AEY'})),{prev:'2019'});
     document.getElementById('foot-comp-tr').dataset.src='eurostat.avia + isavia.annual';
@@ -1164,10 +1167,12 @@ function renderSamkeppni(){
       L.map(x=>{ const a=x.years[Y], b=x.years['2019']; const oc=c.occupancy.find(o=>o.geo===x.geo); const j=J[x.geo];
         return `<tr style="${hi(x.geo)?'font-weight:700':''}"><td>${x.name}</td><td class="n">${fmt(a.nights)}</td><td class="n">${pct(b?.nights?a.nights/b.nights-1:null,0)}</td><td class="n">${fmt(a.foreign_share*100,0)}%</td><td class="n">${fmt(a.los,2)}</td><td class="n">${fmt(a.winter_share*100,0)}%</td><td class="n">${oc?.['2025']!=null?fmt(oc['2025'],0)+'%':'–'}</td><td class="n">${j?.['2025']!=null?fmt(j['2025'])+' ('+fmt(j.share2025*100,1)+'%)':'–'}</td></tr>`; }).join('')+'</tbody>';
   } else {
-    const yt=c.ytd; document.getElementById('h-comp-tbl').textContent=`2026 til þessa: hótelgistinætur jan.–${MON[yt.months-1]}.`;
+    const yt=c.ytd; const hI=HOT['is|Alls']; let isRow=null;
+    if(hI){ const sm=y=>{ let t=0; for(let m=1;m<=yt.months;m++){ const v=hI[`${y}-${String(m).padStart(2,'0')}`]?.v; if(v==null) return null; t+=v; } return t; }; const a=sm(2026), b=sm(2025), b19=sm(2019); if(a&&b) isRow={geo:'is',name:'Ísland alls',country:'IS',y2026:a,y2025:b,ch:a/b-1,ch19:b19?a/b19-1:null}; }
+    document.getElementById('h-comp-tbl').textContent=`2026 til þessa: hótelgistinætur jan.–${MON[yt.months-1]}.`;
     document.getElementById('q-comp-tbl').textContent='Nýjustu mánaðartölur hvers lands, aðeins hótel (sambærilegast milli landa). Norrbotten vantar mánaðartölur.';
     T.innerHTML=`<thead><tr><th>Svæði</th><th>Land</th><th class="n">2026</th><th class="n">2025</th><th class="n">Breyting</th><th class="n">Frá 2019</th></tr></thead><tbody>`+
-      yt.rows.slice().sort((a,b)=>b.ch-a.ch).map(r=>`<tr style="${hi(r.geo)?'font-weight:700':''}"><td>${r.name}</td><td>${r.country}</td><td class="n">${fmt(r.y2026)}</td><td class="n">${fmt(r.y2025)}</td><td class="n" style="color:${r.ch>=0?C.s4:C.s2}">${pct(r.ch)}</td><td class="n">${pct(r.ch19,0)}</td></tr>`).join('')+'</tbody>';
+      yt.rows.concat(isRow?[isRow]:[]).sort((a,b)=>b.ch-a.ch).map(r=>`<tr style="${hi(r.geo)?'font-weight:700':isl(r.geo)?'color:var(--ink2);font-style:italic':''}"><td>${r.name}</td><td>${r.country}</td><td class="n">${fmt(r.y2026)}</td><td class="n">${fmt(r.y2025)}</td><td class="n" style="color:${r.ch>=0?C.s4:C.s2}">${pct(r.ch)}</td><td class="n">${pct(r.ch19,0)}</td></tr>`).join('')+'</tbody>';
   }
   document.getElementById('comp-notes').innerHTML='<ul style="margin:0;padding-left:18px">'+Object.values(c.notes).map(n=>`<li>${n}</li>`).join('')+
     '<li>Noregur: SSB töflur 14162/14165/14168 (allar gistitegundir: hótel, tjaldsvæði, sumarhús og farfuglaheimili). Finnland: Hagstofa Finnlands 11iz/11ix (allar gistitegundir). Svæðaskipan Noregs breyttist 2020 og aftur 2024 (Troms og Finnmark sameinuð og aðskilin), svo samfelldar raðir ná mislangt aftur.</li>'+
