@@ -2,6 +2,9 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script>/* Létt aðgangshlið: ekki raunveruleg læsing, bara til að ókunnugir sjái ekki efnið strax */
+try{ if(localStorage.getItem('nit_gate')!=='f5eace5449bed1a0817138926b40ce178bf10c4fd4d3981b55393d715721ddff') document.documentElement.classList.add('locked'); }catch(e){ document.documentElement.classList.add('locked'); }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>North Iceland Tourism Intelligence (Beta)</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -124,9 +127,37 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
 .princ .pr .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--brand-purple,#40347E);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .princ .pr p{margin:2px 0 0;font-size:13px;color:var(--ink2)}
 ol.case{margin:0;padding-left:20px} ol.case li{margin-bottom:8px;font-size:14px;line-height:1.5}
+#gate{display:none}
+html.locked{overflow:hidden} html.locked body{overflow:hidden}
+html.locked #gate{display:flex;position:fixed;inset:0;z-index:99999;background:#40347E;align-items:center;justify-content:center;font-family:inherit}
+#gate .box{background:#fff;border-radius:12px;padding:28px 30px;width:min(360px,90vw);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#gate h2{margin:0 0 4px;color:#40347E;font-size:20px} #gate p{margin:0 0 16px;color:#555;font-size:14px}
+#gate input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;border:1px solid #ccc;border-radius:8px}
+#gate button{margin-top:12px;width:100%;padding:10px;font-size:15px;border:0;border-radius:8px;background:#F2632C;color:#fff;cursor:pointer}
+#gate .err{color:#b3261e;font-size:13px;margin-top:8px;min-height:16px}
 </style>
 </head>
 <body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="box">
+<h2 id="gate-h">North Iceland Tourism Intelligence</h2>
+<p>Vinnusvæði Markaðsstofu Norðurlands. Sláðu inn aðgangsorð.</p>
+<input id="gate-pw" type="password" autocomplete="current-password" aria-label="Aðgangsorð">
+<button id="gate-btn" type="button">Opna</button>
+<div class="err" id="gate-err" aria-live="polite"></div>
+</div></div>
+<script>(function(){
+const H='f5eace5449bed1a0817138926b40ce178bf10c4fd4d3981b55393d715721ddff';
+const inp=document.getElementById('gate-pw'),err=document.getElementById('gate-err');
+async function tryOpen(){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(inp.value.trim().toLowerCase()));
+  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex===H){ try{localStorage.setItem('nit_gate',H);}catch(e){} document.documentElement.classList.remove('locked'); window.dispatchEvent(new Event('resize')); }
+  else { err.textContent='Rangt aðgangsorð.'; inp.select(); }
+}
+document.getElementById('gate-btn').addEventListener('click',tryOpen);
+inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();tryOpen();} });
+if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.focus(),50);
+})();</script>
 <header>
   <div class="top">
     <h1><span class="sun"></span>North Iceland Tourism Intelligence <span class="beta">(Beta)</span></h1>
