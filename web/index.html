@@ -135,6 +135,12 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:99999;background:#
 #gate input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;border:1px solid #ccc;border-radius:8px}
 #gate button{margin-top:12px;width:100%;padding:10px;font-size:15px;border:0;border-radius:8px;background:#F2632C;color:#fff;cursor:pointer}
 #gate .err{color:#b3261e;font-size:13px;margin-top:8px;min-height:16px}
+.rs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-top:12px}
+.rs{border:1px solid var(--line);border-left:4px solid var(--brand-purple,#40347E);border-radius:8px;padding:12px 14px;background:#fff}
+.rs.hi{border-left-color:#F2632C}
+.rs h4{margin:0 0 4px;font-size:15px;color:var(--ink)} .rs .meta{font-size:11.5px;color:var(--ink3);margin-bottom:6px}
+.rs .meta span{display:inline-block;background:#f1eff7;border-radius:8px;padding:1px 7px;margin:0 4px 3px 0;color:var(--ink2)}
+.rs p{margin:4px 0;font-size:13px;line-height:1.45;color:var(--ink2)} .rs p b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -448,6 +454,7 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
     <h2>Gagnaveitur og gagnagæði</h2>
     <p class="lead">Allar tölur í mælaborðinu eru raktar til gagnasafns hér að neðan. Gildi sem vantar eru sýnd sem eyður, aldrei sem núll. <span class="badge">bráðabirgða</span> merkir tölur sem útgefandi getur enn endurskoðað.</p>
     <div class="card"><div class="tblwrap"><table id="tbl-sources"></table></div></div>
+    <div class="card kf rsbox" id="research" style="margin-top:16px"></div>
   </section>
 </main>
 <footer>North Iceland Tourism Intelligence · Gögn: Hagstofa Íslands, Ferðamálastofa, Isavia, Vegagerðin, DOKK, RMF, SSB, Statistics Finland, Eurostat, Landmælingar Íslands · Markaðsstofa Norðurlands</footer>
@@ -1094,7 +1101,103 @@ function renderEfnahagur(){
 }
 
 // --- GÖGN ---
+// --- TILLÖGUR AÐ RANNSÓKNUM (Gagnaveitur og gæði) ---
+// Tillögur, ekki niðurstöður. Engar tölur um kostnað eða útkomu eru gefnar upp.
+const RESEARCH=[
+ {t:'Ferðaflæði innan Norðurlands út frá farsímagögnum',pri:'hi',sc:'Norðurland',a:['f','s','r'],
+  q:'Hvar gista gestir og hvert fara þeir í dagsferðir? Hve lengi stoppa þeir á hverjum stað? Hve margir fara á milli Norðurlands vestra og eystra, eða aka bara í gegn?',
+  m:'Nafnlaus og samsöfnuð staðsetningargögn frá fjarskiptafélögum (reikisímar erlendra og innlend númer), mánaðarlega eftir sveitarfélagi.',
+  p:'Fjarskiptafélög, Ferðamálastofa, SSNE/SSNV',
+  d:'Kort yfir flæði milli sveitarfélaga, dvalartíma á stað og hlutfall gegnumaksturs. Þetta svarar m.a. spurningunni um Húsavíkurkaflann á umferðarkortinu.'},
+ {t:'Kortavelta erlendra og innlendra eftir sveitarfélagi',pri:'hi',sc:'Landsvísu, með niðurbroti',a:['f','s','r'],
+  q:'Hvar eyða ferðamenn peningum, í hvað og eftir þjóðerni og mánuði?',
+  m:'Samsöfnuð kortaveltugögn frá færsluhirðum eða Hagstofu, flokkuð eftir greinum (gisting, veitingar, afþreying, verslun) og sveitarfélagi.',
+  p:'Færsluhirðar, Rannsóknasetur verslunarinnar, Hagstofa, SAF',
+  d:'Mánaðarleg veltuvísitala á Norðurlandi sem bætir við VSK-veltuna (tveggja mánaða tímabil) og sýnir dreifingu útgjalda innan svæðis.'},
+ {t:'Óskráð gisting og heimagisting',pri:'hi',sc:'Landsvísu, með niðurbroti',a:['s','r','f'],
+  q:'Hve stór hluti gistinátta á Norðurlandi fer fram í heimagistingu og annarri gistingu sem er ekki í tölum Hagstofu?',
+  m:'Gögn frá skammtímaleiguvefjum (eða greiningarþjónustum á þeim) borin saman við skráningar sýslumanns á heimagistingu og gistináttaskatt.',
+  p:'Hagstofa, sýslumenn, sveitarfélög',
+  d:'Leiðrétt heildarmynd gistinátta eftir sveitarfélagi. Sérstaklega mikilvægt í fámennum sveitarfélögum þar sem einn gististaður getur ráðið heildartölunni.'},
+ {t:'Framvirkar bókunartölur gististaða',pri:'hi',sc:'Norðurland',a:['f','s'],
+  q:'Hvernig lítur næsti ársfjórðungur út miðað við sama tíma í fyrra?',
+  m:'Gististaðir senda nafnlaust og mánaðarlega bókaðar herbergjanætur fram í tímann. Aðeins samanlagðar tölur birtast og aldrei fyrir færri en 5 aðila.',
+  p:'Gististaðir á Norðurlandi, Markaðsstofa Norðurlands, SAF',
+  d:'Framvirk vísitala sem styrkir spálíkanið verulega og gefur fyrirtækjum fyrirvara.'},
+ {t:'Brottfararkönnun í beinu flugi um Akureyri',pri:'hi',sc:'Norðurland',a:['f','s','r'],
+  q:'Hverjir koma með beinu flugi, hve lengi dvelja þeir, hvar gista þeir, hvað eyða þeir og hvað hefði fengið þá til að vera lengur?',
+  m:'Endurtekin könnun á hverju tímabili (vetur/sumar) með föstum kjarnaspurningum, svo bera megi saman ár og flugfélög. Byggir á könnun RMF, Beint frá Akureyri.',
+  p:'RMF, Isavia, flugfélög, Markaðsstofa Norðurlands',
+  d:'Uppfærðar útgjalda- og dvalarforsendur í reiknivélinni fyrir áhrif beins flugs, í stað einnar könnunar.'},
+ {t:'Farþegakönnun skemmtiferðaskipa í höfnum',pri:'mid',sc:'Norðurland',a:['f','s'],
+  q:'Hve margir farþegar fara í land, hvað kaupa þeir og hvar? Hve margir fara í skipulagðar ferðir út fyrir bæinn?',
+  m:'Talning við landgang og stutt könnun á Akureyri, Húsavík, Siglufirði og Grímsey (spjaldtölva eða QR).',
+  p:'Hafnasamlag Norðurlands, Hafnir Norðurþings, Fjallabyggð, RMF',
+  d:'Kemur í stað forsendnanna í tekjumati skipanna (90% nýting, 80% í land, útgjöld á mann) með mældum gildum.'},
+ {t:'Samræmd ferðahegðunarkönnun á áfangastöðum',pri:'mid',sc:'Norðurland',a:['f','s','r'],
+  q:'Hvaða leið fara gestir, hvaða gistitegundir nota þeir, hvar leita þeir upplýsinga (líka í gervigreind) og hve ánægðir eru þeir með hvern hluta ferðarinnar?',
+  m:'Stutt könnun með QR-kóða á gististöðum og fjölsóttum stöðum, á nokkrum tungumálum og allt árið, með vigtun eftir þjóðerni út frá gistináttatölum.',
+  p:'Ferðaþjónustufyrirtæki, Markaðsstofa Norðurlands, háskólarnir (HA, Hólar)',
+  d:'Svæðisbundin gögn um ferðahegðun sem landamærakönnun Ferðamálastofu getur ekki sundurliðað nægilega fyrir Norðurland.'},
+ {t:'Akstursleiðir bílaleigubíla',pri:'mid',sc:'Landsvísu, með niðurbroti',a:['s','r'],
+  q:'Hvaða leiðir aka erlendir ferðamenn um Norðurland og hvar stoppa þeir? Hvernig breytist það eftir árstíð og vegaástandi?',
+  m:'Nafnlaus og samsöfnuð GPS-gögn úr bílaleigubílum, borin saman við umferðarteljara Vegagerðarinnar.',
+  p:'Bílaleigur (í gegnum SAF), Vegagerðin, Ferðamálastofa',
+  d:'Hlutdeild erlendra í umferð eftir vegköflum, sem hjálpar við forgangsröðun vetrarþjónustu og innviða.'},
+ {t:'Viðhorf íbúa til ferðaþjónustu',pri:'mid',sc:'Norðurland',a:['s','r'],
+  q:'Hvernig upplifa íbúar ferðaþjónustuna í sínu sveitarfélagi, hvar eru álagspunktar og hvaða ávinning sjá þeir?',
+  m:'Endurtekin íbúakönnun á 2–3 ára fresti eftir sveitarfélögum, með sömu spurningum og fyrri kannanir RMF svo bera megi saman yfir tíma.',
+  p:'RMF, sveitarfélög, SSNE/SSNV',
+  d:'Mælikvarði á samfélagsleg þolmörk sem stendur við hlið gistinátta á hvern íbúa.'},
+ {t:'Svæðisbundinn ferðaþjónustureikningur',pri:'mid',sc:'Landsvísu',a:['r','s'],
+  q:'Hver er hlutur ferðaþjónustu í verðmætasköpun, störfum og skatttekjum á Norðurlandi, og hvað skilar hún sveitarfélögum?',
+  m:'Niðurbrot á ferðaþjónustureikningi Hagstofu eftir landshlutum með kortaveltu, staðgreiðslu og gistináttagögnum, líkt og gert er í sumum nágrannalöndum.',
+  p:'Hagstofa, Ferðamálastofa, ráðuneyti ferðamála, Byggðastofnun',
+  d:'Efnahagssíðan fengi svæðisbundinn hlut í landsframleiðslu í stað landstölu.'},
+ {t:'Starfsfólk og húsnæði í ferðaþjónustu',pri:'mid',sc:'Norðurland',a:['f','s','r'],
+  q:'Hve mörg störf eru árstíðabundin, hve stór hluti starfsfólks er erlendur og hver er húsnæðisþörfin yfir háannatímann?',
+  m:'Könnun meðal fyrirtækja og samkeyrsla við staðgreiðslugögn eftir sveitarfélagi og mánuði.',
+  p:'SAF, stéttarfélög, sveitarfélög, Vinnumálastofnun',
+  d:'Mánaðarleg störf í ferðaþjónustu eftir sveitarfélagi, sem tengir árstíðasveifluna við vinnumarkað og húsnæði.'},
+ {t:'Eftirspurn eftir vetrarferðum á lykilmörkuðum',pri:'mid',sc:'Norðurland',a:['f','r'],
+  q:'Hvað þekkja ferðamenn á helstu mörkuðum (t.d. Bretlandi, Hollandi, Sviss og Þýskalandi) til Norðurlands að vetri, og hvað stoppar þá?',
+  m:'Netkönnun á mörkuðunum (vitund, ímynd, hindranir) og samanburður við Norður-Skandinavíu.',
+  p:'Íslandsstofa, Markaðsstofa Norðurlands, flugfélög',
+  d:'Styður vetrarmarkaðssetningu og viðræður um beint flug. Tengist samanburðinum við Lappland og Tromsø.'},
+ {t:'Ferðalög Íslendinga um Norðurland',pri:'mid',sc:'Landsvísu, með niðurbroti',a:['f','s'],
+  q:'Hve mikið ferðast Íslendingar um Norðurland, þar með talið gisting í orlofshúsum, sumarhúsum og hjá vinum, sem kemur ekki fram í gistináttatölum?',
+  m:'Stærra úrtak eða viðbótarspurningar í könnun Ferðamálastofu, Ferðalög Íslendinga, svo sundurliða megi eftir landshlutum.',
+  p:'Ferðamálastofa, stéttarfélög (orlofshús)',
+  d:'Fyllri mynd af innlendum markaði, sem er stór hluti sumarumferðarinnar.'},
+ {t:'Sýnileiki Norðurlands í gervigreindarsvörum',pri:'mid',sc:'Norðurland',a:['f'],
+  q:'Hve oft er Norðurland, og einstök fyrirtæki og staðir, nefnt þegar spurt er um Ísland í ChatGPT, Gemini, Perplexity og fleiri?',
+  m:'Fastur bunki af spurningum á nokkrum tungumálum keyrður mánaðarlega. Skráð hvort og hvernig svæðið er nefnt og hvaða heimildum er vísað í.',
+  p:'Markaðsstofa Norðurlands, fyrirtæki',
+  d:'Mánaðarlegur vísir sem bætist við síðuna Gervigreind og efni og mælir árangur efnisvinnu.'},
+ {t:'Gæði og þekja teljara á áfangastöðum',pri:'mid',sc:'Landsvísu',a:['s','r'],
+  q:'Hve áreiðanlegir eru teljararnir og hvaða fjölsótta staði á Norðurlandi vantar?',
+  m:'Úttekt á bilunum og kvörðun (handtalning á móti teljara) og tillaga að nýjum teljurum, t.d. á Norðurstrandarleið og í Skagafirði.',
+  p:'Ferðamálastofa, Umhverfis- og orkustofnun, Vatnajökulsþjóðgarður, sveitarfélög',
+  d:'Betri teljaragögn og skýrari merking á gölluðum mánuðum í Ferðamannastöðum og nowcasti.'},
+ {t:'Kolefnisspor og sjálfbærnivísar áfangastaðar',pri:'low',sc:'Norðurland',a:['s','r','f'],
+  q:'Hvert er kolefnisspor ferðalaga til og um Norðurland, og hvernig þróast sjálfbærnivísar svæðisins?',
+  m:'Útreikningur út frá flugi, akstri og gistingu, ásamt vísum að fyrirmynd GSTC og evrópska ETIS-kerfisins.',
+  p:'Háskólinn á Akureyri, Ferðamálastofa, sveitarfélög',
+  d:'Sjálfbærnisíða með fáum, endurteknum vísum.'}
+];
+function renderResearch(){
+  const box=document.getElementById('research'); if(!box) return;
+  const P={hi:'Mikill forgangur',mid:'Miðlungs forgangur',low:'Til lengri tíma'};
+  const list=RESEARCH.filter(r=>AUD==='all'||r.a.includes(AUD));
+  box.innerHTML=`<div class="kfh"><h3>Tillögur að rannsóknum og gagnaöflun</h3><span class="aud">${[['all','Allir'],...Object.entries(AUDN)].map(([k,l])=>`<button data-a="${k}" class="${AUD===k?'on':''}">${l}</button>`).join('')}</span></div>
+  <p class="q" style="margin:4px 0 0">Gögn sem vantar til að skilja ferðamenn á Norðurlandi betur. Sumt má vinna á svæðinu, annað þarf að gera á landsvísu með niðurbroti eftir landshlutum. Þetta eru tillögur, ekki niðurstöður. Appelsínugul rönd merkir mikinn forgang.</p>
+  <div class="rs-grid">${list.map(r=>`<div class="rs ${r.pri==='hi'?'hi':''}"><h4>${esc(r.t)}</h4>
+   <div class="meta"><span>${P[r.pri]}</span><span>${esc(r.sc)}</span>${r.a.map(a=>`<span>${AUDN[a]}</span>`).join('')}</div>
+   <p><b>Spurning:</b> ${esc(r.q)}</p><p><b>Aðferð:</b> ${esc(r.m)}</p><p><b>Samstarf:</b> ${esc(r.p)}</p><p><b>Nýtist í mælaborði:</b> ${esc(r.d)}</p></div>`).join('')||'<p>Engin tillaga fyrir þennan markhóp.</p>'}</div>`;
+  box.querySelectorAll('.aud button').forEach(b=>b.onclick=()=>{ AUD=b.dataset.a; try{ localStorage.setItem('nit_aud',AUD); }catch(e){} renderResearch(); });
+}
 function renderGogn(){
+  renderResearch();
   const cls={ok:'ok',unchanged:'unch',failed:'fail'};
   const lbl={ok:'Uppfært',unchanged:'Óbreytt',failed:'Villa'};
   document.getElementById('tbl-sources').innerHTML='<thead><tr><th>Gagnasafn</th><th>Eigandi</th><th>Aðgangur</th><th>Upplausn</th><th>Síðasta tímabil</th><th>Síðasta keyrsla</th><th>Takmarkanir</th></tr></thead><tbody>'+
@@ -1502,7 +1605,7 @@ try{ AUD=localStorage.getItem('nit_aud')||'all'; }catch(e){}
 const PAGEN={gisting:'Gisting',arstidir:'Árstíðasveiflur',flug:'Flug og aðgengi',hafnir:'Hafnir og skip',efnahagur:'Efnahagur',sveitarfelog:'Sveitarfélög'};
 function renderFindings(view){
   const F=(D.findings||{})[view]; const sec=document.getElementById('v-'+view); if(!sec) return;
-  let box=sec.querySelector('.kf');
+  let box=sec.querySelector('.kf:not(.rsbox)');
   if(!F||!F.length||view==='samkeppni'){ if(box) box.remove(); return; }
   if(!box){ box=document.createElement('div'); box.className='card c12 kf'; const g=sec.querySelector('.grid'); if(g) g.prepend(box); else sec.appendChild(box); }
   const list=F.filter(i=>AUD==='all'||i.aud.includes(AUD));
