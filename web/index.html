@@ -101,7 +101,7 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
   </div>
   <nav id="nav">
     <a href="#yfirlit">Yfirlit</a><a href="#gisting">Gisting</a><a href="#arstidir">Árstíðasveiflur</a>
-    <a href="#sveitarfelog">Sveitarfélög</a><a href="#stadir">Ferðamannastaðir</a><a href="#flug">Flug og aðgengi</a><a href="#umferd">Umferð</a><a href="#hafnir">Hafnir og skip</a>
+    <a href="#sveitarfelog">Sveitarfélög</a><a href="#stadir">Ferðamannastaðir</a><a href="#ferdamenn">Ferðamenn</a><a href="#flug">Flug og aðgengi</a><a href="#umferd">Umferð</a><a href="#hafnir">Hafnir og skip</a>
     <a href="#efnahagur">Efnahagur</a><a href="#samkeppni">Samkeppnishæfni</a><a href="#spa">Spá</a><a href="#gogn">Gagnaveitur og gæði</a>
   </nav>
 </header>
@@ -176,6 +176,20 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
   </section>
 
   <!-- STAÐIR -->
+  <!-- FERÐAMENN OG MARKAÐSMÁL -->
+  <section class="view" id="v-ferdamenn">
+    <h2>Ferðamenn og markaðsmál</h2>
+    <p class="lead" id="lead-ferd"></p>
+    <div class="grid">
+      <div class="card c12"><div class="kpis" id="kpi-ferd"></div></div>
+      <div class="card c8"><h3>Dvalarlengd erlendra ferðamanna á Íslandi eftir mánuðum</h3><p class="q">Meðalfjöldi gistinótta í ferð samkvæmt landamærarannsókn Ferðamálastofu. Eyður = engar mælingar (ekki núll).</p><div class="chart" id="ch-ferd-mon"></div><div class="foot" data-src="fms.konnun"></div></div>
+      <div class="card c4"><h3>Ársmeðaltal</h3><p class="q">Einfalt meðaltal mánaða með mælingu. Ár með eyðum eru merkt.</p><div class="chart" id="ch-ferd-yr"></div><div class="foot" data-src="fms.konnun"></div></div>
+      <div class="card c6"><h3>Dvalarlengd eftir aldri</h3><p class="q">Meðaldvalarlengd (súla) og miðgildi, öll ár 2017–2026. Eldri ferðamenn dvelja lengur.</p><div class="chart" id="ch-ferd-age"></div><div class="foot" data-src="fms.konnun"></div></div>
+      <div class="card c6"><h3>Hvað þýðir þetta fyrir Norðurland?</h3><div class="q" id="ferd-north"></div><div class="foot" data-src="fms.konnun + SAM01601"></div></div>
+      <div class="card c12"><h3>Fyrirvarar</h3><div class="q" id="ferd-notes"></div></div>
+    </div>
+  </section>
+
   <section class="view" id="v-stadir">
     <h2>Ferðamannastaðir</h2>
     <p class="lead" id="lead-stadir"></p>
@@ -367,6 +381,7 @@ const SRC = {
   'eurostat':['Eurostat – tour_occ_nin3/nin2/arn2','https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin3/default/table'],
   'eurostat.avia':['Eurostat – avia_paoa','https://ec.europa.eu/eurostat/databrowser/view/avia_paoa/default/table'],
   'fms.framkvaemdasjodur':['Ferðamálastofa – Framkvæmdasjóður ferðamannastaða','https://www.ferdamalastofa.is/is/um-ferdamalastofu/framkvaemdasjodur-ferdamannastada'],
+  'fms.konnun':['Ferðamálastofa – landamærarannsókn (Mælaborð ferðaþjónustunnar)','https://www.maelabordferdathjonustunnar.is/dvalarlengd-og-gistimati'],
   'lmi':['Landmælingar Íslands – IS 50V sveitarfélagamörk','https://gatt.lmi.is/'],
 };
 const GEO = {nordurland:'Norðurland', ne:'Norðurland eystra', nv:'Norðurland vestra', is:'Ísland'};
@@ -1201,7 +1216,51 @@ async function renderFramkv(){
     P.slice().sort((a,b)=>(b.kr||0)-(a.kr||0)).slice(0,25).map(p=>`<tr><td>${p.ar}</td><td title="${(p.lysing||'').replace(/"/g,'&quot;')}">${p.stadur||''}</td><td>${p.styrkthegi||''}</td><td>${p.sveitarfelag||''}</td><td class="n">${fmt((p.kr||0)/1e6,1)}</td></tr>`).join('')+'</tbody>';
 }
 
-const VIEWS={samkeppni:renderSamkeppni,yfirlit:renderYfirlit,gisting:renderGisting,arstidir:renderArstidir,sveitarfelog:renderSveitarfelog,flug:renderFlug,umferd:renderUmferd,hafnir:renderHafnir,stadir:renderStadir,spa:renderSpa,efnahagur:renderEfnahagur,gogn:renderGogn};
+// --- FERÐAMENN OG MARKAÐSMÁL ---
+function renderFerdamenn(){
+  const S=D.fms_survey; if(!S){ document.getElementById('lead-ferd').textContent='Könnunargögn Ferðamálastofu hafa ekki verið sótt.'; return; }
+  const M=S.los_monthly, by={}; M.forEach(r=>{ (by[r.y] ||= Array(12).fill(null))[r.m-1]=r.v; });
+  const yrs=Object.keys(by).map(Number).sort();
+  const avg=y=>{ const v=by[y].filter(x=>x!=null); return v.length?{v:v.reduce((a,b)=>a+b,0)/v.length,n:v.length}:null; };
+  const lastY=yrs[yrs.length-1], lastM=by[lastY].reduce((a,v,i)=>v!=null?i:a,-1);
+  const ytd=(y)=>{ const v=by[y]?.slice(0,lastM+1).filter(x=>x!=null)||[]; return v.length?v.reduce((a,b)=>a+b,0)/v.length:null; };
+  const a25=avg(2025), a19=avg(2019), y26=ytd(lastY), y25=ytd(lastY-1);
+  document.getElementById('lead-ferd').innerHTML=`Ferðahegðun erlendra ferðamanna úr landamærarannsókn Ferðamálastofu. Erlendir ferðamenn dvöldu að meðaltali <b>${fmt(a25.v,1)}</b> nætur á Íslandi árið 2025, en ${fmt(a19.v,1)} árið 2019. Jan.–${MON[lastM]}. ${lastY}: <b>${fmt(y26,1)}</b> nætur (${fmt(y25,1)} sama tímabil í fyrra).`;
+  const k=(l,v,s)=>`<div class="k"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  const N=D.comp?.domestic?.find(x=>x.geo==='nordurland')?.years?.['2025'];
+  document.getElementById('kpi-ferd').innerHTML=k('Dvalarlengd 2025',fmt(a25.v,1)+' nætur','meðaltal 12 mánaða')+k('Breyting frá 2019',pct(a25.v/a19.v-1),`2019: ${fmt(a19.v,1)} nætur`)+
+    k(`Jan.–${MON[lastM]}. ${lastY}`,fmt(y26,1)+' nætur',`${pct(y26/y25-1)} frá sama tímabili ${lastY-1}`)+k('Dvalarlengd á gististað, Norðurland',N?fmt(N.los,2)+' nætur':'–','Hagstofa 2025 – annar mælikvarði, sjá skýringu');
+  const c=chart('ch-ferd-mon'), o=baseOpt(); o.xAxis={...o.xAxis,type:'category',data:MON}; o.yAxis={...o.yAxis,type:'value',min:4};
+  o.tooltip.valueFormatter=v=>v==null?'engin mæling':fmt(v,1)+' nætur';
+  const show=[2018,2019,2023,2024,2025,lastY].filter((y,i,a)=>by[y]&&a.indexOf(y)===i), pal={2018:'#d9d4ee',2019:C.ctx,2023:'#b9b1e3',2024:'#8f82cc',2025:C.s1};
+  o.series=show.map(y=>line(String(y),by[y],y===lastY?C.s2:pal[y]||C.s3,{connectNulls:false,showSymbol:true,lineStyle:{width:y>=2025?2.6:1.6,color:y===lastY?C.s2:pal[y]||C.s3,type:y===2019?'dashed':'solid'}}));
+  c.setOption(o,true);
+  const cy=chart('ch-ferd-yr'), oy=baseOpt(); const ys=yrs.filter(y=>avg(y));
+  oy.xAxis={...oy.xAxis,type:'category',data:ys.map(y=>avg(y).n<12?y+'*':String(y))}; oy.yAxis={...oy.yAxis,type:'value',min:4};
+  oy.tooltip={...oy.tooltip,axisPointer:{type:'shadow'},formatter:p=>{ const y=ys[p[0].dataIndex], a=avg(y); return `${y}: ${fmt(a.v,2)} nætur<br>${a.n} mánuðir með mælingu`; }};
+  oy.series=[{type:'bar',barMaxWidth:18,data:ys.map(y=>({value:+avg(y).v.toFixed(2),itemStyle:{color:avg(y).n<12?'#cfcde0':C.s1,borderRadius:[3,3,0,0]}})),label:{show:true,position:'top',fontSize:10,color:C.ink2,formatter:p=>fmt(p.value,1)}}];
+  oy.legend.show=false; cy.setOption(oy,true);
+  const A=S.los_age.filter(a=>a.mean!=null);
+  const ca=chart('ch-ferd-age'), oa=baseOpt(); oa.xAxis={...oa.xAxis,type:'category',data:A.map(a=>a.group),axisLabel:{color:C.ink3,interval:0,fontSize:11}}; oa.yAxis={...oa.yAxis,type:'value'};
+  oa.tooltip={...oa.tooltip,axisPointer:{type:'shadow'},valueFormatter:v=>fmt(v,1)+' nætur'};
+  oa.series=[{name:'Meðaldvalarlengd',type:'bar',barMaxWidth:28,data:A.map(a=>+a.mean.toFixed(2)),itemStyle:{color:C.s1,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:11,color:C.ink2,formatter:p=>fmt(p.value,1)}},
+    {name:'Miðgildi',type:'scatter',symbolSize:10,data:A.map(a=>a.median),itemStyle:{color:C.s2,borderColor:'#fff',borderWidth:2}}];
+  ca.setOption(oa,true);
+  const fn=N?.nights_foreign, share=D.comp?.domestic?.find(x=>x.geo==='nordurland')?.years?.['2025'];
+  const isF=D.comp?.domestic?.find(x=>x.geo==='is')?.years?.['2025']?.nights_foreign;
+  document.getElementById('ferd-north').innerHTML=`<ul style="margin:0;padding-left:18px">
+    <li>Erlendur ferðamaður dvelur að meðaltali <b>${fmt(a25.v,1)}</b> nætur á Íslandi en <b>${fmt(N?.los,2)}</b> nætur á hverjum gististað á Norðurlandi (Hagstofa). Mælikvarðarnir eru ólíkir: sá fyrri nær yfir alla ferðina og alla gistingu (líka hjá vinum og í Airbnb), sá seinni yfir hverja skráða dvöl.</li>
+    <li>Norðurland fékk ${isF&&fn?`<b>${fmt(fn/isF*100,1)}%</b>`:'–'} af erlendum gistinóttum á skráðum gististöðum 2025.</li>
+    <li>Dvalarlengd ${a25.v>=a19.v?'lengdist':'styttist'} frá 2019 til 2025 (${fmt(a19.v,1)} → ${fmt(a25.v,1)} nætur)${y26<y25?`, en árið ${lastY} er hún ${pct(y26/y25-1)} styttri en á sama tíma í fyrra`:''}. Þótt ferðin í heild sé löng dvelja ferðamenn stutt á hverjum stað á Norðurlandi; það undirstrikar gildi beins flugs til Akureyrar (sjá <a href="#flug">Flug og aðgengi</a>: farþegar í beinu flugi gistu að meðaltali ${fmt(D.rmf_beint?.figures?.nights_north?.value,1)} nætur á Norðurlandi).</li>
+    <li>Eldri ferðamenn dvelja lengur (${fmt(A[A.length-1]?.mean,1)} nætur 65+ á móti ${fmt(A[0]?.mean,1)} hjá 15–24 ára), sem skiptir máli við val á markhópum.</li></ul>`;
+  document.getElementById('ferd-notes').innerHTML=`<ul style="margin:0;padding-left:18px"><li>Landamærarannsóknin er úrtakskönnun meðal brottfararfarþega í Keflavík og nær til landsins alls; Ferðamálastofa birtir hana ekki eftir landshlutum á mælaborðinu.</li>
+    <li>Gildið 0,0 í útflutningi Ferðamálastofu þýðir að gögn vanti (t.d. ágúst 2024 og faraldurinn) og er sýnt sem eyða hér.</li>
+    <li>Ferðamálastofa endurskoðaði gögn fyrir jan. 2025–sept. 2026 hinn 4. des. 2026. Sótt ${S.retrieved}.</li>
+    <li>Í vinnslu: gistimáti, þjóðerni, ánægja og útgjöld úr öðrum síðum mælaborðsins.</li></ul>`;
+  setFoot();
+}
+
+const VIEWS={ferdamenn:renderFerdamenn,samkeppni:renderSamkeppni,yfirlit:renderYfirlit,gisting:renderGisting,arstidir:renderArstidir,sveitarfelog:renderSveitarfelog,flug:renderFlug,umferd:renderUmferd,hafnir:renderHafnir,stadir:renderStadir,spa:renderSpa,efnahagur:renderEfnahagur,gogn:renderGogn};
 function route(){
   const v=(location.hash||'#yfirlit').slice(1).split('?')[0]; const view=VIEWS[v]?v:'yfirlit';
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+view));

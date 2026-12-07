@@ -157,6 +157,22 @@ def main() -> int:
     if bm.exists():
         import yaml
         payload["benchmarks"] = json.loads(json.dumps(yaml.safe_load(bm.read_text(encoding="utf-8")), default=str))
+    kd = ROOT / "data" / "manual" / "ferdamalastofa" / "konnun"
+    if (kd / "dvalarlengd_manudir.csv").exists():
+        import csv
+        def _num(x):
+            try:
+                v = float(str(x).replace(",", "."))
+            except ValueError:
+                return None
+            return v if v > 0 else None  # 0,0 = gögn vantar
+        with open(kd / "dvalarlengd_manudir.csv", encoding="utf-8-sig") as f:
+            mon = [{"y": int(r[0]), "m": int(r[1]), "v": _num(r[2])} for r in list(csv.reader(f, delimiter=";"))[1:] if len(r) >= 3]
+        age = []
+        if (kd / "dvalarlengd_aldur.csv").exists():
+            with open(kd / "dvalarlengd_aldur.csv", encoding="utf-8-sig") as f:
+                age = [{"group": r[0], "median": _num(r[1]), "mean": _num(r[2])} for r in list(csv.reader(f, delimiter=";"))[1:] if len(r) >= 3]
+        payload["fms_survey"] = {"los_monthly": mon, "los_age": age, "retrieved": "2026-12-07"}
     lk = ROOT / "config" / "landkynning.yaml"
     if lk.exists():
         import yaml
