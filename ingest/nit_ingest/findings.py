@@ -268,6 +268,23 @@ def build(conn, payload: dict) -> dict:
             add("ferdamenn", "neu", f"Mest aukning í vefheimsóknum frá {up['country']} ({_p(up['ch'], 0)}); flestir aðrir markaðir drógust saman.",
                 ["f"], "Gott að bera saman við gistinætur eftir þjóðerni og staðsetningu auglýsinga áður en ályktað er.", "ga4")
 
+    ai = payload.get("ai_search") or {}
+    if ai.get("ytd"):
+        Y = ai["ytd"]; lm = ai["months_ytd"]; ly = int(ai["last"][:4])
+        if Y["organic_prev2"] and Y["ai_prev"]:
+            add("efni", "neg", f"Heimsóknir úr Google-leit á nordurland.is jan.–{MON[lm - 1]} {ly}: {_f(Y['organic'])}, "
+                f"{_p(Y['organic'] / Y['organic_prev'] - 1)} frá {ly - 1} og {_p(Y['organic'] / Y['organic_prev2'] - 1)} frá {ly - 2}.",
+                ["f", "s", "r"], "Færri smellir úr leit þýða ekki endilega minni áhuga; rannsóknir sýna að fólk smellir sjaldnar þegar gervigreindarsvar birtist.",
+                "ga4")
+            add("efni", "pos", f"Heimsóknir frá gervigreind (ChatGPT, Gemini, Perplexity o.fl.) jan.–{MON[lm - 1]} {ly}: {_f(Y['ai'])}, "
+                f"{_f(Y['ai'] / Y['ai_prev'], 1).replace(',0', '')}-falt fleiri en á sama tíma {ly - 1} ({_f(Y['ai_prev'])}).",
+                ["f", "s"], "Gervigreind er orðin ný leið að áfangastaðnum; efni sem hún getur vitnað í skiptir máli.", "ga4")
+        lk = {k["kind"]: k["share"] for k in ai.get("landing_kinds", [])}
+        if lk:
+            add("efni", "neu", f"{_f(lk.get('Fyrirtæki og afþreying', 0) * 100)}% smella úr gervigreind síðustu 12 mánuði lentu á síðum fyrirtækja og afþreyingar "
+                f"og {_f(lk.get('Staðir, náttúra og gönguleiðir', 0) * 100)}% á síðum um staði og gönguleiðir.", ["f"],
+                "Fyrirtæki með skýrar, sértækar og uppfærðar síður eru líklegri til að vera nefnd í svörum gervigreindar.", "ga4")
+
     # ---------- Samkeppnishæfni ----------
     comp = payload.get("comp") or {}
     aud_by_topic = {"Störf": ["s", "r"], "Hótelnýting": ["f"], "Millilandaflug": ["f", "s", "r"], "Árstíðasveifla": ["f", "s"],

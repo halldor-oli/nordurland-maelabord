@@ -181,6 +181,10 @@ def main() -> int:
             with open(kd / "dvalarlengd_aldur.csv", encoding="utf-8-sig") as f:
                 age = [{"group": r[0], "median": _num(r[1]), "mean": _num(r[2])} for r in list(csv.reader(f, delimiter=";"))[1:] if len(r) >= 3]
         payload["fms_survey"] = {"los_monthly": mon, "los_age": age, "retrieved": "2026-12-07"}
+    ef = ROOT / "config" / "efnistaekifaeri.yaml"
+    if ef.exists():
+        import yaml as _y
+        payload["efni"] = json.loads(json.dumps(_y.safe_load(ef.read_text(encoding="utf-8")), default=str))
     lk = ROOT / "config" / "landkynning.yaml"
     if lk.exists():
         import yaml
@@ -188,6 +192,8 @@ def main() -> int:
     try:
         from . import ga4
         payload["ga4"] = ga4.build()
+        from . import ai_search
+        payload["ai_search"] = ai_search.build()
     except Exception as e:  # noqa: BLE001
         print(f"  ! GA4 mistókst: {e}")
     try:

@@ -1,0 +1,210 @@
+# Tækifæri í efnisgerð fyrir norðlensk ferðaþjónustufyrirtæki – með tilliti til gervigreindarleitar.
+# Hvert tækifæri vísar í mælikvarða í mælaborðinu (metric) sem mælaborðið fyllir út með nýjustu tölum.
+updated: 2026-12-07
+
+opportunities:
+  - id: vetur
+    title: Vetrarefni sem svarar raunverulegum spurningum
+    metric: winter
+    why: >-
+      Herbergjanýting að vetri er langt undir sumrinu og hlutfall gistinátta utan sumars er lágt miðað við landið allt.
+      Gervigreind fær spurningar eins og „Is North Iceland worth visiting in February?“ – sá sem svarar best og nákvæmast er nefndur.
+    who: Gisting, afþreying, böð, veitingastaðir
+    ideas:
+      - Norðurljós í [bæ] eftir mánuðum – hvenær, hvar, hvað ef skýjað er (með eigin reynslu og myndum)
+      - Akstur að vetri að fyrirtækinu – vegir, göng, færð, hvað á að gera ef lokast
+      - Vetrardagur hjá okkur frá morgni til kvölds (dagsbirta, opnunartími, matur)
+      - Jól og aðventa á Norðurlandi – viðburðir með dagsetningum
+  - id: hagnyttt
+    title: Hagnýtar upplýsingar sem gervigreind vitnar í
+    metric: practical
+    why: >-
+      Gervigreind sendir umferð á síður um veggjöld, Vaðlaheiðargöng, veður eftir mánuðum og algengar spurningar. Hagnýt, nákvæm og
+      uppfærð svör eru það sem spjallforrit vitna í – og það sem ferðamenn treysta.
+    who: Öll fyrirtæki
+    ideas:
+      - Algengar spurningar (FAQ) með stuttum, beinum svörum – verð, opnunartími, aðgengi, bílastæði, afbókun
+      - Hvernig kemst ég til ykkar án bíls / frá Akureyrarflugvelli
+      - Hvað tekur ferðin langan tíma, hvað á að taka með, hentar hún börnum eða hreyfihömluðum
+  - id: flug
+    title: Efni fyrir farþega í beinu flugi
+    metric: flights
+    why: >-
+      Sætaframboð í beinu millilandaflugi til Akureyrar eykst og vefheimsóknum frá Bretlandi fjölgar mest allra markaða.
+      Farþegar í beinu flugi vita oft lítið um svæðið og spyrja gervigreind um ferðaáætlun.
+    who: Gisting, ferðaskrifstofur, afþreying, bílaleigur
+    ideas:
+      - „3 / 5 dagar á Norðurlandi frá Akureyrarflugvelli“ – með og án bíls
+      - "Breskt sjónarhorn: skólafrí, ferð í stuttu fríi, verð í pundum, hvað kemur á óvart"
+      - Pakkar sem tengja saman fyrirtæki í mismunandi sveitarfélögum
+  - id: dvol
+    title: Lengri dvöl – ferðaleiðir sem tengja svæðið saman
+    metric: los
+    why: >-
+      Gestir gista að meðaltali innan við tvær nætur á hverjum gististað á Norðurlandi þó ferðin í heild sé tæp vika.
+      Efni sem sýnir hvað hægt er að gera á 3–5 dögum innan svæðisins getur lengt dvölina.
+    who: Gisting, afþreying, sveitarfélög
+    ideas:
+      - "Ferðaleiðir: Norðurstrandarleið (Arctic Coast Way) og Demantshringurinn í dögum, með gistingu og mat"
+      - „Ef þú hefur einn auka dag í [bæ]“
+      - Samstarfsgreinar milli nágrannafyrirtækja (gisting + afþreying + matur)
+  - id: stadir
+    title: Ítarlegar síður um minna þekkta staði
+    metric: ai_places
+    why: >-
+      Gervigreind sendir nú þegar gesti á síður um staði eins og Kolugljúfur, Hvítserk og Siglufjarðarskarð. Spjallforrit leita að
+      sértækum, áreiðanlegum lýsingum – staðkunnug fyrirtæki geta skrifað þær betur en nokkur annar.
+    who: Afþreying, leiðsögn, gisting í nágrenni
+    ideas:
+      - Aðkoma, bílastæði, tími sem þarf, árstíðir, öryggi og umgengni við viðkvæma náttúru
+      - Saga staðarins og þjóðsögur – sagðar af heimafólki
+      - Hvar má borða, gista og hvað er næst
+  - id: personulegt
+    title: Persónulegar sögur og fólkið á bak við fyrirtækið
+    metric: none
+    why: >-
+      Gervigreind getur endursagt almennar upplýsingar en ekki reynslu sem hún hefur ekki séð. Frásagnir í fyrstu persónu, eigin myndir,
+      nöfn og staðarþekking greina fyrirtækið frá öðrum og gera það trúverðugra – bæði fyrir fólk og leitarvélar.
+    who: Öll fyrirtæki, ekki síst lítil og fjölskyldurekin
+    ideas:
+      - „Af hverju við byrjuðum“ – saga eigenda
+      - Árið hjá okkur – hvað gerist í hverjum mánuði
+      - Matarframleiðendur, hráefni og uppruni (frá býli til borðs)
+  - id: vidburdir
+    title: Viðburðir með skýrum dagsetningum
+    metric: events
+    why: >-
+      Viðburðasíður fá smelli úr gervigreind. Viðburðir utan sumars geta dregið gesti á rólegum tímum ef upplýsingarnar eru
+      nákvæmar og birtar tímanlega.
+    who: Sveitarfélög, menningarstofnanir, veitingastaðir, gisting
+    ideas:
+      - Viðburðadagatal ársins með dagsetningum, verði og hvernig á að komast
+      - "Pakkar: viðburður + gisting + matur"
+
+prompts:
+  - id: grein
+    title: Grein sem svarar spurningu ferðamanns
+    use: Fyrir blogg eða upplýsingasíðu. Byrjaðu á spurningu sem viðskiptavinir spyrja þig oft.
+    text: |-
+      Þú ert reyndur ferðaskrifari sem skrifar fyrir [nafn fyrirtækis] á [staður] á Norðurlandi.
+      Skrifaðu grein á [ensku/íslensku] sem svarar spurningunni: „[spurning ferðamanns, t.d. Can you see the northern lights in Akureyri in March?]“.
+
+      Notaðu eingöngu staðreyndirnar hér að neðan og mína eigin reynslu – ekki bæta við tölum, verði, opnunartíma eða fullyrðingum sem ekki standa hér. Ef eitthvað vantar, skrifaðu [VANTAR: …] í stað þess að giska.
+      Staðreyndir og reynsla:
+      - [eigin reynsla, t.d. „Við sjáum norðurljós um það bil … kvöld í mars, best frá …“]
+      - "[hagnýtar upplýsingar: verð, opnunartími, aðgengi, bílastæði]"
+      - [eitthvað sem aðeins heimafólk veit]
+
+      Uppbygging:
+      1. Stutt, beint svar í fyrstu tveimur setningunum.
+      2. Kaflar með millifyrirsögnum sem eru orðaðar sem spurningar.
+      3. Hagnýtur kafli (hvernig, hvenær, hvað kostar, hvað á að taka með).
+      4. Ein stutt persónuleg frásögn í fyrstu persónu.
+      5. Í lokin 4–6 algengar spurningar með stuttum svörum.
+
+      Tónn: hlýr, lifandi og staðkunnugur, eins og heimamaður sem elskar svæðið; ekki auglýsingamál, ekki klisjur eins og „hidden gem“ eða „breathtaking“. Nefndu staði og fólk með réttum íslenskum nöfnum.
+  - id: faq
+    title: Algengar spurningar (FAQ) fyrir vefsíðu fyrirtækisins
+    use: Settu á vefinn og í Google Business Profile. Uppfærðu þegar eitthvað breytist.
+    text: |-
+      Búðu til lista yfir 12–15 algengar spurningar og svör fyrir [nafn fyrirtækis], [tegund þjónustu] á [staður], á [ensku].
+      Notaðu eingöngu upplýsingarnar hér að neðan. Ef svar vantar, skrifaðu [VANTAR] – ekki giska.
+      [Lími inn: verð, opnunartími eftir árstíðum, staðsetning og aðkoma, bílastæði, aðgengi, aldurstakmörk, hvað er innifalið, afbókunarskilmálar, hvað gerist í slæmu veðri, tungumál leiðsagnar, greiðslumátar]
+
+      Hvert svar á að vera 1–3 setningar, byrja á beinu svari (já/nei/tala) og innihalda nafn staðarins. Bættu við spurningum sem ferðamenn í beinu flugi til Akureyrar myndu spyrja (án bíls, frá flugvelli, að vetri).
+      Skilaðu líka sama efni sem FAQPage schema.org JSON-LD.
+  - id: ferdaaaetlun
+    title: Ferðaáætlun sem tengir þitt fyrirtæki við svæðið
+    use: Fyrir gesti í beinu flugi eða þá sem dvelja 3–5 daga. Fáðu leyfi samstarfsfyrirtækja áður en þau eru nefnd.
+    text: |-
+      Settu saman [3/5] daga ferðaáætlun um Norðurland fyrir [markhópur, t.d. breskt par sem kemur með beinu flugi til Akureyrar í febrúar, án bílaleigubíls].
+      Hún á að innihalda [þitt fyrirtæki] og þessi samstarfsfyrirtæki: [listi]. Notaðu aðeins upplýsingarnar hér að neðan um tíma, vegalengdir og opnunartíma; merktu [ATHUGA] við allt sem þarf að staðfesta.
+      [Lími inn: vegalengdir/aksturstímar, ferðir, opnunartími, dagsbirta í mánuðinum]
+
+      Fyrir hvern dag: morgunn, eftirmiðdagur, kvöld, gisting, matur og eitt „heimamannaráð“. Taktu fram hvað gerist ef veður breytist.
+      Tónn: hlýr og hagnýtur, sannur gagnvart árstíðinni (stuttir dagar, færð). Skrifaðu á [ensku].
+  - id: saga
+    title: Persónuleg saga út frá viðtali
+    use: Taktu upp 10 mínútna samtal (síminn dugar), skrifaðu það upp eða láttu gervigreind gera það, og límdu inn.
+    text: |-
+      Hér er uppskrift af samtali við [nafn, hlutverk] hjá [fyrirtæki] á [staður]. Skrifaðu úr því 600–900 orða grein á [ensku/íslensku] fyrir vefinn okkar.
+      Reglur:
+      - Haltu orðum viðmælanda þar sem hægt er (beinar tilvitnanir) og bættu engu við sem hann sagði ekki.
+      - Byrjaðu á lifandi augnabliki úr frásögninni, ekki almennri kynningu.
+      - "Tengdu söguna við staðinn: landslag, árstíðir, samfélagið."
+      - Endaðu á hagnýtum upplýsingum um hvernig gestir geta upplifað þetta (sem ég lími inn hér að neðan).
+      [Uppskrift]
+      [Hagnýtar upplýsingar]
+  - id: yfirferd
+    title: Yfirferð á síðu – er hún tilbúin fyrir gervigreindarleit?
+    use: Límdu inn texta af núverandi síðu (eða slóð ef forritið les vefsíður).
+    text: |-
+      Farðu yfir textann hér að neðan af vefsíðu [fyrirtæki] með augum ferðamanns sem spyr gervigreind um [efni].
+      Gefðu einkunn (1–5) og stuttan rökstuðning fyrir:
+      1. Svarar síðan beint algengustu spurningunum strax í upphafi?
+      2. Eru verð, opnunartími, staðsetning og árstíðir skýr og dagsett?
+      3. Er efnið sértækt (nöfn, tölur, staðhættir) eða almennt?
+      4. Er persónuleg reynsla eða sérþekking sýnileg?
+      5. Eru millifyrirsagnir og listar sem auðvelda að vitna í efnið?
+      6. Er eitthvað úrelt, misvísandi eða í mótsögn við aðrar upplýsingar á netinu?
+      Leggðu svo til 5 breytingar í forgangsröð og skrifaðu nýja 2–3 setninga inngangsmálsgrein. Ekki bæta við staðreyndum sem ekki eru í textanum.
+      [Texti síðunnar]
+  - id: stadfaersla
+    title: Aðlögun að markaði (t.d. Bretlandi)
+    use: Þegar efni á að ná til ákveðins markaðar – ekki bara þýða.
+    text: |-
+      Aðlagaðu textann hér að neðan að lesendum frá [Bretlandi]. Ekki þýða orð fyrir orð heldur:
+      - notaðu stafsetningu og orðfæri markaðarins,
+      - nefndu tengingar sem skipta þá máli (beint flug frá [London Gatwick/Manchester], flugtími, skólafrí, verð í [pundum] sem „u.þ.b.“),
+      - útskýrðu það sem er framandi (veður, birta, akstur) án þess að hræða,
+      - haltu íslenskum staðanöfnum og útskýrðu framburð í sviga einu sinni.
+      Ekki bæta við staðreyndum sem ekki eru í textanum; merktu [ATHUGA] ef eitthvað þarf að staðfesta.
+      [Texti]
+
+principles:
+  - title: Staðreyndir fyrst, þú berð ábyrgðina
+    text: >-
+      Gervigreind getur fundið upp verð, opnunartíma, vegalengdir og jafnvel staði. Gefðu henni réttar upplýsingar, láttu hana merkja
+      það sem vantar og lestu allt yfir áður en það er birt. Röng svör í gervigreind dreifast áfram.
+  - title: Svaraðu spurningunni strax
+    text: >-
+      Gervigreindarleit vitnar helst í texta sem svarar spurningu beint og stuttlega. Settu svarið í fyrstu setningar, notaðu
+      millifyrirsagnir sem eru spurningar og stutta lista.
+  - title: Vertu sértæk(ur) og staðkunnug(ur)
+    text: >-
+      Nöfn, dagsetningar, tölur, leiðir og aðstæður sem aðeins heimafólk þekkir eru það sem gervigreind getur ekki búið til sjálf
+      og það sem gerir síðuna að heimild.
+  - title: Gerðu það persónulegt
+    text: >-
+      Skrifaðu í fyrstu persónu, nefndu fólkið, notaðu eigin myndir (með lýsandi alt-texta) og segðu frá reynslu. Það byggir traust
+      hjá lesendum og greinir efnið frá almennu gervigreindarefni.
+  - title: Samræmi alls staðar
+    text: >-
+      Sömu upplýsingar (nafn, heimilisfang, opnunartími, verð) eiga að standa á vefnum, Google Business Profile, TripAdvisor,
+      bókunarsíðum og á nordurland.is. Gervigreind ber heimildir saman og treystir því sem er samræmt.
+  - title: Uppfærðu og dagsettu
+    text: >-
+      Merktu efni með dagsetningu og uppfærðu árstíðabundnar upplýsingar fyrir hverja árstíð. Gamalt efni um lokaðar leiðir eða
+      gamalt verð skaðar meira en ekkert efni.
+  - title: Hjálpaðu vélunum að lesa
+    text: >-
+      Notaðu skipulögð gögn (schema.org: LocalBusiness, TouristAttraction, Event, FAQPage), skýrar slóðir og texta sem hlaðast án
+      þess að þurfa forritun. Lokaðu ekki fyrir gervigreindarskriðla í robots.txt nema þú viljir standa utan svara þeirra.
+  - title: Tónn Norðurlands
+    text: >-
+      Hlýr, lifandi og stoltur án ofhóls. Notaðu skynjunarorð og sannar lýsingar; forðastu klisjur („hidden gem“, „off the beaten
+      path“) og auglýsingamál. Láttu náttúruna og fólkið tala.
+  - title: Mæla og læra
+    text: >-
+      Fylgstu með umferð frá chatgpt.com, perplexity.ai, gemini.google.com og copilot í Google Analytics og spyrðu sjálf(ur) gervigreind
+      reglulega um þitt svæði og þína þjónustu – hvað er sagt, er það rétt og hver er nefndur?
+  - title: Gagnsæi
+    text: >-
+      Ef gervigreind er notuð til að skrifa er eðlilegt að manneskja ritstýri og beri ábyrgð. Ekki búa til umsagnir, tilvitnanir eða
+      „reynslu“ sem ekki er raunveruleg.
+
+sources:
+  - {name: "Pew Research Center (2025): Google users are less likely to click on links when an AI summary appears in the results", url: "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/"}
+  - {name: "Phocuswright (2026): The AI Surge – Travel's Fastest Behavioral Shift in a Decade (umfjöllun PhocusWire)", url: "https://www.phocuswire.com/news/online/shift-travel-behavior-ai-surge-phocuswright-research"}
+  - {name: "MMGY Travel Intelligence (2026): UK travellers lead Europe in using AI to plan holidays (Hospitality Net)", url: "https://www.hospitalitynet.org/news/4132965/uk-travelers-lead-europe-in-using-ai-and-social-media-to-plan-holidays"}
+  - {name: "Expedia Group (2026): The AI Trust Gap (Hospitality Net)", url: "https://www.hospitalitynet.org/news/4131919"}
