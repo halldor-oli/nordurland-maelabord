@@ -5,10 +5,71 @@ domestic_passengers,count,airport.AEY,2016-01-01,year,183301,measured,https://ww
 domestic_passengers,count,airport.AEY,2017-01-01,year,198946,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
 domestic_passengers,count,airport.AEY,2018-01-01,year,190621,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
 domestic_passengers,count,airport.AEY,2019-01-01,year,168212,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
-domestic_passengers,count,airport.AEY,2020-01-01,year,,unavailable,Talan er brengluð í texta PDF-skjalsins; sótt handvirkt síðar
 domestic_passengers,count,airport.AEY,2021-01-01,year,136863,measured,https://www.innanlandsflugvellir.is/media/1/isavia-flugtolur-2022.pdf
 domestic_passengers,count,airport.AEY,2022-01-01,year,163586,measured,https://www.innanlandsflugvellir.is/media/1/isavia-flugtolur-2022.pdf
 domestic_passengers,count,airport.AEY,2023-01-01,year,168162,measured,https://eu-assets.contentstack.com/v3/assets/bltde8e98ee10782d85/blted9365b8cc00f91a/67920d98a169b95b7dc8033f/Flugtölur_2024_icelandic.pdf
 domestic_passengers,count,airport.AEY,2024-01-01,year,167642,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
 domestic_passengers,count,airport.AEY,2025-01-01,year,171732,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
 international_passengers,count,airport.AEY,2025-01-01,year,44536,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_passengers,count,airport.AEY,2012-01-01,year,7386,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2012-islenska-(2).pdf
+international_passengers,count,airport.AEY,2017-01-01,year,6831,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+international_passengers,count,airport.AEY,2020-01-01,year,3661,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2020-islenska.pdf
+international_passengers,count,airport.AEY,2021-01-01,year,2891,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2021-islenska.pdf
+international_passengers,count,airport.AEY,2022-01-01,year,32177,measured,https://www.innanlandsflugvellir.is/media/1/isavia-flugtolur-2022.pdf
+international_passengers,count,airport.AEY,2023-01-01,year,23679,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2023-islenska.pdf
+international_passengers,count,airport.AEY,2024-01-01,year,33326,measured,https://eu-assets.contentstack.com/v3/assets/bltde8e98ee10782d85/blted9365b8cc00f91a/67920d98a169b95b7dc8033f/Flugtölur_2024_icelandic.pdf
+international_passengers,count,airport.AEY,2011-01-01,year,6176,estimate,"Reiknað út frá breytingu í https://www.innanlandsflugvellir.is/media/1/flugtolur-2012-islenska-(2).pdf (2012: 7.386 / (1+19,6%))"
+domestic_passengers,count,airport.AEY,2013-01-01,year,178231,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.AEY,2014-01-01,year,172106,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.AEY,2015-01-01,year,170897,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.AEY,2020-01-01,year,77322,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2021-islenska.pdf
+domestic_passengers,count,airport.HZK,2008-01-01,year,260,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.HZK,2009-01-01,year,26,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.HZK,2010-01-01,year,384,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.HZK,2011-01-01,year,42,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.HZK,2012-01-01,year,6579,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.HZK,2013-01-01,year,9893,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.HZK,2014-01-01,year,9646,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.HZK,2015-01-01,year,11467,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.HZK,2016-01-01,year,20394,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.HZK,2017-01-01,year,17975,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.HZK,2018-01-01,year,14310,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2020-islenska.pdf
+domestic_passengers,count,airport.HZK,2019-01-01,year,11633,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2020-islenska.pdf
+domestic_passengers,count,airport.HZK,2020-01-01,year,5736,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2021-islenska.pdf
+domestic_passengers,count,airport.HZK,2021-01-01,year,6871,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2021-islenska.pdf
+domestic_passengers,count,airport.HZK,2022-01-01,year,8597,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2023-islenska.pdf
+domestic_passengers,count,airport.HZK,2023-01-01,year,5986,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2023-islenska.pdf
+domestic_passengers,count,airport.HZK,2024-01-01,year,1025,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+domestic_passengers,count,airport.HZK,2025-01-01,year,555,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+domestic_passengers,count,airport.GRY,2016-01-01,year,3436,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.GRY,2017-01-01,year,2370,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2017-final-islenska2.pdf
+domestic_passengers,count,airport.GRY,2018-01-01,year,2241,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2020-islenska.pdf
+domestic_passengers,count,airport.GRY,2019-01-01,year,2133,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2020-islenska.pdf
+domestic_passengers,count,airport.GRY,2020-01-01,year,855,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2021-islenska.pdf
+domestic_passengers,count,airport.GRY,2021-01-01,year,1605,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2021-islenska.pdf
+domestic_passengers,count,airport.GRY,2022-01-01,year,2070,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2023-islenska.pdf
+domestic_passengers,count,airport.GRY,2023-01-01,year,2223,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2023-islenska.pdf
+domestic_passengers,count,airport.GRY,2024-01-01,year,2416,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+domestic_passengers,count,airport.GRY,2025-01-01,year,2737,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+domestic_passengers,count,airport.THO,2020-01-01,year,467,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2021-islenska.pdf
+domestic_passengers,count,airport.THO,2021-01-01,year,964,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2021-islenska.pdf
+domestic_passengers,count,airport.THO,2022-01-01,year,797,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2023-islenska.pdf
+domestic_passengers,count,airport.THO,2023-01-01,year,786,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2023-islenska.pdf
+domestic_passengers,count,airport.THO,2024-01-01,year,738,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+domestic_passengers,count,airport.THO,2025-01-01,year,1087,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_movements,count,airport.AEY,2016-01-01,year,444,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_movements,count,airport.AEY,2017-01-01,year,700,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_movements,count,airport.AEY,2018-01-01,year,719,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_movements,count,airport.AEY,2019-01-01,year,745,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_movements,count,airport.AEY,2020-01-01,year,386,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_movements,count,airport.AEY,2021-01-01,year,486,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_movements,count,airport.AEY,2022-01-01,year,1044,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_movements,count,airport.AEY,2023-01-01,year,858,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_movements,count,airport.AEY,2024-01-01,year,849,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_movements,count,airport.AEY,2025-01-01,year,888,measured,https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf
+international_passengers,count,airport.AEY,2013-01-01,year,5015,measured,"Reiknað: heildarfarþegar AEY úr mánaðarskýrslum Isavia (183246) − innanlandsfarþegar úr ársskýrslu (178231); aðferðin skilar birtum tölum 2017, 2023 og 2024 upp á farþega"
+international_passengers,count,airport.AEY,2014-01-01,year,4431,measured,"Reiknað: heildarfarþegar AEY úr mánaðarskýrslum Isavia (176537) − innanlandsfarþegar úr ársskýrslu (172106); aðferðin skilar birtum tölum 2017, 2023 og 2024 upp á farþega"
+international_passengers,count,airport.AEY,2015-01-01,year,5679,measured,"Reiknað: heildarfarþegar AEY úr mánaðarskýrslum Isavia (176576) − innanlandsfarþegar úr ársskýrslu (170897); aðferðin skilar birtum tölum 2017, 2023 og 2024 upp á farþega"
+international_passengers,count,airport.AEY,2016-01-01,year,5509,measured,"Reiknað: heildarfarþegar AEY úr mánaðarskýrslum Isavia (188810) − innanlandsfarþegar úr ársskýrslu (183301); aðferðin skilar birtum tölum 2017, 2023 og 2024 upp á farþega"
+international_passengers,count,airport.AEY,2018-01-01,year,11670,measured,"Reiknað: heildarfarþegar AEY úr mánaðarskýrslum Isavia (202291) − innanlandsfarþegar úr ársskýrslu (190621); aðferðin skilar birtum tölum 2017, 2023 og 2024 upp á farþega"
+international_passengers,count,airport.AEY,2019-01-01,year,16050,measured,"Reiknað: heildarfarþegar AEY úr mánaðarskýrslum Isavia (184262) − innanlandsfarþegar úr ársskýrslu (168212); aðferðin skilar birtum tölum 2017, 2023 og 2024 upp á farþega"

@@ -7,3 +7,4 @@ data/core/
 research/
 web/data/dashboard.json
 *.dump
+web/data/vegakort.json

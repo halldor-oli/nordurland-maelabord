@@ -49,6 +49,9 @@
 - {id: airport.KEF, level: airport, name_is: Keflavíkurflugvöllur, parent: sudurnes, aliases: {isavia: ["Keflavik", "Keflavík"]}}
 - {id: airport.RKV, level: airport, name_is: Reykjavíkurflugvöllur, parent: hofudborg, aliases: {isavia: ["Reykjavik", "Reykjavík"]}}
 - {id: airport.EGS, level: airport, name_is: Egilsstaðaflugvöllur, parent: austurland, aliases: {isavia: ["Egilsstadir", "Egilsstaðir"]}}
+- {id: airport.HZK, level: airport, name_is: Húsavíkurflugvöllur (Aðaldal), parent: mun.nordurthing, in_north: true, lat: 65.9523, lon: -17.4260, aliases: {isavia: ["Húsavík"]}}
+- {id: airport.GRY, level: airport, name_is: Grímseyjarflugvöllur, parent: mun.akureyri, in_north: true, lat: 66.5547, lon: -18.0175, aliases: {isavia: ["Grímsey"]}}
+- {id: airport.THO, level: airport, name_is: Þórshafnarflugvöllur, parent: mun.langanesbyggd, in_north: true, lat: 66.2185, lon: -15.3356, aliases: {isavia: ["Þórshöfn"]}}
 
 # Hafnir (skemmtiferðaskip). Heiti eins og DOKK birtir þau.
 - {id: port.akureyri, level: port, name_is: Akureyrarhöfn, parent: mun.akureyri, in_north: true, aliases: {dokk: [Akureyri]}}

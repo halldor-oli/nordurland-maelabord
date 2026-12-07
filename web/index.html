@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>North Iceland Tourism Intelligence (Beta)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23F2632C%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -77,6 +79,13 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
 .assume-grid label{display:block;font-size:12px;color:#55536a;margin-bottom:3px}
 .assume-grid input{width:100%;padding:6px 8px;border:1px solid #d8d6e5;border-radius:6px;font:inherit}
 .assume-grid .src{font-size:11px;color:#878787;margin-top:2px}
+.osm-gray{filter:grayscale(1) brightness(1.06) contrast(.88)}
+#map-roads{height:560px;border-radius:10px;border:1px solid #e6e4ef}
+.map-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:4px 0 10px;font-size:13px}
+.map-ctl select{padding:4px 6px;border:1px solid #d8d6e5;border-radius:6px;font:inherit}
+.map-legend{display:flex;align-items:center;gap:8px;font-size:12px;color:#55536a}
+.map-legend .bar{width:180px;height:10px;border-radius:5px;background:linear-gradient(90deg,#0072A9,#7fb3d3,#cfcfcf,#f6a882,#F2632C)}
+.leaflet-tooltip.rt{font-family:inherit;font-size:12px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -171,8 +180,10 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
     <div class="note warn"><b>Mikilvægt:</b> Opinber talning erlendra ferðamanna (Ferðamálastofa, Hagstofa SAM02001) byggir eingöngu á Keflavíkurflugvelli. Farþegar sem koma beint til Akureyrar eru ekki í þeim tölum. Flugfarþegar eru ekki ferðamenn: Íslendingar eru með og hver ferð telst við komu og brottför.</div>
     <div class="grid">
       <div class="grid c12" id="kpis-flug"></div>
-      <div class="card c6"><h3>Innanlandsfarþegar um Akureyrarflugvöll</h3><p class="q">Komu- og brottfararfarþegar á ári. 2020 vantar (ólæsilegt í heimild) og 2013–2015 eru ekki komin inn.</p><div class="chart" id="ch-aey-year"></div><div class="foot" data-src="isavia.annual"></div></div>
+      <div class="card c6"><h3>Farþegar um Akureyrarflugvöll eftir tegund flugs</h3><p class="q">Komu- og brottfararfarþegar á ári úr ársskýrslum Isavia. Millilandafarþegar 2013–2016, 2018 og 2019 eru reiknaðir sem heildarfarþegar (mánaðarskýrslur) að frádregnum innanlandsfarþegum; 2011 er áætlað út frá birtri breytingu.</p><div class="chart" id="ch-aey-year"></div><div class="foot" data-src="isavia.annual"></div></div>
       <div class="card c6"><h3>Allir farþegar um AEY – mánuðir</h3><p class="q">Komu- og brottfararfarþegar á mánuði úr mánaðarskýrslum Isavia frá 2013. Innan- og millilandaflug samanlagt; hrun 2020 er vegna heimsfaraldurs.</p><div class="chart" id="ch-aey-month"></div><div class="foot" data-src="isavia.monthly"></div></div>
+      <div class="card c6"><h3>Millilandafarþegar um Akureyri</h3><p class="q">Komu- og brottfararfarþegar í millilandaflugi á ári. Ljósari súla (2011) er áætluð út frá birtri breytingu; 2013–2016, 2018 og 2019 eru reiknaðar (heild − innanlands). Fjöldi millilandaflughreyfinga birtist í sveimi.</p><div class="chart" id="ch-aey-intl"></div><div class="foot" data-src="isavia.annual"></div></div>
+      <div class="card c6"><h3>Minni flugvellir á Norðurlandi</h3><p class="q">Innanlandsfarþegar á ári um Húsavíkurflugvöll (Aðaldal), Grímsey og Þórshöfn. Farþegum um Húsavík fækkaði úr tæplega 6.000 árið 2023 í 555 árið 2025.</p><div class="chart" id="ch-small-ap"></div><div class="foot" data-src="isavia.annual"></div></div>
       <div class="card c12"><h3>Beint millilandaflug um Akureyri: hverjir koma og hvað skilja þeir eftir?</h3>
         <p class="q" id="rmf-intro"></p>
         <div class="kpis" id="kpi-rmf" style="grid-template-columns:repeat(3,1fr)"></div>
@@ -196,6 +207,17 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
     <div class="note">Teljarar telja ökutæki, ekki ferðamenn. ÁDU = meðalumferð á dag yfir árið, SDU = júní–september, VDU = janúar–mars og desember. Kaflar án fasts teljara eru reiknaðir af Vegagerðinni.</div>
     <div class="grid">
       <div class="card c12"><h3>Umferð inn á Norðurland að vestan og austan</h3><p class="q">Meðalumferð á dag á vegköflunum næst landshlutamörkum. <span class="seg" id="f-gate-m" style="margin-left:8px"><button data-v="aadt" class="on">ÁDU</button><button data-v="sdt">Sumar (SDU)</button><button data-v="wdt">Vetur (VDU)</button></span></p><div class="chart tall" id="ch-gates"></div><div class="foot" data-src="vegagerdin.adu"></div></div>
+      <div class="card c12"><h3>Kort: umferð á norðlenskum vegum og breyting milli ára</h3>
+        <p class="q">Hver punktur er vegkafli (miðja kaflans). Stærð punkts sýnir meðalumferð á dag (ÁDU) og litur breytingu milli valinna ára. Línurnar sýna vegakerfið í sömu litum. Smelltu eða færðu bendil yfir punkt til að sjá tölur.</p>
+        <div class="map-ctl">
+          <label>Samanburður <select id="f-map-cmp"><option value="1">Síðasta ár</option><option value="2019" selected>Frá 2019 (fyrir faraldur)</option><option value="2015">Frá 2015</option><option value="2010">Frá 2010</option></select></label>
+          <label>Vegir <select id="f-map-min"><option value="0">Allir</option><option value="100" selected>ÁDU ≥ 100</option><option value="500">ÁDU ≥ 500</option></select></label>
+          <span class="map-legend"><span>Fækkun</span><span class="bar"></span><span>Fjölgun</span><span style="margin-left:6px">(±30% eða meira)</span></span>
+        </div>
+        <div id="map-roads"></div>
+        <p class="q" id="map-summary" style="margin-top:8px"></p>
+        <div class="tblwrap"><table id="tbl-map"></table></div>
+        <div class="foot" data-src="vegagerdin.adu"></div></div>
       <div class="card c12"><h3>Breyting milli ára á gáttunum</h3><div class="tblwrap"><table id="tbl-gates"></table></div><div class="foot" data-src="vegagerdin.adu"></div></div>
       <div class="card c8"><h3>Mánaðarumferð á lykilteljara <select id="f-lyk" style="margin-left:8px"><option value="lyk.1-j1">Holtavörðuheiði (vestan)</option><option value="lyk.1-k7">Við Gljúfurá (NV)</option><option value="lyk.1-p2">Öxnadalur (NE)</option><option value="lyk.1-q9">Mývatnsheiði (NE)</option><option value="lyk.1-r3">Mývatnsöræfi (NE, austast)</option><option value="lyk.1-s4">Möðrudalsöræfi (austan marka)</option></select></h3><p class="q">Meðalumferð á dag eftir mánuðum, eitt ár á línu. Yfirstandandi ár er bráðabirgða (grófrýnt).</p><div class="chart" id="ch-lyk"></div><div class="foot" data-src="vegagerdin.lykilteljarar"></div></div>
       <div class="card c4"><h3>Vísitala umferðar eftir landshlutum</h3><p class="q">16 lykilteljarar á Hringvegi, 2005 = 100.</p><div class="chart" id="ch-regidx"></div><div class="foot" data-src="vegagerdin.lykilteljarar"></div></div>
@@ -508,24 +530,70 @@ function renderMunDetail(){
 // --- FLUG ---
 function renderFlug(){
   try{ renderRmf(); }catch(e){ console.error(e); }
-  const dom=FL.filter(r=>r.measure==='domestic_passengers').sort((a,b)=>a.p<b.p?-1:1);
-  const years=[]; for(let y=+dom[0].p.slice(0,4); y<=+dom[dom.length-1].p.slice(0,4); y++) years.push(y);
-  const by=Object.fromEntries(dom.map(r=>[+r.p.slice(0,4),r.value]));
-  const c=chart('ch-aey-year'), o=baseOpt(); o.legend.show=false;
+  const A=(m,g)=>FL.filter(r=>r.dataset_id==='isavia.annual'&&r.measure===m&&r.geo_id===g&&r.value!=null).sort((a,b)=>a.p<b.p?-1:1);
+  const dom=A('domestic_passengers','airport.AEY'), intl=A('international_passengers','airport.AEY'), mov=A('international_movements','airport.AEY');
+  const years=[]; for(let y=2011; y<=+dom[dom.length-1].p.slice(0,4); y++) years.push(y);
+  const val=(arr,y)=>arr.find(r=>+r.p.slice(0,4)===y);
+  const c=chart('ch-aey-year'), o=baseOpt(); o.tooltip={...o.tooltip,axisPointer:{type:'shadow'}};
   o.xAxis={...o.xAxis,type:'category',data:years}; o.yAxis={...o.yAxis,type:'value'};
-  o.series=[{name:'Innanlandsfarþegar AEY',type:'bar',data:years.map(y=>by[y]??null),barMaxWidth:22,itemStyle:{color:C.s1,borderRadius:[4,4,0,0]}}];
+  o.series=[{name:'Innanlandsfarþegar',type:'bar',stack:'a',data:years.map(y=>val(dom,y)?.value??null),barMaxWidth:22,itemStyle:{color:C.s1}},
+    {name:'Millilandafarþegar',type:'bar',stack:'a',data:years.map(y=>{const r=val(intl,y); return r?{value:r.value,itemStyle:{color:C.s2,opacity:r.status==='estimate'?0.5:1,borderRadius:[4,4,0,0]}}:null;}),barMaxWidth:22,itemStyle:{color:C.s2}}];
   c.setOption(o,true);
+  const yi=years.filter(y=>y>=2012);
+  const ci=chart('ch-aey-intl'), oi=baseOpt(); oi.tooltip={...oi.tooltip,axisPointer:{type:'shadow'}};
+  oi.xAxis={...oi.xAxis,type:'category',data:yi}; oi.yAxis={...oi.yAxis,type:'value'}; oi.legend.show=false;
+  oi.tooltip={...oi.tooltip,formatter:ps=>{const p=ps[0]; const m=val(mov,+p.name); return `<b>${p.name}</b><br>Millilandafarþegar: ${p.value!=null?fmt(p.value):'–'}${m?`<br>Millilandaflughreyfingar: ${fmt(m.value)}`:''}`;}};
+  oi.series=[{name:'Millilandafarþegar',type:'bar',data:yi.map(y=>{const r=val(intl,y); return r?{value:r.value,itemStyle:{opacity:r.status==='estimate'?0.55:1}}:null;}),barMaxWidth:22,itemStyle:{color:C.s2,borderRadius:[4,4,0,0]}}];
+  ci.setOption(oi,true);
+  const sm=[['airport.HZK','Húsavík',C.s3],['airport.GRY','Grímsey',C.s4],['airport.THO','Þórshöfn','#7F5F41']];
+  const ys=[]; for(let y=2012;y<=2025;y++) ys.push(y);
+  const cs=chart('ch-small-ap'), os=baseOpt(); os.xAxis={...os.xAxis,type:'category',data:ys}; os.yAxis={...os.yAxis,type:'value'};
+  os.series=sm.map(([g,n,col])=>{const d=A('domestic_passengers',g); return line(n,ys.map(y=>val(d,y)?.value??null),col,{showSymbol:true,lineStyle:{width:2,color:col}});});
+  cs.setOption(os,true);
   const mon=FL.filter(r=>r.dataset_id==='isavia.monthly'&&r.measure==='passengers'&&r.geo_id==='airport.AEY').sort((a,b)=>a.p<b.p?-1:1);
   const cm=chart('ch-aey-month'), om=baseOpt(); om.legend.show=false;
   om.xAxis={...om.xAxis,type:'category',data:mon.map(r=>r.p)}; om.yAxis={...om.yAxis,type:'value'};
   om.series=[{name:'Farþegar AEY',type:'bar',data:mon.map(r=>r.value),barMaxWidth:22,itemStyle:{color:C.s3,borderRadius:[4,4,0,0]}}];
   cm.setOption(om,true);
-  const I=FL.find(r=>r.measure==='international_passengers'); const L=dom.filter(r=>r.value!=null).pop();
+  const I=intl[intl.length-1], Ip=val(intl,+I.p.slice(0,4)-1), Lr=dom[dom.length-1], M=mov[mov.length-1];
   document.getElementById('kpis-flug').innerHTML=[
-    ['Innanlandsfarþegar AEY '+L.p.slice(0,4),fmt(L.value),'komu- og brottfararfarþegar'],
-    ['Millilandafarþegar AEY '+I.p.slice(0,4),fmt(I.value),'<b>+33,6%</b> frá 2024 skv. Isavia'],
-    ['Millilandaflug sem hlutfall',fmt(I.value/(I.value+L.value)*100,1)+'%',`af öllum farþegum um AEY ${I.p.slice(0,4)}`],
+    ['Innanlandsfarþegar AEY '+Lr.p.slice(0,4),fmt(Lr.value),`${pct(Lr.value/val(dom,+Lr.p.slice(0,4)-1).value-1)} frá fyrra ári`],
+    ['Millilandafarþegar AEY '+I.p.slice(0,4),fmt(I.value),`<b>${pct(I.value/Ip.value-1)}</b> frá fyrra ári · ${fmt(M.value)} millilandaflughreyfingar`],
+    ['Millilandaflug sem hlutfall',fmt(I.value/(I.value+Lr.value)*100,1)+'%',`af öllum farþegum um AEY ${I.p.slice(0,4)} (var ${fmt(val(intl,2019).value/(val(intl,2019).value+val(dom,2019).value)*100,1)}% árið 2019)`],
   ].map(t=>`<div class="card kpi c4"><div class="label">${t[0]}</div><div class="val">${t[1]}</div><div class="delta">${t[2]}</div></div>`).join('');
+}
+
+// --- VEGAKORT ---
+let RMAP=null, RDATA=null, RLAYER=null;
+function divCol(ch){ if(ch==null||!isFinite(ch)) return '#bdbdbd'; const t=Math.max(-1,Math.min(1,ch/0.30));
+  const lerp=(a,b,u)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)+(parseInt(b.substr(i,2),16)-parseInt(a.substr(i,2),16))*u).toString(16).padStart(2,'0')).join('');
+  return t<0?lerp('cfcfcf','0072A9',-t):lerp('cfcfcf','F2632C',t); }
+async function renderRoadMap(){
+  if(typeof L==='undefined'){ document.getElementById('map-roads').innerHTML='<p class="q" style="padding:20px">Kortasafn (Leaflet) hlóðst ekki.</p>'; return; }
+  if(!RDATA){ try{ RDATA=await (await fetch('data/vegakort.json')).json(); }catch(e){ document.getElementById('map-roads').innerHTML='<p class="q" style="padding:20px">Kortagögn fundust ekki.</p>'; return; } }
+  if(!RMAP){
+    RMAP=L.map('map-roads',{scrollWheelZoom:false,zoomSnap:0.25}).fitBounds([[64.85,-21.3],[66.6,-14.5]]);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Vegagerðin',maxZoom:13,className:'osm-gray'}).addTo(RMAP);
+    L.geoJSON(RDATA.outline,{style:{color:'#40347E',weight:1,dashArray:'4 4',fill:false,opacity:.5},interactive:false}).addTo(RMAP);
+    ['f-map-cmp','f-map-min'].forEach(id=>document.getElementById(id).onchange=renderRoadMap);
+  }
+  setTimeout(()=>RMAP.invalidateSize(),50);
+  const Y=RDATA.years, y1=Y[Y.length-1], cmpSel=document.getElementById('f-map-cmp').value, y0=cmpSel==='1'?y1-1:+cmpSel, minA=+document.getElementById('f-map-min').value;
+  if(RLAYER) RLAYER.remove(); RLAYER=L.layerGroup().addTo(RMAP);
+  const rows=[]; let sum0=0,sum1=0,len=0;
+  RDATA.sections.forEach(s=>{
+    const a1=s.a[y1], a0=s.a[y0]; if(a1==null||a1<minA) return;
+    const ch=a0?a1/a0-1:null, col=divCol(a0>=20?ch:null), w=1+Math.log10(Math.max(a1,10))*0.9;
+    s.g.forEach(g=>L.polyline(g.map(([x,y])=>[y,x]),{color:col,weight:w,opacity:.85,interactive:false}).addTo(RLAYER));
+    const tip=`<b>${s.n} (${s.v}-${s.k})</b><br>${s.u} → ${s.e} · ${fmt(s.l,1)} km<br>ÁDU ${y1}: <b>${fmt(a1)}</b>`+(a0!=null?`<br>ÁDU ${y0}: ${fmt(a0)} · breyting <b>${pct(ch)}</b>${a0<20?' (lágur grunnur)':''}`:`<br>Engin tala ${y0}`);
+    L.circleMarker([s.c[1],s.c[0]],{radius:2.5+Math.sqrt(a1)/7,color:'#fff',weight:1,fillColor:col,fillOpacity:.95}).bindTooltip(tip,{className:'rt',sticky:true}).addTo(RLAYER);
+    if(a0!=null){ sum0+=a0*s.l; sum1+=a1*s.l; len+=s.l; rows.push({s,a0,a1,ch,d:a1-a0}); }
+  });
+  const tot=sum0?sum1/sum0-1:null;
+  document.getElementById('map-summary').innerHTML=`${rows.length} vegkaflar á Norðurlandi með tölur bæði ${y0} og ${y1}${minA?` (ÁDU ≥ ${minA})`:''}. Eknir kílómetrar á þessum köflum ${y0===y1-1?'milli ára':'frá '+y0}: <b>${pct(tot)}</b>. Mest fjölgun í ökutækjum talið er á köflunum hér að neðan.`;
+  const top=rows.slice().sort((a,b)=>b.d-a.d).slice(0,8), bot=rows.slice().sort((a,b)=>a.d-b.d).slice(0,4).filter(r=>r.d<0);
+  const tr=r=>`<tr><td>${r.s.n} (${r.s.v}-${r.s.k})</td><td>${r.s.u} → ${r.s.e}</td><td class="n">${fmt(r.a0)}</td><td class="n">${fmt(r.a1)}</td><td class="n">${r.d>0?'+':''}${fmt(r.d)}</td><td class="n">${pct(r.ch)}</td></tr>`;
+  document.getElementById('tbl-map').innerHTML=`<thead><tr><th>Vegur</th><th>Kafli</th><th class="n">ÁDU ${y0}</th><th class="n">ÁDU ${y1}</th><th class="n">Ökutæki/dag</th><th class="n">Breyting</th></tr></thead><tbody>${top.map(tr).join('')}${bot.length?'<tr><td colspan="6" style="color:var(--ink3);padding-top:10px">Mest fækkun</td></tr>'+bot.map(tr).join(''):''}</tbody>`;
 }
 
 // --- UMFERÐ ---
@@ -533,6 +601,7 @@ const GATE_ORDER=[['gate.holtavorduheidi',C.s1,'solid'],['gate.laxardalsheidi',C
 const SIDE={west:'Vestur',east:'Austur',internal:'Milli NV og NE',east_outside:'Austan marka'};
 function gateSeries(m){ const by={}; GATES.filter(r=>r.measure===m).forEach(r=>{(by[r.geo_id] ||= {name:r.geo_name,side:r.side,v:{}}).v[r.y]=r.value;}); return by; }
 function renderUmferd(){
+  renderRoadMap();
   const by=gateSeries(GATE_M); const years=[...new Set(GATES.map(r=>r.y))].sort((a,b)=>a-b).filter(y=>y>=Math.min(S.from,2000));
   const c=chart('ch-gates'), o=baseOpt();
   o.xAxis={...o.xAxis,type:'category',data:years}; o.yAxis={...o.yAxis,type:'value'};

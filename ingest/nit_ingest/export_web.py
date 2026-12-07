@@ -134,6 +134,11 @@ def main() -> int:
         import yaml
         payload["benchmarks"] = json.loads(json.dumps(yaml.safe_load(bm.read_text(encoding="utf-8")), default=str))
     (out / "dashboard.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    try:
+        from . import roadmap
+        roadmap.build(out)
+    except Exception as e:  # noqa: BLE001 – kortið má ekki stöðva útflutning
+        print(f"  ! vegakort mistókst: {e}")
     size = (out / "dashboard.json").stat().st_size
     print(f"Skrifaði {out / 'dashboard.json'} ({size / 1024:.0f} KB)")
     return 0

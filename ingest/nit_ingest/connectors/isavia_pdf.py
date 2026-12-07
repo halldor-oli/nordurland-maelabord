@@ -79,7 +79,9 @@ LIST_URL = "https://www.innanlandsflugvellir.is/innanlandsflugvellir/um-okkur/fl
 def download(folder: Path) -> None:
     """Sækir allar mánaðarskýrslur sem birtar eru á flugtölusíðu Isavia (frá 2014)."""
     from ..webfetch import page_links, sync
-    links = page_links(LIST_URL, r'href="(/media/[^"]+tolur-fyrir-vefsiduna[^"]*\.pdf)"')
+    # allar PDF-skrár síðunnar: flestar heita *tolur-fyrir-vefsiduna*, en nokkrar hafa önnur heiti
+    # (t.d. isavia-april-flugtolur-2023.pdf). Þáttarinn hafnar skrám sem ekki eru mánaðarskýrslur.
+    links = page_links(LIST_URL, r'href="(/media/[^"]+\.pdf)"')
     sync(folder, [(l, "https://www.innanlandsflugvellir.is" + l, l.rsplit("/", 1)[-1]) for l in links])
 
 

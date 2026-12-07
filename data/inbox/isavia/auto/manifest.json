@@ -744,6 +744,12 @@
   "fetched": "2026-12-04T13:29:39Z"
  },
  {
+  "key": "/media/1/10_okt_2016_tolur_fyrir_vefsiduna-(1).pdf",
+  "url": "https://www.innanlandsflugvellir.is/media/1/10_okt_2016_tolur_fyrir_vefsiduna-(1).pdf",
+  "file": "10_okt_2016_tolur_fyrir_vefsiduna-(1).pdf",
+  "fetched": "2026-12-07T10:15:41Z"
+ },
+ {
   "key": "/media/1/11-2017-tolur-fyrir-vefsiduna.pdf",
   "url": "https://www.innanlandsflugvellir.is/media/1/11-2017-tolur-fyrir-vefsiduna.pdf",
   "file": "11-2017-tolur-fyrir-vefsiduna.pdf",
@@ -852,6 +858,12 @@
   "fetched": "2026-12-04T13:30:03Z"
  },
  {
+  "key": "/media/1/12-des-2021-tolur-fyrir-vef.pdf",
+  "url": "https://www.innanlandsflugvellir.is/media/1/12-des-2021-tolur-fyrir-vef.pdf",
+  "file": "12-des-2021-tolur-fyrir-vef.pdf",
+  "fetched": "2026-12-07T10:15:42Z"
+ },
+ {
   "key": "/media/1/12-des-2022-tolur-fyrir-vefsiduna-1.pdf",
   "url": "https://www.innanlandsflugvellir.is/media/1/12-des-2022-tolur-fyrir-vefsiduna-1.pdf",
   "file": "12-des-2022-tolur-fyrir-vefsiduna-1.pdf",
@@ -874,5 +886,35 @@
   "url": "https://www.innanlandsflugvellir.is/media/1/12-des-nytt-2024-tolur-fyrir-vefsiduna.pdf",
   "file": "12-des-nytt-2024-tolur-fyrir-vefsiduna.pdf",
   "fetched": "2026-12-04T13:30:08Z"
+ },
+ {
+  "key": "/media/1/12_des_2016_tolur_fyrir_vefsiduna-(1).pdf",
+  "url": "https://www.innanlandsflugvellir.is/media/1/12_des_2016_tolur_fyrir_vefsiduna-(1).pdf",
+  "file": "12_des_2016_tolur_fyrir_vefsiduna-(1).pdf",
+  "fetched": "2026-12-07T10:15:42Z"
+ },
+ {
+  "key": "/media/1/isavia-april-flugtolur-2023.pdf",
+  "url": "https://www.innanlandsflugvellir.is/media/1/isavia-april-flugtolur-2023.pdf",
+  "file": "isavia-april-flugtolur-2023.pdf",
+  "fetched": "2026-12-07T10:15:43Z"
+ },
+ {
+  "key": "/media/1/isavia-mai-flugtolur-2023.pdf",
+  "url": "https://www.innanlandsflugvellir.is/media/1/isavia-mai-flugtolur-2023.pdf",
+  "file": "isavia-mai-flugtolur-2023.pdf",
+  "fetched": "2026-12-07T10:15:45Z"
+ },
+ {
+  "key": "/media/1/isavia-mars-flugtolur-2023.pdf",
+  "url": "https://www.innanlandsflugvellir.is/media/1/isavia-mars-flugtolur-2023.pdf",
+  "file": "isavia-mars-flugtolur-2023.pdf",
+  "fetched": "2026-12-07T10:15:46Z"
+ },
+ {
+  "key": "/media/1/vefsida-juni-2019-pdf.pdf",
+  "url": "https://www.innanlandsflugvellir.is/media/1/vefsida-juni-2019-pdf.pdf",
+  "file": "vefsida-juni-2019-pdf.pdf",
+  "fetched": "2026-12-07T10:15:47Z"
  }
 ]
