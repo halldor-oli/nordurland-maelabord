@@ -803,11 +803,12 @@ function renderRmf(){
 }
 function renderCalc(){
   const R=D.rmf_beint, K=R.calculator;
-  const intl=(rows('flights').find(r=>r.measure==='international_passengers'&&r.geo_id==='airport.AEY')||{}).value||K.intl_passengers.fallback;
-  if(!CALC) CALC={pax:intl, arr:K.arrivals_share*100, foreign:K.foreign_share*100, nights:K.nights_north, spend:K.daily_spend_isk, add:K.additional_share*100};
-  const inputs=[['pax','Millilandafarþegar um AEY á ári',1000,`Isavia, ${K.intl_passengers.year} (komur + brottfarir)`],
+  const ip=rows('flights').filter(r=>r.measure==='international_passengers'&&r.geo_id==='airport.AEY'&&r.value!=null).sort((a,b)=>a.p<b.p?1:-1)[0];
+  const intl=ip?.value||K.intl_passengers.fallback, intlY=ip?ip.p.slice(0,4):K.intl_passengers.year;
+  if(!CALC) CALC={pax:intl, arr:K.arrivals_share*100, foreign:60, nights:K.nights_north, spend:K.daily_spend_isk, add:K.additional_share*100};
+  const inputs=[['pax','Millilandafarþegar um AEY á ári',1000,`Isavia, ${intlY} (komur + brottfarir, nýjasta heila ár)`],
     ['arr','Hlutur koma af farþegum (%)',1,'Hver farþegi telst við komu og brottför'],
-    ['foreign','Hlutur erlendra farþega (%)',1,'<b>Forsenda</b> – ekki mæld; Íslendingar nýta líka flugið'],
+    ['foreign','Hlutur erlendra farþega (%)',1,'<b>Forsenda</b> (sjálfgefið 60%) – ekki mæld; Íslendingar nýta líka flugið'],
     ['nights','Nætur á Norðurlandi',0.1,'RMF: meðaltal 4,6'],
     ['spend','Útgjöld á mann á sólarhring (kr.)',500,'RMF: 31.463 kr. (verðlag feb. 2025)'],
     ['add','Hefðu ekki komið án beina flugsins (%)',1,'RMF: 33% líklega/alls ekki; 54% ef óvissir teljast með']];

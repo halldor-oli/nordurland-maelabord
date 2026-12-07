@@ -45,7 +45,7 @@ figures:
 calculator:
   intl_passengers: {from: "isavia.annual international_passengers airport.AEY", fallback: 44536, year: 2025}
   arrivals_share: 0.5          # helmingur hreyfinga eru komur
-  foreign_share: 0.85          # FORSENDA: hlutur erlendra farþega – ekki mælt í könnuninni
+  foreign_share: 0.6          # FORSENDA: hlutur erlendra farþega – ekki mælt í könnuninni
   nights_north: 4.6
   daily_spend_isk: 31463
   additional_share: 0.33       # hefðu líklega eða alls ekki komið án beina flugsins (23% + 10%)
