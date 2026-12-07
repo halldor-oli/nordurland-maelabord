@@ -1,0 +1,51 @@
+# Lykiltölur úr: Eyrún Jenný Bjarnadóttir (2025). Beint frá Akureyri: Landamærakönnun meðal
+# erlendra ferðamanna veturinn 2024-2025. Rannsóknamiðstöð ferðamála, RMF-S-04-2025.
+# Aðeins einstakar tölur eru skráðar (með blaðsíðutilvísun) – skýrslan sjálf er höfundarréttarvarin
+# og ekki afrituð. Allar tölur eiga við alla svarendur nema annað sé tekið fram.
+id: rmf.beint_akureyri_2025
+title: "Beint frá Akureyri – landamærakönnun meðal erlendra ferðamanna veturinn 2024–2025"
+publisher: Rannsóknamiðstöð ferðamála (RMF)
+author: Eyrún Jenný Bjarnadóttir
+year: 2025
+url: https://www.rmf.is/static/research/files/beint_fra_akureyri.pdf
+period: "desember 2024 – apríl 2025"
+sample: 906
+routes: "easyJet frá London Gatwick og Manchester (nóv.–apríl, tvisvar í viku), Voigt Travel/Transavia frá Amsterdam (jan.–mars, vikulega), Kontiki frá Zürich (feb.–mars)"
+caveats: "Spurt í brottfararsal á Akureyrarflugvelli; þátttaka valkvæð og svarhlutfall óþekkt. Fá svör í flugi til Amsterdam (84) og Zürich (79). Útgjöld byggja á 425–626 svörum."
+
+figures:
+  nights_iceland:        {value: 5.2,   unit: nætur, label: "Meðaldvöl á Íslandi", page: 11}
+  nights_north:          {value: 4.6,   unit: nætur, label: "Meðaldvöl á Norðurlandi", page: 13}
+  only_north:            {value: 0.88,  unit: hlutfall, label: "Dvöldu eingöngu á Norðurlandi", page: 12}
+  north_and_east:        {value: 0.10,  unit: hlutfall, label: "Dvöldu bæði á Norður- og Austurlandi", page: 12}
+  first_visit_north:     {value: 0.78,  unit: hlutfall, label: "Höfðu ekki komið áður á Norðurland", page: 12}
+  repeat_iceland:        {value: 0.53,  unit: hlutfall, label: "Höfðu komið áður til Íslands", page: 8}
+  holiday:               {value: 0.90,  unit: hlutfall, label: "Komu í frí", page: 9}
+  booked_1_4_months:     {value: 0.55,  unit: hlutfall, label: "Bókuðu 1–4 mánuðum fyrir ferð", page: 8}
+  rental_car:            {value: 0.51,  unit: hlutfall, label: "Ferðuðust á bílaleigubíl", page: 10}
+  group_tour:            {value: 0.30,  unit: hlutfall, label: "Í skipulagðri hópferð", page: 10}
+  hotel:                 {value: 0.50,  unit: hlutfall, label: "Gistu á hóteli", page: 10}
+  experience_excellent:  {value: 0.81,  unit: hlutfall, label: "Mátu upplifun af Norðurlandi frábæra", page: 17}
+  daily_spend_isk:       {value: 31463, unit: kr., label: "Útgjöld á mann á sólarhring á Íslandi", page: 22, note: "Utan fyrirframgreidds kostnaðar; umreiknað á miðgengi 17.2.2025"}
+  daily_spend_lodging:   {value: 10066, unit: kr., label: "þar af gisting", page: 22}
+  daily_spend_activity:  {value: 7089,  unit: kr., label: "þar af afþreying", page: 22}
+  daily_spend_food:      {value: 6164,  unit: kr., label: "þar af veitingar", page: 22}
+  prepaid_isk:           {value: 109000, unit: kr., label: "Fyrirframgreitt á mann (flug, gisting, ferðir)", page: 22, note: "43% heildarútgjalda"}
+  # Hefðirðu komið á Norðurland án beina flugsins? (mynd 18, bls. 17)
+  counterfactual:
+    page: 17
+    certainly_yes: 0.25
+    probably_yes: 0.21
+    unsure: 0.21
+    probably_not: 0.23
+    certainly_not: 0.10
+  top_sites: {page: 15, Akureyri: 0.98, Goðafoss: 0.67, Mývatn: 0.60, Húsavík: 0.37, Siglufjörður: 0.24}
+
+# Sjálfgefnar forsendur í reiknivél mælaborðsins (notandi getur breytt þeim)
+calculator:
+  intl_passengers: {from: "isavia.annual international_passengers airport.AEY", fallback: 44536, year: 2025}
+  arrivals_share: 0.5          # helmingur hreyfinga eru komur
+  foreign_share: 0.85          # FORSENDA: hlutur erlendra farþega – ekki mælt í könnuninni
+  nights_north: 4.6
+  daily_spend_isk: 31463
+  additional_share: 0.33       # hefðu líklega eða alls ekki komið án beina flugsins (23% + 10%)

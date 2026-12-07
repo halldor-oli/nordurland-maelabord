@@ -125,6 +125,10 @@ def main() -> int:
             cur.execute(sql)
             cols = [c.name for c in cur.description]
             payload[key] = {"cols": cols, "rows": [[_jsonable(v) for v in r] for r in cur.fetchall()]}
+    rb = ROOT / "config" / "research_beint_akureyri.yaml"
+    if rb.exists():
+        import yaml
+        payload["rmf_beint"] = yaml.safe_load(rb.read_text(encoding="utf-8"))
     bm = ROOT / "config" / "forecast_benchmarks.yaml"
     if bm.exists():
         import yaml

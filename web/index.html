@@ -40,7 +40,7 @@ h2{font-size:20px;margin:6px 0 4px;color:var(--brand-purple)}
 .lead{color:var(--ink2);margin:0 0 16px;max-width:860px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
 .c7{grid-column:span 7}.c5{grid-column:span 5}.c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}
-@media(max-width:980px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}.c3{grid-column:span 6}}
+@media(max-width:980px){#kpi-rmf{grid-template-columns:1fr !important}.c8,.c7,.c6,.c5,.c4{grid-column:span 12}.c3{grid-column:span 6}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .card h3{margin:0 0 2px;font-size:15px}
 .card .q{color:var(--ink2);font-size:13px;margin:0 0 8px}
@@ -73,6 +73,10 @@ footer{color:var(--ink3);font-size:12px;text-align:center;padding:20px}
 td .tag{font-size:11px;padding:1px 6px;border-radius:8px;background:#eee;color:#55536a;margin-left:4px}
 h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spacing:.02em}
 .bm td,.bm th{font-size:13px}
+.assume-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px}
+.assume-grid label{display:block;font-size:12px;color:#55536a;margin-bottom:3px}
+.assume-grid input{width:100%;padding:6px 8px;border:1px solid #d8d6e5;border-radius:6px;font:inherit}
+.assume-grid .src{font-size:11px;color:#878787;margin-top:2px}
 </style>
 </head>
 <body>
@@ -169,6 +173,19 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
       <div class="grid c12" id="kpis-flug"></div>
       <div class="card c6"><h3>Innanlandsfarþegar um Akureyrarflugvöll</h3><p class="q">Komu- og brottfararfarþegar á ári. 2020 vantar (ólæsilegt í heimild) og 2013–2015 eru ekki komin inn.</p><div class="chart" id="ch-aey-year"></div><div class="foot" data-src="isavia.annual"></div></div>
       <div class="card c6"><h3>Allir farþegar um AEY – mánuðir</h3><p class="q">Komu- og brottfararfarþegar á mánuði úr mánaðarskýrslum Isavia frá 2013. Innan- og millilandaflug samanlagt; hrun 2020 er vegna heimsfaraldurs.</p><div class="chart" id="ch-aey-month"></div><div class="foot" data-src="isavia.monthly"></div></div>
+      <div class="card c12"><h3>Beint millilandaflug um Akureyri: hverjir koma og hvað skilja þeir eftir?</h3>
+        <p class="q" id="rmf-intro"></p>
+        <div class="kpis" id="kpi-rmf" style="grid-template-columns:repeat(3,1fr)"></div>
+        <div class="grid" style="margin:14px 0 0">
+          <div class="c6"><h4 style="margin:0 0 4px">Hefðu gestirnir komið á Norðurland án beina flugsins?</h4><div class="chart" id="ch-rmf-cf" style="height:230px"></div></div>
+          <div class="c6"><h4 style="margin:0 0 4px">Sólarhringsútgjöld á mann (kr.)</h4><div class="chart" id="ch-rmf-spend" style="height:230px"></div></div>
+        </div>
+        <div class="q" id="rmf-src" style="margin-top:8px"></div></div>
+      <div class="card c12"><h3>Lykilforsendur: áhrif beins millilandaflugs á Norðurland</h3>
+        <p class="q">Reiknivél til að meta stærðargráðu. Forsendur koma úr RMF-könnuninni og ársyfirliti Isavia; þeim má breyta. Niðurstaðan er <b>mat</b>, ekki mæling: könnunin var gerð að vetri og svör um „hefði komið annars“ eru huglæg.</p>
+        <div class="assume-grid" id="calc-inputs"></div>
+        <div class="kpis" id="calc-out" style="margin-top:12px"></div>
+        <div class="q" id="calc-note" style="margin-top:8px"></div></div>
     </div>
   </section>
 
@@ -259,6 +276,7 @@ const SRC = {
   'vegagerdin.adu':['Vegagerðin – umferðarmeðaltöl á þjóðvegum','https://www.vegagerdin.is/vegagerdin/gagnasafn/umferdartolur/umferdarmedaltol-a-thjodvegum'],
   'vegagerdin.lykilteljarar':['Vegagerðin – umferð á Hringvegi (lykilteljarar)','https://www.vegagerdin.is/media/2024/06/hringvegur-2026_netid.pdf'],
   'dokk.calls':['DOKK – bókunarkerfi hafna','https://portal.dokk.com/embed/calendar'],
+  'rmf.beint_akureyri_2025':['RMF – Beint frá Akureyri (2025)','https://www.rmf.is/static/research/files/beint_fra_akureyri.pdf'],
   'fms.teljarar':['Ferðamálastofa – Mælaborð ferðaþjónustunnar, talning á áfangastöðum','https://www.maelabordferdathjonustunnar.is/fjoldi-ferdamanna-a-afangastodum'],
   'mn.teljarar_2017':['RMF / Markaðsstofa Norðurlands – talningar út 2017','https://www.northiceland.is/static/files/Marlabord/2018/dreifing-ferdamanna-talningar.pdf'],
 };
@@ -489,6 +507,7 @@ function renderMunDetail(){
 
 // --- FLUG ---
 function renderFlug(){
+  try{ renderRmf(); }catch(e){ console.error(e); }
   const dom=FL.filter(r=>r.measure==='domestic_passengers').sort((a,b)=>a.p<b.p?-1:1);
   const years=[]; for(let y=+dom[0].p.slice(0,4); y<=+dom[dom.length-1].p.slice(0,4); y++) years.push(y);
   const by=Object.fromEntries(dom.map(r=>[+r.p.slice(0,4),r.value]));
@@ -598,6 +617,58 @@ function renderHafnir(){
   const n=y=>Object.values(calls).filter(p=>p.north).reduce((a,p)=>a+(p.y[y]?.done||0)+(p.y[y]?.sched||0),0);
   const cy=new Date().getFullYear();
   document.getElementById('lead-hafnir').innerHTML=`Skipakomur á norðlenskar hafnir voru <b>${fmt(n(2023))}</b> árið 2023, ${fmt(n(2024))} 2024, ${fmt(n(2025))} 2025 og ${fmt(n(cy))} ${cy}. Bókaðar eru ${fmt(n(cy+1))} komur ${cy+1}. Innviðagjald á farþega skemmtiferðaskipa tók gildi 1. janúar 2025. * = að hluta bókaðar komur.`;
+}
+
+// --- BEINT FLUG (RMF) ---
+let CALC=null;
+function renderRmf(){
+  const R=D.rmf_beint; if(!R) return; const F=R.figures;
+  document.getElementById('rmf-intro').innerHTML=`Landamærakönnun Rannsóknamiðstöðvar ferðamála meðal ${fmt(R.sample)} erlendra farþega í beinu flugi frá Akureyri, ${R.period}. Flugleiðir: ${R.routes}. <i>${R.caveats}</i>`;
+  const P=v=>fmt(v*100)+'%';
+  const k=[[F.nights_north.label,fmt(F.nights_north.value,1)+' nætur',`${fmt(F.nights_iceland.value,1)} nætur á Íslandi alls`],
+    [F.first_visit_north.label,P(F.first_visit_north.value),`${P(F.repeat_iceland.value)} höfðu komið til Íslands áður`],
+    [F.only_north.label,P(F.only_north.value),`${P(F.north_and_east.value)} fóru líka á Austurland`],
+    [F.daily_spend_isk.label,fmt(F.daily_spend_isk.value)+' kr.',`auk ${fmt(F.prepaid_isk.value)} kr. fyrirframgreitt á mann`],
+    [F.experience_excellent.label,P(F.experience_excellent.value),`${P(F.holiday.value)} komu í frí`],
+    ['Gisting og ferðamáti',P(F.hotel.value)+' á hóteli',`${P(F.rental_car.value)} á bílaleigubíl, ${P(F.group_tour.value)} í hópferð`]];
+  document.getElementById('kpi-rmf').innerHTML=k.map(x=>`<div class="k"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+  const cf=F.counterfactual, cats=['Örugglega','Líklega','Óviss','Líklega ekki','Alls ekki'], vals=[cf.certainly_yes,cf.probably_yes,cf.unsure,cf.probably_not,cf.certainly_not];
+  const cols=['#c9c2ea','#9488d0','#878787','#F2632C','#b8441a'];
+  const c=chart('ch-rmf-cf'), o=baseOpt(); o.legend={show:false}; o.grid={left:90,right:40,top:8,bottom:20};
+  o.tooltip={trigger:'item',valueFormatter:v=>fmt(v)+'%'};
+  o.yAxis={type:'category',data:cats,inverse:true,axisLabel:{color:C.ink2},axisLine:{show:false},axisTick:{show:false}};
+  o.xAxis={type:'value',max:40,axisLabel:{color:C.ink3,formatter:v=>v+'%'},splitLine:{lineStyle:{color:C.line}}};
+  o.series=[{type:'bar',data:vals.map((v,i)=>({value:Math.round(v*100),itemStyle:{color:cols[i],borderRadius:[0,4,4,0]}})),barMaxWidth:18,label:{show:true,position:'right',formatter:p=>p.value+'%',color:C.ink2}}];
+  c.setOption(o,true);
+  const c2=chart('ch-rmf-spend'), o2=baseOpt(); o2.legend={show:false}; o2.grid={left:160,right:60,top:8,bottom:20}; o2.tooltip={trigger:'item',valueFormatter:v=>fmt(v)+' kr.'};
+  const other=F.daily_spend_isk.value-F.daily_spend_lodging.value-F.daily_spend_activity.value-F.daily_spend_food.value;
+  const sp=[['Gisting',F.daily_spend_lodging.value],['Afþreying',F.daily_spend_activity.value],['Veitingar',F.daily_spend_food.value],['Samgöngur, verslun o.fl.',other]];
+  o2.yAxis={type:'category',data:sp.map(x=>x[0]),inverse:true,axisLabel:{color:C.ink2},axisLine:{show:false},axisTick:{show:false}};
+  o2.xAxis={type:'value',axisLabel:{color:C.ink3,formatter:v=>fmt(v/1000)+' þ.'},splitLine:{lineStyle:{color:C.line}}};
+  o2.series=[{type:'bar',data:sp.map(x=>x[1]),itemStyle:{color:C.s1,borderRadius:[0,4,4,0]},barMaxWidth:18,label:{show:true,position:'right',formatter:p=>fmt(p.value),color:C.ink2}}];
+  c2.setOption(o2,true);
+  document.getElementById('rmf-src').innerHTML=`Heimild: ${R.author} (${R.year}). <a href="${R.url}" target="_blank" rel="noopener">${R.title}</a>. ${R.publisher}. Tölur af bls. ${[F.nights_north.page,F.counterfactual.page,F.daily_spend_isk.page].join(', ')}.`;
+  renderCalc();
+}
+function renderCalc(){
+  const R=D.rmf_beint, K=R.calculator;
+  const intl=(rows('flights').find(r=>r.measure==='international_passengers'&&r.geo_id==='airport.AEY')||{}).value||K.intl_passengers.fallback;
+  if(!CALC) CALC={pax:intl, arr:K.arrivals_share*100, foreign:K.foreign_share*100, nights:K.nights_north, spend:K.daily_spend_isk, add:K.additional_share*100};
+  const inputs=[['pax','Millilandafarþegar um AEY á ári',1000,`Isavia, ${K.intl_passengers.year} (komur + brottfarir)`],
+    ['arr','Hlutur koma af farþegum (%)',1,'Hver farþegi telst við komu og brottför'],
+    ['foreign','Hlutur erlendra farþega (%)',1,'<b>Forsenda</b> – ekki mæld; Íslendingar nýta líka flugið'],
+    ['nights','Nætur á Norðurlandi',0.1,'RMF: meðaltal 4,6'],
+    ['spend','Útgjöld á mann á sólarhring (kr.)',500,'RMF: 31.463 kr. (verðlag feb. 2025)'],
+    ['add','Hefðu ekki komið án beina flugsins (%)',1,'RMF: 33% líklega/alls ekki; 54% ef óvissir teljast með']];
+  const box=document.getElementById('calc-inputs');
+  if(!box.children.length){ box.innerHTML=inputs.map(([k,l,st,src])=>`<div><label for="c-${k}">${l}</label><input type="number" id="c-${k}" step="${st}" value="${CALC[k]}"><div class="src">${src}</div></div>`).join('');
+    inputs.forEach(([k])=>document.getElementById('c-'+k).oninput=e=>{CALC[k]=+e.target.value||0; renderCalc();}); }
+  const visitors=CALC.pax*CALC.arr/100*CALC.foreign/100, nights=visitors*CALC.nights, spend=nights*CALC.spend, add=CALC.add/100;
+  document.getElementById('calc-out').innerHTML=[['Erlendir gestir með beinu flugi',fmt(visitors),'komur erlendra farþega á ári'],
+    ['Gistinætur á Norðurlandi',fmt(nights),`þar af um ${fmt(nights*add)} sem annars hefðu ekki orðið`],
+    ['Útgjöld á Norðurlandi',fmt(spend/1e6)+' m.kr.','án flugfargjalda og fyrirframgreidds kostnaðar'],
+    ['Viðbót vegna beins flugs',fmt(spend*add/1e6)+' m.kr.',`${fmt(CALC.add)}% gesta hefðu líklega eða alls ekki komið`]].map(x=>`<div class="k"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+  document.getElementById('calc-note').innerHTML=`Reikniregla: gestir = farþegar × hlutur koma × hlutur erlendra; gistinætur = gestir × nætur; útgjöld = gistinætur × sólarhringsútgjöld. Sólarhringsútgjöldin í könnuninni ná yfir alla dvölina á Íslandi (5,2 nætur), en 88% gesta dvöldu eingöngu á Norðurlandi. Könnunin var gerð að vetri; sumargestir geta hagað sér öðruvísi. Útgjöldin eru á verðlagi febrúar 2025.`;
 }
 
 // --- SPÁ ---
