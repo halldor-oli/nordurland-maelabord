@@ -720,7 +720,7 @@ function divCol(ch){ if(ch==null||!isFinite(ch)) return '#bdbdbd'; const t=Math.
   return t<0?lerp('cfcfcf','0072A9',-t):lerp('cfcfcf','F2632C',t); }
 async function renderRoadMap(){
   if(typeof L==='undefined'){ document.getElementById('map-roads').innerHTML='<p class="q" style="padding:20px">Kortasafn (Leaflet) hlóðst ekki.</p>'; return; }
-  if(!RDATA){ try{ RDATA=await (await fetch('data/vegakort.json')).json(); }catch(e){ document.getElementById('map-roads').innerHTML='<p class="q" style="padding:20px">Kortagögn fundust ekki.</p>'; return; } }
+  if(!RDATA){ try{ RDATA=await (await fetch('data/vegakort.json',{cache:'no-cache'})).json(); }catch(e){ document.getElementById('map-roads').innerHTML='<p class="q" style="padding:20px">Kortagögn fundust ekki.</p>'; return; } }
   if(!RMAP){
     RMAP=L.map('map-roads',{scrollWheelZoom:false,zoomSnap:0.25}).fitBounds([[64.85,-21.3],[66.6,-14.5]]);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Vegagerðin',maxZoom:13,className:'osm-gray'}).addTo(RMAP);
@@ -1270,7 +1270,7 @@ async function renderFramkv(){
   // kort
   const el=document.getElementById('map-fs');
   if(typeof L==='undefined'){ el.innerHTML='<p class="q" style="padding:20px">Kortasafn (Leaflet) hlóðst ekki.</p>'; return; }
-  if(!FS){ try{ FS=await (await fetch('data/framkvaemdasjodur.json')).json(); }catch(e){ el.innerHTML='<p class="q" style="padding:20px">Kortagögn fundust ekki.</p>'; return; } }
+  if(!FS){ try{ FS=await (await fetch('data/framkvaemdasjodur.json',{cache:'no-cache'})).json(); }catch(e){ el.innerHTML='<p class="q" style="padding:20px">Kortagögn fundust ekki.</p>'; return; } }
   const sel=document.getElementById('f-fs-from');
   if(!sel.options.length){ [[2012,'Öll ár (2012–2026)'],[2019,'Frá 2019'],[2023,'Síðustu 4 ár (2023–2026)'],[2026,'Aðeins 2026']].forEach(([v,t])=>sel.add(new Option(t,v))); sel.onchange=renderFramkv; }
   const from=+sel.value;
@@ -1398,7 +1398,7 @@ function renderCruiseEcon(){
 
 // --- GERVIGREIND OG EFNISGERÐ ---
 function renderEfni(){
-  const A=D.ai_search, E=D.efni; if(!A||!E){ document.getElementById('lead-efni').textContent='Gögn vantar.'; return; }
+  const A=D.ai_search, E=D.efni; if(!A||!E){ document.getElementById('lead-efni').innerHTML='Gögnin fyrir þessa síðu hafa ekki hlaðist. Endurhlaðið síðuna (Ctrl+F5 / Cmd+Shift+R) – vafrinn gæti verið með eldri útgáfu í minni.'; return; }
   const Y=A.ytd, lm=A.months_ytd, ly=+A.last.slice(0,4), per=`jan.–${MON[lm-1]}.`;
   document.getElementById('lead-efni').innerHTML=`Ferðamenn spyrja í auknum mæli gervigreind í stað þess að leita á Google. Hér sést hvað það þýðir fyrir nordurland.is, hvers vegna færri smellir þurfa ekki að þýða minni áhuga, og hvað norðlensk fyrirtæki geta skrifað til að vera nefnd í svörunum.`;
   const k=(l,v,s)=>`<div class="k"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
@@ -1505,7 +1505,7 @@ function route(){
 }
 function syncUrl(){ try{ const q=new URLSearchParams({geo:S.geo,nat:S.nat,ar:S.year,fra:S.from}); history.replaceState(null,'',location.pathname+'?'+q+location.hash); }catch(e){} }
 
-fetch('data/dashboard.json').then(r=>r.json()).then(json=>{
+fetch('data/dashboard.json',{cache:'no-cache'}).then(r=>r.json()).then(json=>{
   D=json; prep();
   const q=new URLSearchParams(location.search);
   const allYears=yearsOf(NM['nordurland|Alls']).filter(y=>yearSum(NM['nordurland|Alls'],y)!=null);
