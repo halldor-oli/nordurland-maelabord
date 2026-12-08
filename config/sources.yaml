@@ -17,6 +17,7 @@ sources:
   vedurstofa: {name: Veðurstofa Íslands, owner: Veðurstofa Íslands, homepage: https://api.vedur.is}
   rsv:        {name: Rannsóknasetur verslunarinnar, owner: RSV, homepage: https://rsv.is}
   mn:         {name: Markaðsstofa Norðurlands (innri gögn), owner: MN, homepage: https://www.northiceland.is}
+  google:     {name: Google Trends, owner: Google LLC, homepage: https://trends.google.com, license: "Birt efni; geta skal heimildar"}
 
 datasets:
 
