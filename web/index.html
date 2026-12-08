@@ -234,15 +234,28 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
       <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Framkvæmdasjóður ferðamannastaða</h3><p class="q" id="q-fs"></p></div>
       <div class="card c6"><h3>Úthlutanir til Norðurlands eftir árum</h3><p class="q">Úthlutaðar styrkupphæðir (m.kr., á verðlagi hvers árs) eftir landshlutum Norðurlands.</p><div class="chart" id="ch-fs-amt"></div><div class="foot" data-src="fms.framkvaemdasjodur"></div></div>
       <div class="card c6"><h3>Hlutdeild Norðurlands af úthlutunum</h3><p class="q">Hlutfall af heildarúthlutun ársins. Til samanburðar: hlutdeild Norðurlands í gistinóttum.</p><div class="chart" id="ch-fs-share"></div><div class="foot" data-src="fms.framkvaemdasjodur + SAM01601"></div></div>
-      <div class="card c12"><h3>Úthlutanir Framkvæmdasjóðs ferðamannastaða á Norðurlandi 2012–2026</h3>
-        <p class="q">Litur sveitarfélags sýnir samanlagða úthlutun tímabilsins; hver punktur er verkefni og stærð hans upphæðin. Færðu bendil yfir til að sjá nánar. <label style="margin-left:8px">Tímabil <select id="f-fs-from"></select></label></p>
+      <div class="card c12"><h3>Framkvæmdasjóður (2012–2026) og landsáætlun (2023–2026) á Norðurlandi</h3>
+        <p class="q">Litur sveitarfélags sýnir samanlagða úthlutun Framkvæmdasjóðs á tímabilinu; appelsínugulir punktar eru styrkir Framkvæmdasjóðs og grænir tíglar verkefni á landsáætlun. Stærð = upphæð. Færðu bendil yfir til að sjá nánar. <label style="margin-left:8px">Tímabil <select id="f-fs-from"></select></label></p>
         <div id="map-fs" style="height:560px;border-radius:10px;border:1px solid #e6e4ef"></div>
         <div class="map-legend" id="fs-legend" style="margin-top:8px"></div>
         <div class="grid" style="margin-top:12px">
           <div class="c5"><h4 style="margin:0 0 6px">Eftir sveitarfélögum</h4><div class="tblwrap" style="max-height:420px"><table id="tbl-fs-mun"></table></div></div>
           <div class="c7"><h4 style="margin:0 0 6px">Stærstu verkefnin</h4><div class="tblwrap" style="max-height:420px"><table id="tbl-fs-proj"></table></div></div>
         </div>
-        <div class="foot" data-src="fms.framkvaemdasjodur + lmi"></div></div>
+        <div class="foot" data-src="fms.framkvaemdasjodur + uos.landsaaetlun + lmi"></div></div>
+      <div class="card c12" style="border-top:3px solid #008541"><h3 style="font-size:17px;color:#008541">Landsáætlun um uppbyggingu innviða</h3><p class="q" id="q-la"></p>
+        <div class="grid" style="margin-top:8px">
+          <div class="c5"><h4 style="margin:0 0 6px">Norðurland eftir sveitarfélögum</h4><div class="tblwrap" style="max-height:420px"><table id="tbl-la-mun"></table></div></div>
+          <div class="c7"><h4 style="margin:0 0 6px">Verkefni á Norðurlandi</h4><div class="tblwrap" style="max-height:420px"><table id="tbl-la-proj"></table></div></div>
+        </div>
+        <div class="foot" data-src="uos.landsaaetlun"></div></div>
+      <div class="card c12"><h3>Heildarfjármagn til ferðamannastaða: Framkvæmdasjóður og landsáætlun</h3>
+        <p class="q" id="q-fsla"></p>
+        <div class="seg" id="seg-fsla" style="margin:6px 0"><button data-v="ms" class="on">Eftir markaðsstofusvæðum</button><button data-v="mun">Sveitarfélög á Norðurlandi</button></div>
+        <label class="q" style="margin-left:4px">Tímabil <select id="f-fsla-per"><option value="2023">2023–2026 (bæði í gögnunum)</option><option value="2012">Allt: Framkvæmdasjóður 2012–2026 + landsáætlun 2023–2026</option></select></label>
+        <div class="chart tall" id="ch-fsla" style="margin-top:8px"></div>
+        <div class="tblwrap"><table id="tbl-fsla"></table></div>
+        <div class="foot" data-src="fms.framkvaemdasjodur + uos.landsaaetlun + SAM01601"></div></div>
     </div>
   </section>
 
@@ -286,6 +299,13 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
     <p class="lead" id="lead-stadir"></p>
     <div class="note">Ferðamálastofa telur gesti á 12 norðlenskum áfangastöðum (af 49 á landinu). Staðir bætast við á mismunandi tímum, svo fyrsta ár staðar er oft hlutaár. Samanburður milli ára miðast aðeins við sömu mánuði bæði árin. Samanlagðar heimsóknir á staði eru ekki fjöldi einstakra ferðamanna.</div>
     <div class="grid">
+      <div class="card c12"><h3>Ferðamannastaðir á korti</h3>
+        <p class="q" id="q-sitemap"></p>
+        <div class="row" style="margin-bottom:6px"><div class="seg" id="seg-sitemap"><button data-v="north" class="on">Norðurland</button><button data-v="all">Allt landið</button></div>
+          <label class="q" style="margin-left:10px">Tímabil <select id="f-sitemap"></select></label></div>
+        <div id="map-sites" style="height:540px;border-radius:10px;border:1px solid #e6e4ef"></div>
+        <div class="map-legend" id="sitemap-legend" style="margin-top:8px"></div>
+        <div class="foot" data-src="fms.teljarar + teljarastadir"></div></div>
       <div class="card c8"><h3>Mánaðarleg talning á stað</h3>
         <div class="row"><select id="f-site"></select></div>
         <p class="q">Talinn fjöldi gesta á mánuði, eitt ár á línu. Nýjasti mánuður er bráðabirgða.</p><div class="chart tall" id="ch-fms"></div><div class="foot" data-src="fms.teljarar"></div></div>
@@ -315,9 +335,12 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
         </div>
         <div class="q" id="rmf-src" style="margin-top:8px"></div></div>
       <div class="card c12"><h3>Lykilforsendur: áhrif beins millilandaflugs á Norðurland</h3>
-        <p class="q">Reiknivél til að meta stærðargráðu. Forsendur koma úr RMF-könnuninni og ársyfirliti Isavia; þeim má breyta. Niðurstaðan er <b>mat</b>, ekki mæling: könnunin var gerð að vetri og svör um „hefði komið annars“ eru huglæg.</p>
+        <p class="q">Reiknivél til að meta stærðargráðu. Forsendur koma úr RMF-könnuninni og ársyfirliti Isavia; þeim má breyta. Niðurstaðan er <b>mat</b>, ekki mæling: könnunin var gerð að vetri og akstursforsendur eru áætlaðar.</p>
         <div class="assume-grid" id="calc-inputs"></div>
         <div class="kpis" id="calc-out" style="margin-top:12px"></div>
+        <h4 style="margin:16px 0 6px">Akstur, kolefni og tími sem sparast miðað við akstur til og frá Keflavík (mat)</h4>
+        <div class="kpis" id="calc-drive"></div>
+        <div class="q" id="calc-drive-note" style="margin-top:6px"></div>
         <h4 style="margin:16px 0 6px">Hlutur hins opinbera: skattar og gjöld af útgjöldunum (mat)</h4>
         <div class="tblwrap"><table id="calc-pub"></table></div>
         <div class="q" id="calc-pub-note" style="margin-top:6px"></div>
@@ -485,6 +508,8 @@ const SRC = {
   'statfin':['Statistics Finland (11iz, 11ix)','https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__matk/'],
   'eurostat':['Eurostat – tour_occ_nin3/nin2/arn2','https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin3/default/table'],
   'eurostat.avia':['Eurostat – avia_paoa','https://ec.europa.eu/eurostat/databrowser/view/avia_paoa/default/table'],
+  'uos.landsaaetlun':['Landsáætlun um uppbyggingu innviða – verkefnaáætlun 2024–2026 (kortalag Ferðamálastofu)','https://www.stjornarradid.is/library/02-Rit-skyrslur-og-skrar/URN/Verkefna%C3%A1%C3%A6tlun%20Lands%C3%A1%C3%A6tlunar%202024-2026%20-%2020241127%20endanl%20utg.pdf'],
+  'teljarastadir':['Hnit teljara: viðkomustaðalag Ferðamálastofu (ogc.gis.is) – config/teljarastadir.yaml','https://github.com/halldor-oli/nordurland-maelabord/blob/main/config/teljarastadir.yaml'],
   'fms.framkvaemdasjodur':['Ferðamálastofa – Framkvæmdasjóður ferðamannastaða','https://www.ferdamalastofa.is/is/um-ferdamalastofu/framkvaemdasjodur-ferdamannastada'],
   'fms.konnun':['Ferðamálastofa – landamærarannsókn (Mælaborð ferðaþjónustunnar)','https://www.maelabordferdathjonustunnar.is/dvalarlengd-og-gistimati'],
   'skemmtiskip':['Tekjumat: forsendur í config/skemmtiskip.yaml (RMF-kannanir, vísitala neysluverðs)','https://github.com/halldor-oli/nordurland-maelabord/blob/main/config/skemmtiskip.yaml'],
@@ -957,34 +982,43 @@ function renderCalc(){
   if(SK&&RF){ const tot=RF.daily_spend_isk.value; let used=0, v=0;
     SK.vsk.flokkar.forEach(f=>{ const kr=f.kr_key==='rest'?tot-used:(RF[f.kr_key]?.value||0); if(f.kr_key!=='rest') used+=kr; v+=kr*f.hlutfall/(1+f.hlutfall); vskParts.push(`${f.nafn} ${fmt(kr/tot*100,0)}% á ${fmt(f.hlutfall*100,1)}%`); });
     vskDef=+(v/tot*100).toFixed(1); }
-  if(!CALC) CALC={pax:intl, arr:K.arrivals_share*100, foreign:60, nights:K.nights_north, spend:K.daily_spend_isk, add:K.additional_share*100,
+  if(!CALC) CALC={pax:intl, arr:K.arrivals_share*100, foreign:60, nights:K.nights_north, spend:K.daily_spend_isk, km:430, drive:75, ppc:2.0, gco2:190, hrs:5.5,
     vsk:vskDef??13.4, wage:SK?.laun?+(SK.laun.launahlutfall*100).toFixed(1):25, gnt:SK?SK.gistinattaskattur.kr_a_einingu/SK.gistinattaskattur.gestir_a_einingu:400};
   const inputs=[['pax','Millilandafarþegar um AEY á ári',1000,`Isavia, ${intlY} (komur + brottfarir, nýjasta heila ár)`],
     ['arr','Hlutur koma af farþegum (%)',1,'Hver farþegi telst við komu og brottför'],
     ['foreign','Hlutur erlendra farþega (%)',1,'<b>Forsenda</b> (sjálfgefið 60%) – ekki mæld; Íslendingar nýta líka flugið'],
     ['nights','Nætur á Norðurlandi',0.1,'RMF: meðaltal 4,6'],
     ['spend','Útgjöld á mann á sólarhring (kr.)',500,'RMF: 31.463 kr. (verðlag feb. 2025)'],
-    ['add','Hefðu ekki komið án beina flugsins (%)',1,'RMF: 33% líklega/alls ekki; 54% ef óvissir teljast með'],
+    ['km','Akstur milli Keflavíkurflugvallar og Akureyrar (km, aðra leið)',5,'Um 380 km Reykjavík–Akureyri + um 50 km til Keflavíkurflugvallar'],
+    ['drive','Hlutur farþega sem hefði annars ekið (%)',1,'<b>Forsenda</b>: hinir hefðu t.d. tekið innanlandsflug eða rútu'],
+    ['ppc','Farþegar í hverjum bíl',0.1,'<b>Forsenda</b> (fjölskyldur og pör)'],
+    ['gco2','Losun á ekinn km (g CO₂-íg.)',5,'Umhverfisstofnun: fólksbíll dísil 191, bensín 208, rafbíll ≈ 0'],
+    ['hrs','Aksturstími aðra leið (klst.)',0.25,'Um 5–5,5 klst. við góð skilyrði, lengur að vetri'],
     ['vsk','Virðisaukaskattur sem hlutfall af útgjöldum (%)',0.1,`Reiknað: ${vskParts.join('; ')}. VSK er innifalinn í verði.`],
     ['wage','Laun sem hlutfall af veltu án VSK (%)',0.5,SK?.laun?`Hagstofa ${SK.laun.ar}: laun í einkennandi greinum ferðaþjónustu / VSK-velta sömu greina (landið)`:'Forsenda'],
     ['gnt','Gistináttaskattur á gistinótt (kr.)',50,'800 kr. á gistieiningu 2026 ÷ 2 gestir (tjaldsvæði 400 kr.)']];
   const box=document.getElementById('calc-inputs');
   if(!box.children.length){ box.innerHTML=inputs.map(([k,l,st,src])=>`<div><label for="c-${k}">${l}</label><input type="number" id="c-${k}" step="${st}" value="${CALC[k]}"><div class="src">${src}</div></div>`).join('');
     inputs.forEach(([k])=>document.getElementById('c-'+k).oninput=e=>{CALC[k]=+e.target.value||0; renderCalc();}); }
-  const visitors=CALC.pax*CALC.arr/100*CALC.foreign/100, nights=visitors*CALC.nights, spend=nights*CALC.spend, add=CALC.add/100;
+  const visitors=CALC.pax*CALC.arr/100*CALC.foreign/100, nights=visitors*CALC.nights, spend=nights*CALC.spend;
+  // akstur sem sparast: hver farþegahreyfing (koma eða brottför) er ein leið sem annars hefði verið ekin til/frá Keflavík
+  const legs=CALC.pax*CALC.drive/100, cars=CALC.ppc>0?legs/CALC.ppc:0, kmS=cars*CALC.km, co2=kmS*CALC.gco2/1e6, hrsS=legs*CALC.hrs;
   document.getElementById('calc-out').innerHTML=[['Erlendir gestir með beinu flugi',fmt(visitors),'komur erlendra farþega á ári'],
-    ['Gistinætur á Norðurlandi',fmt(nights),`þar af um ${fmt(nights*add)} sem annars hefðu ekki orðið`],
-    ['Útgjöld á Norðurlandi',fmt(spend/1e6)+' m.kr.','án flugfargjalda og fyrirframgreidds kostnaðar'],
-    ['Viðbót vegna beins flugs',fmt(spend*add/1e6)+' m.kr.',`${fmt(CALC.add)}% gesta hefðu líklega eða alls ekki komið`]].map(x=>`<div class="k"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+    ['Gistinætur á Norðurlandi',fmt(nights),'erlendra gesta sem komu með beinu flugi'],
+    ['Útgjöld á Norðurlandi',fmt(spend/1e6)+' m.kr.','án flugfargjalda og fyrirframgreidds kostnaðar']].map(x=>`<div class="k"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+  document.getElementById('calc-drive').innerHTML=[['Eknir km sem sparast',fmt(kmS/1e6,2)+' m. km',`um ${fmt(cars)} bílferðir aðra leið`],
+    ['Kolefnisspor sem sparast',fmt(co2)+' t CO₂-íg.',`af akstri; jafngildir árlegum akstri um ${fmt(kmS/12000)} fólksbíla (12.000 km/ár)`],
+    ['Tími sem sparast',fmt(hrsS)+' klst.',`um ${fmt(hrsS/8)} vinnudagar (8 klst.), ${fmt(CALC.hrs,1)} klst. á hverja ferð`]].map(x=>`<div class="k"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+  document.getElementById('calc-drive-note').innerHTML=`Reikniregla: farþegahreyfingar (${fmt(CALC.pax)}, bæði Íslendingar og erlendir) × hlutur sem hefði ekið = ferðir aðra leið; ÷ farþegar í bíl = bílferðir; × ${fmt(CALC.km)} km = eknir km; × losun á km = kolefnisspor. Tími = ferðir × aksturstími á mann. Ekki er tekið tillit til losunar flugsins sjálfs (flug frá Evrópu til Akureyrar og Keflavíkur eru álíka löng), aksturs innanbæjar eða innanlandsflugs sem annars hefði verið notað. Allar forsendur eru sjálfgefin gildi sem má breyta.`;
   // hlutur hins opinbera
   const L=SK?.laun||{virkt_utsvar:0.1494,virkur_tekjuskattur_rikis:0.0765}; const tg=SK?.stadgreidsla?.tryggingagjald??0.0635;
   const pub=(sp,ni)=>{ const vsk=sp*CALC.vsk/100, net=sp-vsk, w=net*CALC.wage/100, gnt=ni*CALC.gnt;
     const utsv=w*L.virkt_utsvar, tsk=w*L.virkur_tekjuskattur_rikis, tryg=w*tg;
     return {sp,vsk,gnt,tsk,tryg,utsv,rik:vsk+gnt+tsk+tryg,sv:utsv,all:vsk+gnt+tsk+tryg+utsv,w}; };
-  const P1=pub(spend,nights), P2=pub(spend*add,nights*add);
+  const P1=pub(spend,nights);
   const mk=v=>fmt(v/1e6)+' m.kr.';
   const prow=(lbl,P)=>`<tr><td>${lbl}</td><td class="n">${mk(P.sp)}</td><td class="n">${mk(P.rik)}</td><td class="n">${mk(P.sv)}</td><td class="n"><b>${mk(P.all)}</b></td><td class="n">${fmt(P.all/P.sp*100,1)}%</td></tr>`;
-  document.getElementById('calc-pub').innerHTML=`<thead><tr><th></th><th class="n">Útgjöld ferðamanna</th><th class="n">Ríki</th><th class="n">Sveitarfélög</th><th class="n">Hið opinbera alls</th><th class="n">Hlutfall</th></tr></thead><tbody>${prow('Öll útgjöld gesta með beinu flugi',P1)}${prow('Viðbót vegna beins flugs',P2)}</tbody>`;
+  document.getElementById('calc-pub').innerHTML=`<thead><tr><th></th><th class="n">Útgjöld ferðamanna</th><th class="n">Ríki</th><th class="n">Sveitarfélög</th><th class="n">Hið opinbera alls</th><th class="n">Hlutfall</th></tr></thead><tbody>${prow('Útgjöld gesta með beinu flugi',P1)}</tbody>`;
   document.getElementById('calc-pub-note').innerHTML=`<b>Sundurliðun (öll útgjöld):</b> virðisaukaskattur ${mk(P1.vsk)}, gistináttaskattur ${mk(P1.gnt)}, tekjuskattur ríkis af launum ${mk(P1.tsk)}, tryggingagjald ${mk(P1.tryg)} – allt til ríkis; útsvar af launum ${mk(P1.utsv)} til sveitarfélaga. `+
     `Laun í ferðaþjónustu eru metin sem ${fmt(CALC.wage,1)}% af veltu án VSK (${mk(P1.w)}). Skattar af launum eru reiknaðir á meðallaun ${SK?.laun?fmt(SK.laun.medallaun_manadar)+' kr. á mánuði ('+SK.laun.ar+')':''} með staðgreiðslu 2026: útsvar ${fmt(L.virkt_utsvar*100,2)}%, tekjuskattur ríkis að frádregnum persónuafslætti ${fmt(L.virkur_tekjuskattur_rikis*100,1)}%, tryggingagjald ${fmt(tg*100,2)}%. `+
     `Útsvar rennur til sveitarfélagsins þar sem launþeginn býr, sem er ekki endilega á Norðurlandi. ${esc(SK?.ekki_med||'')} `+
@@ -1113,8 +1147,44 @@ function renderFms(){
   document.getElementById('lead-stadir').innerHTML=`Á þeim norðlensku stöðum sem talið var á bæði árin voru gestir jan.–${MON[lastM-1]}. ${cy} samtals <b>${fmt(A)}</b>, ${pct(A/B-1)} miðað við sömu mánuði ${py}. Fjölsóttastur var ${name(ids[0])}.`;
 }
 
+let SMAP=null, SLAYER=null, SMAP_V='north';
+function renderSiteMap(){
+  const el=document.getElementById('map-sites'); const CO=D.site_coords||{};
+  if(typeof L==='undefined'){ el.innerHTML='<p class="q" style="padding:20px">Kortasafn (Leaflet) hlóðst ekki.</p>'; return; }
+  const nowM=new Date().toISOString().slice(0,7);
+  const months=[...new Set(FMS.filter(r=>r.value!=null&&r.p<nowM).map(r=>r.p))].sort(); const last=months[months.length-1]; // yfirstandandi mánuður er ófullgerður
+  const addM=(p,k)=>{ const [y,m]=p.split('-').map(Number); const d=new Date(y,m-1+k,1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; };
+  const sel=document.getElementById('f-sitemap'), seg=document.getElementById('seg-sitemap');
+  if(!sel.options.length){ sel.add(new Option(`Síðustu 12 mánuðir (til ${last})`,'r12'));
+    const fullY=[...new Set(months.map(p=>+p.slice(0,4)))].filter(y=>months.includes(`${y}-12`)).sort((a,b)=>b-a); fullY.forEach(y=>sel.add(new Option(String(y),String(y))));
+    sel.onchange=renderSiteMap; seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ SMAP_V=b.dataset.v; seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); renderSiteMap(true); }); }
+  const per=sel.value; const win=per==='r12'?Array.from({length:12},(_,i)=>addM(last,i-11)):Array.from({length:12},(_,i)=>`${per}-${String(i+1).padStart(2,'0')}`);
+  const prev=win.map(p=>addM(p,-12));
+  const by={}; FMS.forEach(r=>{ const o=(by[r.geo_name] ||= {name:r.geo_name,north:r.in_north,mun:r.mun_name,v:{}}); if(r.value!=null) o.v[r.p]=r.value; });
+  const pts=Object.values(by).map(o=>{ const have=win.filter(p=>o.v[p]!=null); const cur=have.reduce((a,p)=>a+o.v[p],0);
+      const both=win.filter((p,i)=>o.v[p]!=null&&o.v[prev[i]]!=null); const c1=both.reduce((a,p)=>a+o.v[p],0), c0=both.reduce((a,p,i)=>a+o.v[prev[win.indexOf(p)]],0);
+      return {...o,cur,n:have.length,chg:both.length>=6&&c0?c1/c0-1:null,co:CO[o.name]}; }).filter(o=>o.n>0);
+  const shown=pts.filter(o=>o.co&&(SMAP_V==='all'||o.north));
+  const miss=pts.filter(o=>!o.co&&(SMAP_V==='all'||o.north)).map(o=>o.name);
+  if(!SMAP){ SMAP=L.map('map-sites',{scrollWheelZoom:false,zoomSnap:0.25});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Ferðamálastofa',maxZoom:13,className:'osm-gray'}).addTo(SMAP); }
+  if(SLAYER) SLAYER.remove(); SLAYER=L.layerGroup().addTo(SMAP);
+  const mx=Math.max(1,...shown.map(o=>o.cur)); const R=v=>4+Math.sqrt(v/mx)*30;
+  const col=c=>c==null?'#878787':c>=0.05?'#008541':c<=-0.05?'#F2632C':'#b9b1e3';
+  const lab=new Set();
+  shown.sort((a,b)=>b.cur-a.cur).forEach(o=>{
+    L.circleMarker([o.co.lat,o.co.lon],{radius:R(o.cur),color:o.north?'#40347E':'#fff',weight:o.north?2:1,fillColor:col(o.chg),fillOpacity:.75})
+      .bindTooltip(`<b>${esc(o.name)}</b>${o.mun&&o.mun!=='Ísland'?' · '+esc(o.mun):''}<br>${fmt(o.cur)} gestir${o.n<12?` <i>(aðeins ${o.n} mánuðir taldir)</i>`:''}<br>${o.chg!=null?'Breyting frá fyrra tímabili (sömu mánuðir): '+pct(o.chg):'Engin samanburðartala'}${o.co.heimild==='aætlað'?'<br><i>Staðsetning áætluð</i>':''}`,{className:'rt',sticky:true}).addTo(SLAYER);
+    const bn=o.name.replace(/ - .*| (austan|vestan) megin| (Grundarmegin|Klausturselsmegin|eystri gönguleið)/,''); if(lab.has(bn)) return; lab.add(bn);
+    if(o.cur>=mx*0.12||SMAP_V==='north') L.marker([o.co.lat,o.co.lon],{icon:L.divIcon({className:'',html:`<div style="font-size:11px;color:#1d1b2b;white-space:nowrap;transform:translate(${R(o.cur)+3}px,-7px);text-shadow:0 0 3px #fff,0 0 3px #fff">${esc(bn)}</div>`,iconSize:[0,0]}),interactive:false}).addTo(SLAYER);
+  });
+  setTimeout(()=>{ SMAP.invalidateSize(); const b=L.latLngBounds(shown.map(o=>[o.co.lat,o.co.lon])); if(b.isValid()) SMAP.fitBounds(b,{padding:[40,40]}); },60);
+  const tot=shown.reduce((a,o)=>a+o.cur,0);
+  document.getElementById('q-sitemap').innerHTML=`Hringur = teljari Ferðamálastofu; stærð = fjöldi gesta ${per==='r12'?'síðustu 12 mánuði':'árið '+per}; litur = breyting frá sama tímabili árið áður (sömu mánuðir). ${SMAP_V==='all'?'Norðlenskir staðir eru með fjólubláum ramma. ':''}Samtals ${fmt(tot)} talningar á ${shown.length} teljurum, sem eru heimsóknir en ekki einstakir ferðamenn. Þar sem tveir teljarar eru við sama stað (t.d. Dettifoss og Goðafoss beggja vegna) eru þeir sýndir hvor fyrir sig.${miss.length?' Ekki á korti (staðsetning óstaðfest): '+miss.map(esc).join(', ')+'.':''}`;
+  document.getElementById('sitemap-legend').innerHTML=`<span>Breyting:</span><span><span class="dot" style="background:#008541"></span>+5% eða meira</span><span><span class="dot" style="background:#b9b1e3"></span>±5%</span><span><span class="dot" style="background:#F2632C"></span>−5% eða meira</span><span><span class="dot" style="background:#878787"></span>enginn samanburður</span><span style="margin-left:12px">Stærsti hringur = ${fmt(mx)} gestir</span>`;
+}
 function renderStadir(){
-  renderFms();
+  renderFms(); renderSiteMap();
   const ids=[...new Set(SITES.map(r=>r.geo_id))];
   const pal={'site.dimmuborgir':C.s1,'site.hverfjall':'#9488d0','site.hverarond':C.ctx,'site.hvitserkur':C.s2,'site.illugastadir':C.s3};
   const ms=[...new Set(SITES.map(r=>r.p))].sort();
@@ -1481,12 +1551,62 @@ async function renderFramkv(){
   P.slice().sort((a,b)=>(b.kr||0)-(a.kr||0)).forEach(p=>{ if(p.lat==null) return;
     L.circleMarker([p.lat,p.lon],{radius:2.5+Math.sqrt((p.kr||0)/1e6)*1.3,color:'#fff',weight:1,fillColor:C.s2,fillOpacity:.85})
       .bindTooltip(`<b>${esc(p.stadur)}</b> (${p.ar})<br>${esc(p.styrkthegi)}<br>${esc((p.lysing||p.verk||'').slice(0,160))}<br><b>${fmt((p.kr||0)/1e6,1)} m.kr.</b>`,{className:'rt',sticky:true}).addTo(FSLAYER); });
+  (FS.la_projects||[]).filter(p=>p.north).forEach(p=>{
+    L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:`<div style="width:${8+Math.sqrt(p.kr/1e6)*1.6}px;height:${8+Math.sqrt(p.kr/1e6)*1.6}px;background:#008541;border:1.5px solid #fff;transform:rotate(45deg);opacity:.9"></div>`,iconSize:[0,0]})})
+      .bindTooltip(`<b>${esc(p.heiti)}</b> – landsáætlun<br>${esc(p.umsjon)} · ${esc(p.fjarmognun)}<br>${esc((p.adgerdir||'').slice(0,160))}<br><b>${fmt(p.kr/1e6,1)} m.kr.</b>${p.hnit_leidrett?'<br><i>'+esc(p.hnit_leidrett)+'</i>':''}`,{className:'rt',sticky:true}).addTo(FSLAYER); });
   setTimeout(()=>{ FSMAP.invalidateSize(); if(firstFs) FSMAP.fitBounds(L.geoJSON(FS.north_mun).getBounds(),{padding:[8,8]}); },60);
-  document.getElementById('fs-legend').innerHTML=`<span>Samanlögð úthlutun:</span>${ramp.slice(1).map(c=>`<span style="display:inline-block;width:22px;height:10px;background:${c}"></span>`).join('')}<span>0 → ${fmt(mx/1e6)} m.kr.</span><span style="margin-left:14px"><span class="dot" style="background:${C.s2}"></span>verkefni (stærð = upphæð)</span>`;
+  document.getElementById('fs-legend').innerHTML=`<span>Samanlögð úthlutun:</span>${ramp.slice(1).map(c=>`<span style="display:inline-block;width:22px;height:10px;background:${c}"></span>`).join('')}<span>0 → ${fmt(mx/1e6)} m.kr.</span><span style="margin-left:14px"><span class="dot" style="background:${C.s2}"></span>Framkvæmdasjóður (stærð = upphæð)</span><span style="margin-left:14px"><span style="display:inline-block;width:9px;height:9px;background:#008541;transform:rotate(45deg);margin-right:5px"></span>landsáætlun 2023–2026</span>`;
   const ml=Object.values(mun).sort((a,b)=>b.kr-a.kr), mt=ml.reduce((a,m)=>a+m.kr,0);
   document.getElementById('tbl-fs-mun').innerHTML='<thead><tr><th>Sveitarfélag</th><th class="n">Verkefni</th><th class="n">m.kr.</th><th class="n">Hlutdeild</th></tr></thead><tbody>'+ml.map(m=>`<tr><td>${esc(m.name)}</td><td class="n">${m.n}</td><td class="n">${fmt(m.kr/1e6,1)}</td><td class="n">${fmt(m.kr/mt*100,0)}%</td></tr>`).join('')+`<tr style="font-weight:700"><td>Samtals</td><td class="n">${P.length}</td><td class="n">${fmt(mt/1e6,1)}</td><td></td></tr></tbody>`;
   document.getElementById('tbl-fs-proj').innerHTML='<thead><tr><th>Ár</th><th>Staður</th><th>Styrkþegi</th><th>Sveitarfélag</th><th class="n">m.kr.</th></tr></thead><tbody>'+
     P.slice().sort((a,b)=>(b.kr||0)-(a.kr||0)).slice(0,25).map(p=>`<tr><td>${p.ar}</td><td title="${esc(p.lysing)}">${esc(p.stadur)}</td><td>${esc(p.styrkthegi)}</td><td>${esc(p.sveitarfelag)}</td><td class="n">${fmt((p.kr||0)/1e6,1)}</td></tr>`).join('')+'</tbody>';
+  renderLA(); renderFsLa();
+}
+const MS=[['hofudborg','Höfuðborgarsvæðið'],['sudurnes','Reykjanes'],['vesturland','Vesturland'],['vestfirdir','Vestfirðir'],['nordurland','Norðurland'],['austurland','Austurland'],['sudurland','Suðurland']];
+const msOf=r=>(r==='nv'||r==='ne')?'nordurland':r;
+function renderLA(){
+  const LA=FS.la_projects||[]; if(!LA.length){ document.getElementById('q-la').textContent='Gögn um landsáætlun fundust ekki.'; return; }
+  const tot=LA.reduce((a,p)=>a+p.kr,0), N=LA.filter(p=>p.north), tn=N.reduce((a,p)=>a+p.kr,0);
+  const fix=LA.filter(p=>p.hnit_leidrett).map(p=>esc(p.heiti)+': '+esc(p.hnit_leidrett));
+  document.getElementById('q-la').innerHTML=`Ríkið fjármagnar uppbyggingu á friðlýstum svæðum og stöðum í umsjón ríkisins (Umhverfis- og orkustofnun, þjóðgarðar, Minjastofnun o.fl.) í gegnum landsáætlun. Ólíkt Framkvæmdasjóði, sem styrkir sveitarfélög og einkaaðila, rennur fjármagnið til ríkisstofnana. Í verkefnaáætlun 2024–2026 og bráðaaðgerðum 2023–2024 eru <b>${LA.length}</b> verkefni fyrir samtals <b>${fmt(tot/1e6)} m.kr.</b>, þar af <b>${fmt(tn/1e6)} m.kr.</b> (${fmt(tn/tot*100,0)}%) á Norðurlandi. Fjárhæðir eru áætlun, ekki útgreiðsla. Eldri verkefnaáætlanir (2018–2023) eru ekki í kortalagi Ferðamálastofu og því ekki með.${fix.length?' <i>Leiðrétt hnit: '+fix.join('; ')+'.</i>':''}`;
+  const mun={}; N.forEach(p=>{ const m=(mun[p.geo_id] ||= {name:p.sveitarfelag,kr:0,n:0}); m.kr+=p.kr; m.n++; });
+  const ml=Object.values(mun).sort((a,b)=>b.kr-a.kr);
+  document.getElementById('tbl-la-mun').innerHTML='<thead><tr><th>Sveitarfélag</th><th class="n">Verkefni</th><th class="n">m.kr.</th><th class="n">Hlutdeild</th></tr></thead><tbody>'+ml.map(m=>`<tr><td>${esc(m.name)}</td><td class="n">${m.n}</td><td class="n">${fmt(m.kr/1e6,1)}</td><td class="n">${fmt(m.kr/tn*100,0)}%</td></tr>`).join('')+`<tr style="font-weight:700"><td>Samtals</td><td class="n">${N.length}</td><td class="n">${fmt(tn/1e6,1)}</td><td></td></tr></tbody>`;
+  const sk=p=>Object.entries(p.skipting||{}).map(([k,v])=>`${k}: ${fmt(v/1e6,1)}`).join(' · ');
+  document.getElementById('tbl-la-proj').innerHTML='<thead><tr><th>Staður</th><th>Umsjón</th><th>Aðgerðir</th><th>Sveitarfélag</th><th class="n">m.kr.</th></tr></thead><tbody>'+
+    N.slice().sort((a,b)=>b.kr-a.kr).map(p=>`<tr><td>${esc(p.heiti)}${/bráða/i.test(p.fjarmognun||'')?' <span class="tag">bráðaaðgerð</span>':''}</td><td>${esc(p.umsjon)}</td><td style="font-size:12.5px">${esc(p.adgerdir||'')}</td><td>${esc(p.sveitarfelag)}</td><td class="n" title="${esc(sk(p))}">${fmt(p.kr/1e6,1)}</td></tr>`).join('')+'</tbody>';
+}
+let FSLA_V='ms';
+function renderFsLa(){
+  const seg=document.getElementById('seg-fsla'), sel=document.getElementById('f-fsla-per');
+  if(!seg.dataset.on){ seg.dataset.on=1; seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ FSLA_V=b.dataset.v; seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); renderFsLa(); }); sel.onchange=renderFsLa; }
+  const from=+sel.value, LA=(FS.la_projects||[]).filter(p=>p.region!=='land'), FP=FS.projects.filter(p=>p.ar>=from);
+  const key=FSLA_V==='ms'?(p=>msOf(p.region)):(p=>p.north?p.geo_id:null);
+  const name=FSLA_V==='ms'?Object.fromEntries(MS):{};
+  const agg={}; const add=(p,k,f)=>{ if(!k) return; const a=(agg[k] ||= {fs:0,la:0}); a[f]+=p.kr||0; if(FSLA_V==='mun') name[k]=p.sveitarfelag; };
+  FP.forEach(p=>add(p,key(p),'fs')); LA.forEach(p=>add(p,key(p),'la'));
+  const it=Object.entries(agg).map(([k,v])=>({k,name:name[k]||k,...v,t:v.fs+v.la})).filter(d=>d.t>0).sort((a,b)=>a.t-b.t);
+  const T=it.reduce((a,d)=>a+d.t,0);
+  // gistinætur á tímabilinu til samanburðar (aðeins markaðsstofusvæði, heil ár)
+  const ys=[]; for(let y=from;y<=2026;y++) ys.push(y);
+  const nightsOf=g=>{ const r=(D.comp?.domestic||[]).find(x=>x.geo===g); if(!r) return null; let s0=0; ys.forEach(y=>{ const v=r.years?.[y]?.nights; if(v) s0+=v; }); return s0||null; };
+  if(FSLA_V==='ms') it.forEach(d=>{ d.nights=nightsOf(d.k); });
+  const nY=ys.filter(y=>(D.comp?.domestic||[]).find(x=>x.geo==='is')?.years?.[y]?.nights);
+  const per=from===2023?'2023–2026':'Framkvæmdasjóður 2012–2026, landsáætlun 2023–2026';
+  document.getElementById('q-fsla').textContent=`Samanlagt fjármagn ${per}, ${FSLA_V==='ms'?'eftir starfssvæðum markaðsstofa landshlutanna (Norðurland = Norðurland vestra og eystra; Reykjanes = Suðurnes)':'eftir sveitarfélögum á Norðurlandi'}. Upphæðir á verðlagi hvers árs. Framkvæmdasjóður = úthlutaðir styrkir; landsáætlun = áætlað fjármagn. Verkefni landsáætlunar sem ná til landsins alls eru ekki talin með.`;
+  const c=chart('ch-fsla'), o=baseOpt();
+  o.tooltip={...o.tooltip,axisPointer:{type:'shadow'},formatter:ps=>{ const d=it[ps[0].dataIndex]; return `<b>${esc(d.name)}</b><br>Framkvæmdasjóður: ${fmt(d.fs/1e6,1)} m.kr.<br>Landsáætlun: ${fmt(d.la/1e6,1)} m.kr.<br><b>Samtals: ${fmt(d.t/1e6,1)} m.kr. (${fmt(d.t/T*100,1)}%)</b>`; }};
+  o.grid.left=8; o.xAxis={...o.xAxis,type:'value',axisLabel:{color:C.ink3,formatter:v=>fmt(v)},splitLine:{lineStyle:{color:'#f0eef5'}}};
+  o.yAxis={type:'category',data:it.map(d=>d.name),axisTick:{show:false},axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.ink2}};
+  const hi=d=>d.k==='nordurland';
+  o.series=[{name:'Framkvæmdasjóður',type:'bar',stack:'t',barMaxWidth:16,data:it.map(d=>({value:+(d.fs/1e6).toFixed(1),itemStyle:{color:hi(d)?C.s2:C.s1}})),itemStyle:{color:C.s1,borderColor:'#fff',borderWidth:1}},
+            {name:'Landsáætlun',type:'bar',stack:'t',barMaxWidth:16,data:it.map(d=>+(d.la/1e6).toFixed(1)),itemStyle:{color:'#008541',borderColor:'#fff',borderWidth:1,borderRadius:[0,3,3,0]},
+             label:{show:true,position:'right',color:C.ink2,fontSize:11,formatter:p=>fmt(it[p.dataIndex].t/1e6)}}];
+  o.xAxis.name='m.kr.'; c.setOption(o,true);
+  const rows=it.slice().reverse();
+  document.getElementById('tbl-fsla').innerHTML=`<thead><tr><th>${FSLA_V==='ms'?'Svæði':'Sveitarfélag'}</th><th class="n">Framkvæmdasjóður</th><th class="n">Landsáætlun</th><th class="n">Samtals m.kr.</th><th class="n">Hlutdeild</th>${FSLA_V==='ms'?'<th class="n">Hlutdeild í gistinóttum '+nY[0]+'–'+nY[nY.length-1]+'</th><th class="n">kr. á gistinótt</th>':''}</tr></thead><tbody>`+
+    rows.map(d=>`<tr${hi(d)?' style="font-weight:700"':''}><td>${esc(d.name)}</td><td class="n">${fmt(d.fs/1e6,1)}</td><td class="n">${fmt(d.la/1e6,1)}</td><td class="n">${fmt(d.t/1e6,1)}</td><td class="n">${fmt(d.t/T*100,1)}%</td>${FSLA_V==='ms'?`<td class="n">${d.nights?fmt(d.nights/rows.reduce((a,x)=>a+(x.nights||0),0)*100,1)+'%':'–'}</td><td class="n">${d.nights?fmt(d.t/d.nights,0):'–'}</td>`:''}</tr>`).join('')+
+    `<tr style="font-weight:700"><td>Samtals</td><td class="n">${fmt(it.reduce((a,d)=>a+d.fs,0)/1e6,1)}</td><td class="n">${fmt(it.reduce((a,d)=>a+d.la,0)/1e6,1)}</td><td class="n">${fmt(T/1e6,1)}</td><td></td>${FSLA_V==='ms'?'<td></td><td></td>':''}</tr></tbody>`;
 }
 
 // --- GA4 ---

@@ -154,13 +154,19 @@ def main() -> int:
         proj = json.loads(fs.read_text(encoding="utf-8"))
         mun = json.loads((ROOT / "config" / "sveitarfelog.geojson").read_text(encoding="utf-8"))
         north = {"type": "FeatureCollection", "features": [f for f in mun["features"] if f["properties"]["north"]]}
-        (out / "framkvaemdasjodur.json").write_text(json.dumps({"projects": proj, "north_mun": north,
+        lap = ROOT / "data" / "core" / "landsaaetlun_verkefni.json"
+        la = json.loads(lap.read_text(encoding="utf-8")) if lap.exists() else []
+        (out / "framkvaemdasjodur.json").write_text(json.dumps({"projects": proj, "la_projects": la, "north_mun": north,
             "source": "Ferðamálastofa – Framkvæmdasjóður ferðamannastaða (ogc.gis.is, framkvsj_geom); mörk: Landmælingar Íslands IS 50V"},
             ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     rb = ROOT / "config" / "research_beint_akureyri.yaml"
     if rb.exists():
         import yaml
         payload["rmf_beint"] = yaml.safe_load(rb.read_text(encoding="utf-8"))
+    tc = ROOT / "config" / "teljarastadir.yaml"
+    if tc.exists():
+        import yaml
+        payload["site_coords"] = yaml.safe_load(tc.read_text(encoding="utf-8"))
     sk = ROOT / "config" / "skattforsendur.yaml"
     if sk.exists():
         import yaml

@@ -1,0 +1,52 @@
+# Hnit teljarastaða Ferðamálastofu (nöfn eins og í mælaborði ferðaþjónustunnar).
+# heimild: vk = viðkomustaðalag Ferðamálastofu (ogc.gis.is, ferdamalastofa:vidkomustadir);
+#          la = landsáætlunarlag (ogc.gis.is); aætlað = hnit sett handvirkt eftir korti (nálgun, ±1 km).
+# Teljarar báðum megin við sama stað fá örlitla hliðrun svo báðir sjáist.
+Aldeyjarfoss: {lat: 65.3664, lon: -17.3365, heimild: vk}
+Bolafjall: {lat: 66.1783, lon: -23.3295, heimild: vk}
+Brúin milli heimsálfa: {lat: 63.8683, lon: -22.6752, heimild: vk}
+Dettifoss - vestan megin: {lat: 65.8130, lon: -16.3991, heimild: la}
+Dettifoss austan megin: {lat: 65.8143, lon: -16.3846, heimild: vk}
+Dimmuborgir: {lat: 65.5915, lon: -16.9120, heimild: vk}
+Dynjandi: {lat: 65.7328, lon: -23.1993, heimild: vk}
+Eiríksstaðir: {lat: 65.0590, lon: -21.5367, heimild: vk}
+Esjan: {lat: 64.2187, lon: -21.7070, heimild: aætlað}
+Fimmvörðuháls-Goðaland: {lat: 63.6780, lon: -19.4600, heimild: aætlað}
+Fjaðrárgljúfur: {lat: 63.7772, lon: -18.1753, heimild: vk}
+Geldingadalur: {lat: 63.8890, lon: -22.2700, heimild: aætlað}
+Geldingadalur - bílastæði P1: {lat: 63.8650, lon: -22.2550, heimild: aætlað}
+Geysir - austan megin: {lat: 64.3108, lon: -20.2990, heimild: vk}
+Geysir - aðalinngangur: {lat: 64.3103, lon: -20.3014, heimild: vk}
+Geysir - vestur inngangur: {lat: 64.3100, lon: -20.3040, heimild: vk}
+Glaumbær: {lat: 65.6118, lon: -19.5063, heimild: vk}
+Glymur: {lat: 64.3909, lon: -21.2518, heimild: vk}
+Goðafoss - austan megin: {lat: 65.6831, lon: -17.5490, heimild: vk}
+Goðafoss - vestan megin: {lat: 65.6829, lon: -17.5520, heimild: vk}
+Grábrók: {lat: 64.7707, lon: -21.5341, heimild: vk}
+Gullfoss - efra svæði: {lat: 64.3270, lon: -20.1310, heimild: vk}
+Gullfoss - neðra svæði: {lat: 64.3255, lon: -20.1297, heimild: vk}
+Hafnarhólmi: {lat: 65.5426, lon: -13.7567, heimild: vk}
+Heimskautsgerði: {lat: 66.4611, lon: -15.9652, heimild: vk}
+Helgafell (Hafnarfirði): {lat: 64.0104, lon: -21.8514, heimild: vk}
+Hengifoss: {lat: 65.0958, lon: -14.8906, heimild: vk}
+Hengifoss eystri gönguleið: {lat: 65.0975, lon: -14.8860, heimild: vk}
+Hraunfossar: {lat: 64.7026, lon: -20.9811, heimild: vk}
+Hrútey: {lat: 65.6573, lon: -20.2700, heimild: vk}
+Hvítserkur: {lat: 65.6064, lon: -20.6354, heimild: vk}
+Háifoss: {lat: 64.2077, lon: -19.6867, heimild: vk}
+Krossneslaug: {lat: 66.0562, lon: -21.5083, heimild: vk}
+Kálfshamarsvík: {lat: 66.0177, lon: -20.4317, heimild: vk}
+Laugavegur-Þórsmörk: {lat: 63.6830, lon: -19.5150, heimild: aætlað}
+Látrabjarg: {lat: 65.4969, lon: -24.5133, heimild: vk}
+Reykjadalur: {lat: 64.0224, lon: -21.2115, heimild: vk}
+Reynisfjara: {lat: 63.4039, lon: -19.0459, heimild: vk}
+Saxhóll: {lat: 64.8519, lon: -23.9277, heimild: vk}
+Seltún: {lat: 63.8959, lon: -22.0530, heimild: vk}
+Skaftafell - Svartifoss: {lat: 64.0275, lon: -16.9750, heimild: aætlað}
+Stuðlagil Grundarmegin: {lat: 65.1590, lon: -15.3080, heimild: aætlað}
+Stuðlagil Klausturselsmegin: {lat: 65.1680, lon: -15.2900, heimild: aætlað}
+Sólheimajökull: {lat: 63.5551, lon: -19.3035, heimild: vk}
+Súgandisey: {lat: 65.0803, lon: -22.7233, heimild: vk}
+Vífilsstaðavatn: {lat: 64.0803, lon: -21.8794, heimild: vk}
+Þrístapar: {lat: 65.5036, lon: -20.3985, heimild: vk}
+# Grenjadalur og Hrútadalur: staðsetning teljara ekki staðfest – ekki sýndir á korti.

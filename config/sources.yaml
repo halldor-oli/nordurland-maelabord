@@ -480,6 +480,16 @@ datasets:
     automated: true
     limitations: "Staðsetning úr kortasjá Ferðamálastofu; sumar úthlutanir eiga við stærri svæði (miðpunktur eða heimilisfang styrkþega). Sveitarfélag fundið út frá hnitum."
     ingest: {connector: framkvaemdasjodur}
+  - id: uos.landsaaetlun
+    source: ferdamalastofa
+    title: Landsáætlun um uppbyggingu innviða – verkefnaáætlun 2024–2026 og bráðaaðgerðir 2023–2024
+    url: https://www.stjornarradid.is/library/02-Rit-skyrslur-og-skrar/URN/Verkefna%C3%A1%C3%A6tlun%20Lands%C3%A1%C3%A6tlunar%202024-2026%20-%2020241127%20endanl%20utg.pdf
+    access: wfs
+    geo_level: municipality
+    time_grain: year
+    automated: true
+    limitations: "Úr kortalagi Ferðamálastofu (ogc.gis.is, landsaaetlun_geom); nær aðeins yfir verkefnaáætlun 2024–2026 og bráðaaðgerðir 2023–2024 – eldri verkefnaáætlanir (2018–2023) eru ekki í laginu. Fjárhæð 2025–2026 er skráð á árið 2025. Áætlun, ekki útgreiðsla."
+    ingest: {connector: landsaaetlun}
 
   # ---------- B, F, G, H ----------
   - id: fms.teljarar
