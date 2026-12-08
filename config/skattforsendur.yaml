@@ -1,0 +1,29 @@
+# Forsendur fyrir mati á hlut hins opinbera (ríkis og sveitarfélaga) í útgjöldum ferðamanna.
+# Notað í reiknivél beins flugs (Flug og aðgengi). Allt eru þetta forsendur eða opinberar fjárhæðir með heimild;
+# niðurstaðan er MAT á beinum skatttekjum, ekki mæling.
+ar: 2026
+vsk:
+  # Virðisaukaskattur er innifalinn í verði; hlutur af greiddu verði = r/(1+r).
+  # Útgjaldaskipting úr RMF-könnuninni (Beint frá Akureyri, sólarhringsútgjöld á mann).
+  flokkar:
+    - {nafn: Gisting, kr_key: daily_spend_lodging, hlutfall: 0.11, heimild: "Gistiþjónusta ber 11% VSK"}
+    - {nafn: Veitingar, kr_key: daily_spend_food, hlutfall: 0.11, heimild: "Matur og veitingaþjónusta 11% VSK (áfengi 24% – ekki aðgreint)"}
+    - {nafn: Afþreying, kr_key: daily_spend_activity, hlutfall: 0.175, heimild: "Blanda: leiðsögn, fólksflutningar og baðstaðir 11%, önnur afþreying 24% – forsenda: helmingur í hvoru þrepi"}
+    - {nafn: Annað (verslun, eldsneyti, bílaleiga o.fl.), kr_key: rest, hlutfall: 0.24, heimild: "Almennt þrep 24% – forsenda"}
+  heimild_url: https://island.is/handbaekur/leidbeiningar-um-virdisaukaskatt-i-ferdathjonustu
+gistinattaskattur:
+  kr_a_einingu: 800        # gististaðir með rekstrarleyfi í flokki II–IV, 2026
+  kr_tjaldsvaedi: 400
+  gestir_a_einingu: 2      # forsenda: tveir gestir á hverja selda gistináttaeiningu
+  heimild_url: https://island.is/handbaekur/leidbeiningar-um-virdisaukaskatt-i-ferdathjonustu/1-sala-a-gistithjonustu
+stadgreidsla:            # 2026, á mánuði
+  midthrep_mork: 498122
+  hathrep_mork: 1398450
+  threp: [0.3149, 0.3799, 0.4629]
+  utsvar: 0.1494           # vegið meðalútsvar – rennur til sveitarfélaga
+  personuafslattur: 72492
+  tryggingagjald: 0.0635   # greitt af launagreiðanda ofan á laun – rennur til ríkis
+  heimild_url: https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2025/12/22/Breytingar-a-stadgreidslu-um-aramotin/
+ekki_med: >-
+  Ekki með: tekjuskattur fyrirtækja, fasteignaskattur af atvinnuhúsnæði (sveitarfélög), hafnar- og lendingargjöld,
+  óbein áhrif (laun hjá birgjum) og afleidd áhrif (neysla launþega). Matið er því lágmark beinna skatttekna.

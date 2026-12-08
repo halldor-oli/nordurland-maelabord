@@ -229,7 +229,7 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
     <div class="grid">
       <div class="card c6"><h3>Gistinætur eftir sveitarfélögum</h3><p class="q" id="q-mun"></p><div class="chart tall" id="ch-mun"></div><div class="foot" data-src="SAM01603"></div></div>
       <div class="card c6"><h3>Gistinætur á hvern íbúa</h3><p class="q">Hlutfallslegt vægi ferðaþjónustu í gistingu. Íbúafjöldi 1. janúar sama árs.</p><div class="chart tall" id="ch-percap"></div><div class="foot" data-src="SAM01603 + MAN02005"></div></div>
-      <div class="card c12"><h3>Samanburðartafla</h3><div class="tblwrap"><table id="tbl-mun"></table></div><div class="q" id="note-fament" style="margin-top:10px"></div><div class="foot" data-src="SAM01603 + MAN02005"></div></div>
+      <div class="card c12"><h3>Samanburðartafla</h3><div class="tblwrap"><table id="tbl-mun"></table></div><p class="q" id="q-mun-tbl" style="margin-top:8px"></p><div class="q" id="note-fament" style="margin-top:10px"></div><div class="foot" data-src="SAM01603 + MAN02005 + TEK02004"></div></div>
       <div class="card c12"><h3>Þróun í einu sveitarfélagi <select id="f-mun" style="margin-left:8px"></select></h3><p class="q">Gistinætur eftir mánuðum frá 2015.</p><div class="chart" id="ch-mun-detail"></div><div class="foot" data-src="SAM01603"></div></div>
       <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Framkvæmdasjóður ferðamannastaða</h3><p class="q" id="q-fs"></p></div>
       <div class="card c6"><h3>Úthlutanir til Norðurlands eftir árum</h3><p class="q">Úthlutaðar styrkupphæðir (m.kr., á verðlagi hvers árs) eftir landshlutum Norðurlands.</p><div class="chart" id="ch-fs-amt"></div><div class="foot" data-src="fms.framkvaemdasjodur"></div></div>
@@ -318,6 +318,9 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
         <p class="q">Reiknivél til að meta stærðargráðu. Forsendur koma úr RMF-könnuninni og ársyfirliti Isavia; þeim má breyta. Niðurstaðan er <b>mat</b>, ekki mæling: könnunin var gerð að vetri og svör um „hefði komið annars“ eru huglæg.</p>
         <div class="assume-grid" id="calc-inputs"></div>
         <div class="kpis" id="calc-out" style="margin-top:12px"></div>
+        <h4 style="margin:16px 0 6px">Hlutur hins opinbera: skattar og gjöld af útgjöldunum (mat)</h4>
+        <div class="tblwrap"><table id="calc-pub"></table></div>
+        <div class="q" id="calc-pub-note" style="margin-top:6px"></div>
         <div class="q" id="calc-note" style="margin-top:8px"></div></div>
     </div>
   </section>
@@ -680,11 +683,32 @@ function munData(y){
   const m={}; MUNY.forEach(r=>{ if(r.measure!=='overnight_stays'||r.nationality!==S.nat)return; (m[r.geo_id] ||= {id:r.geo_id,name:r.geo_name,region:r.region,v:{}}).v[r.y]=r.value; });
   return Object.values(m).filter(d=>S.geo==='nordurland'||d.region===S.geo).map(d=>({...d,cur:d.v[y]??null,prev:d.v[y-1]??null,pop:POP[d.id]?.[y]??null}));
 }
+function munProfile(id,y){
+  // Gagnadrifið snið: hvað segja tölurnar um gerð gistingar? (Hagstofa gefur ekki upp tegund gististaða eftir sveitarfélögum)
+  const yv=(meas,nat)=>MUNY.find(r=>r.geo_id===id&&r.y===y&&r.measure===meas&&r.nationality===nat)?.value??null;
+  const n=yv('overnight_stays','Alls'), a=yv('arrivals','Alls'), f=yv('overnight_stays','Útlendingar');
+  const mm=rows('municipality_monthly').filter(r=>r.geo_id===id&&r.p.startsWith(String(y)));
+  const val=k=>mm.find(r=>r.p===`${y}-${String(k).padStart(2,'0')}`)?.value??null;
+  let summer=0,tot=0,pub=0; for(let k=1;k<=12;k++){ const v=val(k); if(v!=null){pub++; tot+=v; if(k>=5&&k<=9) summer+=v;} }
+  // eins gildi í tveimur mánuðum í röð (þrjú síðustu ár) bendir til áætlunar Hagstofu
+  const twins=[]; for(const yy of [y-2,y-1,y]){ const m2=rows('municipality_monthly').filter(r=>r.geo_id===id&&r.p.startsWith(String(yy))).sort((p1,p2)=>p1.p<p2.p?-1:1); for(let i=1;i<m2.length;i++) if(m2[i].value===m2[i-1].value&&m2[i].value>20) twins.push(`${m2[i-1].p}/${m2[i].p.slice(5)}`); }
+  const parts=[];
+  if(n&&a) parts.push(`gestir gista að meðaltali ${fmt(n/a,2)} nætur`);
+  if(n&&f!=null) parts.push(`${fmt(f/n*100,0)}% gistinátta eru erlendar`);
+  if(tot) parts.push(`${fmt(summer/tot*100,0)}% birtra gistinátta eru í maí–september`);
+  parts.push(`Hagstofa birtir ${pub} af 12 mánuðum`);
+  let txt=parts.length?` (${parts.join('; ')})`:'';
+  if(pub<9) txt+='. Svo margir mánuðir eru faldir að ekki er hægt að lesa árstíðamynstrið úr tölunum';
+  else if(n&&a&&n/a<1.4&&f!=null&&f/n>0.8&&tot&&summer/tot>0.8) txt+='. Mynstrið, stutt stopp, nær eingöngu erlendir gestir og nær allt að sumri, samrýmist fáum litlum gististöðum á leið ferðamanna, t.d. tjaldsvæði og litlu gistiheimili. Ein eða tvær einingar ráða þá allri tölunni';
+  if(twins.length) txt+=`. Sömu gildi birtast í mánuðum í röð (${twins.join(', ')}), sem bendir til að Hagstofa hafi áætlað þá mánuði`;
+  return txt;
+}
 function renderSveitarfelog(){
   const y=S.year; const list=munData(y).sort((a,b)=>(b.cur||0)-(a.cur||0));
   try{ const sm=list.filter(d=>d.pop!=null&&d.pop<500&&d.cur);
     document.getElementById('note-fament').innerHTML=sm.length?'<b>Fámenn sveitarfélög:</b> '+sm.map(d=>{ const base=[2015,2016,2017,2018].map(z=>d.v[z]).filter(v=>v!=null); const b=base.length?base.reduce((a,c)=>a+c,0)/base.length:null;
-      return `${esc(d.name)} (${fmt(d.pop)} íbúar): ${fmt(d.cur)} gistinætur ${y}, um ${fmt(d.cur/d.pop)} á hvern íbúa${b?`; meðaltal 2015–2018 var ${fmt(b)}`:''}`; }).join('. ')+
+      const prof=munProfile(d.id,y);
+      return `${esc(d.name)} (${fmt(d.pop)} íbúar): ${fmt(d.cur)} gistinætur ${y}, um ${fmt(d.cur/d.pop)} á hvern íbúa${b?`; meðaltal 2015–2018 var ${fmt(b)}`:''}${prof}`; }).join('. ')+
       '. Í svona litlum sveitarfélögum getur einn gististaður ráðið öllum tölunum: opnun, stækkun eða lokun eins staðar birtist sem margföldun eða hrun. Hagstofa birtir ekki tölur fyrir mánuði þar sem gististaðir eru of fáir eða lokaðir (eyður), og þá vantar líka heilt ár í samanburð. Hlutfallsbreytingar og tölur á íbúa eru því ekki sambærilegar við stærri sveitarfélög.':''; }catch(e){}
   document.getElementById('q-mun').textContent=`${GEO[S.geo]}, ${y}, gistinætur ${NAT[S.nat]}. Grátt = ${y-1}.`;
   const rev=[...list].reverse();
@@ -704,9 +728,16 @@ function renderSveitarfelog(){
   cp.setOption(op,true);
 
   const tot=list.reduce((a,d)=>a+(d.cur||0),0);
-  const head=['Sveitarfélag','Landshluti',`Gistinætur ${y}`,`Gistinætur ${y-1}`,'Breyting','Hlutdeild',`Íbúar 1.1.${y}`,'Á íbúa'];
+  // launþegar (TEK02004, eftir búsetu): meðaltal mánaða; árið y ef heilt, annars síðasta heila ár
+  const T='Einkennandi greinar ferðaþjónustu';
+  const fullYears=Object.keys(WAG[`ne|Alls|wage_earners`]||{}).reduce((m,k)=>{ const yy=+k.slice(0,4); m[yy]=(m[yy]||0)+1; return m; },{});
+  const yw=fullYears[y]===12?y:Math.max(...Object.keys(fullYears).map(Number).filter(z=>fullYears[z]===12&&z<=y));
+  const avgW=(id,grp)=>{ const e=WAG[`${id}|${grp}|wage_earners`]||{}; let s0=0,n=0; for(let m=1;m<=12;m++){ const v=e[`${yw}-${String(m).padStart(2,'0')}`]; if(v!=null){s0+=v;n++;} } return n===12?s0/12:null; };
+  list.forEach(d=>{ d.wa=avgW(d.id,'Alls'); d.wt=avgW(d.id,T); });
+  const head=['Sveitarfélag','Landshluti',`Gistinætur ${y}`,`Gistinætur ${y-1}`,'Breyting','Hlutdeild',`Íbúar 1.1.${y}`,'Á íbúa',`Launþegar ${yw}`,'Þar af í ferðaþj.','Hlutfall ferðaþj.'];
   document.getElementById('tbl-mun').innerHTML=`<thead><tr>${head.map((h,i)=>`<th class="${i>1?'n':''}">${h}</th>`).join('')}</tr></thead><tbody>`+
-    list.map(d=>{ const ch=d.cur!=null&&d.prev?d.cur/d.prev-1:null; const low=(d.prev||0)<5000; return `<tr><td>${d.name}</td><td>${d.region==='ne'?'NE':'NV'}</td><td class="n">${fmt(d.cur)}</td><td class="n">${fmt(d.prev)}</td><td class="n" style="${low?'color:var(--ink3)':''}" title="${low?'Lágur grunnur – túlka varlega':''}">${pct(ch)}</td><td class="n">${d.cur!=null?fmt(d.cur/tot*100,1)+'%':'–'}</td><td class="n">${fmt(d.pop)}</td><td class="n">${d.cur!=null&&d.pop?fmt(d.cur/d.pop,1):'–'}</td></tr>`; }).join('')+'</tbody>';
+    list.map(d=>{ const ch=d.cur!=null&&d.prev?d.cur/d.prev-1:null; const low=(d.prev||0)<5000; return `<tr><td>${d.name}</td><td>${d.region==='ne'?'NE':'NV'}</td><td class="n">${fmt(d.cur)}</td><td class="n">${fmt(d.prev)}</td><td class="n" style="${low?'color:var(--ink3)':''}" title="${low?'Lágur grunnur – túlka varlega':''}">${pct(ch)}</td><td class="n">${d.cur!=null?fmt(d.cur/tot*100,1)+'%':'–'}</td><td class="n">${fmt(d.pop)}</td><td class="n">${d.cur!=null&&d.pop?fmt(d.cur/d.pop,1):'–'}</td><td class="n">${d.wa!=null?fmt(d.wa):'–'}</td><td class="n">${d.wt!=null?fmt(d.wt):'–'}</td><td class="n">${d.wa&&d.wt!=null?fmt(d.wt/d.wa*100,1)+'%':'–'}</td></tr>`; }).join('')+'</tbody>';
+  document.getElementById('q-mun-tbl').textContent=`Launþegar = meðalfjöldi einstaklinga á mánuði með staðgreiðsluskyldar launagreiðslur ${yw}, eftir búsetu launþega (ekki vinnustað). Ferðaþjónusta = einkennandi greinar ferðaþjónustu (gisting, veitingar, farþegaflutningar, ferðaskrifstofur, bílaleigur o.fl.). Hlutfall = hlutur þeirra af öllum launþegum sveitarfélagsins. Árstíðarstarfsfólk með lögheimili annars staðar telst ekki með. – = Hagstofa birtir ekki (trúnaður) eða ár ekki heilt.`;
 
   const sel=document.getElementById('f-mun'); if(!sel.options.length){ list.forEach(d=>sel.add(new Option(d.name,d.id))); sel.value='mun.akureyri'; sel.onchange=renderMunDetail; }
   renderMunDetail(); renderFramkv();
@@ -920,13 +951,23 @@ function renderCalc(){
   const R=D.rmf_beint, K=R.calculator;
   const ip=rows('flights').filter(r=>r.measure==='international_passengers'&&r.geo_id==='airport.AEY'&&r.value!=null).sort((a,b)=>a.p<b.p?1:-1)[0];
   const intl=ip?.value||K.intl_passengers.fallback, intlY=ip?ip.p.slice(0,4):K.intl_passengers.year;
-  if(!CALC) CALC={pax:intl, arr:K.arrivals_share*100, foreign:60, nights:K.nights_north, spend:K.daily_spend_isk, add:K.additional_share*100};
+  const SK=D.skattar, RF=R.figures;
+  // virkt VSK-hlutfall af greiddu verði út frá útgjaldaskiptingu RMF
+  let vskDef=null, vskParts=[];
+  if(SK&&RF){ const tot=RF.daily_spend_isk.value; let used=0, v=0;
+    SK.vsk.flokkar.forEach(f=>{ const kr=f.kr_key==='rest'?tot-used:(RF[f.kr_key]?.value||0); if(f.kr_key!=='rest') used+=kr; v+=kr*f.hlutfall/(1+f.hlutfall); vskParts.push(`${f.nafn} ${fmt(kr/tot*100,0)}% á ${fmt(f.hlutfall*100,1)}%`); });
+    vskDef=+(v/tot*100).toFixed(1); }
+  if(!CALC) CALC={pax:intl, arr:K.arrivals_share*100, foreign:60, nights:K.nights_north, spend:K.daily_spend_isk, add:K.additional_share*100,
+    vsk:vskDef??13.4, wage:SK?.laun?+(SK.laun.launahlutfall*100).toFixed(1):25, gnt:SK?SK.gistinattaskattur.kr_a_einingu/SK.gistinattaskattur.gestir_a_einingu:400};
   const inputs=[['pax','Millilandafarþegar um AEY á ári',1000,`Isavia, ${intlY} (komur + brottfarir, nýjasta heila ár)`],
     ['arr','Hlutur koma af farþegum (%)',1,'Hver farþegi telst við komu og brottför'],
     ['foreign','Hlutur erlendra farþega (%)',1,'<b>Forsenda</b> (sjálfgefið 60%) – ekki mæld; Íslendingar nýta líka flugið'],
     ['nights','Nætur á Norðurlandi',0.1,'RMF: meðaltal 4,6'],
     ['spend','Útgjöld á mann á sólarhring (kr.)',500,'RMF: 31.463 kr. (verðlag feb. 2025)'],
-    ['add','Hefðu ekki komið án beina flugsins (%)',1,'RMF: 33% líklega/alls ekki; 54% ef óvissir teljast með']];
+    ['add','Hefðu ekki komið án beina flugsins (%)',1,'RMF: 33% líklega/alls ekki; 54% ef óvissir teljast með'],
+    ['vsk','Virðisaukaskattur sem hlutfall af útgjöldum (%)',0.1,`Reiknað: ${vskParts.join('; ')}. VSK er innifalinn í verði.`],
+    ['wage','Laun sem hlutfall af veltu án VSK (%)',0.5,SK?.laun?`Hagstofa ${SK.laun.ar}: laun í einkennandi greinum ferðaþjónustu / VSK-velta sömu greina (landið)`:'Forsenda'],
+    ['gnt','Gistináttaskattur á gistinótt (kr.)',50,'800 kr. á gistieiningu 2026 ÷ 2 gestir (tjaldsvæði 400 kr.)']];
   const box=document.getElementById('calc-inputs');
   if(!box.children.length){ box.innerHTML=inputs.map(([k,l,st,src])=>`<div><label for="c-${k}">${l}</label><input type="number" id="c-${k}" step="${st}" value="${CALC[k]}"><div class="src">${src}</div></div>`).join('');
     inputs.forEach(([k])=>document.getElementById('c-'+k).oninput=e=>{CALC[k]=+e.target.value||0; renderCalc();}); }
@@ -935,6 +976,19 @@ function renderCalc(){
     ['Gistinætur á Norðurlandi',fmt(nights),`þar af um ${fmt(nights*add)} sem annars hefðu ekki orðið`],
     ['Útgjöld á Norðurlandi',fmt(spend/1e6)+' m.kr.','án flugfargjalda og fyrirframgreidds kostnaðar'],
     ['Viðbót vegna beins flugs',fmt(spend*add/1e6)+' m.kr.',`${fmt(CALC.add)}% gesta hefðu líklega eða alls ekki komið`]].map(x=>`<div class="k"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+  // hlutur hins opinbera
+  const L=SK?.laun||{virkt_utsvar:0.1494,virkur_tekjuskattur_rikis:0.0765}; const tg=SK?.stadgreidsla?.tryggingagjald??0.0635;
+  const pub=(sp,ni)=>{ const vsk=sp*CALC.vsk/100, net=sp-vsk, w=net*CALC.wage/100, gnt=ni*CALC.gnt;
+    const utsv=w*L.virkt_utsvar, tsk=w*L.virkur_tekjuskattur_rikis, tryg=w*tg;
+    return {sp,vsk,gnt,tsk,tryg,utsv,rik:vsk+gnt+tsk+tryg,sv:utsv,all:vsk+gnt+tsk+tryg+utsv,w}; };
+  const P1=pub(spend,nights), P2=pub(spend*add,nights*add);
+  const mk=v=>fmt(v/1e6)+' m.kr.';
+  const prow=(lbl,P)=>`<tr><td>${lbl}</td><td class="n">${mk(P.sp)}</td><td class="n">${mk(P.rik)}</td><td class="n">${mk(P.sv)}</td><td class="n"><b>${mk(P.all)}</b></td><td class="n">${fmt(P.all/P.sp*100,1)}%</td></tr>`;
+  document.getElementById('calc-pub').innerHTML=`<thead><tr><th></th><th class="n">Útgjöld ferðamanna</th><th class="n">Ríki</th><th class="n">Sveitarfélög</th><th class="n">Hið opinbera alls</th><th class="n">Hlutfall</th></tr></thead><tbody>${prow('Öll útgjöld gesta með beinu flugi',P1)}${prow('Viðbót vegna beins flugs',P2)}</tbody>`;
+  document.getElementById('calc-pub-note').innerHTML=`<b>Sundurliðun (öll útgjöld):</b> virðisaukaskattur ${mk(P1.vsk)}, gistináttaskattur ${mk(P1.gnt)}, tekjuskattur ríkis af launum ${mk(P1.tsk)}, tryggingagjald ${mk(P1.tryg)} – allt til ríkis; útsvar af launum ${mk(P1.utsv)} til sveitarfélaga. `+
+    `Laun í ferðaþjónustu eru metin sem ${fmt(CALC.wage,1)}% af veltu án VSK (${mk(P1.w)}). Skattar af launum eru reiknaðir á meðallaun ${SK?.laun?fmt(SK.laun.medallaun_manadar)+' kr. á mánuði ('+SK.laun.ar+')':''} með staðgreiðslu 2026: útsvar ${fmt(L.virkt_utsvar*100,2)}%, tekjuskattur ríkis að frádregnum persónuafslætti ${fmt(L.virkur_tekjuskattur_rikis*100,1)}%, tryggingagjald ${fmt(tg*100,2)}%. `+
+    `Útsvar rennur til sveitarfélagsins þar sem launþeginn býr, sem er ekki endilega á Norðurlandi. ${esc(SK?.ekki_med||'')} `+
+    `Heimildir: <a href="${SK?.vsk?.heimild_url||'#'}" target="_blank" rel="noopener">VSK í ferðaþjónustu</a> · <a href="${SK?.gistinattaskattur?.heimild_url||'#'}" target="_blank" rel="noopener">gistináttaskattur</a> · <a href="${SK?.stadgreidsla?.heimild_url||'#'}" target="_blank" rel="noopener">staðgreiðsla 2026</a> · Hagstofa TEK02004 og SAM08050.`;
   document.getElementById('calc-note').innerHTML=`Reikniregla: gestir = farþegar × hlutur koma × hlutur erlendra; gistinætur = gestir × nætur; útgjöld = gistinætur × sólarhringsútgjöld. Sólarhringsútgjöldin í könnuninni ná yfir alla dvölina á Íslandi (5,2 nætur), en 88% gesta dvöldu eingöngu á Norðurlandi. Könnunin var gerð að vetri; sumargestir geta hagað sér öðruvísi. Útgjöldin eru á verðlagi febrúar 2025.`;
 }
 
@@ -1247,7 +1301,7 @@ function renderSamkeppni(){
   document.getElementById('comp-ins').innerHTML=ins.map(i=>`<div class="in ${i.tone}"><span class="t">${i.tone==='pos'?'▲':'▼'} ${i.topic}</span>${i.text}</div>`).join('');
   const hi=g=>g==='nordurland'; const isl=g=>g==='is';
   const short=n=>n.replace('Höfuðborgarsvæðið','Höfuðborgarsv.');
-  document.getElementById('q-comp-total').textContent=(dom?`Ársgistinætur${NL} ${Y} eftir landshlutum. Grátt = 2019.`:`Ársgistinætur${NL} ${Y}. Grátt = 2019 (Norrbotten frá 2020, Finnmark frá 2022 vegna breyttrar svæðaskipunar).`);
+  document.getElementById('q-comp-total').textContent=(dom?`Ársgistinætur${NL} ${Y} eftir landshlutum. Grátt = 2019.`:`Ársgistinætur${NL} ${Y}. Grátt = 2019 (Norrbotten frá 2020 þar sem eldri ársgögn vantar; Finnmark frá 2022 þar sem SSB birtir ekki alla mánuði fyrr af trúnaðarástæðum).`);
   hbar('ch-comp-total',L.map(x=>({name:short(x.name),v:NV(x.years[Y]),v0:NV(x.years['2019']),hi:hi(x.geo),isl:isl(x.geo)})),{prev:'2019'});
   // vísitala
   const ci=chart('ch-comp-idx'), oi=baseOpt(); const yrs=[]; for(let y=2019;y<=2025;y++) yrs.push(String(y));
@@ -1309,7 +1363,8 @@ function renderSamkeppni(){
       yt.rows.concat(isRow?[isRow]:[]).sort((a,b)=>b.ch-a.ch).map(r=>`<tr style="${hi(r.geo)?'font-weight:700':isl(r.geo)?'color:var(--ink2);font-style:italic':''}"><td>${r.name}</td><td>${r.country}</td><td class="n">${fmt(r.y2026)}</td><td class="n">${fmt(r.y2025)}</td><td class="n" style="color:${r.ch>=0?C.s4:C.s2}">${pct(r.ch)}</td><td class="n">${pct(r.ch19,0)}</td></tr>`).join('')+'</tbody>';
   }
   document.getElementById('comp-notes').innerHTML='<ul style="margin:0;padding-left:18px">'+Object.values(c.notes).map(n=>`<li>${n}</li>`).join('')+
-    '<li>Noregur: SSB töflur 14162/14165/14168 (allar gistitegundir: hótel, tjaldsvæði, sumarhús og farfuglaheimili). Finnland: Hagstofa Finnlands 11iz/11ix (allar gistitegundir). Svæðaskipan Noregs breyttist 2020 og aftur 2024 (Troms og Finnmark sameinuð og aðskilin), svo samfelldar raðir ná mislangt aftur.</li>'+
+    '<li>Noregur: SSB töflur 14162/14165/14168 (allar gistitegundir: hótel, tjaldsvæði, sumarhús og farfuglaheimili). Finnland: Hagstofa Finnlands 11iz/11ix (allar gistitegundir). Tafla 14162 er endurreiknuð aftur til 2016 miðað við fylkjaskipan frá 2024, svo Troms er sama svæði öll árin. Í Finnmark vantar suma mánuði fyrir 2022 (trúnaður), og þá er árið ekki reiknað. Tölurnar eiga við fylkið Troms, ekki sveitarfélagið Tromsø eitt.</li>'+
+    '<li>Troms 2019→2025 (sannreynt við SSB 8.12.2026): allar gistinætur +35% (1,50 m → 2,03 m), erlendar +82%, hótel +17%. Sumarhús og farfuglaheimili hafa rúmlega fjórfaldast (76 þús. → 326 þús.) og skýra stóran hluta vaxtarins.</li>'+
     '<li>Utan sumars = október–apríl. Dvalarlengd = gistinætur ÷ komur gesta á gististað; gestur sem gistir á tveimur stöðum telst tvisvar, sem lækkar dvalarlengd á svæðum þar sem fólk ferðast á milli staða (t.d. hringvegurinn).</li></ul>';
   setFoot();
 }

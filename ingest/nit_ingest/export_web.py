@@ -161,6 +161,35 @@ def main() -> int:
     if rb.exists():
         import yaml
         payload["rmf_beint"] = yaml.safe_load(rb.read_text(encoding="utf-8"))
+    sk = ROOT / "config" / "skattforsendur.yaml"
+    if sk.exists():
+        import yaml
+        cfg = yaml.safe_load(sk.read_text(encoding="utf-8"))
+        with psycopg.connect(dsn) as c6:
+            rows_ = c6.execute("""
+                WITH w AS (SELECT extract(year from period)::int y, sum(value) wages, count(*) n,
+                                  avg(NULL::numeric) e FROM mart.obs_with_north
+                           WHERE dataset_id='hagstofa.TEK02004' AND geo_id='is' AND measure='wages'
+                             AND dims->>'industry_group'='Einkennandi greinar ferðaþjónustu' AND value IS NOT NULL GROUP BY 1),
+                     e AS (SELECT extract(year from period)::int y, avg(value) earners FROM mart.obs_with_north
+                           WHERE dataset_id='hagstofa.TEK02004' AND geo_id='is' AND measure='wage_earners'
+                             AND dims->>'industry_group'='Einkennandi greinar ferðaþjónustu' AND value IS NOT NULL GROUP BY 1),
+                     v AS (SELECT extract(year from period)::int y, sum(value) vat, count(*) n FROM mart.obs_with_north
+                           WHERE dataset_id='hagstofa.SAM08050' AND geo_id='is' AND dims->>'industry'='Alls' AND value IS NOT NULL GROUP BY 1)
+                SELECT w.y, w.wages, v.vat, e.earners FROM w JOIN v USING (y) JOIN e USING (y)
+                WHERE w.n=12 AND v.n=6 ORDER BY w.y DESC LIMIT 1""").fetchall()
+        if rows_:
+            y, wages, vat, earners = rows_[0]
+            st = cfg["stadgreidsla"]
+            mw = float(wages) * 1e6 / float(earners) / 12  # meðallaun á launþega á mánuði
+            tax = min(mw, st["midthrep_mork"]) * st["threp"][0] + max(0, min(mw, st["hathrep_mork"]) - st["midthrep_mork"]) * st["threp"][1] \
+                + max(0, mw - st["hathrep_mork"]) * st["threp"][2] - st["personuafslattur"]
+            tax = max(tax, 0)
+            utsvar = st["utsvar"] * mw
+            cfg["laun"] = {"ar": y, "launahlutfall": float(wages) / float(vat), "medallaun_manadar": mw,
+                           "virkt_utsvar": min(utsvar, tax) / mw, "virkur_tekjuskattur_rikis": max(tax - utsvar, 0) / mw,
+                           "heimild": f"Hagstofa TEK02004 (laun í einkennandi greinum ferðaþjónustu, landið) / SAM08050 (VSK-velta sömu greina), {y}"}
+        payload["skattar"] = cfg
     bm = ROOT / "config" / "forecast_benchmarks.yaml"
     if bm.exists():
         import yaml
