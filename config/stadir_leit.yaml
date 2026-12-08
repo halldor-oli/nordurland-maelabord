@@ -1,0 +1,86 @@
+# Staðir á Norðurlandi sem leitargreiningin (Gervigreind og efni → Staðir sem fólk leitar að) raðar.
+# slug: brot sem koma fyrir í slóðum (landing page) á nordurland.is / northiceland.is (lágstafir, án kommu).
+# Síða telst til staðar ef einhver hluti slóðarinnar (milli /) inniheldur slug-brot.
+# vetur: true = staður sem er aðgengilegur og eftirsóknarverður að vetri (vetrarvara, opið allt árið eða vetrarafþreying).
+# Röð skiptir máli: sértækari staðir fyrst (t.d. Mývatn Nature Baths á undan Mývatni).
+stadir:
+  - {nafn: Jarðböðin við Mývatn, en: Myvatn Nature Baths, slug: [nature-baths, jardbodin, myvatn-nature], tegund: baðstaður, svf: Skútustaðahreppur/Þingeyjarsveit, vetur: true}
+  - {nafn: Skógarböðin, en: Forest Lagoon, slug: [forest-lagoon, skogarbodin], tegund: baðstaður, svf: Svalbarðsstrandarhreppur, vetur: true}
+  - {nafn: GeoSea sjóböðin, en: GeoSea Geothermal Sea Baths, slug: [geosea, sjobodin], tegund: baðstaður, svf: Norðurþing, vetur: true}
+  - {nafn: Bjórböðin, en: Beer Spa, slug: [beer-spa, bjorbodin], tegund: baðstaður, svf: Dalvíkurbyggð, vetur: true}
+  - {nafn: Hlíðarfjall, en: Hlidarfjall ski area, slug: [hlidarfjall], tegund: skíðasvæði, svf: Akureyrarbær, vetur: true}
+  - {nafn: Tröllaskagi, en: Troll Peninsula, slug: [trollaskagi, troll-peninsula], tegund: svæði, svf: Fjallabyggð/Dalvíkurbyggð, vetur: true}
+  - {nafn: Demantshringurinn, en: Diamond Circle, slug: [diamond-circle, demantshringur], tegund: leið, svf: Norðurland eystra, vetur: false}
+  - {nafn: Norðurstrandarleið, en: Arctic Coast Way, slug: [arctic-coast-way, nordurstrandarleid], tegund: leið, svf: Norðurland, vetur: false}
+  - {nafn: Vatnsdalshólar, en: Vatnsdalsholar hills, slug: [vatnsdalsholar], tegund: náttúra, svf: Húnabyggð, vetur: false}
+  - {nafn: Laugarbakki, en: Laugarbakki, slug: [laugarbakki], tegund: þorp, svf: Húnaþing vestra, vetur: true}
+  - {nafn: Grettislaug og Reykir, en: Grettislaug hot pool, slug: [reykir-reykjastrond, grettislaug], tegund: baðstaður, svf: Skagafjörður, vetur: true}
+  - {nafn: Skíðasvæðið í Siglufirði, en: Siglufjordur ski area, slug: [siglufjordur-ski-area, skardsdalur], tegund: skíðasvæði, svf: Fjallabyggð, vetur: true}
+  - {nafn: Böggvisstaðafjall, en: Dalvik ski area, slug: [boggvisstadafjall], tegund: skíðasvæði, svf: Dalvíkurbyggð, vetur: true}
+  - {nafn: Jólagarðurinn, en: The Christmas Garden, slug: [christmas-garden, jolagardurinn], tegund: afþreying, svf: Eyjafjarðarsveit, vetur: true}
+  - {nafn: Selasetur Íslands, en: Icelandic Seal Center, slug: [seal-center, selasetur], tegund: afþreying, svf: Húnaþing vestra, vetur: true}
+  - {nafn: Goðafoss, en: Godafoss, slug: [godafoss], tegund: foss, svf: Þingeyjarsveit, vetur: true}
+  - {nafn: Dettifoss, en: Dettifoss, slug: [dettifoss], tegund: foss, svf: Norðurþing, vetur: true}
+  - {nafn: Selfoss (Jökulsárgljúfrum), en: Selfoss waterfall, slug: [selfoss], tegund: foss, svf: Norðurþing, vetur: false}
+  - {nafn: Aldeyjarfoss, en: Aldeyjarfoss, slug: [aldeyjarfoss], tegund: foss, svf: Þingeyjarsveit, vetur: false}
+  - {nafn: Hverir við Námafjall, en: Hverir / Namafjall, slug: [hverir, namafjall, namaskard], tegund: jarðhiti, svf: Þingeyjarsveit, vetur: true}
+  - {nafn: Dimmuborgir, en: Dimmuborgir, slug: [dimmuborgir], tegund: náttúra, svf: Þingeyjarsveit, vetur: true}
+  - {nafn: Grjótagjá, en: Grjotagja, slug: [grjotagja], tegund: náttúra, svf: Þingeyjarsveit, vetur: true}
+  - {nafn: Krafla og Víti, en: Krafla / Viti, slug: [krafla, viti-crater], tegund: náttúra, svf: Þingeyjarsveit, vetur: false}
+  - {nafn: Hverfjall, en: Hverfjall, slug: [hverfjall, hverfell], tegund: náttúra, svf: Þingeyjarsveit, vetur: true}
+  - {nafn: Skútustaðagígar, en: Skutustadagigar pseudocraters, slug: [skutustadagigar, pseudocrater], tegund: náttúra, svf: Þingeyjarsveit, vetur: true}
+  - {nafn: Höfði við Mývatn, en: Hofdi (Lake Myvatn), slug: [hofdi], tegund: náttúra, svf: Þingeyjarsveit, vetur: true}
+  - {nafn: Mývatn, en: Lake Myvatn, slug: [myvatn], tegund: svæði, svf: Þingeyjarsveit, vetur: true}
+  - {nafn: Ásbyrgi, en: Asbyrgi, slug: [asbyrgi], tegund: náttúra, svf: Norðurþing, vetur: false}
+  - {nafn: Hljóðaklettar, en: Hljodaklettar, slug: [hljodaklettar], tegund: náttúra, svf: Norðurþing, vetur: false}
+  - {nafn: Jökulsárgljúfur, en: Jokulsargljufur canyon, slug: [jokulsargljufur, vatnajokull-national-park], tegund: náttúra, svf: Norðurþing, vetur: false}
+  - {nafn: Húsavík, en: Husavik, slug: [husavik], tegund: bær, svf: Norðurþing, vetur: true}
+  - {nafn: Akureyri, en: Akureyri, slug: [akureyri], tegund: bær, svf: Akureyrarbær, vetur: true}
+  - {nafn: Siglufjörður, en: Siglufjordur, slug: [siglufjordur, siglufjordur], tegund: bær, svf: Fjallabyggð, vetur: true}
+  - {nafn: Héðinsfjörður, en: Hedinsfjordur, slug: [hedinsfjordur], tegund: náttúra, svf: Fjallabyggð, vetur: false}
+  - {nafn: Ólafsfjörður, en: Olafsfjordur, slug: [olafsfjordur], tegund: bær, svf: Fjallabyggð, vetur: true}
+  - {nafn: Dalvík, en: Dalvik, slug: [dalvik], tegund: bær, svf: Dalvíkurbyggð, vetur: true}
+  - {nafn: Hrísey, en: Hrisey, slug: [hrisey], tegund: eyja, svf: Akureyrarbær, vetur: false}
+  - {nafn: Grímsey, en: Grimsey, slug: [grimsey], tegund: eyja, svf: Akureyrarbær, vetur: false}
+  - {nafn: Hauganes, en: Hauganes, slug: [hauganes], tegund: þorp, svf: Dalvíkurbyggð, vetur: true}
+  - {nafn: Hjalteyri, en: Hjalteyri, slug: [hjalteyri], tegund: þorp, svf: Hörgársveit, vetur: false}
+  - {nafn: Vaglaskógur, en: Vaglaskogur forest, slug: [vaglaskogur], tegund: náttúra, svf: Þingeyjarsveit, vetur: false}
+  - {nafn: Laugar í Reykjadal, en: Laugar, slug: [laugar], tegund: þorp, svf: Þingeyjarsveit, vetur: true}
+  - {nafn: Grenivík, en: Grenivik, slug: [grenivik], tegund: þorp, svf: Grýtubakkahreppur, vetur: true}
+  - {nafn: Grenjaðarstaður, en: Grenjadarstadur turf farm, slug: [grenjadarstadur], tegund: menning, svf: Þingeyjarsveit, vetur: false}
+  - {nafn: Laufás, en: Laufas turf house, slug: [laufas], tegund: menning, svf: Grýtubakkahreppur, vetur: false}
+  - {nafn: Raufarhöfn og Heimskautsgerðið, en: Arctic Henge, slug: [raufarhofn, arctic-henge, heimskautsgerdi], tegund: þorp, svf: Norðurþing, vetur: true}
+  - {nafn: Kópasker, en: Kopasker, slug: [kopasker], tegund: þorp, svf: Norðurþing, vetur: false}
+  - {nafn: Þórshöfn og Langanes, en: Thorshofn / Langanes, slug: [thorshofn, langanes], tegund: svæði, svf: Langanesbyggð, vetur: false}
+  - {nafn: Illugastaðir (selir), en: Illugastadir seal watching, slug: [illugastadir], tegund: náttúra, svf: Húnaþing vestra, vetur: false}
+  - {nafn: Kálfshamarsvík, en: Kalfshamarsvik, slug: [kalfshamarsvik], tegund: náttúra, svf: Skagabyggð/Skagaströnd, vetur: false}
+  - {nafn: Hvítserkur, en: Hvitserkur, slug: [hvitserkur], tegund: náttúra, svf: Húnaþing vestra, vetur: true}
+  - {nafn: Vatnsnes, en: Vatnsnes peninsula, slug: [vatnsnes], tegund: svæði, svf: Húnaþing vestra, vetur: true}
+  - {nafn: Kolugljúfur, en: Kolugljufur canyon, slug: [kolugljufur, kolugjufur], tegund: náttúra, svf: Húnaþing vestra, vetur: false}
+  - {nafn: Borgarvirki, en: Borgarvirki, slug: [borgarvirki], tegund: náttúra, svf: Húnaþing vestra, vetur: false}
+  - {nafn: Hvammstangi, en: Hvammstangi, slug: [hvammstangi], tegund: bær, svf: Húnaþing vestra, vetur: true}
+  - {nafn: Blönduós, en: Blonduos, slug: [blonduos], tegund: bær, svf: Húnabyggð, vetur: true}
+  - {nafn: Skagaströnd, en: Skagastrond, slug: [skagastrond], tegund: bær, svf: Skagaströnd, vetur: false}
+  - {nafn: Þrístapar, en: Thristapar, slug: [thristapar], tegund: menning, svf: Húnabyggð, vetur: false}
+  - {nafn: Hveravellir, en: Hveravellir, slug: [hveravellir], tegund: hálendi, svf: Húnabyggð, vetur: false}
+  - {nafn: Reykjafoss, en: Reykjafoss (Skagafjordur), slug: [reykjafoss], tegund: foss, svf: Skagafjörður, vetur: true}
+  - {nafn: Glaumbær, en: Glaumbaer turf farm, slug: [glaumbaer], tegund: menning, svf: Skagafjörður, vetur: false}
+  - {nafn: Hofsós, en: Hofsos, slug: [hofsos], tegund: þorp, svf: Skagafjörður, vetur: true}
+  - {nafn: Hólar í Hjaltadal, en: Holar, slug: [holar], tegund: menning, svf: Skagafjörður, vetur: false}
+  - {nafn: Drangey, en: Drangey island, slug: [drangey], tegund: eyja, svf: Skagafjörður, vetur: false}
+  - {nafn: Sauðárkrókur, en: Saudarkrokur, slug: [saudarkrokur], tegund: bær, svf: Skagafjörður, vetur: true}
+  - {nafn: Varmahlíð, en: Varmahlid, slug: [varmahlid], tegund: þorp, svf: Skagafjörður, vetur: true}
+  - {nafn: Skagafjörður, en: Skagafjordur, slug: [skagafjordur], tegund: svæði, svf: Skagafjörður, vetur: true}
+  - {nafn: Tindastóll, en: Tindastoll ski area, slug: [tindastoll], tegund: skíðasvæði, svf: Skagafjörður, vetur: true}
+  - {nafn: Hraunsvatn, en: Hraunsvatn, slug: [hraunsvatn], tegund: gönguleið, svf: Hörgársveit, vetur: false}
+
+# Slóðir sem eru ekki taldar til staðar (gisting, samgöngur, viðburðir o.fl. sýna annan ásetning en áhuga á stað)
+utiloka: [camping, tjaldsvaedi, campsite, toll-roads, vadlaheidi, ferry, ferjan, golf, events, gisting-og-veitingar, food-accommodation, moya]
+# Þemu sem fólk leitar að (sýnd sér, ekki í röðun staða)
+themu:
+  - {nafn: Norðurljós, slug: [northern-lights, nordurljos], vetur: true}
+  - {nafn: Skíði og vetrarafþreying, slug: [ski, skiing, winter-activities, skidi], vetur: true}
+  - {nafn: Náttúruböð og sundlaugar, slug: [geothermal-baths, bathing-wellness, badstadir, swimming-pool, sundlaugar, bod], vetur: true}
+  - {nafn: Hvalaskoðun, slug: [whale-watching, hvalaskodun], vetur: false}
+  - {nafn: Gönguleiðir, slug: [hiking, hiking-routes, gonguleidir], vetur: false}
+  - {nafn: Beint flug til Akureyrar, slug: [direct-flights, beint-flug, beintflug], vetur: true}

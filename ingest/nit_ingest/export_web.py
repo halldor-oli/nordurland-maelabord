@@ -173,6 +173,13 @@ def main() -> int:
             payload["fms_konnun"] = fms_konnun.build(ts, int(_re.search(r"(\d{4})", ts.name).group(1)))
         except Exception as e:  # noqa: BLE001
             print(f"  ! ferðahegðunarkönnun mistókst: {e}")
+    try:
+        from . import place_search
+        ps = place_search.build(ROOT)
+        if ps:
+            payload["place_search"] = ps
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! leitargreining staða mistókst: {e}")
     tc = ROOT / "config" / "teljarastadir.yaml"
     if tc.exists():
         import yaml

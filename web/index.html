@@ -141,6 +141,11 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:99999;background:#
 .rs h4{margin:0 0 4px;font-size:15px;color:var(--ink)} .rs .meta{font-size:11.5px;color:var(--ink3);margin-bottom:6px}
 .rs .meta span{display:inline-block;background:#f1eff7;border-radius:8px;padding:1px 7px;margin:0 4px 3px 0;color:var(--ink2)}
 .rs p{margin:4px 0;font-size:13px;line-height:1.45;color:var(--ink2)} .rs p b{color:var(--ink)}
+.psw{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:8px}
+.psw .it{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;display:flex;gap:10px;align-items:flex-start}
+.psw .rk{font-weight:700;color:var(--brand-purple);min-width:22px;font-size:15px}
+.psw .nm{font-weight:600;color:var(--ink);font-size:13.5px} .psw .mt{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.psw .bd{display:inline-block;font-size:10.5px;border-radius:8px;padding:0 6px;margin-left:4px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -298,6 +303,11 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
       <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Er áfangastaðurinn að fá minni athygli – eða athygli á nýjum stöðum?</h3><div id="efni-case"></div></div>
       <div class="card c5"><h3>Hvert sendir gervigreind fólk?</h3><p class="q">Tegund lendingarsíðu, smellir úr gervigreind síðustu 12 mánuði.</p><div class="chart" id="ch-efni-kinds"></div><div class="foot" data-src="ga4"></div></div>
       <div class="card c7"><h3>Síður sem gervigreind vísar oftast á</h3><p class="q">Síðustu 12 mánuðir. Sértækar síður um staði, leiðir og fyrirtæki eru áberandi.</p><div class="tblwrap" style="max-height:380px"><table id="tbl-efni-pages" class="bm"></table></div><div class="foot" data-src="ga4"></div></div>
+      <div class="card c12" style="border-top:3px solid var(--brand-orange)"><h3 style="font-size:17px;color:#b8441a">Staðir sem fólk leitar að</h3><p class="q" id="q-ps"></p><div class="kpis" id="kpi-ps"></div></div>
+      <div class="card c7"><h3>Topp 20: vinsælustu staðirnir á Norðurlandi í leit</h3><p class="q" id="q-ps-top"></p><div class="tblwrap" style="max-height:640px"><table id="tbl-ps-top"></table></div><div class="foot" data-src="ga4.windsor"></div></div>
+      <div class="card c5"><h3>Hvað leitar fólk að? Þemu</h3><p class="q" id="q-ps-th"></p><div class="chart" id="ch-ps-th" style="height:300px"></div>
+        <h4 style="margin:12px 0 4px">Staðir sem gervigreind vísar á</h4><p class="q">Smellir úr ChatGPT, Gemini, Perplexity, Copilot og Claude á síður um staðinn (öll tiltæk gögn).</p><div class="chart" id="ch-ps-ai" style="height:300px"></div><div class="foot" data-src="ga4.windsor"></div></div>
+      <div class="card c12"><h3>30 staðir til að nefna í vetrarefni</h3><p class="q" id="q-ps-w"></p><div class="psw" id="ps-winter"></div><div class="foot" data-src="ga4.windsor"></div></div>
       <div class="card c12"><h3>Tækifæri í efnisgerð fyrir norðlensk fyrirtæki</h3><p class="q">Byggt á gögnunum í mælaborðinu. Tölurnar uppfærast sjálfkrafa.</p><div class="opps" id="efni-opps"></div></div>
       <div class="card c12"><h3>Tilbúnar kvaðningar (prompts)</h3><p class="q">Afritaðu, fylltu inn í hornklofana og notaðu í ChatGPT, Claude, Gemini eða sambærilegu. Kvaðningarnar banna gervigreindinni að giska á staðreyndir – þú gefur þær, hún skrifar.</p><div id="efni-prompts"></div></div>
       <div class="card c12"><h3>Lykilforsendur: gervigreind og persónulegt efni</h3><div class="princ" id="efni-princ"></div><div class="q" id="efni-src" style="margin-top:12px"></div></div>
@@ -414,7 +424,8 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
     <div class="grid">
       <div class="card c6"><h3>Launþegar í ferðaþjónustu</h3><p class="q">Fjöldi einstaklinga með launagreiðslur frá einkennandi greinum ferðaþjónustu, eftir mánuðum.</p><div class="chart" id="ch-earners"></div><div class="foot" data-src="TEK02004"></div></div>
       <div class="card c6"><h3>Hlutdeild ferðaþjónustu af öllum launagreiðslum</h3><p class="q">Ársgrundvöllur; valið svæði borið saman við landið.</p><div class="chart" id="ch-wageshare"></div><div class="foot" data-src="TEK02004"></div></div>
-      <div class="card c12"><h3>Vægi ferðaþjónustu eftir sveitarfélögum</h3><p class="q" id="q-wagemun"></p><div class="chart tall" id="ch-wagemun"></div><div class="foot" data-src="TEK02004"></div></div>
+      <div class="card c12"><h3>Vægi ferðaþjónustu eftir sveitarfélögum</h3><p class="q" id="q-wagemun"></p><div class="chart tall" id="ch-wagemun"></div>
+        <div class="tblwrap" style="margin-top:10px"><table id="tbl-wagemun"></table></div><div class="foot" data-src="TEK02004"></div></div>
     </div>
   </section>
 
@@ -523,6 +534,7 @@ const SRC = {
   'uos.landsaaetlun':['Landsáætlun um uppbyggingu innviða – verkefnaáætlun 2024–2026 (kortalag Ferðamálastofu)','https://www.stjornarradid.is/library/02-Rit-skyrslur-og-skrar/URN/Verkefna%C3%A1%C3%A6tlun%20Lands%C3%A1%C3%A6tlunar%202024-2026%20-%2020241127%20endanl%20utg.pdf'],
   'teljarastadir':['Hnit teljara: viðkomustaðalag Ferðamálastofu (ogc.gis.is) – config/teljarastadir.yaml','https://github.com/halldor-oli/nordurland-maelabord/blob/main/config/teljarastadir.yaml'],
   'fms.ferdahegdun':['Ferðamálastofa – Ferðahegðunarkönnun, töflusett','https://www.ferdamalastofa.is/is/tolur-og-utgafur/kannanir-og-rannsoknir'],
+  'ga4.windsor':['Google Analytics 4 (nordurland.is / northiceland.is) um Windsor.ai – lendingarsíður eftir rás','https://www.nordurland.is'],
   'fms.framkvaemdasjodur':['Ferðamálastofa – Framkvæmdasjóður ferðamannastaða','https://www.ferdamalastofa.is/is/um-ferdamalastofu/framkvaemdasjodur-ferdamannastada'],
   'fms.konnun':['Ferðamálastofa – landamærarannsókn (Mælaborð ferðaþjónustunnar)','https://www.maelabordferdathjonustunnar.is/dvalarlengd-og-gistimati'],
   'skemmtiskip':['Tekjumat: forsendur í config/skemmtiskip.yaml (RMF-kannanir, vísitala neysluverðs)','https://github.com/halldor-oli/nordurland-maelabord/blob/main/config/skemmtiskip.yaml'],
@@ -1227,7 +1239,8 @@ function renderEfnahagur(){
   const muns=[...new Set(Object.keys(WAG).filter(k=>k.startsWith('mun.')).map(k=>k.split('|')[0]))];
   const yy=Math.max(...yearsOf(WAG[`ne|${T}|wages`]).filter(y=>Object.keys(WAG[`ne|${T}|wages`]).filter(k=>k.startsWith(y)).length===12));
   const names=Object.fromEntries(MUNY.map(r=>[r.geo_id,[r.geo_name,r.region]]));
-  const arr=muns.filter(id=>S.geo==='nordurland'||names[id]?.[1]===S.geo).map(id=>{ const t=WAG[`${id}|${T}|wages`]||{}, a=WAG[`${id}|Alls|wages`]||{}; let st=0,sa=0,n=0; for(let m=1;m<=12;m++){const k=`${yy}-${String(m).padStart(2,'0')}`; if(t[k]!=null&&a[k]!=null){st+=t[k];sa+=a[k];n++;}} return {name:names[id]?.[0]||id,v:n===12?st/sa*100:null}; }).filter(d=>d.v!=null).sort((a,b)=>a.v-b.v);
+  const arr=muns.filter(id=>S.geo==='nordurland'||names[id]?.[1]===S.geo).map(id=>{ const t=WAG[`${id}|${T}|wages`]||{}, a=WAG[`${id}|Alls|wages`]||{}; let st=0,sa=0,n=0; for(let m=1;m<=12;m++){const k=`${yy}-${String(m).padStart(2,'0')}`; if(t[k]!=null&&a[k]!=null){st+=t[k];sa+=a[k];n++;}} const avg=grp=>{ const e=WAG[`${id}|${grp}|wage_earners`]||{}; let s0=0,c0=0; for(let m=1;m<=12;m++){ const v=e[`${yy}-${String(m).padStart(2,'0')}`]; if(v!=null){s0+=v;c0++;} } return c0===12?s0/12:null; };
+    return {id,name:names[id]?.[0]||id,v:n===12?st/sa*100:null,wa:avg('Alls'),wt:avg(T),ws:n===12?st:null}; }).filter(d=>d.v!=null).sort((a,b)=>a.v-b.v);
   document.getElementById('q-wagemun').textContent=`Hlutdeild einkennandi greina ferðaþjónustu af öllum launagreiðslum íbúa, ${yy}. Sveitarfélög þar sem Hagstofa birtir ekki tölu (trúnaður) eru ekki sýnd.`;
   const cm=chart('ch-wagemun'), om=baseOpt(); om.legend.show=false;
   om.tooltip={...om.tooltip,axisPointer:{type:'shadow'},valueFormatter:v=>fmt(v,1)+'%'};
@@ -1235,6 +1248,11 @@ function renderEfnahagur(){
   om.yAxis={type:'category',data:arr.map(d=>d.name),axisTick:{show:false},axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.ink2}};
   om.series=[{name:'Hlutdeild',type:'bar',data:arr.map(d=>+d.v.toFixed(1)),barMaxWidth:12,itemStyle:{color:C.s1,borderRadius:[0,3,3,0]}}];
   cm.setOption(om,true);
+  const tb=arr.slice().sort((a,b)=>b.v-a.v), sumA=tb.reduce((x,d)=>x+(d.wa||0),0), sumT=tb.reduce((x,d)=>x+(d.wt||0),0);
+  document.getElementById('tbl-wagemun').innerHTML=`<thead><tr><th>Sveitarfélag</th><th class="n">Vægi ferðaþjónustu (launagreiðslur)</th><th class="n">Launþegar alls ${yy}</th><th class="n">Launþegar í ferðaþjónustu</th><th class="n">Hlutfall launþega í ferðaþj.</th><th class="n">Launagreiðslur ferðaþj. (m.kr.)</th></tr></thead><tbody>`+
+    tb.map(d=>`<tr><td>${esc(d.name)}</td><td class="n"><b>${fmt(d.v,1)}%</b></td><td class="n">${d.wa!=null?fmt(d.wa):'–'}</td><td class="n">${d.wt!=null?fmt(d.wt):'–'}</td><td class="n">${d.wa&&d.wt!=null?fmt(d.wt/d.wa*100,1)+'%':'–'}</td><td class="n">${d.ws!=null?fmt(d.ws,0):'–'}</td></tr>`).join('')+
+    `<tr style="font-weight:700"><td>Samtals (birt sveitarfélög)</td><td></td><td class="n">${fmt(sumA)}</td><td class="n">${fmt(sumT)}</td><td class="n">${sumA?fmt(sumT/sumA*100,1)+'%':''}</td><td></td></tr></tbody>`;
+  document.getElementById('q-wagemun').textContent=`Hlutdeild einkennandi greina ferðaþjónustu af öllum launagreiðslum íbúa, ${yy}. Í töflunni er líka meðalfjöldi launþega á mánuði (eftir búsetu, ekki vinnustað). Sveitarfélög þar sem Hagstofa birtir ekki tölu (trúnaður) eru ekki sýnd.`;
 }
 
 // --- GÖGN ---
@@ -1835,7 +1853,45 @@ function renderCruiseEcon(){
 }
 
 // --- GERVIGREIND OG EFNISGERÐ ---
+function renderPlaceSearch(){
+  const P=D.place_search, box=document.getElementById('q-ps'); if(!P){ box.textContent='Leitargögn fundust ekki.'; return; }
+  const pc=v=>v==null?'–':(v>=0?'+':'')+fmt(v*100,0)+'%', col=v=>v==null?'var(--ink3)':v>=0.05?C.s4:v<=-0.05?C.s2:'var(--ink2)';
+  box.innerHTML=`Hvaða staði á Norðurlandi finnur fólk þegar það leitar á Google, og hvert vísar gervigreind því? Byggt á heimsóknum sem hefjast á síðu um staðinn á nordurland.is / northiceland.is, eftir lífræna leit og eftir smell úr gervigreind. Uppfært mánaðarlega, síðast með gögnum til ${P.last}. `+
+    `<b>Athugið:</b> þetta er eftirspurn sem nær til <i>okkar</i> vefjar og ræðst líka af því hve vel síðurnar raðast í leit. Þetta er ekki Google Trends (sjá fyrirvara neðst). ${esc(P.method)}`;
+  const tw=P.themes.find(t=>/Norðurljós/.test(t.nafn)), ts=P.themes.find(t=>/Skíði/.test(t.nafn)), tf=P.themes.find(t=>/flug/.test(t.nafn));
+  const top=P.top20[0], w1=P.winter30[0], aiTop=[...P.top20].sort((a,b)=>b.ai_all-a.ai_all)[0];
+  document.getElementById('kpi-ps').innerHTML=[
+    ['Vinsælasti staðurinn',esc(top.nafn),`${fmt(top.org12)} heimsóknir úr leit síðustu 12 mánuði`],
+    ['Vinsælast að vetri',esc(w1.nafn),`vetur ${P.winter[0]}–${P.winter[1]}`],
+    ['Mest vísað á af gervigreind',esc(aiTop.nafn),`${fmt(aiTop.ai_all)} smellir úr gervigreind`],
+    ['Leit að beinu flugi, vetur',tf?fmt(tf.orgw):'–',tf&&tf.orgw_prev?`${pc(tf.orgw/tf.orgw_prev-1)} frá vetrinum á undan`:'']].map(x=>`<div class="k"><div class="l">${x[0]}</div><div class="v" style="font-size:20px">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+  document.getElementById('q-ps-top').textContent=`Raðað eftir samsettu stigi (70% lífræn leit, 30% gervigreind), ${P.win12[0]} til ${P.win12[1]}. Breyting = miðað við 12 mánuðina á undan.`;
+  const src=r=>Object.entries(r.ai_src||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,v])=>`${k} ${fmt(v)}`).join(', ');
+  document.getElementById('tbl-ps-top').innerHTML='<thead><tr><th>#</th><th>Staður</th><th>Sveitarfélag</th><th class="n">Lífræn leit 12 mán.</th><th class="n">Breyting</th><th class="n">Gervigreind</th><th>Helstu gervigreindir</th></tr></thead><tbody>'+
+    P.top20.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.nafn)}</b><div style="font-size:11px;color:var(--ink3)">${esc(r.en||'')} · ${esc(r.tegund||'')}</div></td><td style="font-size:12px">${esc(r.svf||'')}</td><td class="n">${fmt(r.org12)}</td><td class="n" style="color:${col(r.ch12)}">${pc(r.ch12)}</td><td class="n">${fmt(r.ai_all)}</td><td style="font-size:11.5px;color:var(--ink3)">${esc(src(r))}</td></tr>`).join('')+'</tbody>';
+  // þemu
+  const th=P.themes.slice().sort((a,b)=>a.orgw-b.orgw);
+  document.getElementById('q-ps-th').textContent=`Heimsóknir úr leit á þemasíður, vetur ${P.winter[0]}–${P.winter[1]} borinn saman við veturinn á undan.`;
+  const c=chart('ch-ps-th'), o=baseOpt(); o.grid.left=8;
+  o.tooltip={...o.tooltip,axisPointer:{type:'shadow'}};
+  o.xAxis={...o.xAxis,type:'value',axisLabel:{color:C.ink3,formatter:v=>fmt(v)},splitLine:{lineStyle:{color:'#f0eef5'}}};
+  o.yAxis={type:'category',data:th.map(t=>t.nafn),axisTick:{show:false},axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.ink2}};
+  o.series=[{name:`Vetur ${P.winter_prev[0].slice(0,4)}–${P.winter_prev[1].slice(2,4)}`,type:'bar',barMaxWidth:8,barGap:'20%',data:th.map(t=>t.orgw_prev),itemStyle:{color:C.ctx,borderRadius:[0,3,3,0]}},
+            {name:`Vetur ${P.winter[0].slice(0,4)}–${P.winter[1].slice(2,4)}`,type:'bar',barMaxWidth:8,data:th.map(t=>t.orgw),itemStyle:{color:C.s1,borderRadius:[0,3,3,0]}}];
+  c.setOption(o,true);
+  const ai=P.top20.concat(P.winter30).filter((r,i,a)=>a.findIndex(x=>x.nafn===r.nafn)===i).sort((a,b)=>b.ai_all-a.ai_all).slice(0,10).reverse();
+  const c2=chart('ch-ps-ai'), o2=baseOpt(); o2.grid.left=8; o2.legend.show=false;
+  o2.tooltip={...o2.tooltip,axisPointer:{type:'shadow'},formatter:ps=>{ const r=ai[ps[0].dataIndex]; return `<b>${esc(r.nafn)}</b><br>${fmt(r.ai_all)} smellir úr gervigreind<br>${esc(src(r))}`; }};
+  o2.xAxis={...o2.xAxis,type:'value',axisLabel:{color:C.ink3}}; o2.yAxis={type:'category',data:ai.map(r=>r.nafn),axisTick:{show:false},axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.ink2}};
+  o2.series=[{type:'bar',barMaxWidth:12,data:ai.map(r=>r.ai_all),itemStyle:{color:C.s2,borderRadius:[0,3,3,0]}}]; c2.setOption(o2,true);
+  // vetur 30
+  document.getElementById('q-ps-w').innerHTML=`Staðirnir sem fólk fann helst í leit og gervigreind síðasta vetur (${P.winter[0]} til ${P.winter[1]}), raðað eftir samsettu stigi. <b>Hvernig á að nota listann:</b> nefnið þessa staði með nafni í vetrarefni (greinum, ferðalýsingum, samfélagsmiðlum, á eigin vef) svo efnið tengist því sem fólk leitar þegar að. Ef þeir eru tengdir við eigin vöru (gistingu, ferð, veitingar) verður efnið sértækara, og gervigreind vísar frekar á sértækt efni. `+
+    `<span class="bd" style="background:#e3f1e8;color:#008541">vetrarvara</span> = aðgengilegt og eftirsóknarvert að vetri · <span class="bd" style="background:#fde9e0;color:#b8441a">takmarkað að vetri</span> = vegur lokaður eða stopult aðgengi; fólk leitar samt, svo efni um vetrarupplifun, myndir eða ferðir með leiðsögn getur svarað þeirri leit.`;
+  document.getElementById('ps-winter').innerHTML=P.winter30.map((r,i)=>`<div class="it"><div class="rk">${i+1}</div><div><div class="nm">${esc(r.nafn)}<span class="bd" style="background:${r.vetur?'#e3f1e8':'#fde9e0'};color:${r.vetur?'#008541':'#b8441a'}">${r.vetur?'vetrarvara':'takmarkað að vetri'}</span></div>
+    <div class="mt">${esc(r.en||'')} · ${esc(r.svf||'')}</div><div class="mt">${fmt(r.orgw)} úr leit í vetur <span style="color:${col(r.chw)}">(${pc(r.chw)})</span>${r.ai_all?` · ${fmt(r.ai_all)} úr gervigreind`:''}</div></div></div>`).join('');
+}
 function renderEfni(){
+  try{ renderPlaceSearch(); }catch(e){ console.error('ps',e); }
   const A=D.ai_search, E=D.efni; if(!A||!E){ document.getElementById('lead-efni').innerHTML='Gögnin fyrir þessa síðu hafa ekki hlaðist. Endurhlaðið síðuna (Ctrl+F5 / Cmd+Shift+R) – vafrinn gæti verið með eldri útgáfu í minni.'; return; }
   const Y=A.ytd, lm=A.months_ytd, ly=+A.last.slice(0,4), per=`jan.–${MON[lm-1]}.`;
   document.getElementById('lead-efni').innerHTML=`Ferðamenn spyrja í auknum mæli gervigreind í stað þess að leita á Google. Hér sést hvað það þýðir fyrir nordurland.is, hvers vegna færri smellir þurfa ekki að þýða minni áhuga, og hvað norðlensk fyrirtæki geta skrifað til að vera nefnd í svörunum.`;
