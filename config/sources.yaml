@@ -489,6 +489,15 @@ datasets:
     time_grain: year
     automated: false
     limitations: "Könnun meðal erlendra brottfararfarþega um Keflavíkurflugvöll; farþegar í beinu flugi um Akureyri og Egilsstaði og með Norrænu eru ekki með. Vegin hlutföll; litlir hópar (t.d. einstök þjóðerni) hafa meiri óvissu. Skrá: data/manual/ferdamalastofa/konnun/toflusett-<ár>.xlsx"
+  - id: google.trends
+    source: google
+    title: Google Trends – leitaráhugi á topp 20 stöðum á Norðurlandi (Akureyri = 100)
+    url: https://trends.google.com/trends/explore?q=Akureyri
+    access: csv
+    geo_level: place
+    time_grain: week
+    automated: false
+    limitations: "Sótt með niðurhalshnappi trends.google.com (data/manual/google_trends). Hlutfallsleg vísitala, ekki fjöldi leita; enskur og íslenskur ritháttur lagður saman; tvíræð leitarorð merkt."
   - id: uos.landsaaetlun
     source: ferdamalastofa
     title: Landsáætlun um uppbyggingu innviða – verkefnaáætlun 2024–2026 og bráðaaðgerðir 2023–2024

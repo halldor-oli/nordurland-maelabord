@@ -178,6 +178,10 @@ def main() -> int:
         ps = place_search.build(ROOT)
         if ps:
             payload["place_search"] = ps
+        from . import google_trends
+        gt = google_trends.build(ROOT)
+        if gt:
+            payload["google_trends"] = gt
     except Exception as e:  # noqa: BLE001
         print(f"  ! leitargreining staða mistókst: {e}")
     tc = ROOT / "config" / "teljarastadir.yaml"

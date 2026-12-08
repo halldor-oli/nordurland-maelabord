@@ -1,0 +1,28 @@
+# Google Trends – leitaráhugi (heimur, vefleit) fyrir topp 20 staðina í leitargreiningunni.
+# Skrár: data/manual/google_trends/12m_g*.csv og 5y_g*.csv, sóttar með niðurhalshnappi trends.google.com
+# („Interest over time“). Í hverjum hópi er Akureyri fast viðmið, svo allir staðir eru á kvarðanum Akureyri = 100.
+# Leitarorð staðar (enskur og íslenskur ritháttur) eru lögð saman, því Google telur þau sem ólíkar leitir.
+# tvirætt: leitarorðið hefur aðra merkingu líka, svo talan er efri mörk.
+sott: 2026-12-08
+stadir:
+  Akureyri: {ord: [Akureyri]}
+  Raufarhöfn og Heimskautsgerðið: {ord: [Arctic Henge]}
+  Húsavík: {ord: [Husavik, Húsavík]}
+  Hofsós: {ord: [Hofsos]}
+  Siglufjörður: {ord: [Siglufjordur, Siglufjörður]}
+  Dettifoss: {ord: [Dettifoss]}
+  Grettislaug og Reykir: {ord: [Grettislaug]}
+  Blönduós: {ord: [Blonduos, Blönduós]}
+  Bjórböðin: {ord: [Beer Spa Iceland]}
+  Grímsey: {ord: [Grimsey, Grímsey]}
+  Goðafoss: {ord: [Godafoss, Goðafoss]}
+  Dalvík: {ord: [Dalvik, Dalvík], tvirætt: "„Dalvik“ er líka heiti á hugbúnaði (Android)"}
+  Jólagarðurinn: {ord: [Christmas Garden Iceland]}
+  Kolugljúfur: {ord: [Kolugljufur]}
+  Hvammstangi: {ord: [Hvammstangi]}
+  Sauðárkrókur: {ord: [Saudarkrokur, Sauðárkrókur]}
+  Laugar í Reykjadal: {ord: [Laugar Iceland], tvirætt: "„Laugar“ er algengt örnefni víða um land"}
+  Illugastaðir (selir): {ord: [Illugastadir]}
+  Mývatn: {ord: [Myvatn, Mývatn]}
+  Þrístapar: {ord: [Thristapar]}
+  Hvítserkur: {ord: [Hvitserkur]}
