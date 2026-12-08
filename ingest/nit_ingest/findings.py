@@ -255,6 +255,20 @@ def build(conn, payload: dict) -> dict:
                 ["f", "r"], "Lengri dvöl á landinu er forsenda þess að ferðamenn komist út á land; Norðurland þarf að vera hluti af ferðaáætlun "
                 "strax við bókun.", "fms.konnun")
 
+    fk = payload.get("fms_konnun") or {}
+    if fk.get("visited_north_by"):
+        allv = next((r["v"] for r in fk["visited_north_by"] if r["group"] == "Allir"), None)
+        alln = next((r["v"] for r in fk.get("next_north_by", []) if r["group"] == "Allir"), None)
+        if allv and alln:
+            add("ferdamenn", "pos", f"{_p(allv, 0)} erlendra ferðamanna heimsóttu Norðurland árið {fk['year']}, en {_p(alln, 0)} þeirra sem ætla aftur "
+                "til Íslands hafa áhuga á Norðurlandi í næstu ferð.", ["f", "s", "r"],
+                "Bilið milli áhuga og heimsókna er tækifæri; markaðir með mikinn áhuga en fáar heimsóknir eru forgangsmarkhópar.", "fms.ferdahegdun")
+        tr = next((p for p in fk.get("profile", []) if p["key"] == "transport"), None)
+        car = next((i for i in (tr or {}).get("items", []) if i["c"].startswith("Bílaleigu")), None)
+        if car and car["north"] and car["all"]:
+            add("ferdamenn", "neu", f"{_p(car['north'], 0)} Norðurlandsgesta ferðast á bílaleigubíl (allir ferðamenn: {_p(car['all'], 0)}).",
+                ["s", "r", "f"], "Vegir, merkingar, vetrarþjónusta og áningarstaðir skipta Norðurlandsgesti meira máli en aðra.", "fms.ferdahegdun")
+
     g4 = payload.get("ga4") or {}
     if g4.get("ytd"):
         Y = g4["ytd"]; lm = g4["months_ytd"]; ly = int(g4["last"][:4])

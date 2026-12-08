@@ -11,8 +11,9 @@ from collections import defaultdict
 REGIONS = [("nordurland", "Norðurland"), ("hofudborg", "Höfuðborgarsvæðið"), ("sudurnes", "Suðurnes"),
            ("vesturland", "Vesturland"), ("vestfirdir", "Vestfirðir"), ("austurland", "Austurland"),
            ("sudurland", "Suðurland"), ("is", "Ísland alls")]
-NORDIC = [("nordurland", "Norðurland", "IS"), ("nordic.nordland", "Nordland", "NO"), ("nordic.troms", "Troms", "NO"),
-          ("nordic.finnmark", "Finnmark", "NO"), ("nordic.lappi", "Lappland", "FI"), ("nordic.norrbotten", "Norrbotten", "SE")]
+NORDIC = [("nordurland", "Norðurland", "IS"), ("nordic.nordland", "Nordland (Noregur)", "NO"), ("nordic.troms", "Troms (Noregur)", "NO"),
+          ("nordic.finnmark", "Finnmark (Noregur)", "NO"), ("nordic.lappi", "Lappland (Finnland)", "FI"), ("nordic.norrbotten", "Norrbotten (Svíþjóð)", "SE")]
+COUNTRY_IS = {"NO": "Noregur", "FI": "Finnland", "SE": "Svíþjóð", "IS": "Ísland"}
 WINTER = {1, 2, 3, 4, 10, 11, 12}
 
 
@@ -109,7 +110,7 @@ def build(conn) -> dict:
     on_a = _annual(conn, "eurostat.tour_occ_arn2", "arrivals", "nordic.ovre_norrland", {"residence": "TOTAL"})
     on_nf = _annual(conn, "eurostat.tour_occ_nin2", "overnight_stays", "nordic.ovre_norrland", {"residence": "FOR"})
     on_af = _annual(conn, "eurostat.tour_occ_arn2", "arrivals", "nordic.ovre_norrland", {"residence": "FOR"})
-    nb = {"geo": "nordic.norrbotten", "name": "Norrbotten", "country": "SE", "years": {}}
+    nb = {"geo": "nordic.norrbotten", "name": "Norrbotten (Svíþjóð)", "country": "SE", "years": {}}
     for y in years:
         if y in nb_t:
             nb["years"][y] = {"nights": nb_t[y], "nights_foreign": nb_f.get(y), "arrivals": None, "arrivals_foreign": None,
@@ -180,6 +181,11 @@ def build(conn) -> dict:
     for gid, name, cov, y, v in ap:
         apd[(gid, name)][(cov, y)] = float(v)
     for (gid, name), d in apd.items():
+        ctry = conn.execute("SELECT parent_id FROM core.geo WHERE id=%s", (gid,)).fetchone()
+        par = (ctry[0] if ctry else "") or ""
+        cc = {"nordic.troms": "NO", "nordic.nordland": "NO", "nordic.finnmark": "NO", "nordic.lappi": "FI", "nordic.norrbotten": "SE"}.get(par)
+        if cc:
+            name = f"{name.replace(' (Evenes)', ' – Evenes')} ({COUNTRY_IS[cc]})"
         out["airports"].append({"geo": gid, "name": name,
                                 "y": {str(y): {"total": d.get(("TOTAL", y)), "intl": d.get(("INTL", y))} for y in (2019, 2024, 2025)}})
 

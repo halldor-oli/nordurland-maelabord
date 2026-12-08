@@ -270,9 +270,6 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
       <div class="card c4"><h3>Ársmeðaltal</h3><p class="q">Einfalt meðaltal mánaða með mælingu. Ár með eyðum eru merkt.</p><div class="chart" id="ch-ferd-yr"></div><div class="foot" data-src="fms.konnun"></div></div>
       <div class="card c6"><h3>Dvalarlengd eftir aldri</h3><p class="q">Meðaldvalarlengd (súla) og miðgildi, öll ár 2017–2026. Eldri ferðamenn dvelja lengur.</p><div class="chart" id="ch-ferd-age"></div><div class="foot" data-src="fms.konnun"></div></div>
       <div class="card c6"><h3>Hvað þýðir þetta fyrir Norðurland?</h3><div class="q" id="ferd-north"></div><div class="foot" data-src="fms.konnun + SAM01601"></div></div>
-      <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Áhugi á nordurland.is (Google Analytics)</h3><p class="q" id="q-ga4"></p><div class="kpis" id="kpi-ga4"></div></div>
-      <div class="card c7"><h3>Heimsóknir á nordurland.is eftir mánuðum</h3><p class="q">Íslenskar og erlendar heimsóknir; líkleg vélmennaumferð tekin út.</p><div class="chart" id="ch-ga4"></div><div class="foot" data-src="ga4"></div></div>
-      <div class="card c5"><h3>Markaðir: heimsóknir á árinu</h3><p class="q" id="q-ga4-mk"></p><div class="tblwrap" style="max-height:360px"><table id="tbl-ga4" class="bm"></table></div><div class="foot" data-src="ga4"></div></div>
       <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Ferðahegðun: hverjir koma á Norðurland?</h3><p class="q" id="q-fk"></p><div class="kpis" id="kpi-fk"></div></div>
       <div class="card c7"><h3>Heimsóttu Norðurland – og vilja koma þangað næst</h3><p class="q">Hlutfall erlendra ferðamanna sem heimsótti Norðurland í ferðinni, og hlutfall þeirra sem ætla aftur til Íslands sem hafa áhuga á Norðurlandi í næstu ferð.</p>
         <div class="seg" id="seg-fk" style="margin-bottom:6px"><button data-v="Þjóðerni" class="on">Þjóðerni</button><button data-v="Markaðssvæði">Markaðssvæði</button></div>
@@ -283,6 +280,9 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
         <div class="row" style="margin-bottom:6px"><select id="f-fk-prof"></select></div>
         <p class="q" id="q-fk-prof"></p><div class="chart" id="ch-fk-prof" style="height:380px"></div><div class="foot" data-src="fms.ferdahegdun"></div></div>
       <div class="card c12"><h3>Hvað segir könnunin um Norðurland?</h3><div class="q" id="fk-insights"></div></div>
+      <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Áhugi á nordurland.is (Google Analytics)</h3><p class="q" id="q-ga4"></p><div class="kpis" id="kpi-ga4"></div></div>
+      <div class="card c7"><h3>Heimsóknir á nordurland.is eftir mánuðum</h3><p class="q">Íslenskar og erlendar heimsóknir; líkleg vélmennaumferð tekin út.</p><div class="chart" id="ch-ga4"></div><div class="foot" data-src="ga4"></div></div>
+      <div class="card c5"><h3>Markaðir: heimsóknir á árinu</h3><p class="q" id="q-ga4-mk"></p><div class="tblwrap" style="max-height:360px"><table id="tbl-ga4" class="bm"></table></div><div class="foot" data-src="ga4"></div></div>
       <div class="card c12"><h3>Fyrirvarar</h3><div class="q" id="ferd-notes"></div></div>
     </div>
   </section>
@@ -424,6 +424,8 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
     <p class="lead" id="lead-comp"></p>
     <div class="map-ctl" style="margin:0 0 14px"><span class="seg" id="f-comp"><button data-v="dom" class="on">Innanlands</button><button data-v="nor">Norður-Skandinavía</button></span><span class="q" id="comp-scope" style="margin:0"></span></div>
     <div class="grid">
+      <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Staðan: Ísland og Norðurland í samanburði við Norður-Skandinavíu</h3><p class="q" id="q-cstat"></p>
+        <div class="tblwrap"><table id="tbl-cstat"></table></div><div class="q" id="cstat-sum" style="margin-top:10px"></div><div class="foot" data-src="SAM01601 + ssb + statfin + eurostat"></div></div>
       <div class="card c12"><h3>Lykiltölur sem skipta máli</h3><p class="q">Sjálfvirkt dregnar út úr gögnunum hér að neðan. Grænt = styrkleiki, appelsínugult = veikleiki eða áhætta. Fylgni segir ekkert um orsök.</p><div class="ins" id="comp-ins"></div></div>
       <div class="card c6"><h3>Heildarfjöldi: gistinætur</h3><p class="q" id="q-comp-total"></p><div class="chart" id="ch-comp-total"></div><div class="foot comp-src"></div></div>
       <div class="card c6"><h3>Þróun gistinátta, 2019 = 100</h3><p class="q">Hver svæði hefur vaxið hraðast frá því fyrir faraldur? Ársgistinætur, allar tegundir gististaða.</p><div class="chart" id="ch-comp-idx"></div><div class="foot comp-src"></div></div>
@@ -1359,7 +1361,45 @@ function hbar(id,items,{fmtv=v=>fmt(v),prev=null,extra=null,unit=''}={}){
   o.legend.show=!!(prev||extra); o.grid.right=56;
   c.setOption(o,true);
 }
+function renderCompStatus(){
+  const c=D.comp; if(!c) return;
+  const NOR=c.nordic.filter(x=>x.geo!=='nordurland'), N=c.nordic.find(x=>x.geo==='nordurland'), IS=c.domestic.find(x=>x.geo==='is');
+  const Y='2025', Y0='2019';
+  const yv=(x,y,k)=>x?.years?.[y]?.[k]??null;
+  const gr=(x,k)=>{ const a=yv(x,Y,k), b=yv(x,Y0,k); return a&&b?a/b-1:null; };
+  const occ=g=>c.occupancy.find(o=>o.geo===g)?.[Y]??null;
+  const ytd=g=>{ if(g==='is'){ const h=HOT?.['is|Alls']; const nm=+c.ytd.months||0; if(!h||!nm) return null; let a=0,b=0; for(let m=1;m<=nm;m++){ const k=String(m).padStart(2,'0'); const v1=h['2026-'+k]?.v, v0=h['2025-'+k]?.v; if(v1==null||v0==null) return null; a+=v1; b+=v0; } return a/b-1; }
+    return c.ytd.rows.find(r=>r.geo===g)?.ch??null; };
+  const apIntl=g=>c.airports.find(a=>a.geo===g)?.y?.[Y]?.intl??null;
+  const nordAp=c.airports.filter(a=>!['airport.AEY','airport.KEF'].includes(a.geo));
+  const med=a=>{ const v=a.filter(x=>x!=null).sort((p,q)=>p-q); if(!v.length) return null; const m=Math.floor(v.length/2); return v.length%2?v[m]:(v[m-1]+v[m])/2; };
+  const P=v=>v==null?'–':fmt(v*100,0)+'%', Pc=v=>v==null?'–':(v>=0?'+':'')+fmt(v*100,0)+'%', N1=v=>v==null?'–':fmt(v,2), F0=v=>v==null?'–':fmt(v);
+  // [mælikvarði, Norðurland, Ísland, samanburður (nafn→gildi), snið, hærra=betra, skýring]
+  const M=[
+    ['Gistinætur 2025',yv(N,Y,'nights'),yv(IS,Y,'nights'),NOR.map(x=>[x.name,yv(x,Y,'nights')]),F0,'sz','stærð, ekki styrkleiki – Ísland er heilt land'],
+    ['Vöxtur gistinátta 2019–2025',gr(N,'nights'),gr(IS,'nights'),NOR.map(x=>[x.name,gr(x,'nights')]),Pc,true,'Finnmark og Norrbotten vantar 2019'],
+    ['Vöxtur erlendra gistinátta 2019–2025',gr(N,'nights_foreign'),gr(IS,'nights_foreign'),NOR.map(x=>[x.name,gr(x,'nights_foreign')]),Pc,true,''],
+    ['Hlutfall gistinátta utan sumars (okt.–apr.)',yv(N,Y,'winter_share'),yv(IS,Y,'winter_share'),NOR.map(x=>[x.name,yv(x,Y,'winter_share')]),P,true,'hærra = jafnari dreifing yfir árið'],
+    ['Dvalarlengd (nætur á gest)',yv(N,Y,'los'),yv(IS,Y,'los'),NOR.map(x=>[x.name,yv(x,Y,'los')]),N1,true,'gestir sem gista á fleiri en einum stað teljast oftar'],
+    ['Hlutdeild erlendra gistinátta',yv(N,Y,'foreign_share'),yv(IS,Y,'foreign_share'),NOR.map(x=>[x.name,yv(x,Y,'foreign_share')]),P,null,'hvorki betra né verra – segir til um markaðssamsetningu'],
+    ['Herbergjanýting hótela 2025',occ('nordurland')/100,occ('is')/100,NOR.map(x=>[x.name,occ(x.geo)==null?null:occ(x.geo)/100]),P,true,'Norrbotten vantar'],
+    ['Hótelgistinætur 2026 til þessa (breyting)',ytd('nordurland'),ytd('is'),NOR.map(x=>[x.name,ytd(x.geo)]),Pc,true,'sömu mánuðir bæði ár; Norrbotten vantar'],
+    ['Millilandafarþegar á helsta flugvelli 2025',apIntl('airport.AEY'),null,nordAp.map(a=>[a.name,apIntl(a.geo)]),F0,true,'Akureyri borið saman við flugvelli svæðanna; Keflavík ekki með']];
+  const rows=M.map(([lab,n,is,cmp,f,up,note])=>{ const vals=cmp.filter(x=>x[1]!=null); const all=[['Norðurland',n],...vals].filter(x=>x[1]!=null);
+    const sorted=all.slice().sort((a,b)=>up===false?a[1]-b[1]:b[1]-a[1]); const rank=n==null?null:sorted.findIndex(x=>x[0]==='Norðurland')+1;
+    const best=vals.slice().sort((a,b)=>b[1]-a[1])[0]; return {lab,n,is,f,up,note,rank,cnt:all.length,med:med(vals.map(x=>x[1])),best}; });
+  document.getElementById('q-cstat').innerHTML=`Norðurland og Ísland alls borin saman við fimm norðlæg svæði sem selja svipaða vöru (norðurljós, vetur, náttúra): <b>Nordland, Troms og Finnmark (Noregur), Lappland (Finnland) og Norrbotten (Svíþjóð)</b>. Röð = sæti Norðurlands af svæðunum sex. Ísland alls er heilt land og því aðeins sambærilegt í hlutföllum og vexti.`;
+  const badge=r=>{ if(r.rank==null||r.up==null) return ''; const top=r.up===true&&r.rank<=2, bot=r.up===true&&(r.rank===r.cnt||(r.cnt>=5&&r.rank>=r.cnt-1)); return `<span class="tag" style="white-space:nowrap;background:${top?'#e3f1e8':bot?'#fde9e0':'#eee'};color:${top?'#008541':bot?'#b8441a':'#55536a'}">${r.rank}. af ${r.cnt}</span>`; };
+  document.getElementById('tbl-cstat').innerHTML='<thead><tr><th>Mælikvarði</th><th class="n">Norðurland</th><th class="n">Sæti</th><th class="n">Ísland alls</th><th class="n">Miðgildi samanburðarsvæða</th><th>Hæst í samanburði</th><th>Athugasemd</th></tr></thead><tbody>'+
+    rows.map(r=>`<tr><td>${r.lab}</td><td class="n"><b>${r.f(r.n)}</b></td><td class="n">${badge(r)}</td><td class="n" style="font-style:italic">${r.f(r.is)}</td><td class="n">${r.f(r.med)}</td><td>${r.best?esc(r.best[0])+' '+r.f(r.best[1]):'–'}</td><td style="font-size:12px;color:var(--ink3)">${esc(r.note)}</td></tr>`).join('')+'</tbody>';
+  const strong=rows.filter(r=>r.up===true&&r.rank&&r.rank<=2).map(r=>r.lab.toLowerCase()), weak=rows.filter(r=>r.up===true&&r.rank&&(r.rank===r.cnt||(r.cnt>=5&&r.rank>=r.cnt-1))).map(r=>r.lab.toLowerCase());
+  const g=rows[1], w=rows[3], isG=g.is, isW=w.is;
+  document.getElementById('cstat-sum').innerHTML=`<b>Í stuttu máli:</b> ${strong.length?'Norðurland stendur vel í: '+strong.join('; ')+'. ':''}${weak.length?'Veikleikar miðað við samanburðarsvæðin: '+weak.join('; ')+'. ':''}`+
+    `Ísland í heild hefur vaxið um ${Pc(isG)} í gistinóttum frá 2019 og ${P(isW)} gistinátta eru utan sumars. Norðurland: ${Pc(g.n)} og ${P(w.n)}, en miðgildi samanburðarsvæðanna er ${Pc(g.med)} og ${P(w.med)}. `+
+    `Mestur munur er á hlutfalli gistinátta utan sumars og fjölda millilandafarþega: Akureyri tók á móti ${F0(rows[8].n)} millilandafarþegum 2025, en miðgildi flugvalla samanburðarsvæðanna var ${F0(rows[8].med)}. Tölurnar sýna stöðu, ekki orsakir.`;
+}
 function renderSamkeppni(){
+  try{ renderCompStatus(); }catch(e){ console.error('cstat',e); }
   const c=D.comp; if(!c){ document.getElementById('lead-comp').textContent='Samkeppnisgögn vantar í útflutning.'; return; }
   const sel=document.getElementById('f-comp');
   if(!sel.dataset.bound){ sel.dataset.bound=1; sel.querySelectorAll('button').forEach(b=>b.onclick=()=>{ COMP_TAB=b.dataset.v; sel.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); renderSamkeppni(); setTimeout(()=>Object.values(charts).forEach(ch=>ch.resize()),0); }); }
@@ -1373,7 +1413,7 @@ function renderSamkeppni(){
   document.getElementById('lead-comp').innerHTML=dom
     ? `Hvernig stendur Norðurland sig í samanburði við aðra landshluta? Árið ${Y} voru <b>${fmt(nn.nights)}</b> gistinætur á Norðurlandi, dvalarlengd <b>${fmt(nn.los,2)}</b> nætur og <b>${fmt(nn.winter_share*100,0)}%</b> gistinátta utan sumars.`
     : `Norðurland borið saman við norðurhéruð Noregs, Svíþjóðar og Finnlands – svæði sem selja sambærilega vöru (norðurljós, vetur, náttúru) á sömu mörkuðum. Allar tegundir gististaða nema annað sé tekið fram.`;
-  document.getElementById('comp-scope').textContent=dom?'8 landshlutar og Ísland alls (Hagstofa)':'Norðurland, Nordland, Troms, Finnmark, Lappland, Norrbotten – og Ísland alls til viðmiðunar';
+  document.getElementById('comp-scope').textContent=dom?'8 landshlutar og Ísland alls (Hagstofa)':'Norðurland (Ísland) · Nordland, Troms og Finnmark (Noregur) · Lappland (Finnland) · Norrbotten (Svíþjóð) – og Ísland alls til viðmiðunar';
   const srcKeys=dom?'SAM01601':'SAM01601 + ssb + statfin + eurostat';
   document.querySelectorAll('#v-samkeppni .comp-src').forEach(el=>el.dataset.src=srcKeys);
   // Lykiltölur – innanlands sýnir innlendar, Skandinavía norrænar; hvort tveggja sýnir hinar líka
@@ -1492,11 +1532,10 @@ function renderFlightSupply(hot){
     {k:'lf',l:'Sætanýting (%)',v:Math.round(F.assumptions.load_factor*100),step:1,src:'Forsenda'},
     {k:'fs',l:'Hlutfall erlendra farþega (%)',v:Math.round(F.assumptions.foreign_share*100),step:1,src:'Forsenda'},
     {k:'n',l:'Nætur á Norðurlandi á gest',v:nf,step:0.1,src:'RMF – Beint frá Akureyri (2025)'},
-    {k:'cf',l:'Hefðu ekki komið án flugsins (%)',v:Math.round(((D.rmf_beint?.figures?.counterfactual?.probably_not??0.23)+(D.rmf_beint?.figures?.counterfactual?.certainly_not??0.1))*100),step:1,src:'RMF-könnun; huglægt svar'},
   ],()=>renderFlightSupply(hot));
-  const visitors=v.seats*v.lf/100*v.fs/100, nights=visitors*v.n, add=nights*v.cf/100;
+  const visitors=v.seats*v.lf/100*v.fs/100, nights=visitors*v.n;
   const kk=(l,x,s)=>`<div class="k"><div class="l">${l}</div><div class="v">${x}</div><div class="s">${s}</div></div>`;
-  document.getElementById('fl-out').innerHTML=kk('Erlendir gestir',(visitors>=0?'+':'')+fmt(visitors),'sæti × nýting × erlent hlutfall')+kk('Gistinætur á Norðurlandi',(nights>=0?'+':'')+fmt(nights),'gestir × nætur á gest')+kk('Þar af hrein viðbót',(add>=0?'+':'')+fmt(add),`${fmt(add/ (hot.full2025||1)*100,1)}% af hótelgistinóttum 2025 – efri mörk, ekki öll gisting er á hótelum`);
+  document.getElementById('fl-out').innerHTML=kk('Erlendir gestir',(visitors>=0?'+':'')+fmt(visitors),'sæti × nýting × erlent hlutfall')+kk('Gistinætur á Norðurlandi',(nights>=0?'+':'')+fmt(nights),'gestir × nætur á gest')+kk('Sem hlutfall hótelgistinátta',fmt(nights/(hot.full2025||1)*100,1)+'%','af hótelgistinóttum á Norðurlandi 2025 – ekki öll gisting er á hótelum');
   document.getElementById('fl-src').innerHTML='Heimildir flugáætlunar: '+F.sources.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a>`).join(' · ')+`. Sætafjöldi á vél: ${Object.entries(F.seats_per_flight).map(([a,b])=>a+' '+b).join(', ')} (forsenda). Uppfært ${F.updated}.`;
 }
 function renderLandkynning(){
