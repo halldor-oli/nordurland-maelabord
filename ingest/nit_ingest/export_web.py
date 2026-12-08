@@ -163,6 +163,16 @@ def main() -> int:
     if rb.exists():
         import yaml
         payload["rmf_beint"] = yaml.safe_load(rb.read_text(encoding="utf-8"))
+    # Ferðahegðunarkönnun Ferðamálastofu – nýjasta töflusett
+    import re as _re
+    tsets = sorted((ROOT / "data" / "manual" / "ferdamalastofa" / "konnun").glob("toflusett-*.xlsx"))
+    if tsets:
+        try:
+            from . import fms_konnun
+            ts = tsets[-1]
+            payload["fms_konnun"] = fms_konnun.build(ts, int(_re.search(r"(\d{4})", ts.name).group(1)))
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! ferðahegðunarkönnun mistókst: {e}")
     tc = ROOT / "config" / "teljarastadir.yaml"
     if tc.exists():
         import yaml

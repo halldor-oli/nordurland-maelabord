@@ -480,6 +480,15 @@ datasets:
     automated: true
     limitations: "Staðsetning úr kortasjá Ferðamálastofu; sumar úthlutanir eiga við stærri svæði (miðpunktur eða heimilisfang styrkþega). Sveitarfélag fundið út frá hnitum."
     ingest: {connector: framkvaemdasjodur}
+  - id: fms.ferdahegdun
+    source: ferdamalastofa
+    title: Ferðahegðunarkönnun Ferðamálastofu – töflusett (erlendir brottfararfarþegar)
+    url: https://www.ferdamalastofa.is/is/tolur-og-utgafur/kannanir-og-rannsoknir
+    access: xlsx
+    geo_level: region
+    time_grain: year
+    automated: false
+    limitations: "Könnun meðal erlendra brottfararfarþega um Keflavíkurflugvöll; farþegar í beinu flugi um Akureyri og Egilsstaði og með Norrænu eru ekki með. Vegin hlutföll; litlir hópar (t.d. einstök þjóðerni) hafa meiri óvissu. Skrá: data/manual/ferdamalastofa/konnun/toflusett-<ár>.xlsx"
   - id: uos.landsaaetlun
     source: ferdamalastofa
     title: Landsáætlun um uppbyggingu innviða – verkefnaáætlun 2024–2026 og bráðaaðgerðir 2023–2024

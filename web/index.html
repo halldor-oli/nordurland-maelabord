@@ -273,6 +273,16 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
       <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Áhugi á nordurland.is (Google Analytics)</h3><p class="q" id="q-ga4"></p><div class="kpis" id="kpi-ga4"></div></div>
       <div class="card c7"><h3>Heimsóknir á nordurland.is eftir mánuðum</h3><p class="q">Íslenskar og erlendar heimsóknir; líkleg vélmennaumferð tekin út.</p><div class="chart" id="ch-ga4"></div><div class="foot" data-src="ga4"></div></div>
       <div class="card c5"><h3>Markaðir: heimsóknir á árinu</h3><p class="q" id="q-ga4-mk"></p><div class="tblwrap" style="max-height:360px"><table id="tbl-ga4" class="bm"></table></div><div class="foot" data-src="ga4"></div></div>
+      <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Ferðahegðun: hverjir koma á Norðurland?</h3><p class="q" id="q-fk"></p><div class="kpis" id="kpi-fk"></div></div>
+      <div class="card c7"><h3>Heimsóttu Norðurland – og vilja koma þangað næst</h3><p class="q">Hlutfall erlendra ferðamanna sem heimsótti Norðurland í ferðinni, og hlutfall þeirra sem ætla aftur til Íslands sem hafa áhuga á Norðurlandi í næstu ferð.</p>
+        <div class="seg" id="seg-fk" style="margin-bottom:6px"><button data-v="Þjóðerni" class="on">Þjóðerni</button><button data-v="Markaðssvæði">Markaðssvæði</button></div>
+        <div class="chart tall" id="ch-fk-visit"></div><div class="foot" data-src="fms.ferdahegdun"></div></div>
+      <div class="card c5"><h3>Hvaða landshluta heimsóttu ferðamenn?</h3><p class="q">Allir erlendir ferðamenn borið saman við þá sem komu á Norðurland (hvert fóru þeir líka).</p><div class="chart" id="ch-fk-regions"></div>
+        <h4 style="margin:14px 0 4px">Gistinætur á Norðurlandi</h4><p class="q">Meðal þeirra sem heimsóttu Norðurland.</p><div class="chart" id="ch-fk-nights" style="height:200px"></div><div class="foot" data-src="fms.ferdahegdun"></div></div>
+      <div class="card c12"><h3>Norðurlandsgestir borið saman við alla ferðamenn</h3>
+        <div class="row" style="margin-bottom:6px"><select id="f-fk-prof"></select></div>
+        <p class="q" id="q-fk-prof"></p><div class="chart" id="ch-fk-prof" style="height:380px"></div><div class="foot" data-src="fms.ferdahegdun"></div></div>
+      <div class="card c12"><h3>Hvað segir könnunin um Norðurland?</h3><div class="q" id="fk-insights"></div></div>
       <div class="card c12"><h3>Fyrirvarar</h3><div class="q" id="ferd-notes"></div></div>
     </div>
   </section>
@@ -510,6 +520,7 @@ const SRC = {
   'eurostat.avia':['Eurostat – avia_paoa','https://ec.europa.eu/eurostat/databrowser/view/avia_paoa/default/table'],
   'uos.landsaaetlun':['Landsáætlun um uppbyggingu innviða – verkefnaáætlun 2024–2026 (kortalag Ferðamálastofu)','https://www.stjornarradid.is/library/02-Rit-skyrslur-og-skrar/URN/Verkefna%C3%A1%C3%A6tlun%20Lands%C3%A1%C3%A6tlunar%202024-2026%20-%2020241127%20endanl%20utg.pdf'],
   'teljarastadir':['Hnit teljara: viðkomustaðalag Ferðamálastofu (ogc.gis.is) – config/teljarastadir.yaml','https://github.com/halldor-oli/nordurland-maelabord/blob/main/config/teljarastadir.yaml'],
+  'fms.ferdahegdun':['Ferðamálastofa – Ferðahegðunarkönnun, töflusett','https://www.ferdamalastofa.is/is/tolur-og-utgafur/kannanir-og-rannsoknir'],
   'fms.framkvaemdasjodur':['Ferðamálastofa – Framkvæmdasjóður ferðamannastaða','https://www.ferdamalastofa.is/is/um-ferdamalastofu/framkvaemdasjodur-ferdamannastada'],
   'fms.konnun':['Ferðamálastofa – landamærarannsókn (Mælaborð ferðaþjónustunnar)','https://www.maelabordferdathjonustunnar.is/dvalarlengd-og-gistimati'],
   'skemmtiskip':['Tekjumat: forsendur í config/skemmtiskip.yaml (RMF-kannanir, vísitala neysluverðs)','https://github.com/halldor-oli/nordurland-maelabord/blob/main/config/skemmtiskip.yaml'],
@@ -1624,7 +1635,81 @@ function renderGa4(){
   document.getElementById('tbl-ga4').innerHTML=`<thead><tr><th>Land</th><th class="n">${ly}</th><th class="n">${ly-1}</th><th class="n">Breyting</th></tr></thead><tbody>`+G.markets.map(m=>`<tr><td>${esc(m.country)}</td><td class="n">${fmt(m.ytd)}</td><td class="n">${fmt(m.ytd_prev)}</td><td class="n" style="color:${m.ch>=0?C.s4:C.s2}">${pct(m.ch)}</td></tr>`).join('')+'</tbody>';
 }
 // --- FERÐAMENN OG MARKAÐSMÁL ---
+let FK_G='Þjóðerni';
+function renderKonnun(){
+  const K=D.fms_konnun; const box=document.getElementById('q-fk'); if(!K){ box.textContent='Gögn úr ferðahegðunarkönnun fundust ekki.'; return; }
+  const P=v=>v==null?'–':fmt(v*100,0)+'%', P1=v=>v==null?'–':fmt(v*100,1)+'%';
+  const allV=K.visited_north_by.find(r=>r.group==='Allir')?.v, allN=K.next_north_by.find(r=>r.group==='Allir')?.v, nn=K.nights_north.find(r=>r.group==='Allir');
+  const nps=K.means.find(m=>m.key==='nps'); const regs=Object.entries(K.next_north_by?[] :[]);
+  const nr=(K.profile.find(p=>p.key==='next_region')||{items:[]}).items; const rankN=[...nr].sort((a,b)=>b.all-a.all).findIndex(i=>i.c.startsWith('Norður'))+1;
+  box.innerHTML=`Ferðahegðunarkönnun Ferðamálastofu ${K.year} meðal erlendra ferðamanna á leið úr landi um Keflavíkurflugvöll. Línan „heimsóttu Norðurland“ í töflusettinu gerir kleift að bera saman þá sem komu norður við alla ferðamenn. Hlutföll eru vegin og eiga við ferðamenn, ekki gistinætur.`;
+  document.getElementById('kpi-fk').innerHTML=[
+    ['Heimsóttu Norðurland',P1(allV),`erlendra ferðamanna ${K.year} (til lengri eða skemmri tíma)`],
+    ['Gistinætur á Norðurlandi',fmt(nn?.mean,1),`að meðaltali meðal þeirra sem komu norður; ${P((nn?.dist?.['1 nótt']||0)+(nn?.dist?.['Gisti ekki']||0))} gistu eina nótt eða enga`],
+    ['Áhugi á Norðurlandi í næstu ferð',P(allN),`þeirra sem ætla aftur – ${rankN===1?'hæst allra landshluta':rankN+'. sæti af 7 landshlutum'}`],
+    ['NPS Norðurlandsgesta',fmt(nps?.north,1),`á móti ${fmt(nps?.all,1)} hjá öllum ferðamönnum`]].map(x=>`<div class="k"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+  // heimsóttu vs áhugi eftir hópi
+  const seg=document.getElementById('seg-fk'); if(!seg.dataset.on){ seg.dataset.on=1; seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ FK_G=b.dataset.v; seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); renderKonnun(); }); }
+  const nxt=Object.fromEntries(K.next_north_by.filter(r=>r.group===FK_G).map(r=>[r.label,r.v]));
+  const it=K.visited_north_by.filter(r=>r.group===FK_G&&r.v!=null).map(r=>({name:r.label,v:r.v,nx:nxt[r.label]??null,n:r.n})).sort((a,b)=>a.v-b.v);
+  const c=chart('ch-fk-visit'), o=baseOpt(); o.grid.left=8;
+  o.tooltip={...o.tooltip,axisPointer:{type:'shadow'},formatter:ps=>{ const d=it[ps[0].dataIndex]; return `<b>${esc(d.name)}</b><br>Heimsóttu Norðurland: ${P1(d.v)}<br>Áhugi í næstu ferð: ${P1(d.nx)}<br><span style="color:#888">Veginn fjöldi: ${fmt(d.n)}</span>`; }};
+  o.xAxis={...o.xAxis,type:'value',max:1,axisLabel:{color:C.ink3,formatter:v=>fmt(v*100,0)+'%'},splitLine:{lineStyle:{color:'#f0eef5'}}};
+  o.yAxis={type:'category',data:it.map(d=>d.name),axisTick:{show:false},axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.ink2}};
+  o.series=[{name:'Heimsóttu Norðurland',type:'bar',data:it.map(d=>+d.v.toFixed(3)),barMaxWidth:9,barGap:'20%',itemStyle:{color:C.s1,borderRadius:[0,3,3,0]},
+             markLine:{symbol:'none',silent:true,data:[{xAxis:allV}],lineStyle:{color:C.s1,type:'dashed'},label:{formatter:'Allir '+P(allV),color:C.s1,fontSize:10}}},
+            {name:'Áhugi í næstu ferð',type:'bar',data:it.map(d=>d.nx==null?null:+d.nx.toFixed(3)),barMaxWidth:9,itemStyle:{color:C.s2,borderRadius:[0,3,3,0]}}];
+  c.setOption(o,true);
+  // landshlutar
+  const vr=K.visited_regions, na=K.north_visitors_also; const rk=Object.keys(vr);
+  const c2=chart('ch-fk-regions'), o2=baseOpt(); o2.grid.left=8;
+  o2.tooltip={...o2.tooltip,axisPointer:{type:'shadow'},valueFormatter:v=>v==null?'–':fmt(v*100,0)+'%'};
+  o2.xAxis={...o2.xAxis,type:'value',max:1,axisLabel:{color:C.ink3,formatter:v=>fmt(v*100,0)+'%'},splitLine:{lineStyle:{color:'#f0eef5'}}};
+  o2.yAxis={type:'category',data:rk.slice().reverse(),axisTick:{show:false},axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.ink2}};
+  o2.series=[{name:'Allir ferðamenn',type:'bar',barMaxWidth:8,barGap:'20%',data:rk.slice().reverse().map(k=>+vr[k].toFixed(3)),itemStyle:{color:C.ctx,borderRadius:[0,3,3,0]}},
+             {name:'Þeir sem komu á Norðurland',type:'bar',barMaxWidth:8,data:rk.slice().reverse().map(k=>k.startsWith('Norður')?1:(na[k]==null?null:+na[k].toFixed(3))),itemStyle:{color:C.s1,borderRadius:[0,3,3,0]}}];
+  c2.setOption(o2,true);
+  const dk=Object.keys(nn?.dist||{}); const c3=chart('ch-fk-nights'), o3=baseOpt(); o3.legend.show=false;
+  o3.xAxis={...o3.xAxis,type:'category',data:dk}; o3.yAxis={...o3.yAxis,type:'value',axisLabel:{color:C.ink3,formatter:v=>fmt(v*100,0)+'%'}};
+  o3.tooltip.valueFormatter=v=>fmt(v*100,1)+'%';
+  o3.series=[{name:'Hlutfall',type:'bar',barMaxWidth:26,data:dk.map(k=>+nn.dist[k].toFixed(3)),itemStyle:{color:C.s1,borderRadius:[4,4,0,0]}}]; c3.setOption(o3,true);
+  // snið
+  const sel=document.getElementById('f-fk-prof');
+  const opts=[...K.profile.map(p=>[p.key,p.label]),['infl','Áhrif á ákvörðun um Íslandsferð (miklu leyti)'],['sat','Ánægja með þætti á Íslandi (0–10)']];
+  if(!sel.options.length){ opts.forEach(([k,l])=>sel.add(new Option(l,k))); sel.value='activities'; sel.onchange=renderKonnun; }
+  const key=sel.value; let items, isMean=false;
+  if(key==='infl'||key==='sat'){ items=K.means.filter(m=>m.key===key).map(m=>({c:m.label,all:m.all,north:m.north})); isMean=key==='sat'; }
+  else items=(K.profile.find(p=>p.key===key)||{items:[]}).items;
+  items=items.filter(i=>i.all!=null||i.north!=null); if(key==='activities'||key==='infl'||key==='sat') items=items.slice().sort((a,b)=>(a.north??0)-(b.north??0)); else items=items.slice().reverse();
+  const f=isMean?(v=>fmt(v,2)):(v=>fmt(v*100,1)+'%');
+  document.getElementById('q-fk-prof').textContent=isMean?'Meðaleinkunn á kvarðanum 0–10.':'Hlutfall í hvorum hópi. Fjólublátt = þeir sem heimsóttu Norðurland, grátt = allir erlendir ferðamenn.';
+  const c4=chart('ch-fk-prof'), o4=baseOpt(); o4.grid.left=8;
+  o4.tooltip={...o4.tooltip,axisPointer:{type:'shadow'},formatter:ps=>{ const d=items[ps[0].dataIndex]; return `<b>${esc(d.c)}</b><br>Norðurlandsgestir: ${d.north==null?'–':f(d.north)}<br>Allir: ${d.all==null?'–':f(d.all)}<br>Munur: ${d.north!=null&&d.all!=null?(isMean?(d.north-d.all>=0?'+':'')+fmt(d.north-d.all,2):(d.north-d.all>=0?'+':'')+fmt((d.north-d.all)*100,1)+' prósentustig'):'–'}`; }};
+  o4.xAxis={...o4.xAxis,type:'value',min:isMean?6:0,max:isMean?10:null,axisLabel:{color:C.ink3,formatter:v=>isMean?fmt(v,0):fmt(v*100,0)+'%'},splitLine:{lineStyle:{color:'#f0eef5'}}};
+  o4.yAxis={type:'category',data:items.map(d=>d.c),axisTick:{show:false},axisLine:{lineStyle:{color:C.line}},axisLabel:{color:C.ink2,width:260,overflow:'truncate'}};
+  o4.series=[{name:'Allir ferðamenn',type:'bar',barMaxWidth:8,barGap:'20%',data:items.map(d=>d.all==null?null:+d.all.toFixed(3)),itemStyle:{color:C.ctx,borderRadius:[0,3,3,0]}},
+             {name:'Heimsóttu Norðurland',type:'bar',barMaxWidth:8,data:items.map(d=>d.north==null?null:+d.north.toFixed(3)),itemStyle:{color:C.s1,borderRadius:[0,3,3,0]}}];
+  document.getElementById('ch-fk-prof').style.height=Math.max(240,items.length*30+60)+'px'; c4.resize(); c4.setOption(o4,true);
+  // innsýn – reiknuð úr gögnum
+  const gi=(k,c)=>(K.profile.find(p=>p.key===k)?.items||[]).find(i=>i.c.startsWith(c));
+  const pp=(a,b)=>(b-a>=0?'+':'')+fmt((b-a)*100,0);
+  const L=[]; const car=gi('transport','Bílaleigu'), bus=gi('transport','Skipulögð'), whale=gi('activities','Hvala'), bath=gi('activities','Náttúru'), aur=gi('activities','Norðurljós');
+  const n9=(K.profile.find(p=>p.key==='nights_is')?.items||[]).filter(i=>/9-12|13/.test(i.c)); const n9a=n9.reduce((a,i)=>a+i.all,0), n9n=n9.reduce((a,i)=>a+i.north,0);
+  const b6=gi('booking','> 6'), rt=gi('return','Mjög líklegt'), road=K.means.find(m=>m.key==='sat'&&/vega/.test(m.label));
+  const topM=K.visited_north_by.filter(r=>r.group==='Þjóðerni').sort((a,b)=>b.v-a.v).slice(0,4).map(r=>`${r.label} (${P(r.v)})`).join(', ');
+  const lowM=K.visited_north_by.filter(r=>r.group==='Þjóðerni'&&r.n>100000).sort((a,b)=>a.v-b.v).slice(0,3).map(r=>`${r.label} (${P(r.v)})`).join(', ');
+  L.push(`<b>Hverjir koma norður:</b> hæst hlutfall hjá ${topM}. Lægst meðal stórra markaða: ${lowM}.`);
+  if(n9.length) L.push(`<b>Lengri ferðir:</b> ${P(n9n)} Norðurlandsgesta dvelja 9 nætur eða lengur á Íslandi, á móti ${P(n9a)} allra ferðamanna. Þó gista ${P(nn?.dist?.['1 nótt']||0)} þeirra aðeins eina nótt í landshlutanum, og þar liggur tækifæri til að lengja dvölina.`);
+  if(car&&bus) L.push(`<b>Ferðamáti:</b> ${P(car.north)} ferðast á bílaleigubíl (${pp(car.all,car.north)} prósentustig miðað við alla) og ${P(bus.north)} í skipulögðum rútuferðum (${P(bus.all)} hjá öllum). Vegir, merkingar og þjónusta á leiðinni skipta því miklu.`);
+  if(whale&&bath) L.push(`<b>Afþreying:</b> hvalaskoðun ${P(whale.north)} (${P(whale.all)} hjá öllum) og náttúruböð ${P(bath.north)} (${P(bath.all)}) eru þeir þættir sem Norðurlandsgestir nýta umfram aðra.${aur?` Norðurljósaferðir nýta þeir hins vegar sjaldnar: ${P(aur.north)} á móti ${P(aur.all)}.`:''}`);
+  if(b6) L.push(`<b>Skipulag:</b> ${P(b6.north)} Norðurlandsgesta bóka meira en 6 mánuðum fyrir ferð (${P(b6.all)} hjá öllum). Markaðssetning þarf að ná til fólks snemma í ferlinu.`);
+  L.push(`<b>Tækifæri:</b> ${P(allN)} þeirra sem ætla aftur til Íslands hafa áhuga á Norðurlandi í næstu ferð${rankN===1?', hæst allra landshluta':''}, en aðeins ${P(allV)} komu norður í þessari ferð. Bilið er mest þar sem fáir koma norður nú en margir sýna áhuga (sjá ritið).`);
+  if(road) L.push(`<b>Upplifun:</b> NPS Norðurlandsgesta er ${fmt(nps.north,1)} (allir ${fmt(nps.all,1)}). Ánægja með ástand vega er lægri hjá þeim (${fmt(road.north,2)} á móti ${fmt(road.all,2)}).${rt?` Færri segja „mjög líklegt“ að þeir komi aftur til Íslands (${P(rt.north)} á móti ${P(rt.all)}).`:''}`);
+  L.push(`<i>Fyrirvari:</i> könnunin nær aðeins til erlendra farþega á leið úr landi um Keflavíkurflugvöll. Farþegar í beinu flugi um Akureyri og Egilsstaði og með Norrænu eru ekki með, og munur milli hópa segir ekki til um orsök.`);
+  document.getElementById('fk-insights').innerHTML='<ul style="margin:0;padding-left:18px">'+L.map(x=>`<li style="margin-bottom:6px">${x}</li>`).join('')+'</ul>';
+}
 function renderFerdamenn(){
+  try{ renderKonnun(); }catch(e){ console.error(e); }
   try{ renderGa4(); }catch(e){ console.error('ga4',e); }
   const S=D.fms_survey; if(!S){ document.getElementById('lead-ferd').textContent='Könnunargögn Ferðamálastofu hafa ekki verið sótt.'; return; }
   const M=S.los_monthly, by={}; M.forEach(r=>{ (by[r.y] ||= Array(12).fill(null))[r.m-1]=r.v; });
