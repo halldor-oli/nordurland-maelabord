@@ -42,7 +42,7 @@ Viðmiðasviðsmyndir (farþegaspá Isavia og ETC-tölur fyrir Evrópu) eru skr�
 Demantshringurinn skilgreindar sem vegkaflar Vegagerðarinnar. Reiknað er ÁDU/SDU/VDU eftir leggjum frá 2010,
 keðjuvísitala (2019 = 100), hlutfall leiðar með föstum teljurum og mánaðarumferð á teljurum leiðanna úr
 10 mínútna gögnum (frá 16. mars 2026; saga safnast í `data/inbox/vegagerdin/ferdaleidir_dagar.csv`).
-Úttak: `web/data/ferdaleidir.json`, sýnt efst í flipanum Umferð.
+Úttak: `web/data/ferdaleidir.json`, sýnt í flipanum Ferðamannaleiðir ásamt helstu stöðum (teljarar FMS, vegteljarar, leit) og leitargreiningu (GA4 + Google Trends í `data/manual/google_trends/leidir.yaml`, sótt handvirkt).
 
 **Teljaragögn Ferðamálastofu** eru sótt mánaðarlega með CSV-hnappi Mælaborðs ferðaþjónustunnar
 (flipinn Samanburður, ritið „Talinn fjöldi eftir mánuði“, allir staðir og mánuðir, eitt ár í senn)

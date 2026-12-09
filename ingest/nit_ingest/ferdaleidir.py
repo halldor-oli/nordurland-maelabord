@@ -296,7 +296,9 @@ def build(out_dir: Path) -> Path | None:
                                "v": sec["v"], "k": sec["k"], "leg": sec["leg"], "role": sec["role"], "ring": sec["ring"],
                                "last7": dict(sorted(s["days"].items()))})
                 all_sids.add(s["id"])
-        routes_out.append({"id": r["id"], "name": r["name"], "en": r.get("en"), "color": r.get("color"), "desc": r.get("desc"),
+        places = (cfg.get("stadir") or {}).get(r["id"], {})
+        routes_out.append({"places": places.get("listi", []), "route_page": places.get("leidarsida"),
+                           "id": r["id"], "name": r["name"], "en": r.get("en"), "color": r.get("color"), "desc": r.get("desc"),
                            "opened": r.get("opened"),
                            "legs": [{"id": l["id"], "name": l["name"], "role": l["role"]} for l in r.get("legs", []) + r.get("links", [])],
                            "sections": secs, "stations": st_out, "missing": missing})
@@ -323,7 +325,9 @@ def build(out_dir: Path) -> Path | None:
                          "n_sections": len(main), "n_sections_counter": sum(1 for s in main if s.get("st")),
                          "n_stations": len({s["id"] for s in ro["stations"] if s["role"] == "main"})}
 
-    res = {"generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "years": years, "last_year": last,
+    tf = DATA / "manual" / "google_trends" / "leidir.yaml"
+    trends = json.loads(json.dumps(yaml.safe_load(tf.read_text(encoding="utf-8")), default=str)) if tf.exists() else None
+    res = {"trends": trends, "generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "years": years, "last_year": last,
            "base_year": BASE_YEAR, "geometry_fetched": geometry(cfg).get("fetched"), "routes": routes_out,
            "sources": {"adu": "https://www.vegagerdin.is/vegagerdin/gagnasafn/umferdartolur/umferdarmedaltol-a-thjodvegum",
                        "wfs": "https://gagnaveita.vegagerdin.is/geoserver/"}}

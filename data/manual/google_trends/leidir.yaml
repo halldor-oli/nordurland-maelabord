@@ -1,0 +1,75 @@
+# Google Trends fyrir ferðamannaleiðirnar og lykilstaði á þeim (heimur, vefleit, enska viðmótið).
+# Sótt 2026-12-09 af trends.google.com/trends/explore (svör síðunnar sjálfrar: multiline + relatedsearches).
+# Trends gefur hlutfallstölur, ekki fjölda leita. idx12 = summa vikugilda síðustu 12 mánaða / summa Akureyrar × 100.
+# tengd: „Related queries – Top“ (0–100 innan leitarorðsins) og „Rising“ (vöxtur frá fyrra tímabili).
+# flokkur: stadur (staðurinn sjálfur), gisting, afthreying, bod (baðstaðir), samgongur, vedur, annad (önnur merking).
+sott: 2026-12-09
+tímabil_12m: 2025-12-09 – 2026-12-09
+tímabil_5y: 2021-12-09 – 2026-12-09
+
+leidarheiti:
+  - {ord: Diamond Circle Iceland, leid: demantshringurinn, idx12: 1.04, ar_5y: {2022: 16, 2023: 27, 2024: 27, 2025: 21, 2026: 30},
+     manudir_5y: [7, 6, 8, 11, 15, 16, 20, 20, 10, 3, 2, 3],
+     athugasemd: "„Diamond Circle“ eitt og sér er að mestu skartgripaleit (diamond circle ring, necklace); „iceland diamond circle“ er 25% af tengdum leitum þess og vex (+50%)."}
+  - {ord: Arctic Coast Way, leid: nordurstrandarleid, idx12: 0.27, ar_5y: {2022: 1, 2023: 0, 2024: 0, 2025: 2, 2026: 6},
+     athugasemd: "Mjög lítið leitarmagn; nær aðeins mælanlegu stigi í stöku viku. Leitað er að „arctic coast way iceland“ og „arctic coast way island“ (þýska)."}
+  - {ord: Demantshringurinn, leid: demantshringurinn, idx12: 0, athugasemd: "Íslenska heitið: eina tengda leitin er „demantshringurinn kort“."}
+  - {ord: Norðurstrandarleið, leid: nordurstrandarleid, idx12: 0, athugasemd: "Íslenska heitið nær ekki mælanlegu magni."}
+
+stadir_idx12:   # sami kvarði, Akureyri = 100 (bætir við config/google_trends.yaml)
+  Ásbyrgi: 0.68
+  Dimmuborgir: 2.03
+
+tengd:
+  Diamond Circle:
+    leid: demantshringurinn
+    top: [[diamond circle ring, 100, annad], [diamond circle necklace, 89, annad], [iceland diamond circle, 25, stadur]]
+    rising: [[iceland diamond circle, "+50%", stadur]]
+  Arctic Coast Way:
+    leid: nordurstrandarleid
+    top: [[arctic coast way iceland, 100, stadur], [arctic coast way island, 67, stadur], [the arctic coast way iceland, 39, stadur]]
+    rising: [[the arctic coast way iceland, "+130%", stadur], [arctic coast way island, "+40%", stadur]]
+  Dettifoss:
+    leid: demantshringurinn
+    top: [[dettifoss iceland, 100, stadur], [dettifoss waterfall, 78, stadur], [myvatn, 32, stadur], [selfoss, 28, stadur], [godafoss, 24, stadur], [akureyri, 19, stadur], [husavik, 17, stadur], [hverir, 15, stadur], [dettifoss meaning, 13, stadur], [asbyrgi, 12, stadur], [dettifoss weather, 11, vedur], [studlagil, 10, stadur]]
+    rising: [[dettifoss meaning, "+140%", stadur]]
+  Godafoss:
+    leid: demantshringurinn
+    top: [[godafoss iceland, 100, stadur], [godafoss waterfall, 96, stadur], [akureyri, 53, stadur], [myvatn, 33, stadur], [dettifoss, 27, stadur], [husavik, 17, stadur], [hverir, 12, stadur], [forest lagoon, 8, bod], [dimmuborgir, 7, stadur]]
+    rising: [[godafoss waterval, "+300%", stadur]]
+  Myvatn:
+    leid: demantshringurinn
+    top: [[myvatn iceland, 100, stadur], [lake myvatn, 68, stadur], [myvatn baths, 63, bod], [nature baths myvatn, 57, bod], [akureyri, 39, stadur], [fosshotel myvatn, 22, gisting], [earth lagoon, 20, bod], [husavik, 17, stadur], [dettifoss, 15, stadur], [godafoss, 14, stadur], [camping myvatn, 14, gisting], [myvatn weather, 11, vedur]]
+    rising: [[natural bath myvatn, Breakout, bod], [earth lagoon, "+2.750%", bod], [egilsstadir, "+60%", stadur], [akureyri iceland, "+40%", stadur]]
+  Husavik:
+    leid: demantshringurinn
+    top: [[husavik iceland, 100, stadur], [husavik whale watching, 80, afthreying], [whale watching iceland husavik, 41, afthreying], [akureyri, 30, stadur], [flights to husavik, 22, samgongur], [husavik song, 16, annad], [husavik weather, 16, vedur], [geosea husavik, 14, bod], [north sailing husavik, 14, afthreying], [gentle giants husavik, 14, afthreying], [husavik restaurants, 11, afthreying]]
+    rising: [[flights to husavik, "+500%", samgongur], [husavik restaurants, "+140%", afthreying], [whale watching iceland, "+70%", afthreying]]
+  Asbyrgi:
+    leid: demantshringurinn
+    top: [[asbyrgi canyon, 100, stadur], [asbyrgi iceland, 58, stadur], [dettifoss, 40, stadur], [asbyrgi canyon hike, 10, afthreying]]
+    rising: []
+  Dimmuborgir:
+    leid: demantshringurinn
+    top: [[dimmuborgir iceland, 100, stadur], [dimmuborgir guesthouse, 32, gisting], [godafoss, 16, stadur], [dimmuborgir lava formations, 11, stadur]]
+    rising: []
+  Siglufjordur:
+    leid: nordurstrandarleid
+    top: [[hotels siglufjordur, 100, gisting], [siglo hotels siglufjordur, 40, gisting]]
+    rising: []
+  Hvitserkur:
+    leid: nordurstrandarleid
+    top: [[hvitserkur iceland, 100, stadur], [akureyri, 24, stadur], [hotel hvitserkur, 21, gisting]]
+    rising: []
+  Grimsey:
+    leid: nordurstrandarleid
+    top: [[grimsey island, 100, stadur], [grimsey iceland, 72, stadur], [grimsey ferry, 33, samgongur], [grimsey island ferry, 13, samgongur], [grimsey hotels, 4, gisting], [bill grimsey, 9, annad]]
+    rising: []
+  Hrisey:
+    leid: nordurstrandarleid
+    top: [[hrisey island, 100, stadur]]
+    rising: []
+  Akureyri:
+    leid: baedi
+    top: [[iceland akureyri, 100, stadur], [ka akureyri, 65, annad], [thor akureyri, 63, annad], [akureyri hotel, 30, gisting], [reykjavik to akureyri, 20, samgongur]]
+    rising: []

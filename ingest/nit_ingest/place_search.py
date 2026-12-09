@@ -118,7 +118,8 @@ def build(root: Path) -> dict | None:
     lbl = lambda ym: f"{ym // 100}-{ym % 100:02d}"
     return {"last": lbl(last), "win12": [lbl(min(win12)), lbl(max(win12))], "winter": [lbl(winter[0]), lbl(winter[-1])],
             "winter_prev": [lbl(winter_prev[0]), lbl(winter_prev[-1])],
-            "top20": top20, "winter30": win30, "themes": themes_out, "n_places": len(rows),
+            "top20": top20, "winter30": win30,
+            "all": [{k: v for k, v in r.items() if k not in ("share12", "sharew", "share_ai", "score", "score_w")} for r in rows], "themes": themes_out, "n_places": len(rows),
             "ai_total12": sum(r["ai12"] for r in rows), "org_total12": tot12,
             "method": "Lífræn leit = heimsóknir sem hefjast á síðu um staðinn eftir leit í leitarvél (GA4, rás Organic Search). "
                       "Gervigreind = heimsóknir sem koma með vísun frá ChatGPT, Gemini, Perplexity, Copilot, Claude o.fl. (öll tiltæk gögn, fá tilvik). "

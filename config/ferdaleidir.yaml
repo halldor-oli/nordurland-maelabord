@@ -54,6 +54,35 @@ routes:
       - {id: adaldalur, name: Aðaldalsvegur, sections: ["845:1-2"]}
       - {id: holsfjoll, name: Hólsfjallavegur (Dettifoss að austan), sections: ["864:0-4"]}
 
+# Helstu staðir á leiðunum og hvaða mælingar ná til þeirra:
+#   fms   = teljarar Ferðamálastofu (gestir á staðnum; nöfn eins og í Mælaborði ferðaþjónustunnar, lögð saman)
+#   vegur = umferðarteljarar Vegagerðarinnar næst staðnum (IDSTOD), mánaðarumferð 2026
+#   leit  = staðir í config/stadir_leit.yaml (lífræn leit og gervigreindarvísanir á nordurland.is), lagðir saman
+#   trends = staðir í config/google_trends.yaml (leitaráhugi á Google, Akureyri = 100)
+#   leidarsida = leitarstaður sem er leiðin sjálf (síður um Demantshringinn / Norðurstrandarleið)
+stadir:
+  demantshringurinn:
+    leidarsida: Demantshringurinn
+    listi:
+      - {nafn: Goðafoss, leg: godafoss_myvatn, fms: [Goðafoss - austan megin, Goðafoss - vestan megin], vegur: [99], leit: [Goðafoss], trends: [Goðafoss]}
+      - {nafn: Mývatnssvæðið, leg: godafoss_myvatn, fms: [Dimmuborgir], vegur: [45, 40], leit: [Mývatn, Dimmuborgir, Jarðböðin við Mývatn, Hverir við Námafjall, Hverfjall, Grjótagjá, Skútustaðagígar, Höfði við Mývatn, Krafla og Víti], trends: [Mývatn]}
+      - {nafn: Dettifoss, leg: dettifoss, fms: [Dettifoss - vestan megin, Dettifoss austan megin], vegur: [123, 947], leit: [Dettifoss, Selfoss (Jökulsárgljúfrum)], trends: [Dettifoss]}
+      - {nafn: Ásbyrgi og Jökulsárgljúfur, leg: asbyrgi_husavik, vegur: [59], leit: [Ásbyrgi, Hljóðaklettar, Jökulsárgljúfur]}
+      - {nafn: Húsavík, leg: husavik_hringvegur, vegur: [5034], leit: [Húsavík, GeoSea sjóböðin], trends: [Húsavík]}
+  nordurstrandarleid:
+    leidarsida: Norðurstrandarleið
+    listi:
+      - {nafn: Hvammstangi og Vatnsnes, leg: vatnsnes, fms: [Hvítserkur], leit: [Hvítserkur, Vatnsnes, Hvammstangi, Selasetur Íslands, Illugastaðir (selir)], trends: [Hvítserkur, Hvammstangi, Illugastaðir (selir)]}
+      - {nafn: Blönduós og Hrútey, leg: hunafloi, fms: [Hrútey], vegur: [5014], leit: [Blönduós], trends: [Blönduós]}
+      - {nafn: Skagi og Kálfshamarsvík, leg: skagi, fms: [Kálfshamarsvík], vegur: [951], leit: [Kálfshamarsvík, Skagaströnd]}
+      - {nafn: Sauðárkrókur og Hofsós, leg: trollaskagi_v, leit: [Sauðárkrókur, Hofsós, Grettislaug og Reykir, Drangey], trends: [Sauðárkrókur, Hofsós, Grettislaug og Reykir]}
+      - {nafn: Siglufjörður, leg: trollaskagi_v, vegur: [91], leit: [Siglufjörður, Héðinsfjörður], trends: [Siglufjörður]}
+      - {nafn: "Ólafsfjörður, Dalvík og eyjarnar", leg: trollaskagi_a, vegur: [90, 70], leit: [Ólafsfjörður, Dalvík, Hrísey, Grímsey, Bjórböðin, Hauganes], trends: [Dalvík, Grímsey, Bjórböðin]}
+      - {nafn: Grenivík og Laufás, leg: grenivik, vegur: [19], leit: [Grenivík, Laufás]}
+      - {nafn: Húsavík, leg: fnjoskadalur, vegur: [5034], leit: [Húsavík, GeoSea sjóböðin], trends: [Húsavík]}
+      - {nafn: Raufarhöfn og Heimskautsgerðið, leg: slettan, fms: [Heimskautsgerði], leit: [Raufarhöfn og Heimskautsgerðið, Kópasker], trends: [Raufarhöfn og Heimskautsgerðið]}
+      - {nafn: Þórshöfn og Langanes, leg: langanes, vegur: [84, 20], leit: [Þórshöfn og Langanes]}
+
 # Hámarksfjarlægð (m) frá mælistöð að vegkafla til að stöðin teljist mæla kaflann.
 station_max_dist_m: 250
 
