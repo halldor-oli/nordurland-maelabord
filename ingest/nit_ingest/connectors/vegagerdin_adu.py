@@ -38,7 +38,10 @@ def download(folder: Path) -> list[dict]:
     have = {m["url"] for m in manifest}
     html = _get(LIST_URL).decode("utf-8", "ignore").replace("\\/", "/")
     for sub in sorted(set(re.findall(r"gagnasafn/umferdartolur/umferdarmedaltol-a-thjodvegum/[a-z0-9-]+", html))):
-        year = int(re.search(r"(\d{4})$", sub).group(1))
+        ym = re.search(r"(\d{4})$", sub)
+        if not ym:  # undirsíða án ártals (t.d. skýringar) – ekki ársskrá
+            continue
+        year = int(ym.group(1))
         page = "https://www.vegagerdin.is/vegagerdin/" + sub
         sub_html = _get(page).decode("utf-8", "ignore").replace("\\/", "/")
         for f in sorted(set(re.findall(r"/media/[^\"\s<>\\]*\.(?:xlsx|xls)", sub_html, re.I))):
@@ -68,12 +71,17 @@ def read_year(path: Path):
 
 def run(ds: dict, geo, source_id: str = "vegagerdin") -> IngestResult:
     folder = DATA / "inbox" / "vegagerdin" / "adu"
-    manifest = download(folder) if ds["ingest"].get("download", True) else json.loads((folder / "manifest.json").read_text())
+    warnings = []
+    try:
+        manifest = download(folder) if ds["ingest"].get("download", True) else json.loads((folder / "manifest.json").read_text())
+    except Exception as e:  # noqa: BLE001 – vefur Vegagerðarinnar breyttur eða niðri: nota vistaðar skrár
+        warnings.append(f"Niðurhal mistókst ({e}); notaðar vistaðar skrár")
+        manifest = json.loads((folder / "manifest.json").read_text())
     gates = yaml.safe_load((CONFIG / "road_gateways.yaml").read_text(encoding="utf-8"))
     new_geos = [Geo(id=g["id"], level="road_section", name_is=g["name"], parent="nordurland" if g["side"] != "east_outside" else "austurland",
                     in_north=g["side"] in ("west", "east", "internal"), notes=json.dumps({"side": g["side"], "road": g["road"], "section": g["section"]}, ensure_ascii=False))
                 for g in gates]
-    obs, raws, warnings, long_rows = [], [], [], []
+    obs, raws, long_rows = [], [], []
     for m in manifest:
         path = folder / m["file"]
         raws.append((f".{m['file']}", path.read_bytes()))
