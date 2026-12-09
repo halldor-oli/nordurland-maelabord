@@ -38,6 +38,12 @@ Aðferð: meðaltal þriggja árstíðalíkana, valið með afturvirku mati; óv
 Viðmiðasviðsmyndir (farþegaspá Isavia og ETC-tölur fyrir Evrópu) eru skráðar í
 `config/forecast_benchmarks.yaml` – uppfærið þegar ný spá Isavia kemur út (yfirleitt í desember).
 
+**Ferðaleiðir** (`config/ferdaleidir.yaml`, `ingest/nit_ingest/ferdaleidir.py`): Norðurstrandarleið og
+Demantshringurinn skilgreindar sem vegkaflar Vegagerðarinnar. Reiknað er ÁDU/SDU/VDU eftir leggjum frá 2010,
+keðjuvísitala (2019 = 100), hlutfall leiðar með föstum teljurum og mánaðarumferð á teljurum leiðanna úr
+10 mínútna gögnum (frá 16. mars 2026; saga safnast í `data/inbox/vegagerdin/ferdaleidir_dagar.csv`).
+Úttak: `web/data/ferdaleidir.json`, sýnt efst í flipanum Umferð.
+
 **Teljaragögn Ferðamálastofu** eru sótt mánaðarlega með CSV-hnappi Mælaborðs ferðaþjónustunnar
 (flipinn Samanburður, ritið „Talinn fjöldi eftir mánuði“, allir staðir og mánuðir, eitt ár í senn)
 og vistuð sem `data/manual/ferdamalastofa/teljarar/<ár>.csv` ásamt `arstolur.csv` til sannprófunar.

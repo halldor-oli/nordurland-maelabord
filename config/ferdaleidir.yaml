@@ -1,0 +1,63 @@
+# Ferðaleiðir á Norðurlandi skilgreindar sem vegkaflar Vegagerðarinnar (vegnúmer-kaflanúmer).
+# Kaflanúmer eru úr umferðarmeðaltölum 2025 (ÁDU-skrá, blaðið „Vegið, vegnúmeraröð“), yfirfarin 2026-12-09
+# út frá upphafs- og endapunktum kaflanna. Kaflaskipting getur breyst milli ára; þá vantar kafla í eldri ár
+# og þekja leiðarinnar það ár lækkar (sjá „cov“ í úttaki).
+#
+# role: main = leiðin sjálf · link = tengivegur/hliðarleið (ekki í samtölu leiðarinnar)
+# Kaflar á Hringvegi (vegur 1) eru merktir sjálfkrafa: þar er að mestu gegnumumferð og hún er því sýnd sér.
+# sections: listi af "vegnr:kaflar"; kaflar eru stök númer eða bil (t.d. "711:0-7", "1:k6-m1").
+#
+# Heimildir um legu leiðanna: northiceland.is (Arctic Coast Way, Diamond Circle), arcticcoastway.is.
+routes:
+  - id: nordurstrandarleid
+    name: Norðurstrandarleið
+    en: Arctic Coast Way
+    color: "#0072A9"
+    desc: >-
+      Um 900 km strandleið frá Hvammstanga til Bakkafjarðar, opnuð 8. júní 2019. Hér eru taldir vegkaflar
+      sumarleiðarinnar; ferjur til Hríseyjar og Grímseyjar eru ekki í vegatölum.
+    opened: 2019
+    legs:
+      - {id: vatnsnes, name: Hvammstangi og Vatnsnes, sections: ["72:2", "711:0-7"]}
+      - {id: hunafloi, name: Vatnsnes – Blönduós (Hringvegur), sections: ["1:k6-k9", "1:m0-m1"]}
+      - {id: skagi, name: Skagaströnd og Skagi, sections: ["73:0", "74:2-4", "745:1-8", "73:3-4"]}
+      - {id: trollaskagi_v, name: Sauðárkrókur – Hofsós – Siglufjörður, sections: ["75:4-6", "76:3-4", "76:6-15"]}
+      - {id: trollaskagi_a, name: Ólafsfjörður – Dalvík – Hringvegur, sections: ["82:1-7"]}
+      - {id: akureyri, name: Um Akureyri (Hringvegur), sections: ["1:p5-p9", "1:q0-q1"]}
+      - {id: grenivik, name: Svalbarðsströnd og Grenivík, sections: ["83:1-5", "84:1"]}
+      - {id: fnjoskadalur, name: Fnjóskadalur – Húsavík, sections: ["1:q4-q5", "85:1-5"]}
+      - {id: tjornes, name: Tjörnes – Kelduhverfi – Öxarfjörður, sections: ["85:6-15"]}
+      - {id: slettan, name: Melrakkaslétta og Raufarhöfn, sections: ["870:1-5", "870:11", "874:1-3"]}
+      - {id: langanes, name: Þórshöfn – Bakkafjörður, sections: ["85:23-27", "869:2", "85:31-33", "91:1"]}
+    links:
+      - {id: langanes_ut, name: Langanes (út á Font), sections: ["869:3-5"]}
+      - {id: hrisey_ferja, name: Árskógssandur (Hríseyjarferja), sections: ["808:1-2"]}
+      - {id: reykjastrond, name: Reykjaströnd (Grettislaug), sections: ["748:1"]}
+
+  - id: demantshringurinn
+    name: Demantshringurinn
+    en: Diamond Circle
+    color: "#F2632C"
+    desc: >-
+      Um 250 km hringleið um fimm lykilstaði: Goðafoss, Mývatn, Dettifoss, Ásbyrgi og Húsavík. Opnuð sem
+      ferðamannaleið í september 2020; Dettifossvegur (862) var lagður bundnu slitlagi í áföngum 2010–2021.
+    opened: 2020
+    legs:
+      - {id: godafoss_myvatn, name: Goðafoss – Mývatn (Hringvegur), sections: ["1:q6-q9", "1:r0-r2"]}
+      - {id: myvatn_dettifoss, name: Mývatn – Dettifossvegur (Hringvegur), sections: ["1:r3-r4"]}
+      - {id: dettifoss, name: Dettifossvegur (862), sections: ["862:1-4"]}
+      - {id: asbyrgi_husavik, name: Ásbyrgi – Tjörnes – Húsavík, sections: ["85:6-11"]}
+      - {id: husavik_hringvegur, name: Húsavík – Hringvegur, sections: ["85:1-5"]}
+    links:
+      - {id: kisilvegur, name: Kísilvegur (Mývatn – Húsavík), sections: ["87:1-5"]}
+      - {id: myvatn_hringur, name: Mývatnssveitarvegur (austan vatns), sections: ["848:1-2"]}
+      - {id: adaldalur, name: Aðaldalsvegur, sections: ["845:1-2"]}
+      - {id: holsfjoll, name: Hólsfjallavegur (Dettifoss að austan), sections: ["864:0-4"]}
+
+# Hámarksfjarlægð (m) frá mælistöð að vegkafla til að stöðin teljist mæla kaflann.
+station_max_dist_m: 250
+
+# Stöðvar sem eru nálægt leið en mæla annan veg eða tvo vegi í einu
+exclude_stations:
+  915: Vegamót Hringvegar og vegar 85 – „stefnurnar“ tvær eru tveir ólíkir vegir; Húsavíkurvegur (5034) mælir veg 85
+  958: Lónsvegur – hliðarvegur við Lónsbakka, ekki Hringvegurinn

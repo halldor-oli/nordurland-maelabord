@@ -87,6 +87,11 @@ h1 .beta{font-weight:500;font-size:.7em;color:#F2632C;margin-left:4px;letter-spa
 .assume-grid input{width:100%;padding:6px 8px;border:1px solid #d8d6e5;border-radius:6px;font:inherit}
 .assume-grid .src{font-size:11px;color:#878787;margin-top:2px}
 .osm-gray{filter:grayscale(1) brightness(1.06) contrast(.88)}
+#map-routes{height:620px;border-radius:10px;border:1px solid #e6e4ef}
+.fl-sw{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:2px;margin-right:4px}
+.fl-st-ico{display:inline-block;width:9px;height:9px;border:2px solid #1d1b2b;background:#fff;border-radius:2px;vertical-align:0;margin-right:4px}
+#fl-legs td.leg-link{color:var(--ink3)}
+#fl-legs tr.rt td{font-weight:800;background:#f6f5fb}
 #map-roads{height:560px;border-radius:10px;border:1px solid #e6e4ef}
 .map-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:4px 0 10px;font-size:13px}
 .map-ctl select{padding:4px 6px;border:1px solid #d8d6e5;border-radius:6px;font:inherit}
@@ -374,6 +379,31 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
     <h2>Vegakerfi og umferð</h2>
     <p class="lead" id="lead-umferd"></p>
     <div class="note">Teljarar telja ökutæki, ekki ferðamenn. ÁDU = meðalumferð á dag yfir árið, SDU = júní–september, VDU = janúar–mars og desember. Kaflar án fasts teljara eru reiknaðir af Vegagerðinni.</div>
+    <div class="grid" style="margin-bottom:16px">
+      <div class="card c12"><h3>Ferðaleiðir: Norðurstrandarleið og Demantshringurinn</h3>
+        <p class="q">Leiðirnar eru settar saman úr vegköflum Vegagerðarinnar. Þykkt línu sýnir umferð. Veldu hvort liturinn sýni leiðina eða breytingu milli ára. Ferhyrningar eru fastir umferðarteljarar. Færðu bendil yfir kafla eða teljara til að sjá tölur.</p>
+        <div class="map-ctl">
+          <label>Leið <span class="seg" id="fl-route"><button data-v="both" class="on">Báðar</button><button data-v="nordurstrandarleid">Norðurstrandarleið</button><button data-v="demantshringurinn">Demantshringurinn</button></span></label>
+          <label>Litur <span class="seg" id="fl-col"><button data-v="route" class="on">Leið</button><button data-v="change">Breyting</button></span></label>
+          <label>Mæling <span class="seg" id="fl-m"><button data-v="0" class="on">Árið (ÁDU)</button><button data-v="1">Sumar (SDU)</button><button data-v="2">Vetur (VDU)</button></span></label>
+          <label>Samanburður <select id="fl-cmp"><option value="1">Síðasta ár</option><option value="2019" selected>Frá 2019</option><option value="2015">Frá 2015</option><option value="2010">Frá 2010</option></select></label>
+          <label><input type="checkbox" id="fl-links" checked> Tengivegir</label>
+          <label><input type="checkbox" id="fl-ring"> Fela Hringveg</label>
+          <label><input type="checkbox" id="fl-st" checked> Teljarar</label>
+        </div>
+        <div class="map-ctl" style="margin-top:-4px"><span class="map-legend" id="fl-legend"></span></div>
+        <div class="kpis" id="fl-kpis" style="margin-bottom:12px;grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+        <div id="map-routes"></div>
+        <div class="foot" data-src="vegagerdin.adu + vegagerdin.umferdvika"></div>
+      </div>
+      <div class="card c12"><h3>Er hægt að mæla umferð á leiðunum með góðu móti?</h3><p class="q">Mat út frá því hve stór hluti hverrar leiðar liggur á vegköflum með föstum teljara. Á öðrum köflum eru tölur Vegagerðarinnar reiknaðar út frá skynditalningum og nálægum teljurum.</p><div class="ins" id="fl-assess"></div></div>
+      <div class="card c7"><h3>Þróun umferðar á leiðunum</h3><p class="q">Keðjuvísitala, 2019 = 100: sömu vegkaflar bornir saman milli ára og stökk vegna nýrrar talningar undanskilin. Brotin lína = án Hringvegskafla. Grá lína = Hringvegur inn á Norðurland (Holtavörðuheiði) til viðmiðunar. Lóðrétt punktalína = opnun leiðar (2019 og 2020).</p><div class="chart" id="ch-fl-idx"></div><div class="foot" data-src="vegagerdin.adu"></div></div>
+      <div class="card c5"><h3>Árstíðasveifla eftir leggjum</h3><p class="q">Hve mörgum sinnum meiri umferð er á sumrin en á veturna (SDU / VDU), síðasta ár.</p><div class="chart" id="ch-fl-season"></div><div class="foot" data-src="vegagerdin.adu"></div></div>
+      <div class="card c12"><h3>Leggir leiðanna</h3><p class="q">Lengdarvegið meðaltal á dag. Breyting er reiknuð með keðjuvísitölu (sömu kaflar), svo endurskipting kafla skekkir hana ekki.</p><div class="tblwrap"><table id="fl-legs"></table></div><div class="foot" data-src="vegagerdin.adu"></div></div>
+      <div class="card c8"><h3>Mánaðarumferð á teljara <select id="fl-stsel" style="margin-left:8px;max-width:360px"></select></h3><p class="q">Meðalumferð á dag eftir mánuðum úr 10 mínútna gögnum Vegagerðarinnar. Gögnin ná aftur til 16. mars 2026 og safnast upp daglega, svo samanburður sömu mánaða milli ára verður mögulegur frá 2027.</p><div class="chart" id="ch-fl-month"></div><div class="foot" data-src="vegagerdin.stefnugreint"></div></div>
+      <div class="card c4"><h3>Teljarar eftir leggjum</h3><p class="q">Fjöldi fastra teljara á hverjum legg og hlutfall leggjarins sem er á köflum með teljara.</p><div class="tblwrap" style="max-height:380px"><table id="fl-cov"></table></div></div>
+      <div class="card c12"><h3>Teljarar á leiðunum – mánaðarmeðaltöl 2026</h3><div class="tblwrap"><table id="fl-sttbl"></table></div><p class="q" style="margin-top:6px">⚠ = líkleg bilun í teljara eða lokun vegar (0, eða mun lægra en nágrannamánuðir). Mánuður birtist ef a.m.k. 20 dagar eru heilir.</p><div class="foot" data-src="vegagerdin.stefnugreint"></div></div>
+    </div>
     <div class="grid">
       <div class="card c12"><h3>Umferð inn á Norðurland að vestan og austan</h3><p class="q">Meðalumferð á dag á vegköflunum næst landshlutamörkum. <span class="seg" id="f-gate-m" style="margin-left:8px"><button data-v="aadt" class="on">ÁDU</button><button data-v="sdt">Sumar (SDU)</button><button data-v="wdt">Vetur (VDU)</button></span></p><div class="chart tall" id="ch-gates"></div><div class="foot" data-src="vegagerdin.adu"></div></div>
       <div class="card c12"><h3>Kort: umferð á norðlenskum vegum og breyting milli ára</h3>
@@ -541,6 +571,7 @@ const SRC = {
   'fms.konnun':['Ferðamálastofa – landamærarannsókn (Mælaborð ferðaþjónustunnar)','https://www.maelabordferdathjonustunnar.is/dvalarlengd-og-gistimati'],
   'skemmtiskip':['Tekjumat: forsendur í config/skemmtiskip.yaml (RMF-kannanir, vísitala neysluverðs)','https://github.com/halldor-oli/nordurland-maelabord/blob/main/config/skemmtiskip.yaml'],
   'ga4':['Google Analytics 4 – nordurland.is (sótt um Windsor.ai)','https://analytics.google.com/'],
+  'vegagerdin.stefnugreint':['Vegagerðin – umferð á 10 mín fresti (opin vefþjónusta)','https://gagnaveita.vegagerdin.is/geoserver/'],
   'lmi':['Landmælingar Íslands – IS 50V sveitarfélagamörk','https://gatt.lmi.is/'],
 };
 const GEO = {nordurland:'Norðurland', ne:'Norðurland eystra', nv:'Norðurland vestra', is:'Ísland'};
@@ -875,12 +906,143 @@ async function renderRoadMap(){
   document.getElementById('tbl-map').innerHTML=`<thead><tr><th>Vegur</th><th>Kafli</th><th class="n">ÁDU ${y0}</th><th class="n">ÁDU ${y1}</th><th class="n">Ökutæki/dag</th><th class="n">Breyting</th></tr></thead><tbody>${top.map(tr).join('')}${bot.length?'<tr><td colspan="6" style="color:var(--ink3);padding-top:10px">Mest fækkun</td></tr>'+bot.map(tr).join(''):''}</tbody>`;
 }
 
+// --- FERÐALEIÐIR (Norðurstrandarleið og Demantshringurinn) ---
+let FLR=null, FLMAP=null, FLLAYER=null, FLS={route:'both',m:0,col:'route'};
+const FLM=['aadt','sdt','wdt'], FLML=['ÁDU','SDU','VDU'];
+async function renderRoutes(){
+  const el=document.getElementById('map-routes');
+  if(!FLR){ try{ FLR=await (await fetch('data/ferdaleidir.json',{cache:'no-cache'})).json(); }catch(e){ el.innerHTML='<p class="q" style="padding:20px">Gögn um ferðaleiðir fundust ekki.</p>'; return; } }
+  if(typeof L!=='undefined' && !FLMAP){
+    FLMAP=L.map('map-routes',{scrollWheelZoom:false,zoomSnap:0.25}).fitBounds([[65.0,-21.0],[66.55,-14.6]]);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Vegagerðin',maxZoom:13,className:'osm-gray'}).addTo(FLMAP);
+    ['fl-cmp','fl-links','fl-ring','fl-st'].forEach(id=>document.getElementById(id).onchange=renderRoutes);
+    document.querySelectorAll('#fl-route button,#fl-m button,#fl-col button').forEach(b=>b.onclick=()=>{ const g={'fl-route':'route','fl-m':'m','fl-col':'col'}[b.parentElement.id]; FLS[g]=g==='m'?+b.dataset.v:b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); renderRoutes(); });
+    document.getElementById('fl-stsel').onchange=renderRouteMonthly;
+  }
+  if(FLMAP) setTimeout(()=>FLMAP.invalidateSize(),50);
+  const m=FLS.m, mk=FLM[m], y1=FLR.last_year, cmp=document.getElementById('fl-cmp').value, y0=cmp==='1'?y1-1:+cmp;
+  const showLinks=document.getElementById('fl-links').checked, hideRing=document.getElementById('fl-ring').checked, showSt=document.getElementById('fl-st').checked;
+  const R=FLR.routes.filter(r=>FLS.route==='both'||r.id===FLS.route);
+  const both=FLR.routes.length>1?FLR.routes:[];
+  const inRoutes=s=>both.filter(r=>r.sections.some(x=>x.v===s.v&&x.k===s.k&&x.role==='main')).map(r=>r.name);
+  // kort
+  if(FLMAP){
+    if(FLLAYER) FLLAYER.remove(); FLLAYER=L.layerGroup().addTo(FLMAP);
+    const bounds=[], halos=[], lines=[];
+    R.forEach(r=>r.sections.forEach(s=>{ if(!s.g.length||(s.role==='link'&&!showLinks)||(s.ring&&hideRing)) return;
+      const a1=s.a[y1]?.[m], a0=s.a[y0]?.[m]; const w=1.5+Math.log10(Math.max(a1||10,10))*1.1;
+      const jump=(()=>{ for(let y=y0+1;y<=y1;y++){ if(y>=2020&&y<=2022) continue; const p=s.a[y-1]?.[m], c=s.a[y]?.[m]; if(p>=200&&c!=null&&Math.abs(c/p-1)>0.25) return `${y-1}→${y}`; } return null; })();
+      const ch=a0&&a1!=null?a1/a0-1:null, byCh=FLS.col==='change', col=byCh?(jump?'#9e9e9e':divCol(a0>=20?ch:null)):r.color;
+      const leg=r.legs.find(l=>l.id===s.leg)?.name||'';
+      const tip=`<b>${esc(r.name)}</b> · ${esc(leg)}${s.role==='link'?' (tengivegur)':''}<br>${esc(s.n)} ${esc(s.v)}-${esc(s.k)}: ${esc(s.u)} → ${esc(s.e)} · ${fmt(s.l,1)} km`+
+        `<br>${FLML[m]} ${y1}: <b>${fmt(a1)}</b> ökutæki/dag`+(a0!=null?` · ${y0}: ${fmt(a0)} · <b>${pct(ch)}</b>`:` · engin tala ${y0}`)+
+        `<br>ÁDU ${fmt(s.a[y1]?.[0])} · sumar ${fmt(s.a[y1]?.[1])} · vetur ${fmt(s.a[y1]?.[2])}`+(s.ring?'<br>Hringvegur – að mestu gegnumumferð':'')+
+        (inRoutes(s).length>1?'<br>Sameiginlegur kafli beggja leiða':'')+(s.st?.length?`<br>Fastur teljari á kaflanum (${s.st.length})`:'<br><i>Enginn fastur teljari – tala Vegagerðarinnar er reiknuð</i>')+
+        (jump?`<br><span style="color:#c04a1a">⚠ Stökk ${jump} – líklega ný talning, ekki raunbreyting.</span>`:'');
+      s.g.forEach(g=>{ const ll=g.map(([x,y])=>[y,x]); bounds.push(...ll);
+        if(byCh) halos.push(L.polyline(ll,{color:r.id==='demantshringurinn'?'#fbd3c1':'#c4dcea',weight:w+6,opacity:1,interactive:false}));
+        lines.push(L.polyline(ll,{color:col,weight:w,opacity:byCh?.95:(s.role==='link'?.6:.85),dashArray:s.role==='link'?'4 5':null}).bindTooltip(tip,{className:'rt',sticky:true})); });
+    }));
+    // skuggar fyrst, svo línur – annars skera skuggar næstu kafla línurnar
+    halos.forEach(h=>h.addTo(FLLAYER)); lines.forEach(l=>l.addTo(FLLAYER));
+    if(showSt){ const seen=new Set(); R.forEach(r=>r.stations.forEach(st=>{ if(seen.has(st.id)||(st.role==='link'&&!showLinks)||(st.ring&&hideRing)) return; seen.add(st.id);
+      const d7=Object.values(st.last7||{}); const avg7=d7.length?d7.reduce((a,b)=>a+b,0)/d7.length:null;
+      const mo=Object.entries(st.monthly||{}); const peak=mo.filter(([,v])=>!v.q).sort((a,b)=>b[1].v-a[1].v)[0];
+      const tip=`<b>Teljari: ${esc(st.name)}</b> (nr. ${st.id})<br>${esc(r.legs.find(l=>l.id===st.leg)?.name||'')} · kafli ${esc(st.v)}-${esc(st.k)}`+
+        `<br>Meðaltal síðustu 7 daga: <b>${fmt(avg7)}</b> ökutæki/dag`+(peak?`<br>Mesti mánuður 2026: ${MON[+peak[0].slice(5)-1]} (${fmt(peak[1].v)}/dag)`:'')+(st.days_from?`<br>10 mín gögn frá ${st.days_from}`:'');
+      L.marker([st.lat,st.lon],{icon:L.divIcon({className:'',html:'<span class="fl-st-ico" style="display:block"></span>',iconSize:[13,13],iconAnchor:[6,6]})}).bindTooltip(tip,{className:'rt'}).addTo(FLLAYER); })); }
+    if(bounds.length&&FLS._lastRoute!==FLS.route){ FLMAP.fitBounds(bounds,{padding:[20,20]}); FLS._lastRoute=FLS.route; }
+  }
+  document.getElementById('fl-legend').innerHTML=(FLS.col==='change'?`<span>Fækkun</span><span class="bar"></span><span>Fjölgun (±30%) ${y0}→${y1}</span><span style="margin-left:10px">Skuggi:</span><span class="fl-sw" style="background:#c4dcea"></span>Norðurstrandarleið<span class="fl-sw" style="background:#fbd3c1;margin-left:6px"></span>Demantshringurinn`:
+    FLR.routes.map(r=>`<span class="fl-sw" style="background:${r.color}"></span>${esc(r.name)}`).join('<span style="width:10px"></span>'))+`<span class="fl-st-ico" style="margin-left:12px"></span>Fastur teljari<span style="margin-left:10px">Strikað = tengivegur · þykkt = ${FLML[m]} ${y1}</span>`;
+  // lykiltölur
+  const idxCh=(ser,a,b)=>ser?.[b]?.['idx_'+mk]&&ser?.[a]?.['idx_'+mk]?ser[b]['idx_'+mk]/ser[a]['idx_'+mk]-1:null;
+  document.getElementById('fl-kpis').innerHTML=R.map(r=>{ const A=r.series.all, N=r.series.noring, q=r.quality; const ringShare=1-(N[y1]?.vkm||0)/(A[y1]?.vkm||1);
+    return `<div class="k" style="border-left:4px solid ${r.color}"><div class="l">${esc(r.name)} · ${FLML[m]} ${y1}</div><div class="v">${fmt(A[y1]?.[mk])}</div><div class="s">ökutæki/dag að meðaltali á ${fmt(q.length_km)} km · <b>${pct(idxCh(A,y0,y1))}</b> frá ${y0}</div></div>`+
+      `<div class="k" style="border-left:4px solid ${r.color}"><div class="l">Án Hringvegskafla</div><div class="v">${fmt(N[y1]?.[mk])}</div><div class="s">á ${fmt(q.length_noring_km)} km · <b>${pct(idxCh(N,y0,y1))}</b> frá ${y0} · Hringvegur ber ${fmt(ringShare*100,0)}% ekinna km</div></div>`+
+      `<div class="k" style="border-left:4px solid ${r.color}"><div class="l">Sumar / vetur · eknir km</div><div class="v">${fmt(A[y1]?.sdt/A[y1]?.wdt,1)}×</div><div class="s">${fmt(A[y1]?.vkm,1)} milljón ekinna km á ári · ${fmt(q.share_counter*100,0)}% leiðar með föstum teljara</div></div>`; }).join('');
+  // mat á mælanleika
+  document.getElementById('fl-assess').innerHTML=R.map(r=>{ const q=r.quality; const legs=r.legs.filter(l=>l.role==='main');
+    const noSt=legs.filter(l=>!r.sections.some(s=>s.leg===l.id&&s.st?.length));
+    const cls=q.share_counter>=0.35&&!noSt.length?'pos':(q.share_counter<0.25||noSt.length>1?'neg':'');
+    const verdict=cls==='pos'?'Vel mælanleg':cls==='neg'?'Mælanleg að hluta':'Sæmilega mælanleg';
+    return `<div class="in ${cls}"><span class="t">${esc(r.name)} – ${verdict}</span>${fmt(q.n_stations)} fastir teljarar á leiðinni; ${fmt(q.length_counter_km)} af ${fmt(q.length_km)} km (${fmt(q.share_counter*100,0)}%) eru á vegköflum með teljara.`+
+      (noSt.length?` Engir teljarar eru á leggjunum <b>${noSt.map(l=>esc(l.name)).join(', ')}</b>; þar byggja árstölur á skynditalningum og sveiflur milli ára eru óáreiðanlegar. Færanlegir teljarar á þessum köflum yfir sumarið myndu loka gatinu.`:' Teljari er á hverjum legg, svo bæði árstölur og mánaðarþróun eru vel nothæfar.')+
+      ` Sumir teljarar eru á sameiginlegum köflum með Hringvegi og mæla þá að mestu gegnumumferð.</div>`; }).join('')+
+    `<div class="in"><span class="t">Hvernig á að lesa þetta</span>Ársmeðaltöl (ÁDU, SDU, VDU) ná aftur til 2010 fyrir alla kafla og eru besti mælikvarðinn á þróun milli ára. Mánaðartölur teljaranna sýna árstíðina og verða sambærilegar milli ára frá 2027. Teljarar telja ökutæki, ekki ferðamenn, og innanbæjarumferð (t.d. á Akureyri og Húsavík) vegur þungt á stuttum köflum.</div>`;
+  renderRouteIdx(R); renderRouteSeason(R,y1); renderRouteLegs(R,y0,y1); renderRouteCov(R);
+  const sel=document.getElementById('fl-stsel'); const prev=sel.value;
+  sel.innerHTML=R.map(r=>`<optgroup label="${esc(r.name)}">`+r.legs.map(l=>r.stations.filter(st=>st.leg===l.id&&Object.keys(st.monthly||{}).length).map(st=>`<option value="${r.id}|${st.id}">${esc(st.name)} – ${esc(l.name)}</option>`).join('')).join('')+'</optgroup>').join('');
+  if([...sel.options].some(o=>o.value===prev)) sel.value=prev; else { const pref=[...sel.options].find(o=>/\|123$/.test(o.value)||/\|91$/.test(o.value)); if(pref) sel.value=pref.value; }
+  renderRouteMonthly(); renderRouteStTable(R);
+}
+function renderRouteIdx(R){
+  const mk=FLM[FLS.m]; const ys=FLR.years.map(String);
+  const c=chart('ch-fl-idx'), o=baseOpt(); o.xAxis={...o.xAxis,type:'category',data:ys}; o.yAxis={...o.yAxis,type:'value',scale:true};
+  o.tooltip.valueFormatter=v=>fmt(v,1); o.legend={...o.legend,type:'plain'}; o.grid.top=64;
+  o.series=[]; const AB={nordurstrandarleid:'NSL',demantshringurinn:'DH'};
+  R.forEach((r,i)=>{ o.series.push(line(r.name,ys.map(y=>r.series.all[y]?.['idx_'+mk]??null),r.color,{lineStyle:{width:3,color:r.color},
+      markLine:r.opened?{symbol:'none',silent:true,label:{show:false},lineStyle:{color:r.color,type:'dotted',width:1},data:[{xAxis:String(r.opened)}]}:undefined}));
+    o.series.push(line((AB[r.id]||r.name)+' án Hringvegar',ys.map(y=>r.series.noring[y]?.['idx_'+mk]??null),r.color,{lineStyle:{width:2,color:r.color,type:'dashed'}})); });
+  if(typeof GATES!=='undefined'&&GATES){ const g=GATES.filter(r=>r.geo_id==='gate.holtavorduheidi'&&r.measure===mk); const b=g.find(r=>r.y===FLR.base_year)?.value;
+    if(b) o.series.push(line('Hringvegur (Holtavörðuheiði)',ys.map(y=>{const v=g.find(r=>r.y===+y)?.value; return v?Math.round(v/b*1000)/10:null;}),C.ctx,{lineStyle:{width:1.5,color:C.ctx}})); }
+  c.setOption(o,true);
+}
+function renderRouteSeason(R,y1){
+  const items=[]; R.forEach(r=>r.legs.filter(l=>l.role==='main').forEach(l=>{ const s=r.legs_series[l.id]?.[y1]; if(s?.sdt&&s?.wdt) items.push({n:(R.length>1?(r.id==='demantshringurinn'?'DH · ':'NSL · '):'')+l.name,v:s.sdt/s.wdt,col:r.color}); }));
+  items.sort((a,b)=>a.v-b.v);
+  const c=chart('ch-fl-season'), o=baseOpt(); o.tooltip={...o.tooltip,trigger:'item',formatter:p=>`${esc(p.name)}<br><b>${fmt(p.value,1)}×</b> meiri umferð á sumrin en veturna`};
+  o.grid={...o.grid,left:8,top:8,right:44}; o.legend={show:false};
+  o.yAxis={type:'category',data:items.map(i=>i.n),axisLabel:{color:C.ink2,fontSize:11,width:190,overflow:'truncate'},axisTick:{show:false},axisLine:{lineStyle:{color:C.line}}};
+  o.xAxis={type:'value',splitLine:{lineStyle:{color:'#f0eef5'}},axisLabel:{color:C.ink3,formatter:v=>fmt(v)+'×'}};
+  o.series=[{type:'bar',data:items.map(i=>({value:Math.round(i.v*10)/10,itemStyle:{color:i.col,borderRadius:[0,3,3,0]}})),barMaxWidth:14,label:{show:true,position:'right',formatter:p=>fmt(p.value,1)+'×',color:C.ink2,fontSize:11}}];
+  document.getElementById('ch-fl-season').style.height=Math.max(320,items.length*24+40)+'px'; c.resize(); c.setOption(o,true);
+}
+function renderRouteLegs(R,y0,y1){
+  const mk=FLM[FLS.m]; const showLinks=document.getElementById('fl-links').checked;
+  const row=(name,s,km,cls)=>{ const a=s?.[y1], b=s?.[y0]; const ch=a?.['idx_'+mk]&&b?.['idx_'+mk]?a['idx_'+mk]/b['idx_'+mk]-1:null;
+    return `<tr class="${cls||''}"><td>${name}</td><td class="n">${fmt(km,1)}</td><td class="n">${fmt(b?.[mk])}</td><td class="n">${fmt(a?.[mk])}</td><td class="n">${pct(ch)}</td><td class="n">${fmt(a?.aadt)}</td><td class="n">${fmt(a?.sdt)}</td><td class="n">${fmt(a?.wdt)}</td><td class="n">${a?.sdt&&a?.wdt?fmt(a.sdt/a.wdt,1)+'×':'–'}</td><td class="n">${fmt(a?.vkm,1)}</td></tr>`; };
+  document.getElementById('fl-legs').innerHTML=`<thead><tr><th>Leiðir og leggir</th><th class="n">km</th><th class="n">${FLML[FLS.m]} ${y0}</th><th class="n">${FLML[FLS.m]} ${y1}</th><th class="n">Breyting</th><th class="n">ÁDU</th><th class="n">SDU</th><th class="n">VDU</th><th class="n">Sumar/vetur</th><th class="n">M. ekinna km</th></tr></thead><tbody>`+
+    R.map(r=>row(esc(r.name)+' – öll leiðin',r.series.all,r.quality.length_km,'rt')+row('&nbsp;&nbsp;án Hringvegskafla',r.series.noring,r.quality.length_noring_km)+
+      r.legs.filter(l=>l.role==='main'||showLinks).map(l=>row((l.role==='link'?'&nbsp;&nbsp;↳ ':'&nbsp;&nbsp;')+esc(l.name)+(l.role==='link'?' <span class="tag">tengivegur</span>':''),r.legs_series[l.id],r.sections.filter(s=>s.leg===l.id).reduce((a,s)=>a+s.l,0))).join('')).join('')+'</tbody>';
+}
+function renderRouteCov(R){
+  document.getElementById('fl-cov').innerHTML='<thead><tr><th>Leggur</th><th class="n">Teljarar</th><th class="n">Hlutfall km</th></tr></thead><tbody>'+
+    R.map(r=>`<tr class="rt"><td colspan="3" style="font-weight:800;color:${r.color}">${esc(r.name)}</td></tr>`+r.legs.filter(l=>l.role==='main').map(l=>{ const ss=r.sections.filter(s=>s.leg===l.id); const L0=ss.reduce((a,s)=>a+s.l,0), L1=ss.filter(s=>s.st?.length).reduce((a,s)=>a+s.l,0); const n=r.stations.filter(st=>st.leg===l.id).length;
+      return `<tr><td>${esc(l.name)}</td><td class="n">${n?fmt(n):'<span style="color:#c04a1a">0</span>'}</td><td class="n">${fmt(L0?L1/L0*100:0,0)}%</td></tr>`; }).join('')).join('')+'</tbody>';
+}
+function renderRouteMonthly(){
+  const v=document.getElementById('fl-stsel').value; const c=chart('ch-fl-month'), o=baseOpt();
+  if(!v){ c.clear(); return; }
+  const [rid,sid]=v.split('|'); const r=FLR.routes.find(x=>x.id===rid); const st=r.stations.find(x=>String(x.id)===sid);
+  const ys=[...new Set(Object.keys(st.monthly).map(k=>k.slice(0,4)))].sort(); const pal=['#9488d0',r.color,C.s1,C.s4];
+  o.xAxis={...o.xAxis,type:'category',data:MON}; o.yAxis={...o.yAxis,type:'value'}; o.legend={...o.legend,type:'scroll'};
+  o.series=ys.map((y,i)=>({...line(y,MON.map((_,mi)=>{ const e=st.monthly[`${y}-${String(mi+1).padStart(2,'0')}`]; return e?{value:e.v,itemStyle:e.q?{color:'#c62828'}:undefined,symbol:e.q?'triangle':'circle',symbolSize:e.q?11:7}:null; }),pal[(pal.length-ys.length+i)%pal.length],{showSymbol:true,lineStyle:{width:i===ys.length-1?3:1.5,color:pal[(pal.length-ys.length+i)%pal.length]}})}));
+  o.tooltip.formatter=ps=>ps.filter(p=>p.value!=null).map(p=>{ const e=st.monthly[`${p.seriesName}-${String(p.dataIndex+1).padStart(2,'0')}`]; return `${p.seriesName} ${p.name}: <b>${fmt(p.value)}</b>/dag (${e?.n} dagar)${e?.q?' <span style="color:#c62828">⚠ líkleg bilun</span>':''}`; }).join('<br>');
+  // árstölur Vegagerðarinnar á kaflanum til samanburðar
+  const sec=r.sections.find(s=>s.v===st.v&&s.k===st.k); const a=sec?.a[FLR.last_year];
+  if(a) o.series.push({name:`SDU ${FLR.last_year} á kaflanum`,type:'line',data:[],itemStyle:{color:C.ctx},lineStyle:{color:C.ctx,type:'dashed'},markLine:{symbol:'none',silent:true,lineStyle:{color:C.ctx,type:'dashed'},label:{formatter:`SDU ${FLR.last_year}: ${fmt(a[1])} · ÁDU ${fmt(a[0])}`,position:'insideEndTop',color:C.ink3,fontSize:11},data:[{yAxis:a[1]}]}});
+  c.setOption(o,true);
+}
+function renderRouteStTable(R){
+  const seen=new Set(); const rows=[];
+  R.forEach(r=>r.stations.forEach(st=>{ if(seen.has(st.id)) return; seen.add(st.id); rows.push({r,st}); }));
+  const ms=[...new Set(rows.flatMap(x=>Object.keys(x.st.monthly||{})))].sort();
+  document.getElementById('fl-sttbl').innerHTML=`<thead><tr><th>Teljari</th><th>Leið · leggur</th><th>Kafli</th>${ms.map(k=>`<th class="n">${MON[+k.slice(5)-1]} ${k.slice(2,4)}</th>`).join('')}<th class="n">Júl/nóv</th></tr></thead><tbody>`+
+    rows.map(({r,st})=>{ const M=st.monthly||{}; const j=M[ms.find(k=>k.endsWith('-07'))], n=M[ms.find(k=>k.endsWith('-11'))];
+      const both=FLR.routes.filter(x=>x.stations.some(s=>s.id===st.id)).map(x=>x.id==='demantshringurinn'?'DH':'NSL').join(' + ');
+      return `<tr><td>${esc(st.name)} <span class="tag">${st.id}</span></td><td>${both} · ${esc(r.legs.find(l=>l.id===st.leg)?.name||'')}${st.role==='link'?' <span class="tag">tengivegur</span>':''}</td><td>${esc(st.v)}-${esc(st.k)}</td>`+
+        ms.map(k=>{ const e=M[k]; return `<td class="n"${e?.q?' style="color:#c62828" title="Líkleg bilun eða lokun"':''}>${e?fmt(e.v)+(e.q?' ⚠':''):'–'}</td>`; }).join('')+
+        `<td class="n">${j&&n&&!j.q&&!n.q&&n.v?fmt(j.v/n.v,1)+'×':'–'}</td></tr>`; }).join('')+'</tbody>';
+}
+
 // --- UMFERÐ ---
 const GATE_ORDER=[['gate.holtavorduheidi',C.s1,'solid'],['gate.laxardalsheidi',C.s1,'dashed'],['gate.holsfjoll',C.s2,'solid'],['gate.sandvikurheidi',C.s2,'dashed'],['gate.oxnadalsheidi',C.s3,'solid'],['gate.modrudalsoraefi',C.ctx,'dotted']];
 const SIDE={west:'Vestur',east:'Austur',internal:'Milli NV og NE',east_outside:'Austan marka'};
 function gateSeries(m){ const by={}; GATES.filter(r=>r.measure===m).forEach(r=>{(by[r.geo_id] ||= {name:r.geo_name,side:r.side,v:{}}).v[r.y]=r.value;}); return by; }
 function renderUmferd(){
   renderRoadMap();
+  renderRoutes().catch(e=>console.error('ferdaleidir',e));
   const by=gateSeries(GATE_M); const years=[...new Set(GATES.map(r=>r.y))].sort((a,b)=>a-b).filter(y=>y>=Math.min(S.from,2000));
   const c=chart('ch-gates'), o=baseOpt();
   o.xAxis={...o.xAxis,type:'category',data:years}; o.yAxis={...o.yAxis,type:'value'};

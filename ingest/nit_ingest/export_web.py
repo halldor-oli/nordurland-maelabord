@@ -265,6 +265,11 @@ def main() -> int:
         roadmap.build(out)
     except Exception as e:  # noqa: BLE001 – kortið má ekki stöðva útflutning
         print(f"  ! vegakort mistókst: {e}")
+    try:
+        from . import ferdaleidir
+        ferdaleidir.build(out)
+    except Exception as e:  # noqa: BLE001 – ferðaleiðir mega ekki stöðva útflutning
+        print(f"  ! ferðaleiðir mistókust: {e}")
     size = (out / "dashboard.json").stat().st_size
     print(f"Skrifaði {out / 'dashboard.json'} ({size / 1024:.0f} KB)")
     return 0

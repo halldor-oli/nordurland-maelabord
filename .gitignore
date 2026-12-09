@@ -9,3 +9,4 @@ web/data/dashboard.json
 *.dump
 web/data/vegakort.json
 web/data/framkvaemdasjodur.json
+web/data/ferdaleidir.json
