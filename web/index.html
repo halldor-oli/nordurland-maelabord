@@ -160,7 +160,8 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:99999;background:#
 body{background:#fff;font-size:15.5px}
 .shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 .rail{background:var(--brand-purple);color:#fff;padding:26px 20px 30px;position:sticky;top:0;height:100vh;overflow:auto;display:block;margin:0}
-.rail .brand{display:flex;gap:10px;align-items:center;margin:0 0 26px;padding:0;border:0;opacity:1;color:#fff;text-decoration:none;white-space:normal}
+.rail .brand{display:inline-block;margin:4px 0 30px 2px;padding:6px;border:0;opacity:1;line-height:0}
+.rail .brand img{width:64px;height:auto;display:block}
 .rail .brand svg{flex:0 0 32px;height:32px}
 .rail .brand b{font-family:var(--disp);font-weight:800;font-size:15px;line-height:1.2}
 .rail .brand b span{display:block;font-family:var(--font);font-weight:400;font-size:12px;opacity:.72}
@@ -241,7 +242,7 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
 })();</script>
 <div class="shell">
 <nav id="nav" class="rail" aria-label="Efnisyfirlit">
-  <a class="brand" href="#yfirlit" aria-label="Forsíða"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="22" cy="9" r="5" fill="#F2632C"/><path d="M2 24c5-6 10-6 15 0s10 6 15 0" stroke="#fff" stroke-width="3" fill="none"/></svg><b>Ferðaþjónusta á Norðurlandi<span>Markaðsstofa Norðurlands</span></b></a>
+  <a class="brand" href="#yfirlit" aria-label="Markaðsstofa Norðurlands – forsíða"><img src="merki.png" alt="Merki Markaðsstofu Norðurlands" width="64" height="72"></a>
   <h2>Hvernig gengur?</h2>
   <a href="#yfirlit">Staðan</a><a href="#arstidir">Árstíðir</a><a href="#spa">Spá</a>
   <h2>Hverjir koma?</h2>
