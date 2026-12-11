@@ -163,10 +163,8 @@ body{background:#fff;font-size:15.5px}
 .rail .brand{display:block;margin:4px 0 28px 2px;padding:6px 0;border:0;opacity:1;color:#fff;text-decoration:none;white-space:normal}
 .rail .brand img{width:64px;height:auto;display:block;margin:0 0 14px}
 .rail .brand b{display:block;font-family:var(--disp);font-weight:800;font-size:15px;line-height:1.25}
+.rail .brand .wip{display:block;font-style:normal;font-family:var(--font);font-weight:700;font-size:12px;color:var(--brand-orange);margin-top:3px}
 .rail .brand b span{display:block;font-family:var(--font);font-weight:400;font-size:12px;opacity:.72;margin-top:2px}
-.rail .brand svg{flex:0 0 32px;height:32px}
-.rail .brand b{font-family:var(--disp);font-weight:800;font-size:15px;line-height:1.2}
-.rail .brand b span{display:block;font-family:var(--font);font-weight:400;font-size:12px;opacity:.72}
 .rail h2{font-family:var(--disp);font-weight:700;font-size:14px;color:#fff;margin:18px 0 4px;opacity:1}
 .rail a{display:block;color:#fff;opacity:.74;text-decoration:none;font-size:14px;font-weight:400;padding:3px 0 3px 12px;border-left:2px solid transparent;border-bottom:0;white-space:normal}
 .rail a:hover{opacity:1}
@@ -246,7 +244,7 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
 })();</script>
 <div class="shell">
 <nav id="nav" class="rail" aria-label="Efnisyfirlit">
-  <a class="brand" href="#yfirlit" aria-label="Markaðsstofa Norðurlands – forsíða"><img src="merki.png" alt="" width="64" height="72"><b>Ferðaþjónusta á Norðurlandi<span>Markaðsstofa Norðurlands</span></b></a>
+  <a class="brand" href="#yfirlit" aria-label="Markaðsstofa Norðurlands – forsíða"><img src="merki.png" alt="" width="64" height="72"><b>Ferðaþjónusta á Norðurlandi<span>Markaðsstofa Norðurlands</span><em class="wip">(Í vinnslu)</em></b></a>
   <h2>Hvernig gengur?</h2>
   <a href="#yfirlit">Staðan</a><a href="#arstidir">Árstíðir</a><a href="#spa">Spá</a>
   <h2>Hverjir koma?</h2>
@@ -2332,9 +2330,9 @@ function renderAhrif(){
   const E=A.north_spend_est?.[A.north_spend_est.length-1], R=A.regions||{}, N=R.nordurland||{}, T=A.tsa?.[A.tsa.length-1], L=A.labour?.[A.labour.length-1];
   const ma=v=>v==null?'–':fmt(v/1000,1)+' ma.kr.', mk=v=>v==null?'–':fmt(v)+' m.kr.', P1=v=>v==null?'–':fmt(v*100,1)+'%';
   const st=s=>`<i class="st ${s}"></i>`;
-  const tot=E?E.north_f+E.north_d:null;
+  const cru=E?.north_cruise||0, tot=E?E.north_f+E.north_d+cru:null;
   document.getElementById('lede-ah').textContent=E?`Ferðamenn eyddu áætlað um ${fmt(tot/1000,0)} milljörðum króna á Norðurlandi árið ${E.y}.`:'Efnahagsleg áhrif ferðaþjónustu á Norðurlandi';
-  document.getElementById('lead-ah').innerHTML=E?`Áætlun: um ${ma(E.north_f)} frá erlendum ferðamönnum og ${ma(E.north_d)} frá Íslendingum, reiknað út frá útgjöldum á landsvísu og hlut Norðurlands af gistinóttum (${P1(E.share_f)} erlendra og ${P1(E.share_d)} innlendra). Mældar tölur á svæðinu eru laun: <b>${mk(N.wages)}</b> í einkennandi greinum ferðaþjónustu árið ${A.wage_year}, ${P1(N.share)} allra launa íbúa Norðurlands.`:'';
+  document.getElementById('lead-ah').innerHTML=E?`Áætlun: um ${ma(E.north_f)} frá erlendum ferðamönnum sem gista, ${ma(E.north_d)} frá Íslendingum og ${ma(cru)} frá farþegum skemmtiferðaskipa. Fyrstu tvær tölurnar eru reiknaðar út frá útgjöldum á landsvísu og hlut Norðurlands af gistinóttum (${P1(E.share_f)} erlendra og ${P1(E.share_d)} innlendra); skipafarþegar eru metnir sér eftir komum í norðlenskar hafnir. Mældar tölur á svæðinu eru laun: <b>${mk(N.wages)}</b> í einkennandi greinum ferðaþjónustu árið ${A.wage_year}, ${P1(N.share)} allra launa íbúa Norðurlands.`:'';
   const k=(l,v,s,t)=>`<div class="k"><div class="l">${l}</div><div class="v">${st(t)}${v}</div><div class="s">${s}</div></div>`;
   document.getElementById('kpi-ah').innerHTML=(E?k('Útgjöld ferðamanna á Norðurlandi',ma(tot),`áætlun ${E.y}`,'e'):'')+
     k('Laun í ferðaþjónustu',mk(N.wages),`${A.wage_year}, íbúar Norðurlands`,'m')+k('Launþegar',fmt(N.earners),`að meðaltali á mánuði ${A.wage_year}`,'m')+
@@ -2348,7 +2346,7 @@ function renderAhrif(){
   const vat=A.vat;
   document.getElementById('ah-who').innerHTML=`
     <div><h4>Hagkerfi Norðurlands</h4><ul>
-      ${E?`<li>${st('e')}Um ${ma(tot)} í útgjöld ferðamanna á ári.</li>`:''}
+      ${E?`<li>${st('e')}Um ${ma(tot)} í útgjöld ferðamanna á ári, þar af ${ma(cru)} frá farþegum skemmtiferðaskipa.</li>`:''}
       <li>${st('m')}${P1(N.share)} launa íbúa koma úr ferðaþjónustu (landið: ${P1(is.share)}); ${P1(ne.share)} á Norðurlandi eystra og ${P1(nv.share)} vestra.</li>
       <li>${st('m')}Launagreiðslur í greininni ${g19!=null?(g19>=0?'hækkuðu':'lækkuðu')+' um '+fmt(Math.abs(g19)*100,0)+'% frá 2019 (verðlag hvers árs)':''}.</li></ul></div>
     <div><h4>Ríkið</h4><ul>
@@ -2368,7 +2366,7 @@ function renderAhrif(){
   o.xAxis={...o.xAxis,type:'category',data:SY.map(x=>String(x.y))}; o.yAxis={...o.yAxis,type:'value',axisLabel:{color:C.ink3,formatter:v=>fmt(v/1000)}};
   o.tooltip.valueFormatter=v=>v==null?'–':fmt(v/1000,1)+' ma.kr.';
   o.series=[{name:'Erlendir ferðamenn',type:'bar',stack:'a',barMaxWidth:18,data:SY.map(x=>x.foreign),itemStyle:{color:C.s1}},{name:'Innlendir ferðamenn',type:'bar',stack:'a',barMaxWidth:18,data:SY.map(x=>x.domestic),itemStyle:{color:'#cfc9ea'}},
-    line('Norðurland, áætlun',SY.map(x=>ES[x.y]?Math.round(ES[x.y].north_f+ES[x.y].north_d):null),C.s2,{showSymbol:true,lineStyle:{width:2,color:C.s2,type:'dashed'}})];
+    line('Norðurland, áætlun',SY.map(x=>ES[x.y]?Math.round(ES[x.y].north_f+ES[x.y].north_d+(ES[x.y].north_cruise||0)):null),C.s2,{showSymbol:true,lineStyle:{width:2,color:C.s2,type:'dashed'}})];
   c.setOption(o,true);
   const I=(A.spend_by_industry||[]).filter(x=>x.foreign).sort((a,b)=>a.foreign-b.foreign), ci=chart('ch-ah-ind'), oi=baseOpt();
   document.getElementById('q-ah-ind').textContent=`Útgjöld erlendra ferðamanna á Íslandi ${A.spend_year} eftir greinum, ma.kr. Flugfargjöld eru ekki talin með í áætlun fyrir Norðurland.`;
@@ -2407,7 +2405,7 @@ function renderAhrif(){
     ${cy?`<tr><td>RMF: kannanir meðal farþega skemmtiferðaskipa (Akureyri 2018, Húsavík og Siglufjörður 2019)</td><td>Farþegar skemmtiferðaskipa í viðkomu</td><td>${st('e')}Áætluð útgjöld í landi ${cy.y}: um ${fmt(cy.spend_isk/1e9,1)} ma.kr. (rými × nýting × hlutfall í land × útgjöld úr könnunum)</td><td><a href="#hafnir">Hafnir og skip</a></td></tr>`:''}
     <tr><td>Ferðamálastofa: landamærarannsókn</td><td>Erlendir brottfararfarþegar um Keflavík</td><td>${st('m')}Dvalarlengd og ferðahegðun; útgjöld eru ekki birt eftir landshlutum</td><td><a href="#ferdamenn">Ferðamenn</a></td></tr></tbody></table>`;
   // aðferð, eyður, samanburður
-  const wsh=is.wages?N.wages/is.wages:null, ssh=E?(E.north_f+E.north_d)/(E.base_f+E.base_d):null;
+  const wsh=is.wages?N.wages/is.wages:null, ssh=E?(E.north_f+E.north_d+cru)/(E.base_f+E.base_d+(E.day_national||0)):null;
   document.getElementById('ah-method').innerHTML=`<p style="margin:0 0 8px"><b>Útgjöld á Norðurlandi.</b> ${esc(A.north_spend_method)}</p>
     <p style="margin:0 0 8px"><b>Útsvar.</b> ${esc(A.utsvar_method||'')}</p>
     ${ssh&&wsh?`<p style="margin:0"><b>Prófun.</b> Áætlaður hlutur Norðurlands í útgjöldum ferðamanna (${P1(ssh)}) er mun hærri en hlutur svæðisins í launum ferðaþjónustu á landinu (${P1(wsh)}). Munurinn getur stafað af því að launin eru talin eftir búsetu (árstíðastarfsfólk og eigendur búa oft annars staðar), að hluti útgjaldanna rennur til fyrirtækja utan svæðisins (bílaleigur, ferðaskrifstofur) eða að útgjöld á gistinótt eru lægri norðanlands en að meðaltali. Áætlunin er því líklega efri mörk.</p>`:''}`;

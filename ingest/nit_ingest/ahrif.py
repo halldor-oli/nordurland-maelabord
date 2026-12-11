@@ -22,6 +22,7 @@ from pathlib import Path
 PX = "https://px.hagstofa.is/pxis/api/v1/is/"
 TSA = "Efnahagur/thjodhagsreikningar/ferdathjonustureikningar/ferdathjonustureikningar/"
 TABLES = {
+    "SAM08000": TSA + "SAM08000.px",
     "SAM08002": TSA + "SAM08002.px",
     "SAM08008": TSA + "SAM08008.px",
     "SAM08010": TSA + "SAM08010.px",
@@ -95,6 +96,14 @@ def build(root: Path, payload: dict) -> dict | None:
             res["spend_year"] = ly
             res["spend_by_industry"] = [{"ind": k, "foreign": F[ly].get(k), "domestic": I[ly].get(k)}
                                         for k in F[ly] if k not in ("Alls", "Einkennandi atvinnugreinar í ferðaþjónustu", "Aðrar atvinnugreinar")]
+    # Útgjöld farþega skemmtiferðaskipa (daggesta) eru hluti af útgjöldum erlendra ferðamanna í SAM08002
+    day = {}
+    t = _fetch(root, "SAM08000")
+    if t:
+        for d, v in _rows(t):
+            if d["Ferðamenn"].startswith("Daggestir") and d["Atvinnugrein"] == "Heildarneysla erlendra ferðamanna" and v is not None:
+                day[int(d["Ár"])] = v
+    res["cruise_day_national"] = [[y, v] for y, v in sorted(day.items())]
     t = _fetch(root, "SAM08010")
     if t:
         lab = defaultdict(dict)
@@ -133,16 +142,21 @@ def build(root: Path, payload: dict) -> dict | None:
         F, I = spend["Útgjöld erlendra ferðamanna"][y], spend["Útgjöld innlendra ferðamanna"][y]
         if not (nf and isf and nd and isd):
             continue
-        f_base = (F.get("Alls") or 0) - (F.get("Farþegaflutningar með flugi") or 0)
+        # Daggestir (skemmtiferðaskip) gista ekki á gististöðum og eru því teknir út og metnir sér (cruise_econ)
+        f_base = (F.get("Alls") or 0) - (F.get("Farþegaflutningar með flugi") or 0) - (day.get(y) or 0)
         # innlendir: ferðaskrifstofuþjónusta er að mestu ferðir Íslendinga til útlanda og fellur ekki til innanlands í landshlutum
         d_base = (I.get("Alls") or 0) - (I.get("Farþegaflutningar með flugi") or 0) - (I.get("Ferðaskrifstofur") or 0)
-        est.append({"y": y, "share_f": nf / isf, "share_d": nd / isd, "base_f": f_base, "base_d": d_base,
-                    "north_f": f_base * nf / isf, "north_d": d_base * nd / isd})
+        cr = next((c for c in (payload.get("cruise_econ") or {}).get("years", []) if c.get("y") == y and c.get("booking") == "completed"), None)
+        est.append({"y": y, "share_f": nf / isf, "share_d": nd / isd, "base_f": f_base, "base_d": d_base, "day_national": day.get(y),
+                    "north_f": f_base * nf / isf, "north_d": d_base * nd / isd,
+                    "north_cruise": (cr["spend_isk"] / 1e6) if cr and cr.get("spend_isk") else None})
     res["north_spend_est"] = est
-    res["north_spend_method"] = ("Útgjöld ferðamanna á landsvísu (ferðaþjónustureikningar Hagstofu) án flugfargjalda – og hjá Íslendingum án ferðaskrifstofuþjónustu, sem er að mestu vegna utanlandsferða – margfölduð með hlut "
+    res["north_spend_method"] = ("Útgjöld ferðamanna sem gista (ferðaþjónustureikningar Hagstofu) án flugfargjalda – og hjá Íslendingum án ferðaskrifstofuþjónustu, sem er að mestu vegna utanlandsferða – margfölduð með hlut "
                                  "Norðurlands af gistinóttum á skráðum gististöðum, sitt í hvoru lagi fyrir erlenda og innlenda ferðamenn. "
                                  "Gert er ráð fyrir sömu útgjöldum á gistinótt og á landinu öllu; dagsferðir, gisting hjá vinum, sumarhús og óskráð gisting "
-                                 "eru ekki teknar sérstaklega með. Talan er stærðargráða, ekki mæling.")
+                                 "eru ekki teknar sérstaklega með. Útgjöld farþega skemmtiferðaskipa eru tekin út úr landstölunni (Hagstofa telur þá sem daggesti) "
+                                 "og í staðinn bætt við áætlun mælaborðsins fyrir norðlenskar hafnir (rými × nýting × hlutfall í land × útgjöld úr könnunum RMF). "
+                                 "Talan er stærðargráða, ekki mæling.")
 
     # ---------- Laun, útsvar ----------
     W = defaultdict(lambda: defaultdict(float)); N = defaultdict(lambda: defaultdict(list))
