@@ -413,6 +413,14 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
       <div class="card c5"><h3>Markaðirnir á Norðurlandi</h3><p class="q">Gistinætur á skráðum gististöðum á Norðurlandi eftir þjóðerni.</p><div class="tblwrap"><table id="tbl-mh-mk" class="bm"></table></div><p class="q" id="q-mh-mk" style="margin-top:6px"></p><div class="foot" data-src="SAM01601"></div></div>
       <div class="card c12"><h3>Hópanir bornir saman <select id="f-mh-dim" style="margin-left:8px"><option value="travel_group">Ferðast með</option><option value="inspiration">Innblástur</option><option value="booking">Bókun</option><option value="social_daily">Samfélagsmiðlar daglega</option><option value="age">Aldur</option><option value="income">Tekjur</option><option value="township">Búseta</option></select></h3><p class="q">Hlutfall svarenda í hvorum hópi. Svarendur gátu valið fleiri en einn kost um innblástur, bókun og miðla.</p><div class="chart" id="ch-mh-dim" style="height:360px"></div><div class="foot" data-src="islandsstofa.markhopar"></div></div>
       <div class="card c12"><h3>Fyrirvarar við markhópagreininguna</h3><div class="q" id="mh-notes"></div></div>
+      <div class="card c12" style="border-top:3px solid var(--brand-purple)" id="ms-head"><h3 style="font-size:17px;color:var(--brand-purple)">Bretland og Bandaríkin: markaðsskýrslur Íslandsstofu (júlí 2026)</h3><p class="q" id="q-ms"></p><div class="kpis" id="kpi-ms"></div></div>
+      <div class="card c6"><h3>Markaðirnir tveir hlið við hlið</h3><p class="q">Tólf mánuðir júní 2025 – maí 2026 nema annað sé tekið fram. Síðustu tvær línurnar eru úr gögnum mælaborðsins (brottfararkönnun Ferðamálastofu 2025).</p><div class="tblwrap"><table id="tbl-ms" class="bm"></table></div><div class="foot" data-src="islandsstofa.markadsskyrslur + fms.ferdahegdun"></div></div>
+      <div class="card c6"><h3>Hvaða landshluta heimsækja Bretar og Bandaríkjamenn?</h3><p class="q">Hlutfall sem heimsótti hvern landshluta, borið saman við alla erlenda ferðamenn (brottfararkönnun 2025). Norðurland feitletrað.</p><div class="chart" id="ch-ms-reg" style="height:300px"></div><div class="foot" data-src="islandsstofa.markadsskyrslur + fms.ferdahegdun"></div></div>
+      <div class="card c6"><h3>Jákvæðni og ásetningur</h3><p class="q">Hlutfall svarenda sem er jákvætt gagnvart Íslandi og sem ætlar að koma innan 24 mánaða. Bandarískar tölur eru aðeins birtar fyrir einstök ár.</p><div class="chart" id="ch-ms-intent"></div><div class="foot" data-src="islandsstofa.markadsskyrslur"></div></div>
+      <div class="card c6"><h3>Hvenær kviknar hugmyndin og hvenær er bókað?</h3><p class="q">Meðalfyrirvari flugbókana (vikur) til Íslands, Noregs og Finnlands. Tölurnar eru vísbendingar úr bókunargögnum.</p><div class="chart" id="ch-ms-lead"></div><p class="q" id="q-ms-lead" style="margin-top:6px"></p><div class="foot" data-src="islandsstofa.markadsskyrslur"></div></div>
+      <div class="card c12"><h3>Bretar og Bandaríkjamenn bornir saman <select id="f-ms-dim" style="margin-left:8px"><option value="decision_factors">Hvað ræður vali</option><option value="draws">Hvað dregur að</option><option value="barriers">Hvað letur</option><option value="transport">Ferðamáti á Íslandi</option><option value="activities">Afþreying á Íslandi</option><option value="media_daily_prospects">Samfélagsmiðlar daglega (líklegir gestir)</option></select></h3><p class="q" id="q-ms-dim"></p><div class="chart" id="ch-ms-dim" style="height:340px"></div><div class="foot" data-src="islandsstofa.markadsskyrslur"></div></div>
+      <div class="card c12"><h3>Hvað þýðir þetta fyrir Norðurland?</h3><div class="q" id="ms-north"></div></div>
+      <div class="card c12"><h3>Fyrirvarar við markaðsskýrslurnar</h3><div class="q" id="ms-notes"></div></div>
       <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Erlendir söluaðilar: selja þeir Norðurland?</h3><p class="q" id="q-sa"></p><div class="kpis" id="kpi-sa"></div></div>
       <div class="card c6"><h3>Myndu íhuga að bjóða ferðir um landshlutann (2023–2025)</h3><p class="q">Hlutfall erlendra söluaðila. Norðurland er feitletrað.</p><div class="chart" id="ch-sa-trend"></div><div class="foot" data-src="islandsstofa.soluadilar"></div></div>
       <div class="card c6"><h3>Selja nú og vilja selja meira (2026)</h3><p class="q">Ný spurning 2026, ekki sambærileg við fyrri ár.</p><div class="chart" id="ch-sa-2026"></div><div class="foot" data-src="islandsstofa.soluadilar"></div></div>
@@ -502,6 +510,8 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
       <div class="card c6"><h3>Allir farþegar um AEY – mánuðir</h3><p class="q">Komu- og brottfararfarþegar á mánuði úr mánaðarskýrslum Isavia frá 2013. Innan- og millilandaflug samanlagt; hrun 2020 er vegna heimsfaraldurs.</p><div class="chart" id="ch-aey-month"></div><div class="foot" data-src="isavia.monthly"></div></div>
       <div class="card c6"><h3>Millilandafarþegar um Akureyri</h3><p class="q">Komu- og brottfararfarþegar í millilandaflugi á ári. Ljósari súla (2011) er áætluð út frá birtri breytingu; 2013–2016, 2018 og 2019 eru reiknaðar (heild − innanlands). Fjöldi millilandaflughreyfinga birtist í sveimi.</p><div class="chart" id="ch-aey-intl"></div><div class="foot" data-src="isavia.annual"></div></div>
       <div class="card c6"><h3>Minni flugvellir á Norðurlandi</h3><p class="q">Innanlandsfarþegar á ári um Húsavíkurflugvöll (Aðaldal), Grímsey og Þórshöfn. Farþegum um Húsavík fækkaði úr tæplega 6.000 árið 2023 í 555 árið 2025.</p><div class="chart" id="ch-small-ap"></div><div class="foot" data-src="isavia.annual"></div></div>
+      <div class="card c6"><h3>Vetrarflug til Akureyrar og laus hótelherbergi</h3><p class="q" id="q-ms-air"></p><div class="tblwrap"><table id="tbl-ms-air" class="bm"></table></div><div class="chart" id="ch-ms-occ" style="height:200px;margin-top:10px"></div><div class="foot" data-src="islandsstofa.markadsskyrslur + SAM01104 + flugframbod"></div></div>
+      <div class="card c6"><h3>Sætaframboð til Keflavíkur eftir borgum <span class="seg" id="seg-ms-gw" style="margin-left:8px"><button data-v="Bretland" class="on">Bretland</button><button data-v="Bandaríkin">Bandaríkin</button></span></h3><p class="q" id="q-ms-gw"></p><div class="tblwrap" style="max-height:360px"><table id="tbl-ms-gw" class="bm"></table></div><div class="foot" data-src="islandsstofa.markadsskyrslur"></div></div>
       <div class="card c12"><h3>Beint millilandaflug um Akureyri: hverjir koma og hvað skilja þeir eftir?</h3>
         <p class="q" id="rmf-intro"></p>
         <div class="kpis" id="kpi-rmf" style="grid-template-columns:repeat(3,1fr)"></div>
@@ -625,6 +635,7 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
       <div class="card c6"><h3>Efnahagur: herbergjanýting hótela</h3><p class="q">Meðaltal ársins. Grátt = 2019, ljóst = vetur 2025 (jan.–apríl, okt.–des.).</p><div class="chart" id="ch-comp-occ"></div><div class="foot" id="foot-comp-occ"></div></div>
       <div class="card c6"><h3 id="h-comp-tr"></h3><p class="q" id="q-comp-tr"></p><div class="chart" id="ch-comp-tr"></div><div class="foot" id="foot-comp-tr"></div></div>
       <div class="card c12"><h3 id="h-comp-tbl"></h3><p class="q" id="q-comp-tbl"></p><div class="tblwrap"><table id="tbl-comp"></table></div><div class="foot comp-src"></div></div>
+      <div class="card c12"><h3>Ísland, Noregur og Finnland keppa um sama ferðamanninn</h3><p class="q" id="q-ms-comp"></p><div class="grid" style="margin:0"><div class="c6"><h4 style="margin:0 0 4px">Hlutdeild í flugbókunum innan landanna þriggja</h4><div class="chart" id="ch-ms-share" style="height:220px"></div></div><div class="c6"><h4 style="margin:0 0 4px">Jákvæð gagnvart áfangastaðnum 2026</h4><div class="chart" id="ch-ms-pos" style="height:220px"></div></div></div><div class="foot" data-src="islandsstofa.markadsskyrslur"></div></div>
       <div class="card c12"><h3>Fyrirvarar og nálganir</h3><div class="q" id="comp-notes"></div></div>
     </div>
   </section>
@@ -709,6 +720,8 @@ const SRC = {
   'gsc':['Google Search Console – northiceland.is (Windsor.ai)','https://search.google.com/search-console'],
   'meta':['Meta-auglýsingar Markaðsstofu Norðurlands (Windsor.ai)','https://adsmanager.facebook.com/'],
   'islandsstofa.markhopar':['Íslandsstofa – Target Group Analysis for Iceland Tourism 2022','https://travel-trade.cdn.prismic.io/travel-trade/6f62a764-dbd8-4eef-8694-d236431d6eec_Target+Groups+Analysis+for+Iceland+Tourism+2022.pdf'],
+  'islandsstofa.markadsskyrslur':['Íslandsstofa / Visit Iceland – Source Market Reports: United Kingdom og United States (júlí 2026)','https://traveltrade.visiticeland.com/'],
+  'flugframbod':['Flugáætlanir um Akureyri (config/flugframbod.yaml: Visit Akureyri, Markaðsstofa Norðurlands)','https://www.visitakureyri.is/is/komdu-i-heimsokn/samgongur/how-to-get-there-international'],
   'islandsstofa.soluadilar':['Íslandsstofa – Travel Trade Survey 2023–2026 (efnisbanki Visit Iceland)','https://traveltrade.visiticeland.com/content-bank/'],
   'fms.teljarar':['Ferðamálastofa – Mælaborð ferðaþjónustunnar, talning á áfangastöðum','https://www.maelabordferdathjonustunnar.is/fjoldi-ferdamanna-a-afangastodum'],
   'mn.teljarar_2017':['RMF / Markaðsstofa Norðurlands – talningar út 2017','https://www.northiceland.is/static/files/Marlabord/2018/dreifing-ferdamanna-talningar.pdf'],
@@ -992,6 +1005,7 @@ function renderMunDetail(){
 // --- FLUG ---
 function renderFlug(){
   try{ renderRmf(); }catch(e){ console.error(e); }
+  try{ renderMsFlug(); }catch(e){ console.error('ms-flug',e); }
   const A=(m,g)=>FL.filter(r=>r.dataset_id==='isavia.annual'&&r.measure===m&&r.geo_id===g&&r.value!=null).sort((a,b)=>a.p<b.p?-1:1);
   const dom=A('domestic_passengers','airport.AEY'), intl=A('international_passengers','airport.AEY'), mov=A('international_movements','airport.AEY');
   const years=[]; for(let y=Math.max(2011,S.from); y<=+dom[dom.length-1].p.slice(0,4); y++) years.push(y);
@@ -1850,6 +1864,7 @@ function renderCompStatus(){
 }
 function renderSamkeppni(){
   try{ renderCompStatus(); }catch(e){ console.error('cstat',e); }
+  try{ renderMsComp(); }catch(e){ console.error('ms-comp',e); }
   const c=D.comp; if(!c){ document.getElementById('lead-comp').textContent='Samkeppnisgögn vantar í útflutning.'; return; }
   const sel=document.getElementById('f-comp');
   if(!sel.dataset.bound){ sel.dataset.bound=1; sel.querySelectorAll('button').forEach(b=>b.onclick=()=>{ COMP_TAB=b.dataset.v; sel.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); renderSamkeppni(); setTimeout(()=>Object.values(charts).forEach(ch=>ch.resize()),0); }); }
@@ -2201,6 +2216,7 @@ function renderFerdamenn(){
   try{ renderKonnun(); }catch(e){ console.error(e); }
   try{ renderGa4(); }catch(e){ console.error('ga4',e); }
   try{ renderMarkhopar(); }catch(e){ console.error('markhopar',e); }
+  try{ renderMarkadsskyrslur(); }catch(e){ console.error('markadsskyrslur',e); }
   const S=D.fms_survey; if(!S){ document.getElementById('lead-ferd').textContent='Könnunargögn Ferðamálastofu hafa ekki verið sótt.'; return; }
   const M=S.los_monthly, by={}; M.forEach(r=>{ (by[r.y] ||= Array(12).fill(null))[r.m-1]=r.v; });
   const yrs=Object.keys(by).map(Number).sort();
@@ -2486,6 +2502,128 @@ function renderMarkhopar(){
   o6.tooltip={...o6.tooltip,axisPointer:{type:'shadow'},valueFormatter:v=>v+'%'};
   o6.series=[{name:'Selja nú',type:'bar',barMaxWidth:10,data:A.sell_2026.sell.slice().reverse().map(v=>+(v*100).toFixed(1)),itemStyle:{color:C.s1}},{name:'Vilja selja meira',type:'bar',barMaxWidth:10,data:A.sell_2026.want_more.slice().reverse().map(v=>+(v*100).toFixed(1)),itemStyle:{color:C.s3}}];
   c6.setOption(o6,true);
+}
+
+// --- MARKAÐSSKÝRSLUR ÍSLANDSSTOFU 2026 (BRETLAND OG BANDARÍKIN) ---
+const MS_COL={Bretland:'#0072A9',Bandaríkin:'#F2632C',Allir:'#c9c6d6'};
+function msNorth(lbl){ const v=(D.fms_konnun?.visited_north_by||[]).find(x=>x.label===lbl); return v?v.v:null; }
+function msNext(lbl){ const v=(D.fms_konnun?.next_north_by||[]).find(x=>x.label===lbl); return v?v.v:null; }
+function msOcc(ym){ const r=(D.occupancy?.rows||[]).find(r=>r[0]==='nordurland'&&r[1]==='room_occupancy'&&r[2]===ym); return r?r[3]:null; }
+function renderMarkadsskyrslur(){
+  const R=D.markadsskyrslur; if(!R){ document.getElementById('q-ms').textContent='Markaðsskýrslur hafa ekki verið fluttar út.'; return; }
+  const U=R.markets.Bretland, A=R.markets.Bandaríkin, P=(v,d=0)=>v==null?'–':fmt(v*100,d)+'%';
+  const nU=msNorth('Breskt'), nA=msNorth('Bandarískt'), nAll=msNorth('Allir');
+  document.getElementById('q-ms').innerHTML=`Íslandsstofa gaf í júlí 2026 út markaðsskýrslur fyrir tvo stærstu markaði Íslands. Þær byggja á brottfarartalningu og könnun Ferðamálastofu, tölum Hagstofu og Isavia, markaðskönnun Íslandsstofu 2026 (um 1.000 svarendur í hverju landi) og flugbókunargögnum. ${esc(R.scope)} Skýrslurnar nota sömu tvo markhópa og greiningin 2022 hér að ofan.`;
+  const k=(l,v,s)=>`<div class="k"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  document.getElementById('kpi-ms').innerHTML=
+    k('Fóru á Norðurland',`${P(nU,0)} / ${P(nA,0)}`,`Bretar / Bandaríkjamenn; allir erlendir ${P(nAll,0)}`)+
+    k('Ætla að koma innan 24 mánaða',`${P(U.intent_24m['2026'])} / ${P(A.intent_24m['2026'])}`,`Bretland upp úr ${P(U.intent_24m['2024'])}, Bandaríkin niður úr ${P(A.intent_24m['2024'])} (2024)`)+
+    k('Hlutur fjórða ársfjórðungs',`${P(U.q4_share_of_year)} / ${P(A.q4_share_of_year)}`,'af brottförum ársins: Bretar eru vetrarmarkaður')+
+    k('Hafa komið áður',`${P(U.prospects.been_before)} / ${P(A.prospects.been_before)}`,'meðal líklegra gesta (Iceland Prospects)');
+  const rows=[
+    ['Brottfarir um Keflavík',fmt(U.kef_departures)+` (${pct(U.kef_departures_yoy)})`,fmt(A.kef_departures)+` (${pct(A.kef_departures_yoy)})`],
+    ['Hlutur af erlendum brottförum',P(U.share_foreign_departures,1),P(A.share_foreign_departures,1)],
+    ['Hótelgistinætur á Íslandi',fmt(U.hotel_nights)+` (${pct(U.hotel_nights_yoy)})`,fmt(A.hotel_nights)+` (${pct(A.hotel_nights_yoy)})`],
+    ['Meðaldvöl (nætur; öll lönd 7,0)',fmt(U.avg_stay_nights,1),fmt(A.avg_stay_nights,1)],
+    ['Stærsti mánuðurinn',U.peak_month,A.peak_month],
+    ['Brottfarir 4. ársfj. 2025',fmt(U.q4_2025_departures)+` (${pct(U.q4_2025_departures_yoy)})`,fmt(A.q4_2025_departures)+` (${pct(A.q4_2025_departures_yoy)})`],
+    ['Sæti til KEF 2026 / 4. ársfj.',pct(U.seats_kef_2026/U.seats_kef_2025-1)+' / '+pct(U.seats_kef_q4_2026/U.seats_kef_q4_2025-1),pct(A.seats_kef_2026/A.seats_kef_2025-1)+' / '+pct(A.seats_kef_q4_2026/A.seats_kef_q4_2025-1)],
+    ['Borgir með beinu flugi',U.gateways_nonstop,A.gateways_nonstop+'+'],
+    ['Líklegir gestir (Prospects) af markaði',P(U.prospects.share),P(A.prospects.share)],
+    ['Meðalaldur líklegra gesta',U.prospects.avg_age,A.prospects.avg_age],
+    ['Opnir fyrir ferð sept.–apríl',P(U.prospects.open_sep_apr),P(A.prospects.open_sep_apr)],
+    ['Hafa notað gervigreind við val',P(U.prospects.used_ai)+` (markaður ${P(U.prospects.used_ai_market)})`,P(A.prospects.used_ai)+` (markaður ${P(A.prospects.used_ai_market)})`],
+    ['Í fyrsta sinn á Íslandi',P(U.first_time),P(A.first_time)],
+    ['Útgjöld á utanlandsferð (USD)',fmt(U.spend_per_trip_usd),fmt(A.spend_per_trip_usd)],
+    ['<b>Heimsóttu Norðurland</b> (mælaborð)',`<b>${P(nU,1)}</b>`,`<b>${P(nA,1)}</b>`],
+    ['Áhugi á Norðurlandi í næstu ferð (mælaborð)',P(msNext('Breskt')),P(msNext('Bandarískt'))]];
+  document.getElementById('tbl-ms').innerHTML='<thead><tr><th></th><th class="n">Bretland</th><th class="n">Bandaríkin</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')+'</tbody>';
+  // landshlutar
+  const regs=Object.keys(U.regions_visited), allR=D.fms_konnun?.visited_regions||{};
+  const map={'Suðurland':'Suðurland','Höfuðborgarsvæðið':'Höfuðborgarsvæðið','Reykjanes':'Reykjanes','Vesturland':'Vesturland','Norðurland':'Norðurland','Austurland':'Austurland','Vestfirðir':'Vestfirðir'};
+  const cr=chart('ch-ms-reg'), or=baseOpt(); const rr=regs.slice().reverse();
+  or.yAxis={type:'category',data:rr,axisLabel:{color:C.ink2,formatter:v=>v==='Norðurland'?'{b|'+v+'}':v,rich:{b:{fontWeight:800,color:C.ink}}},axisTick:{show:false}};
+  or.xAxis={type:'value',max:100,axisLabel:{color:C.ink3,formatter:v=>v+'%'},splitLine:{lineStyle:{color:'#f0eef5'}}};
+  or.tooltip={...or.tooltip,axisPointer:{type:'shadow'},valueFormatter:v=>v==null?'–':v+'%'};
+  or.series=[['Bretland',U.regions_visited],['Bandaríkin',A.regions_visited],['Allir erlendir',null]].map(([n,o])=>({name:n,type:'bar',barMaxWidth:9,
+    data:rr.map(x=>o?Math.round(o[x]*100):(allR[map[x]]!=null?Math.round(allR[map[x]]*100):null)),itemStyle:{color:MS_COL[n]||MS_COL.Allir,borderRadius:[0,3,3,0]}}));
+  cr.setOption(or,true);
+  // jákvæðni og ásetningur
+  const yrs=['2021','2022','2023','2024','2025','2026'], ci=chart('ch-ms-intent'), oi=baseOpt();
+  oi.xAxis={...oi.xAxis,type:'category',data:yrs}; oi.grid.top=64; oi.yAxis={...oi.yAxis,type:'value',min:0,max:100,axisLabel:{color:C.ink3,formatter:v=>v+'%'}};
+  oi.tooltip.valueFormatter=v=>v==null?'–':v+'%';
+  const ser=(o,y)=>o[y]!=null?Math.round(o[y]*1000)/10:null;
+  oi.series=[
+    {name:'Bretland: jákvæð',type:'line',data:yrs.map(y=>ser(U.positivity,y)),itemStyle:{color:MS_COL.Bretland},lineStyle:{width:2},symbolSize:6,connectNulls:false},
+    {name:'Bretland: ætla að koma',type:'bar',barMaxWidth:14,data:yrs.map(y=>ser(U.intent_24m,y)),itemStyle:{color:MS_COL.Bretland,opacity:.55},label:{show:true,position:'top',fontSize:10,color:C.ink2,formatter:p=>p.value!=null?Math.round(p.value)+'%':''}},
+    {name:'Bandaríkin: jákvæð',type:'scatter',data:yrs.map(y=>ser(A.positivity,y)),itemStyle:{color:MS_COL.Bandaríkin},symbolSize:9},
+    {name:'Bandaríkin: ætla að koma',type:'bar',barMaxWidth:14,data:yrs.map(y=>ser(A.intent_24m,y)),itemStyle:{color:MS_COL.Bandaríkin,opacity:.55},label:{show:true,position:'top',fontSize:10,color:C.ink2,formatter:p=>p.value!=null?Math.round(p.value)+'%':''}}];
+  ci.setOption(oi,true);
+  // bókunarfyrirvari
+  const dest=['Ísland','Noregur','Finnland'], cl=chart('ch-ms-lead'), ol=baseOpt();
+  ol.yAxis={type:'category',data:dest.slice().reverse(),axisLabel:{color:C.ink2},axisTick:{show:false}};
+  ol.xAxis={type:'value',axisLabel:{color:C.ink3,formatter:v=>v+' v.'},splitLine:{lineStyle:{color:'#f0eef5'}}};
+  ol.tooltip={...ol.tooltip,axisPointer:{type:'shadow'},valueFormatter:v=>fmt(v,1)+' vikur'};
+  ol.series=[['Bretland',U],['Bandaríkin',A]].map(([n,m])=>({name:n,type:'bar',barMaxWidth:12,data:dest.slice().reverse().map(d=>m.booking_lead_weeks[d]),itemStyle:{color:MS_COL[n],borderRadius:[0,3,3,0]},label:{show:true,position:'right',fontSize:10,color:C.ink2,formatter:p=>fmt(p.value,1)}}));
+  cl.setOption(ol,true);
+  document.getElementById('q-ms-lead').innerHTML=`<b>Bretar:</b> ${P(U.idea_year_plus)} fá hugmyndina ári fyrr eða meira, en ${P(U.booked_within_3m)} flugbókana koma innan þriggja mánaða og ${P(U.booked_within_6m)} innan sex. <b>Bandaríkjamenn:</b> yfir ${P(A.idea_year_plus)} fá hugmyndina ári fyrr, ${P(A.booked_within_6m)} bóka innan sex mánaða. Fyrir ferðir í okt.–des. eru september og október (Bretar fram í byrjun nóvember) bókunartíminn.`;
+  // samanburður
+  const lab={decision_factors:'Helstu þættir sem ráða vali áfangastaðar (allir svarendur).',draws:'Hvað dregur líklega gesti að Íslandi.',barriers:'Hvað gæti latt líklega gesti.',transport:'Helsti ferðamáti á Íslandi (brottfararkönnun Ferðamálastofu 2025). Bretar eru eini stóri markaðurinn þar sem hópferðir með rútu eru algengari en bílaleigubíll.',activities:'Afþreying sem gestir nýttu á Íslandi (brottfararkönnun 2025).',media_daily_prospects:'Dagleg notkun líklegra gesta (Iceland Prospects). WeChat er aðeins birt fyrir Bandaríkin.'};
+  const sel=document.getElementById('f-ms-dim');
+  const draw=()=>{ const key=sel.value; document.getElementById('q-ms-dim').textContent=lab[key]||'';
+    const keys=[...new Set([...Object.keys(U[key]||{}),...Object.keys(A[key]||{})])].sort((a,b)=>((U[key][b]||0)+(A[key][b]||0))-((U[key][a]||0)+(A[key][a]||0)));
+    const cd=chart('ch-ms-dim'), od=baseOpt(); const kk=keys.slice().reverse();
+    od.yAxis={type:'category',data:kk,axisLabel:{color:C.ink2},axisTick:{show:false}};
+    od.xAxis={type:'value',axisLabel:{color:C.ink3,formatter:v=>v+'%'},splitLine:{lineStyle:{color:'#f0eef5'}}};
+    od.tooltip={...od.tooltip,axisPointer:{type:'shadow'},valueFormatter:v=>v==null?'ekki birt':v+'%'};
+    od.series=[['Bretland',U],['Bandaríkin',A]].map(([n,m])=>({name:n,type:'bar',barMaxWidth:10,data:kk.map(x=>m[key]?.[x]!=null?Math.round(m[key][x]*100):null),itemStyle:{color:MS_COL[n],borderRadius:[0,3,3,0]}}));
+    cd.setOption(od,true); };
+  sel.onchange=draw; draw();
+  // hvað þýðir þetta fyrir Norðurland
+  const nb=R.markets.Bretland.north_chapter, occ=['10','11','12'].map(m=>msOcc('2025-'+m));
+  const ukShareAey=nb.seats_uk_q4_2026/U.seats_kef_q4_2026;
+  const L=[];
+  const natN=(D.fms_konnun?.visited_north_by||[]).filter(x=>x.group==='Þjóðerni'), lowest=natN.length&&natN.every(x=>x.v>=nU);
+  L.push(`<b>Bretar koma sjaldan norður.</b> Aðeins ${P(nU,0)} breskra gesta kom norður${lowest?', lægst allra þjóðerna í könnuninni':''} (${P(nA,0)} bandarískra, ${P(nAll,0)} allra), enda dvelja Bretar ${fmt(U.avg_stay_nights,1)} nætur og ${P(U.transport['Skipulögð hópferð (rúta)'])} ferðast í hópferð. Ferð sem hefst í Keflavík nær sjaldan norður. Sama hlutfall kemur fram í töflusetti könnunarinnar sem mælaborðið notar, svo tölurnar staðfesta hvor aðra.`);
+  L.push(`<b>Beina flugið breytir dæminu fyrir Breta.</b> Um ${fmt(nb.seats_uk_q4_2026)} bresk sæti til Akureyrar í okt.–des. 2026 jafngilda ${P(ukShareAey,1)} af ${fmt(U.seats_kef_q4_2026)} breskum sætum til Keflavíkur á sama tíma. Bresk eftirspurn er mest að vetri (${P(U.q4_share_of_year)} ársins í 4. ársfjórðungi, febrúar stærsti mánuðurinn) og fellur á mánuði þegar hótel á Norðurlandi eru að stórum hluta auð: herbergjanýting var ${occ.map(v=>v==null?'–':fmt(v,1)+'%').join(', ')} í okt., nóv. og des. 2025.`);
+  L.push(`<b>Endurkomugestir eru markhópur.</b> ${P(U.prospects.been_before)} líklegra breskra gesta hafa komið áður og fyrri heimsókn ræður ${P(U.decision_factors['Fyrri heimsókn'])} ákvarðana (tvöfalt heimsmeðaltal). Í könnun Ferðamálastofu hafa ${P(msNext('Breskt'))} Breta sem ætla aftur áhuga á Norðurlandi. Önnur ferð til Íslands, með flugi beint norður, er augljósasta söluvaran.`);
+  L.push(`<b>Bandaríkjamenn keyra sjálfir.</b> ${P(A.transport['Bílaleigubíll'])} fara um á bílaleigubíl og ${P(nA,0)} koma norður. Fyrir þá skiptir máli að vara sé auðfundin á akstursleið (Demantshringurinn, Norðurstrandarleið) með skýrri lengd og staðsetningu. Ásetningur Bandaríkjamanna hefur þó fallið úr ${P(A.intent_24m['2024'])} í ${P(A.intent_24m['2026'])} og sætum til Keflavíkur fækkar um ${fmt(-(A.seats_kef_2026/A.seats_kef_2025-1)*100,0)}% 2026.`);
+  L.push(`<b>Gervigreind er orðin leitarleið.</b> ${P(U.prospects.used_ai)} breskra og ${P(A.prospects.used_ai)} bandarískra líklegra gesta hafa notað gervigreind við val áfangastaðar og ${P(U.booking_channel_prospects['Gervigreind / AI-umboðsmenn'])} breskra segjast bóka með henni. Sjá síðuna Gervigreind og efni um sýnileika Norðurlands þar.`);
+  L.push(`<b>Herferðir Íslandsstofu í okt.–des. 2026</b> eru í London og Manchester (áætlaður opinn hópur um ${fmt(U.campaign.open_pool)} manns) og í New York og Boston (um ${fmt(A.campaign.open_pool)}). Manchester er önnur af tveimur borgum með beint flug til Akureyrar, svo efni sem nefnir beina flugið á þar best við.`);
+  document.getElementById('ms-north').innerHTML='<ul style="margin:0;padding-left:18px">'+L.map(x=>`<li style="margin-bottom:6px">${x}</li>`).join('')+'</ul>';
+  document.getElementById('ms-notes').innerHTML='<ul style="margin:0;padding-left:18px">'+R.caveats.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')+'</ul><p style="margin:8px 0 0">Tölur eru skráðar úr skýrslunum (PDF) í <code>data/manual/islandsstofa/markadsskyrslur_2026.yaml</code>. Skýrslurnar fást hjá Íslandsstofu: <a href="https://traveltrade.visiticeland.com/" target="_blank" rel="noopener">traveltrade.visiticeland.com</a>.</p>';
+}
+function renderMsFlug(){
+  const R=D.markadsskyrslur; if(!R) return; const nb=R.markets.Bretland.north_chapter, P=(v,d=0)=>v==null?'–':fmt(v*100,d)+'%';
+  const fs=D.nowcast?.flight_supply, our=fs?.inbound_seats_by_season?.['V26/27'];
+  document.getElementById('q-ms-air').innerHTML=`Vetraráætlun 2026–27 samkvæmt markaðsskýrslu Íslandsstofu um Bretland (júlí 2026): um ${fmt(nb.seats_total_winter)} sæti til Akureyrar, þar af um ${fmt(nb.seats_uk)} frá Bretlandi og ${fmt(nb.seats_uk_q4_2026)} í okt.–des. 2026. ${our?`Mælaborðið reiknar ${fmt(our)} sæti inn á sama tímabili út frá nýrri áætlun (Manchester 2. nóv.–30. apríl), en án vetrarflugs frá Zürich sem skýrslan nefnir.`:''}`;
+  document.getElementById('tbl-ms-air').innerHTML='<thead><tr><th>Leið</th><th>Tíðni</th><th>Tímabil</th><th class="n">Sæti</th></tr></thead><tbody>'+nb.air_link.map(r=>`<tr><td>${esc(r.route)}</td><td>${esc(r.freq)}</td><td>${esc(r.season)}</td><td class="n">≈${fmt(r.seats)}</td></tr>`).join('')+
+    `<tr><td colspan="3">Laus hótelherbergi á Norðurlandi í des. 2025 (vor 2025)</td><td class="n">${fmt(nb.open_rooms_dec_2025)} (${fmt(nb.open_rooms_spring_2025)})</td></tr><tr><td colspan="3">Nýtt Hilton-hótel (óstaðfest, ekki í opinberum tölum)</td><td class="n">${nb.hilton.rooms} herb. + ${nb.hilton.apartments} íb.</td></tr></tbody>`;
+  const mo=['okt','nóv','des'], ym=['10','11','12'], c=chart('ch-ms-occ'), o=baseOpt();
+  o.xAxis={...o.xAxis,type:'category',data:['Október','Nóvember','Desember']}; o.yAxis={...o.yAxis,type:'value',max:100,axisLabel:{color:C.ink3,formatter:v=>v+'%'}};
+  o.tooltip.valueFormatter=v=>v==null?'–':fmt(v,1)+'%';
+  o.series=[{name:'Norðurland 2025 (Hagstofa)',type:'bar',barMaxWidth:22,data:ym.map(m=>msOcc('2025-'+m)),itemStyle:{color:C.s1,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10,color:C.ink2,formatter:p=>p.value!=null?fmt(p.value,0)+'%':''}},
+    {name:'Austurland 2025 (skýrsla)',type:'bar',barMaxWidth:22,data:mo.map(m=>Math.round(nb.hotel_occ_q4_2025_east[m]*1000)/10),itemStyle:{color:'#cfc9ea',borderRadius:[3,3,0,0]}}];
+  c.setOption(o,true);
+  const seg=document.getElementById('seg-ms-gw');
+  const draw=(mk)=>{ const M=R.markets[mk];
+    document.getElementById('q-ms-gw').innerHTML=`Sæti í beinu flugi til Keflavíkur, ein leið. Áætlanir 2026 eins og þær voru skráðar í júní 2026. Allt ${mk==='Bretland'?'Bretland':'Bandaríkin'}: ${pct(M.seats_kef_2026/M.seats_kef_2025-1)} á árinu, ${pct(M.seats_kef_q4_2026/M.seats_kef_q4_2025-1)} í okt.–des.${mk==='Bretland'?' Til samanburðar: um '+fmt(nb.seats_uk_q4_2026)+' bresk sæti til Akureyrar í okt.–des. 2026.':''}`;
+    document.getElementById('tbl-ms-gw').innerHTML='<thead><tr><th>Borg</th><th class="n">2025</th><th class="n">2026</th><th class="n">Breyting</th><th class="n">Okt.–des. 2026</th><th class="n">Breyting</th></tr></thead><tbody>'+
+      M.gateways.map(g=>`<tr><td>${esc(g.city)}</td><td class="n">${fmt(g.s2025)}</td><td class="n">${fmt(g.s2026)}</td><td class="n">${pct(g.s2026/g.s2025-1,0)}</td><td class="n">${fmt(g.q4_2026)}</td><td class="n">${g.q4_2025?pct(g.q4_2026/g.q4_2025-1,0):'–'}</td></tr>`).join('')+
+      `<tr><td><b>Alls</b></td><td class="n"><b>${fmt(M.seats_kef_2025)}</b></td><td class="n"><b>${fmt(M.seats_kef_2026)}</b></td><td class="n"><b>${pct(M.seats_kef_2026/M.seats_kef_2025-1,1)}</b></td><td class="n"><b>${fmt(M.seats_kef_q4_2026)}</b></td><td class="n"><b>${pct(M.seats_kef_q4_2026/M.seats_kef_q4_2025-1,1)}</b></td></tr></tbody>`; };
+  if(!seg.dataset.bound){ seg.dataset.bound=1; seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); draw(b.dataset.v); }); }
+  draw(seg.querySelector('button.on')?.dataset.v||'Bretland');
+}
+function renderMsComp(){
+  const R=D.markadsskyrslur; if(!R) return; const U=R.markets.Bretland, A=R.markets.Bandaríkin, P=v=>v==null?'–':fmt(v*100,0)+'%';
+  document.getElementById('q-ms-comp').innerHTML=`Samkvæmt markaðsskýrslum Íslandsstofu 2026 eru yfir 90% líklegra breskra og bandarískra gesta líka jákvæð gagnvart Noregi eða Finnlandi. Í Bretlandi tekur Noregur ${P(U.air_booking_share.Noregur)} flugbókana landanna þriggja en Ísland ${P(U.air_booking_share.Ísland)} (lággjaldaflug er vantalið, svo hlutur Íslands er líklega hærri). Í Bandaríkjunum er Ísland með ${P(A.air_booking_share.Ísland)}. Ísland er alls staðar efst í jákvæðni og þeir sem velja Ísland bóka fyrr (Bretar ${fmt(U.booking_lead_weeks.Ísland,1)} vikur fram í tímann, Noregur ${fmt(U.booking_lead_weeks.Noregur,1)}). Finnland á desember (Lappland), Ísland október og febrúar.`;
+  const dest=['Ísland','Noregur','Finnland'], mk=[['Bretland',U],['Bandaríkin',A]];
+  const c1=chart('ch-ms-share'), o1=baseOpt(); o1.xAxis={...o1.xAxis,type:'category',data:dest}; o1.yAxis={...o1.yAxis,type:'value',max:100,axisLabel:{color:C.ink3,formatter:v=>v+'%'}}; o1.tooltip.valueFormatter=v=>v+'%';
+  o1.series=mk.map(([n,m])=>({name:n,type:'bar',barMaxWidth:18,data:dest.map(d=>Math.round(m.air_booking_share[d]*100)),itemStyle:{color:MS_COL[n],borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10,color:C.ink2,formatter:p=>p.value+'%'}}));
+  c1.setOption(o1,true);
+  const c2=chart('ch-ms-pos'), o2=baseOpt(); o2.xAxis={...o2.xAxis,type:'category',data:dest}; o2.yAxis={...o2.yAxis,type:'value',min:50,max:100,axisLabel:{color:C.ink3,formatter:v=>v+'%'}}; o2.tooltip.valueFormatter=v=>fmt(v,1)+'%';
+  o2.series=mk.map(([n,m])=>({name:n,type:'bar',barMaxWidth:18,data:dest.map(d=>Math.round((d==='Ísland'?m.positivity['2026']:m.positivity_2026_competitors[d])*1000)/10),itemStyle:{color:MS_COL[n],borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10,color:C.ink2,formatter:p=>fmt(p.value,0)+'%'}}));
+  c2.setOption(o2,true);
 }
 
 // --- TEKJUMAT SKEMMTISKIPA ---

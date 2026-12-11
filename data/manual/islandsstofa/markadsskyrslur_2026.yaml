@@ -1,0 +1,184 @@
+# Markaðsskýrslur Íslandsstofu / Visit Iceland, júlí 2026: Bretland og Bandaríkin.
+# Handskráð úr PDF 11.12.2026. Aðeins tölur sem standa sem tölur (texti, töflur, merkingar á myndum) eru skráðar;
+# gildi sem aðeins sjást sem ómerktar línur eða súlur eru EKKI lesin af myndum.
+# Lýsingar eru endursagðar á íslensku.
+id: islandsstofa.markadsskyrslur_2026
+title: "Source Market Report for Icelandic Tourism – United Kingdom / United States (júlí 2026)"
+publisher: "Íslandsstofa (Business Iceland) / Visit Iceland"
+period: "Tólf mánuðir júní 2025 – maí 2026 nema annað sé tekið fram"
+scope: >-
+  Skýrslurnar fjalla um Ísland í heild. Breska skýrslan hefur sérkafla um Norður- og Austurland vegna beina flugsins
+  til Akureyrar; bandaríska skýrslan nefnir Norðurland aðeins í tölum um landshluta.
+sources_in_reports:
+  - "Ferðamálastofa: brottfarartalning um Keflavík (til maí 2026) og brottfararkönnun 2025"
+  - "Hagstofa: hótelgistinætur, herbergjanýting og framboð (SAM01104, SAM01202)"
+  - "Isavia: flugáætlanir, sæti eina leið til KEF, skráð í júní 2026 (geta breyst)"
+  - "Markaðskönnun Íslandsstofu 2026: um 1.000 svarendur í hverju af 8 löndum"
+  - "GlobalData Tourism Source Market Insight 2025"
+  - "ForwardKeys flugbókunargögn (vísbendingar, ekki sambærilegar við talningar)"
+
+markets:
+  Bretland:
+    file: "United_Kingdom_Source_Market_Report_for_Iceland_2026-WEB.pdf"
+    kef_departures: 237168          # júní 2025–maí 2026
+    kef_departures_yoy: 0.009
+    share_foreign_departures: 0.104
+    hotel_nights: 593000            # maí 2025–apríl 2026
+    hotel_nights_yoy: -0.002
+    avg_stay_nights: 4.9            # öll lönd 7,0
+    q4_share_of_year: 0.29          # Bandaríkin um 0,17
+    q4_2025_departures: 65554
+    q4_2025_departures_yoy: -0.221
+    peak_month: "febrúar"
+    feb_2026_departures: 35393
+    ytd_2026_departures_yoy: 0.075  # jan.–maí 2026
+    outbound_trips_2024_m: 93.7
+    spend_per_trip_usd: 1109
+    gateways_nonstop: 8
+    seats_kef_2025: 662010
+    seats_kef_2026: 623140
+    seats_kef_q4_2025: 185468
+    seats_kef_q4_2026: 182276
+    gateways:   # sæti eina leið til KEF; London = Heathrow, Gatwick, Luton, Stansted
+      - {city: London, s2025: 407035, s2026: 363794, q4_2025: 102311, q4_2026: 100123}
+      - {city: Manchester, s2025: 117846, s2026: 112010, q4_2025: 37831, q4_2026: 37297}
+      - {city: Edinborg, s2025: 36045, s2026: 53586, q4_2025: 15441, q4_2026: 14564}
+      - {city: Glasgow, s2025: 59620, s2026: 57355, q4_2025: 15411, q4_2026: 13760}
+      - {city: Bristol, s2025: 19916, s2026: 11865, q4_2025: 5922, q4_2026: 5580}
+      - {city: Newcastle, s2025: 4158, s2026: 7125, q4_2025: 1512, q4_2026: 5046}
+      - {city: Birmingham, s2025: 13988, s2026: 14422, q4_2025: 6284, q4_2026: 4772}
+      - {city: Leeds/Bradford, s2025: 3402, s2026: 2983, q4_2025: 756, q4_2026: 1134}
+    prospects:
+      share: 0.39
+      avg_age: 40
+      been_before: 0.43
+      open_sep_apr: 0.89
+      used_ai: 0.75
+      used_ai_market: 0.59
+      travel_partner: 0.53
+      travel_family: 0.38
+    positivity: {"2021": 0.81, "2022": 0.81, "2023": 0.84, "2024": 0.83, "2025": 0.78, "2026": 0.854}
+    positivity_2026_competitors: {Noregur: 0.817, Finnland: 0.761}
+    intent_24m: {"2024": 0.40, "2025": 0.44, "2026": 0.47}
+    decision_factors: {"Verð / hagkvæmni": 0.24, "Fyrri heimsókn": 0.14, "Ráð vina og fjölskyldu": 0.13, "Beint flug": 0.11, "Fréttir og hefðbundnir miðlar": 0.01}
+    draws: {"Öruggur áfangastaður": 0.95, "Ævintýri / afþreying": 0.74, "Einstök upplifun": 0.72, "„Vá“-þátturinn": 0.71, "Umhverfisvernd": 0.71, "Slökun og vellíðan": 0.69}
+    barriers: {"Kalt veður": 0.42, "Kostnaður": 0.31, "Ekkert myndi letja": 0.20}
+    idea_within_6m: 0.30
+    idea_year_plus: 0.46
+    booking_lead_weeks: {Ísland: 16.9, Finnland: 12.7, Noregur: 10.5}
+    booked_within_3m: 0.45
+    booked_within_6m: 0.79
+    air_booking_share: {Noregur: 0.51, Ísland: 0.25, Finnland: 0.25}
+    visitor_age_avg: 40
+    first_time: 0.77
+    transport: {"Skipulögð hópferð (rúta)": 0.45, "Bílaleigubíll": 0.43, "Eigin bíll": 0.04, "Almenningssamgöngur": 0.03, "Annað": 0.02}
+    regions_visited: {"Höfuðborgarsvæðið": 0.88, "Suðurland": 0.65, "Reykjanes": 0.57, "Vesturland": 0.31, "Norðurland": 0.16, "Austurland": 0.10, "Vestfirðir": 0.06}
+    activities: {"Náttúruböð": 0.50, "Skoðunarferð með rútu": 0.45, "Heilsulind": 0.42, "Söfn": 0.32, "Sundlaugar": 0.28, "Norðurljósaferð": 0.26, "Hvalaskoðun": 0.25, "Jöklaganga": 0.16, "Gönguferð með leiðsögn": 0.15}
+    nature_decisive: 0.83
+    media_daily_prospects: {WhatsApp: 0.91, Facebook: 0.75, YouTube: 0.75, Instagram: 0.75, "X (Twitter)": 0.62, TikTok: 0.60, Snapchat: 0.44}
+    media_daily_market: {WhatsApp: 0.86, Facebook: 0.66, YouTube: 0.61, Instagram: 0.62, "X (Twitter)": 0.44, TikTok: 0.43, Snapchat: 0.28}
+    booking_channel_prospects: {"Bókunarvél á netinu": 0.58, "Beint hjá hóteli/flugfélagi": 0.56, "Ferðaskrifstofa/ferðahönnuður": 0.39, "Gervigreind / AI-umboðsmenn": 0.38}
+    campaign: {cities: [London, Manchester], period: "okt.–des. 2026", open_pool: 29000, open_pool_by_city: {London: 20700, Manchester: 8600}, export_isk_bn: 7.9, tax_isk_bn: 2.4}
+    north_chapter:
+      air_link:   # skv. skýrslunni (júlí 2026)
+        - {route: "London Gatwick → Akureyri", freq: "2×/viku (þri., lau.)", season: "okt. 2026 – apr. 2027", seats: 11160}
+        - {route: "Manchester → Akureyri", freq: "2×/viku (mán., fös.)", season: "okt. 2026 – mars 2027", seats: 8370}
+        - {route: "Zürich + Amsterdam (leiguflug)", freq: "1×/viku hvor", season: "jan. – mars 2027", seats: 2180}
+      seats_total_winter: 21700
+      seats_uk: 19500
+      seats_uk_q4_2026: 8400
+      hotel_occ_q4_2025_north: {okt: 0.546, nóv: 0.278, des: 0.176}
+      hotel_occ_q4_2025_east: {okt: 0.467, nóv: 0.247, des: 0.113}
+      open_rooms_dec_2025: 1066
+      open_rooms_spring_2025: 1385
+      hilton: {rooms: 71, apartments: 15, uplift_dec: 0.07, status: "óstaðfest: staðsetning, opnunarmánuður og heilsársrekstur ekki staðfest; ekki í opinberum tölum"}
+      east_rooms: {okt: 417, "nóv.–des.": 289}
+      partner_advice: >-
+        Byggja 3–4 nátta stuttferð með Akureyri sem miðju, í takt við flugdagana (þri./lau. og mán./fös.), bókanlega
+        fyrir byrjun september; norðurljós, böð og ein einkennisafþreying. Beina efni sérstaklega að Manchester og London
+        og nefna beina flugið.
+  Bandaríkin:
+    file: "United_States_Source_Market_Report_for_Iceland_2026_web.pdf"
+    kef_departures: 657314
+    kef_departures_yoy: 0.022
+    share_foreign_departures: 0.289
+    hotel_nights: 1480000
+    hotel_nights_yoy: -0.039
+    avg_stay_nights: 6.2
+    q4_share_of_year: 0.17
+    q4_2025_departures: 114129
+    q4_2025_departures_yoy: -0.030
+    q4_2025_hotel_nights_yoy: -0.186
+    peak_month: "júlí"
+    monthly_departures_2025_k: [33, 32, 37, 34, 53, 98, 102, 84, 74, 54, 33, 27]
+    monthly_departures_2026_k: [24, 27, 44, 38, 52]
+    outbound_trips_2024_m: 136.7
+    spend_per_trip_usd: 3495
+    passport_share: 0.48
+    gateways_nonstop: 13
+    seats_kef_2025: 1255973
+    seats_kef_2026: 1107263
+    seats_kef_q4_2025: 231687
+    seats_kef_q4_2026: 214859
+    gateways:   # New York = JFK + Newark; Washington–Baltimore = Dulles + BWI
+      - {city: New York, s2025: 290676, s2026: 225495, q4_2025: 46997, q4_2026: 42467}
+      - {city: Washington–Baltimore, s2025: 187798, s2026: 162528, q4_2025: 31776, q4_2026: 31312}
+      - {city: Boston, s2025: 189723, s2026: 127208, q4_2025: 32683, q4_2026: 26344}
+      - {city: Seattle, s2025: 126373, s2026: 128466, q4_2025: 21250, q4_2026: 20570}
+      - {city: Chicago, s2025: 109182, s2026: 112716, q4_2025: 17312, q4_2026: 22506}
+      - {city: Denver, s2025: 69811, s2026: 75746, q4_2025: 14518, q4_2026: 14400}
+      - {city: Minneapolis–St Paul, s2025: 64755, s2026: 74717, q4_2025: 9764, q4_2026: 9412}
+      - {city: Raleigh/Durham, s2025: 49064, s2026: 49929, q4_2025: 11382, q4_2026: 11104}
+      - {city: Orlando, s2025: 41135, s2026: 49128, q4_2025: 12800, q4_2026: 13971}
+      - {city: Portland, s2025: 31814, s2026: 38256, q4_2025: 9298, q4_2026: 9350}
+      - {city: Nashville, s2025: 22418, s2026: 25072, q4_2025: 6400, q4_2026: 6720}
+      - {city: Miami, s2025: 5423, s2026: 15298, q4_2025: 5423, q4_2026: 5423}
+      - {city: Pittsburgh, s2025: 17334, s2026: 13120, q4_2025: 2436, q4_2026: 1280}
+      - {city: Detroit, s2025: 50467, s2026: 9584, q4_2025: 9648, q4_2026: 0}
+    prospects:
+      share: 0.19
+      avg_age: 45
+      been_before: 0.30
+      open_sep_apr: 0.91
+      used_ai: 0.78
+      used_ai_market: 0.47
+      travel_partner: 0.46
+      travel_family: 0.37
+    positivity: {"2026": 0.79}
+    positivity_2026_competitors: {Noregur: 0.75, Finnland: 0.74}
+    intent_24m: {"2024": 0.42, "2026": 0.26}
+    decision_factors: {"Verð / hagkvæmni": 0.26, "Ráð vina og fjölskyldu": 0.14, "Fyrri heimsókn": 0.12, "Beint flug": 0.08, "Samfélagsmiðlar": 0.08}
+    draws: {"Öruggur áfangastaður": 0.92, "Einstök upplifun": 0.70, "„Vá“-þátturinn": 0.69, "Ævintýri / afþreying": 0.67, "Þekktir staðir": 0.65}
+    barriers: {"Kalt veður": 0.35, "Kostnaður": 0.28, "Ekkert myndi letja": 0.23}
+    idea_within_6m: 0.30
+    idea_year_plus: 0.40    # „yfir 40%“
+    booking_lead_weeks: {Ísland: 14, Noregur: 11.5, Finnland: 10.5}   # „um 14“, „11–12“, „10–11“: miðgildi bila
+    booked_within_6m: 0.86
+    air_booking_share: {Ísland: 0.56, Noregur: 0.28, Finnland: 0.16}
+    visitor_age_avg: 42
+    first_time: 0.81
+    transport: {"Bílaleigubíll": 0.61, "Skipulögð hópferð (rúta)": 0.20, "Almenningssamgöngur": 0.04, "Eigin bíll": 0.04, "Leigubíll": 0.04, "Annað": 0.07}
+    regions_visited: {"Höfuðborgarsvæðið": 0.88, "Suðurland": 0.75, "Reykjanes": 0.62, "Vesturland": 0.43, "Norðurland": 0.28, "Austurland": 0.23, "Vestfirðir": 0.16}
+    activities: {"Náttúruböð": 0.57, "Heilsulind": 0.42, "Söfn": 0.36, "Skoðunarferð með rútu": 0.33, "Sundlaugar": 0.26, "Gönguferð með leiðsögn": 0.22, "Jöklaganga": 0.20, "Hvalaskoðun": 0.19}
+    nature_decisive: 0.82
+    media_daily_prospects: {Facebook: 0.79, YouTube: 0.74, Instagram: 0.72, TikTok: 0.59, "X (Twitter)": 0.51, WhatsApp: 0.50, Snapchat: 0.40, WeChat: 0.19}
+    media_daily_market: {Facebook: 0.70, YouTube: 0.57, Instagram: 0.54, TikTok: 0.32, "X (Twitter)": 0.26, WhatsApp: 0.22, Snapchat: 0.23, WeChat: 0.06}
+    campaign: {cities: [New York, Boston], period: "okt.–des. 2026", open_pool: 18800, open_pool_by_city: {"New York": 11600, Boston: 7200}, export_isk_bn: 5.1, tax_isk_bn: 1.5}
+
+segments_note: >-
+  Báðar skýrslurnar nota sömu tvo markhópa og markhópagreiningin 2022 (Fun-Loving Globetrotter og Independent Explorer)
+  en birta engar nýjar tölur um þá.
+export_per_visitor_isk: 270000   # forsenda Íslandsstofu; 30% til ríkisins
+
+caveats:
+  - "Skýrslurnar fjalla um Ísland í heild. Hlutfall sem heimsækir Norðurland kemur úr brottfararkönnun Ferðamálastofu 2025 og er það sama og mælaborðið sýnir úr töflusetti könnunarinnar (Breskt 15,8%, Bandarískt 27,3%)."
+  - "Brottfarir eru taldar um Keflavík. Farþegar beina flugsins til Akureyrar eru ekki í þeim tölum."
+  - "Sætatölur 2026 eru skráðar áætlanir flugfélaga í júní 2026 og geta breyst."
+  - "Flugáætlun Manchester–Akureyri í skýrslunni (okt.–mars) er eldri en sú sem mælaborðið notar: Markaðsstofa Norðurlands greindi frá því í desember 2026 að flugið hæfist 2. nóv. og væri framlengt til 30. apríl 2027."
+  - "Skýrslan nefnir vetrarflug frá Zürich (Edelweiss/Kontiki) jan.–mars 2027 sem er ekki í flugáætlun mælaborðsins (config/flugframbod.yaml) og hefur ekki verið staðfest þar."
+  - "Nýja Hilton-hótelið (71 herbergi + 15 íbúðir) er ekki í opinberum tölum; staðsetning, opnunarmánuður og heilsársrekstur eru óstaðfest."
+  - "Bókunarhlutdeild og fyrirvari bókana eru úr ForwardKeys og eru vísbendingar. Lággjaldaflug (easyJet, Jet2) er vantalið, svo hlutur Íslands á breska markaðnum er líklega hærri en 25%."
+  - "Hópurinn Iceland Prospects (ætla að koma innan 24 mánaða og eru jákvæðir) er undirhópur: 391 svarandi í Bretlandi og 191 í Bandaríkjunum."
+  - "Tölur um ásetning í Bandaríkjunum eru aðeins birtar fyrir 2024 og 2026; jákvæðni aðeins fyrir 2026. Tölur Noregs og Finnlands sem aðeins sjást sem línur eru ekki skráðar."
+  - "Bandaríski fyrirvarinn (um 14 vikur; Noregur 11–12, Finnland 10–11) er sýndur við miðju bilanna."
+  - "„Opinn hópur“ í herferðaborgum (29.000 í Bretlandi, 18.800 í Bandaríkjunum) er líkanmat Íslandsstofu úr bókunarspám, ekki talning."
