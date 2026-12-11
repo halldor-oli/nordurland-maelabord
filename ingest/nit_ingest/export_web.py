@@ -258,6 +258,14 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001
         print(f"  ! GA4 mistókst: {e}")
     try:
+        from . import ahrif
+        ah = ahrif.build(ROOT, payload)
+        if ah:
+            payload["ahrif"] = json.loads(json.dumps(ah, default=str))
+    except Exception as e:  # noqa: BLE001
+        import traceback; traceback.print_exc()
+        print(f"  ! Efnahagsleg áhrif mistókust: {e}")
+    try:
         from . import markadssetning
         mk = markadssetning.build(ROOT, payload)
         if mk:
