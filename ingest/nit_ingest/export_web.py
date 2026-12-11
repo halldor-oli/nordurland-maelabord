@@ -241,6 +241,11 @@ def main() -> int:
     if ef.exists():
         import yaml as _y
         payload["efni"] = json.loads(json.dumps(_y.safe_load(ef.read_text(encoding="utf-8")), default=str))
+    for key, fn in (("markhopar", "markhopar_2022.yaml"), ("soluadilar", "soluadilar.yaml")):
+        f = ROOT / "data" / "manual" / "islandsstofa" / fn
+        if f.exists():
+            import yaml
+            payload[key] = json.loads(json.dumps(yaml.safe_load(f.read_text(encoding="utf-8")), default=str))
     lk = ROOT / "config" / "landkynning.yaml"
     if lk.exists():
         import yaml

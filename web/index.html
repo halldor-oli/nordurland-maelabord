@@ -332,6 +332,16 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
         <div class="row" style="margin-bottom:6px"><select id="f-fk-prof"></select></div>
         <p class="q" id="q-fk-prof"></p><div class="chart" id="ch-fk-prof" style="height:380px"></div><div class="foot" data-src="fms.ferdahegdun"></div></div>
       <div class="card c12"><h3>Hvað segir könnunin um Norðurland?</h3><div class="q" id="fk-insights"></div></div>
+      <div class="card c12" style="border-top:3px solid var(--brand-purple)" id="mh-head"><h3 style="font-size:17px;color:var(--brand-purple)">Markhópar Íslandsstofu (2022)</h3><p class="q" id="q-mh"></p></div>
+      <div class="card c6"><h3 id="mh-h0"></h3><div id="mh-g0"></div></div>
+      <div class="card c6"><h3 id="mh-h1"></h3><div id="mh-g1"></div></div>
+      <div class="card c7"><h3>Vægi markhópanna eftir mörkuðum</h3><p class="q">Hlutfall ferðalanga í hverju landi sem fellur í markhópinn (könnun 2022). Til hliðar: gistinætur sama markaðar á Norðurlandi (Hagstofa). Tölunum er ekki blandað saman; markhópahlutfallið segir ekki til um hverjir komu norður.</p><div class="chart" id="ch-mh-mk"></div><div class="foot" data-src="islandsstofa.markhopar"></div></div>
+      <div class="card c5"><h3>Markaðirnir á Norðurlandi</h3><p class="q">Gistinætur á skráðum gististöðum á Norðurlandi eftir þjóðerni.</p><div class="tblwrap"><table id="tbl-mh-mk" class="bm"></table></div><p class="q" id="q-mh-mk" style="margin-top:6px"></p><div class="foot" data-src="SAM01601"></div></div>
+      <div class="card c12"><h3>Hópanir bornir saman <select id="f-mh-dim" style="margin-left:8px"><option value="travel_group">Ferðast með</option><option value="inspiration">Innblástur</option><option value="booking">Bókun</option><option value="social_daily">Samfélagsmiðlar daglega</option><option value="age">Aldur</option><option value="income">Tekjur</option><option value="township">Búseta</option></select></h3><p class="q">Hlutfall svarenda í hvorum hópi. Svarendur gátu valið fleiri en einn kost um innblástur, bókun og miðla.</p><div class="chart" id="ch-mh-dim" style="height:360px"></div><div class="foot" data-src="islandsstofa.markhopar"></div></div>
+      <div class="card c12"><h3>Fyrirvarar við markhópagreininguna</h3><div class="q" id="mh-notes"></div></div>
+      <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Erlendir söluaðilar: selja þeir Norðurland?</h3><p class="q" id="q-sa"></p><div class="kpis" id="kpi-sa"></div></div>
+      <div class="card c6"><h3>Myndu íhuga að bjóða ferðir um landshlutann (2023–2025)</h3><p class="q">Hlutfall erlendra söluaðila. Norðurland er feitletrað.</p><div class="chart" id="ch-sa-trend"></div><div class="foot" data-src="islandsstofa.soluadilar"></div></div>
+      <div class="card c6"><h3>Selja nú og vilja selja meira (2026)</h3><p class="q">Ný spurning 2026, ekki sambærileg við fyrri ár.</p><div class="chart" id="ch-sa-2026"></div><div class="foot" data-src="islandsstofa.soluadilar"></div></div>
       <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3 style="font-size:17px;color:var(--brand-purple)">Áhugi á nordurland.is (Google Analytics)</h3><p class="q" id="q-ga4"></p><div class="kpis" id="kpi-ga4"></div></div>
       <div class="card c7"><h3>Heimsóknir á nordurland.is eftir mánuðum</h3><p class="q">Íslenskar og erlendar heimsóknir; líkleg vélmennaumferð tekin út.</p><div class="chart" id="ch-ga4"></div><div class="foot" data-src="ga4"></div></div>
       <div class="card c5"><h3>Markaðir: heimsóknir á árinu</h3><p class="q" id="q-ga4-mk"></p><div class="tblwrap" style="max-height:360px"><table id="tbl-ga4" class="bm"></table></div><div class="foot" data-src="ga4"></div></div>
@@ -574,6 +584,8 @@ const SRC = {
   'vegagerdin.lykilteljarar':['Vegagerðin – umferð á Hringvegi (lykilteljarar)','https://www.vegagerdin.is/media/2024/06/hringvegur-2026_netid.pdf'],
   'dokk.calls':['DOKK – bókunarkerfi hafna','https://portal.dokk.com/embed/calendar'],
   'rmf.beint_akureyri_2025':['RMF – Beint frá Akureyri (2025)','https://www.rmf.is/static/research/files/beint_fra_akureyri.pdf'],
+  'islandsstofa.markhopar':['Íslandsstofa – Target Group Analysis for Iceland Tourism 2022','https://travel-trade.cdn.prismic.io/travel-trade/6f62a764-dbd8-4eef-8694-d236431d6eec_Target+Groups+Analysis+for+Iceland+Tourism+2022.pdf'],
+  'islandsstofa.soluadilar':['Íslandsstofa – Travel Trade Survey 2023–2026 (efnisbanki Visit Iceland)','https://traveltrade.visiticeland.com/content-bank/'],
   'fms.teljarar':['Ferðamálastofa – Mælaborð ferðaþjónustunnar, talning á áfangastöðum','https://www.maelabordferdathjonustunnar.is/fjoldi-ferdamanna-a-afangastodum'],
   'mn.teljarar_2017':['RMF / Markaðsstofa Norðurlands – talningar út 2017','https://www.northiceland.is/static/files/Marlabord/2018/dreifing-ferdamanna-talningar.pdf'],
   'ssb':['SSB – Statistisk sentralbyrå (14162, 14165, 14168)','https://www.ssb.no/en/statbank/table/14162'],
@@ -2063,6 +2075,7 @@ function renderKonnun(){
 function renderFerdamenn(){
   try{ renderKonnun(); }catch(e){ console.error(e); }
   try{ renderGa4(); }catch(e){ console.error('ga4',e); }
+  try{ renderMarkhopar(); }catch(e){ console.error('markhopar',e); }
   const S=D.fms_survey; if(!S){ document.getElementById('lead-ferd').textContent='Könnunargögn Ferðamálastofu hafa ekki verið sótt.'; return; }
   const M=S.los_monthly, by={}; M.forEach(r=>{ (by[r.y] ||= Array(12).fill(null))[r.m-1]=r.v; });
   const yrs=Object.keys(by).map(Number).sort();
@@ -2103,6 +2116,60 @@ function renderFerdamenn(){
     <li>Ferðamálastofa endurskoðaði gögn fyrir jan. 2025–sept. 2026 hinn 4. des. 2026. Sótt ${S.retrieved}.</li>
     <li>Í vinnslu: gistimáti, þjóðerni, ánægja og útgjöld úr öðrum síðum mælaborðsins.</li></ul>`;
   setFoot();
+}
+
+// --- MARKHÓPAR ÍSLANDSSTOFU OG SÖLUAÐILAR ---
+function renderMarkhopar(){
+  const M=D.markhopar; if(!M){ document.getElementById('q-mh').textContent='Markhópagögn hafa ekki verið flutt út.'; return; }
+  const G=M.groups, P=v=>v==null?'–':fmt(v*100,0)+'%', col=[C.s1,C.s2];
+  document.getElementById('q-mh').innerHTML=`Íslandsstofa skilgreinir tvo markhópa fyrir Ísland: <b>${G[0].name}</b> (${P(G[0].share_all)} ferðalanga í mörkuðunum sjö) og <b>${G[1].name}</b> (${P(G[1].share_all)}). ${esc(M.method)} <b>${esc(M.scope)}</b> Tölur eru skráðar beint úr skýrslunni; gildi sem aðeins eru sýnd sem myndir eru ekki tekin með.`;
+  G.forEach((g,i)=>{ document.getElementById('mh-h'+i).innerHTML=`<span class="dot" style="background:${col[i]}"></span>${esc(g.name)} <span style="font-weight:400;color:var(--ink3)">· ${esc(g.name_is)} · ${P(g.share_all)}</span>`;
+    const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`${esc(k)} ${P(v)}`).join(', ');
+    const u45=(g.age['25–34']||0)+(g.age['35–44']||0);
+    document.getElementById('mh-g'+i).innerHTML=`<p style="margin:4px 0 10px;font-size:14px">${esc(g.summary)}</p><table class="bm"><tbody>
+      <tr><td>Aldur 25–44 / 45+</td><td class="n">${P(u45)} / ${P(1-u45)}</td></tr>
+      <tr><td>Börn undir 18 á heimili</td><td class="n">${P(g.children_u18)}</td></tr>
+      <tr><td>Ferðast oftast</td><td>${top(g.travel_group)}</td></tr>
+      <tr><td>Innblástur</td><td>${top(g.inspiration)}</td></tr>
+      <tr><td>Bóka</td><td>${top(g.booking)}</td></tr>
+      <tr><td>Gisting</td><td>${esc(g.accommodation)}</td></tr></tbody></table>`; });
+  const mk=M.markets, c=chart('ch-mh-mk'), o=baseOpt();
+  o.xAxis={...o.xAxis,type:'category',data:mk}; o.yAxis={...o.yAxis,type:'value',axisLabel:{color:C.ink3,formatter:v=>v+'%'}};
+  o.tooltip.valueFormatter=v=>v==null?'–':v+'%';
+  o.series=G.map((g,i)=>({name:g.name,type:'bar',barMaxWidth:22,data:mk.map(m=>Math.round(g.share_by_market[m]*100)),itemStyle:{color:col[i],borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10,color:C.ink2,formatter:p=>p.value+'%'}}));
+  c.setOption(o,true);
+  const ny=NY['nordurland']||{}, fy=ny['Útlendingar']||{}; const yrs=Object.keys(fy).map(Number).sort(); const Y=yrs[yrs.length-1];
+  let miss=[];
+  document.getElementById('tbl-mh-mk').innerHTML=`<thead><tr><th>Markaður</th><th class="n">${Y}</th><th class="n">Hlutur erl.</th><th class="n">Frá 2019</th></tr></thead><tbody>`+mk.map(m=>{ const a=ny[m]?.[Y], b=ny[m]?.[2019]; if(a==null) miss.push(m);
+    return `<tr><td>${m}</td><td class="n">${a!=null?fmt(a):'–'}</td><td class="n">${a!=null&&fy[Y]?fmt(a/fy[Y]*100,1)+'%':'–'}</td><td class="n">${a!=null&&b?pct(a/b-1,0):'–'}</td></tr>`; }).join('')+'</tbody>';
+  document.getElementById('q-mh-mk').textContent=miss.length?`– = Hagstofa birtir ekki tölu fyrir bæði Norðurland eystra og vestra árið ${Y} (${miss.join(', ')}); summa Norðurlands er þá ekki reiknuð.`:'';
+  const dimSel=document.getElementById('f-mh-dim');
+  const drawDim=()=>{ const k=dimSel.value; const keys=[...new Set(G.flatMap(g=>Object.keys(g[k]||{})))]; const cd=chart('ch-mh-dim'), od=baseOpt();
+    const ordered=['age','income','township'].includes(k)?keys:keys.sort((a,b)=>(G[0][k][b]||0)+(G[1][k][b]||0)-(G[0][k][a]||0)-(G[1][k][a]||0));
+    od.yAxis={type:'category',data:ordered.slice().reverse(),axisLabel:{color:C.ink2},axisTick:{show:false},axisLine:{lineStyle:{color:C.line}}};
+    od.xAxis={type:'value',axisLabel:{color:C.ink3,formatter:v=>v+'%'},splitLine:{lineStyle:{color:'#f0eef5'}}};
+    od.tooltip={...od.tooltip,axisPointer:{type:'shadow'},valueFormatter:v=>v==null?'–':v+'%'};
+    od.series=G.map((g,i)=>({name:g.name,type:'bar',barMaxWidth:12,data:ordered.slice().reverse().map(x=>g[k][x]!=null?Math.round(g[k][x]*100):null),itemStyle:{color:col[i],borderRadius:[0,3,3,0]}}));
+    cd.setOption(od,true); };
+  dimSel.onchange=drawDim; drawDim();
+  document.getElementById('mh-notes').innerHTML='<ul style="margin:0;padding-left:18px">'+M.caveats.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')+`</ul><p style="margin:8px 0 0">Markaðssnið (ferðahópur á Íslandi, helstu ferðamánuðir) eru skráð í gögnunum en ekki sýnd hér. Heimild: <a href="${M.url}" target="_blank" rel="noopener">${esc(M.title)}</a>.</p>`;
+  const A=D.soluadilar; if(!A) return;
+  const h=A.headline_2026, ni=A.sell_2026.regions.indexOf('Norðurland');
+  document.getElementById('q-sa').innerHTML=`Árleg viðhorfskönnun Íslandsstofu meðal erlendra ferðaskrifstofa og söluaðila (efnisbanki Visit Iceland). Svarendur eru sjálfvaldir úr póstlista; 2026 hófu 310 könnunina og 232 luku henni. ${esc(A.caveats[1])}`;
+  const k=(l,v,s)=>`<div class="k"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  document.getElementById('kpi-sa').innerHTML=k('Selja Norðurland 2026',P(A.sell_2026.sell[ni]),`${ni+1}. sæti af ${A.sell_2026.regions.length} landshlutum`)+k('Vilja selja meira af Norðurlandi',P(A.sell_2026.want_more[ni]),'2026')+
+    k('Myndu íhuga Norðurland 2025',P(A.consider_offering.values['2025'][ni]),`2023: ${P(A.consider_offering.values['2023'][ni])}`)+k('Bókanir jafnar eða betri en 2025',P(h.bookings_equal_or_better.v),`allt Ísland; ${P(h.bookings_equal_or_better.prev)} árið áður`);
+  const R=A.consider_offering.regions, ct=chart('ch-sa-trend'), ot=baseOpt();
+  ot.xAxis={...ot.xAxis,type:'category',data:R,axisLabel:{color:C.ink3,interval:0,fontSize:11,formatter:v=>v==='Norðurland'?'{b|'+v+'}':v==='Höfuðborgarsvæðið'?'Höfuðb.sv.':v,rich:{b:{fontWeight:800,color:C.ink}}}};
+  ot.yAxis={...ot.yAxis,type:'value',min:0,max:100,axisLabel:{color:C.ink3,formatter:v=>v+'%'}}; ot.tooltip.valueFormatter=v=>v+'%';
+  ot.series=['2023','2024','2025'].map((y,i)=>({name:y,type:'bar',barMaxWidth:12,data:A.consider_offering.values[y].map(v=>Math.round(v*100)),itemStyle:{color:['#cfc9ea','#8f82cc',C.s1][i]}}));
+  ct.setOption(ot,true);
+  const c6=chart('ch-sa-2026'), o6=baseOpt(); const R6=A.sell_2026.regions;
+  o6.yAxis={type:'category',data:R6.slice().reverse(),axisLabel:{color:C.ink2,formatter:v=>v==='Norðurland'?'{b|'+v+'}':v,rich:{b:{fontWeight:800,color:C.ink}}},axisTick:{show:false}};
+  o6.xAxis={type:'value',max:100,axisLabel:{color:C.ink3,formatter:v=>v+'%'},splitLine:{lineStyle:{color:'#f0eef5'}}};
+  o6.tooltip={...o6.tooltip,axisPointer:{type:'shadow'},valueFormatter:v=>v+'%'};
+  o6.series=[{name:'Selja nú',type:'bar',barMaxWidth:10,data:A.sell_2026.sell.slice().reverse().map(v=>+(v*100).toFixed(1)),itemStyle:{color:C.s1}},{name:'Vilja selja meira',type:'bar',barMaxWidth:10,data:A.sell_2026.want_more.slice().reverse().map(v=>+(v*100).toFixed(1)),itemStyle:{color:C.s3}}];
+  c6.setOption(o6,true);
 }
 
 // --- TEKJUMAT SKEMMTISKIPA ---
@@ -2288,8 +2355,8 @@ function renderFindings(view){
   if(!box){ box=document.createElement('div'); box.className='card c12 kf'; const g=sec.querySelector('.grid'); if(g) g.prepend(box); else sec.appendChild(box); }
   const list=F.filter(i=>AUD==='all'||i.aud.includes(AUD));
   box.innerHTML=`<div class="kfh"><h3>${view==='yfirlit'?'Mikilvægustu niðurstöðurnar':'Lykilniðurstöður'}</h3><span class="aud">${[['all','Allir'],...Object.entries(AUDN)].map(([k,l])=>`<button data-a="${k}" class="${AUD===k?'on':''}">${l}</button>`).join('')}</span></div>
-    <ul>${list.map(i=>`<li class="${i.tone}">${i.tone==='pos'?'▲ ':i.tone==='neg'?'▼ ':''}${esc(i.text)}<span class="tags">${i.aud.map(a=>`<span>${AUDN[a]}</span>`).join('')}</span>${i.page?` <a href="#${i.page}" style="font-size:12px">${PAGEN[i.page]||''} →</a>`:''}${i.act?`<span class="act"><b>Hvað þýðir þetta?</b> ${esc(i.act)}</span>`:''}</li>`).join('')||'<li>Engin niðurstaða fyrir þennan markhóp á þessari síðu.</li>'}</ul>
-    <div class="kfn">Reiknað sjálfkrafa úr nýjustu gögnum. ▲ = jákvæð þróun, ▼ = neikvæð eða áhætta. „Hvað þýðir þetta?“ eru tillögur til umræðu, ekki niðurstöður greiningar; fylgni segir ekki til um orsök.</div>`;
+    <ul>${list.map(i=>`<li class="${i.tone}">${i.tone==='pos'?'▲ ':i.tone==='neg'?'▼ ':''}${esc(i.text)}<span class="tags">${i.aud.map(a=>`<span>${AUDN[a]}</span>`).join('')}</span>${i.page?` <a href="#${i.page}" style="font-size:12px">${PAGEN[i.page]||''} →</a>`:''}${i.act?`<span class="act"><b>Til umræðu (túlkun, ekki gögn):</b> ${esc(i.act)}</span>`:''}</li>`).join('')||'<li>Engin niðurstaða fyrir þennan markhóp á þessari síðu.</li>'}</ul>
+    <div class="kfn">Reiknað sjálfkrafa úr nýjustu gögnum. ▲ = jákvæð þróun, ▼ = neikvæð eða áhætta. Línur merktar „Til umræðu“ eru túlkun til að ræða, ekki niðurstöður úr gögnunum; fylgni segir ekki til um orsök.</div>`;
   box.querySelectorAll('.aud button').forEach(b=>b.onclick=()=>{ AUD=b.dataset.a; try{ localStorage.setItem('nit_aud',AUD); }catch(e){} renderFindings(view); });
 }
 // Hvaða síur virka á hverri síðu (g=svæði, n=þjóðerni, y=ár, f=frá) og skýring á hinum

@@ -31,5 +31,5 @@ routes:
 # Sviðsmynd: hlutfall sæta sem nýtast erlendum ferðamönnum á leið til Norðurlands
 assumptions:
   load_factor: 0.85            # FORSENDA: sætanýting
-  foreign_share: 0.85          # FORSENDA (sama og í reiknivél RMF)
+  foreign_share: 0.6           # FORSENDA – sama og í reiknivél RMF (research_beint_akureyri.yaml). Var 0.85 til 11.12.2026 þótt athugasemdin segði „sama“.
   outbound_routes: [Tenerife]  # leiðir sem einkum þjóna Íslendingum – ekki taldar með

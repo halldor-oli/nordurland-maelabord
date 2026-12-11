@@ -1,0 +1,30 @@
+# Viðhorfskönnun Íslandsstofu meðal erlendra söluaðila (Travel Trade Survey), efnisbanki Visit Iceland.
+# Handskráð 11.12.2026. Spurningin um landshluta breyttist 2026; röðin er því ekki samfelld.
+# Ath.: skýrslan 2026 segir að afritun og frekari dreifing sé ekki heimil án samþykkis Íslandsstofu.
+# Hér eru aðeins fáeinar lykiltölur með tilvísun; leitið samþykkis áður en mælaborðið er opnað almenningi.
+id: islandsstofa.soluadilar
+source_page: https://traveltrade.visiticeland.com/content-bank/
+reports:
+  - {year: 2026, url: "https://travel-trade.cdn.prismic.io/travel-trade/DzFlP69MdO-zqPKf_AttitudeSurvey2026%E2%80%94ForeignTravelProfessionals.pdf", n: "310 hófu, 232 luku"}
+  - {year: 2025, url: "https://travel-trade.cdn.prismic.io/travel-trade/aTmPwHNYClf9oBSd_2025-June-Foreigntravelprofessionalsurvey-.pdf"}
+  - {year: 2024, url: "https://travel-trade.cdn.prismic.io/travel-trade/aTmPwXNYClf9oBSe_2024-June-Foreigntravelprofessionalsurvey.pdf"}
+consider_offering:   # "Which of these areas would you consider offering travel packages for?" (2023–2025)
+  question: "Myndu íhuga að bjóða ferðir um landshlutann"
+  regions: [Höfuðborgarsvæðið, Suðurland, Reykjanes, Vesturland, Norðurland, Austurland, Vestfirðir]
+  values:
+    2023: [0.87, 0.89, 0.78, 0.78, 0.80, 0.68, 0.72]
+    2024: [0.90, 0.89, 0.66, 0.71, 0.75, 0.64, 0.71]
+    2025: [0.85, 0.82, 0.74, 0.75, 0.77, 0.64, 0.70]
+sell_2026:           # 2026: "currently sell" og "want to sell more", n≈230
+  regions: [Höfuðborgarsvæðið, Suðurland, Reykjanes, Vesturland, Norðurland, Austurland, Vestfirðir]
+  sell: [0.857, 0.771, 0.732, 0.690, 0.619, 0.535, 0.472]
+  want_more: [0.684, 0.605, 0.627, 0.596, 0.559, 0.504, 0.526]
+headline_2026:
+  bookings_equal_or_better: {v: 0.65, prev: 0.74}
+  nps: {v: 56, prev: 64}
+  price_top_negative: 0.72
+  off_season_top_lever: {label: "Samkeppnishæfara verð utan háannar", v: 0.364}
+  competitors: {Noregur: 0.326, Finnland: 0.188, Alaska: 0.107, Kanada: 0.071}
+caveats:
+  - "Söluaðilar sem svara eru sjálfvaldir úr póstlista Íslandsstofu; N-Ameríka (35%) og Mið- og Suður-Evrópa (30%) vega þungt, Norðurlönd og Bretland lítið."
+  - "2023–2025 var spurt hvort söluaðili myndi íhuga að bjóða ferðir um landshlutann; 2026 hvort hann selji þær nú. Tölurnar eru ekki sambærilegar milli ára."

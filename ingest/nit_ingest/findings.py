@@ -25,6 +25,13 @@ def _p(v, d=1):
     return ("+" if v > 0 else "") + _f(v * 100, d) + "%"
 
 
+def _sh(v, d=0):
+    """Hlutfall (ekki breyting): aldrei með formerki."""
+    if v is None:
+        return "–"
+    return _f(v * 100, d) + "%"
+
+
 def _tone(ch, good_up=True, tol=0.01):
     if ch is None:
         return "neu"
@@ -89,9 +96,8 @@ def build(conn, payload: dict) -> dict:
             gf, gd = f / f19 - 1, d / d19 - 1
             add("gisting", "neg" if gf < gd - 0.1 else "pos",
                 f"Frá 2019 hefur erlendum gistinóttum {'fjölgað' if gf >= 0 else 'fækkað'} um {_f(abs(gf) * 100)}% en innlendum {'fjölgað' if gd >= 0 else 'fækkað'} um {_f(abs(gd) * 100)}%. "
-                f"Vöxturinn hefur að mestu verið borinn uppi af Íslendingum.", ["f", "r"],
-                "Erlend markaðssókn og beint flug eru helstu leiðirnar til að auka hlut erlendra gesta; innlendi markaðurinn er "
-                "sveiflukenndari og takmarkaður að stærð.", "SAM01601")
+                + (f"Íslendingar standa undir {_sh((d - d19) / ((f - f19) + (d - d19)))} af fjölguninni." if (f - f19) + (d - d19) > 0 and d > d19 else ""),
+                ["f", "r"], "Til umræðu: hvaða leiðir gætu aukið hlut erlendra gesta (t.d. beint flug, markaðssókn)?", "SAM01601")
     H = q.monthly("hagstofa.SAM01102", "hotel_overnight_stays", "nordurland", {"nationality": "Alls"})
     if H:
         y, m = q.last(H)
@@ -107,7 +113,7 @@ def build(conn, payload: dict) -> dict:
             win = sum(yr[i] for i in (0, 1, 2, 3, 9, 10, 11)) / 7
             add("gisting", "neg" if win < 40 else "neu",
                 f"Herbergjanýting hótela var {_f(ann)}% að meðaltali árið {ly} en aðeins {_f(win)}% í vetrarmánuðunum (okt.–apríl).",
-                ["f", "s"], "Ónýtt rými að vetri er stórt vaxtartækifæri sem kallar ekki á nýfjárfestingu: vetrarvara, viðburðir og beint flug að vetri.",
+                ["f", "s"], "Til umræðu: ónýtt herbergi að vetri eru rými til vaxtar án nýrra gististaða.",
                 "SAM01104")
 
     # ---------- Árstíðasveiflur ----------
@@ -204,7 +210,7 @@ def build(conn, payload: dict) -> dict:
         a, b = yrs_c[-1], yrs_c[-2]
         add("hafnir", _tone(a["calls"] / b["calls"] - 1), f"Skipakomur á Norðurlandi voru {_f(a['calls'])} árið {a['y']} ({_p(a['calls'] / b['calls'] - 1)} frá {b['y']}) og "
             f"farþegarými {_f(a['capacity'])} pláss ({_p(a['capacity'] / b['capacity'] - 1)}).", ["f", "s", "r"],
-            "Færri komur þýða minni hafnartekjur sveitarfélaga og færri viðskiptavini í hafnarbæjum; gagnlegt er að meta áhrif innviðagjalds sérstaklega fyrir hafnir utan höfuðborgarsvæðisins.",
+            "Færri komur þýða að öðru óbreyttu minni hafnartekjur og færri gesti í hafnarbæjum. Ástæður fækkunar eru ekki greindar í gögnunum.",
             "dokk.calls")
         add("hafnir", "neu", f"Áætluð útgjöld farþega í landi á Norðurlandi {a['y']}: um {_f(a['spend_isk'] / 1e6)} m.kr. "
             f"(áætlun: rými × 90% nýting × 80% í land × útgjöld úr könnunum RMF).", ["f", "s"],
@@ -260,13 +266,13 @@ def build(conn, payload: dict) -> dict:
         allv = next((r["v"] for r in fk["visited_north_by"] if r["group"] == "Allir"), None)
         alln = next((r["v"] for r in fk.get("next_north_by", []) if r["group"] == "Allir"), None)
         if allv and alln:
-            add("ferdamenn", "pos", f"{_p(allv, 0)} erlendra ferðamanna heimsóttu Norðurland árið {fk['year']}, en {_p(alln, 0)} þeirra sem ætla aftur "
+            add("ferdamenn", "pos", f"{_sh(allv)} erlendra ferðamanna heimsóttu Norðurland árið {fk['year']}, en {_sh(alln)} þeirra sem ætla aftur "
                 "til Íslands hafa áhuga á Norðurlandi í næstu ferð.", ["f", "s", "r"],
                 "Bilið milli áhuga og heimsókna er tækifæri; markaðir með mikinn áhuga en fáar heimsóknir eru forgangsmarkhópar.", "fms.ferdahegdun")
         tr = next((p for p in fk.get("profile", []) if p["key"] == "transport"), None)
         car = next((i for i in (tr or {}).get("items", []) if i["c"].startswith("Bílaleigu")), None)
         if car and car["north"] and car["all"]:
-            add("ferdamenn", "neu", f"{_p(car['north'], 0)} Norðurlandsgesta ferðast á bílaleigubíl (allir ferðamenn: {_p(car['all'], 0)}).",
+            add("ferdamenn", "neu", f"{_sh(car['north'])} Norðurlandsgesta ferðast á bílaleigubíl (allir ferðamenn: {_sh(car['all'])}).",
                 ["s", "r", "f"], "Vegir, merkingar, vetrarþjónusta og áningarstaðir skipta Norðurlandsgesti meira máli en aðra.", "fms.ferdahegdun")
 
     g4 = payload.get("ga4") or {}
@@ -279,7 +285,8 @@ def build(conn, payload: dict) -> dict:
         mk = [m for m in g4.get("markets", []) if m["en"] != "Iceland" and m.get("ch") is not None]
         if mk:
             up = max(mk, key=lambda m: m["ch"])
-            add("ferdamenn", "neu", f"Mest aukning í vefheimsóknum frá {up['country']} ({_p(up['ch'], 0)}); flestir aðrir markaðir drógust saman.",
+            down = sum(1 for m in mk if m["ch"] < 0)
+            add("ferdamenn", "neu", f"Mest aukning í vefheimsóknum: {up['country']} ({_p(up['ch'], 0)}). {down} af {len(mk)} erlendum mörkuðum drógust saman.",
                 ["f"], "Gott að bera saman við gistinætur eftir þjóðerni og staðsetningu auglýsinga áður en ályktað er.", "ga4")
 
     ai = payload.get("ai_search") or {}
@@ -288,7 +295,7 @@ def build(conn, payload: dict) -> dict:
         if Y["organic_prev2"] and Y["ai_prev"]:
             add("efni", "neg", f"Heimsóknir úr Google-leit á nordurland.is jan.–{MON[lm - 1]} {ly}: {_f(Y['organic'])}, "
                 f"{_p(Y['organic'] / Y['organic_prev'] - 1)} frá {ly - 1} og {_p(Y['organic'] / Y['organic_prev2'] - 1)} frá {ly - 2}.",
-                ["f", "s", "r"], "Færri smellir úr leit þýða ekki endilega minni áhuga; rannsóknir sýna að fólk smellir sjaldnar þegar gervigreindarsvar birtist.",
+                ["f", "s", "r"], "Færri smellir úr leit þurfa ekki að þýða minni áhuga: gervigreindarsvör í leitarvélum geta dregið úr smellum. Það er tilgáta sem gögnin hér staðfesta ekki.",
                 "ga4")
             add("efni", "pos", f"Heimsóknir frá gervigreind (ChatGPT, Gemini, Perplexity o.fl.) jan.–{MON[lm - 1]} {ly}: {_f(Y['ai'])}, "
                 f"{_f(Y['ai'] / Y['ai_prev'], 1).replace(',0', '')}-falt fleiri en á sama tíma {ly - 1} ({_f(Y['ai_prev'])}).",
@@ -297,7 +304,7 @@ def build(conn, payload: dict) -> dict:
         if lk:
             add("efni", "neu", f"{_f(lk.get('Fyrirtæki og afþreying', 0) * 100)}% smella úr gervigreind síðustu 12 mánuði lentu á síðum fyrirtækja og afþreyingar "
                 f"og {_f(lk.get('Staðir, náttúra og gönguleiðir', 0) * 100)}% á síðum um staði og gönguleiðir.", ["f"],
-                "Fyrirtæki með skýrar, sértækar og uppfærðar síður eru líklegri til að vera nefnd í svörum gervigreindar.", "ga4")
+                "Tilgáta til að prófa: skýrar, sértækar og uppfærðar síður eru frekar nefndar í svörum gervigreindar.", "ga4")
 
     # ---------- Samkeppnishæfni ----------
     comp = payload.get("comp") or {}

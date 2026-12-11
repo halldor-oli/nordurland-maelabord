@@ -1,0 +1,74 @@
+# Markhópagreining Íslandsstofu fyrir íslenska ferðaþjónustu (2022).
+# Handskráð úr PDF 11.12.2026. Aðeins tölur sem standa sem tölur í skýrslunni eru skráðar;
+# gildi sem birtast eingöngu sem myndir (hvatamælar á bls. 14/17, kvarðar á bls. 6) eru EKKI skráð.
+# Lýsingar eru endursagðar á íslensku, ekki þýddar orðrétt.
+id: islandsstofa.markhopar_2022
+title: "Target Group Analysis for Iceland Tourism 2022"
+publisher: "Íslandsstofa (Business Iceland) / Visit Iceland"
+url: https://travel-trade.cdn.prismic.io/travel-trade/6f62a764-dbd8-4eef-8694-d236431d6eec_Target+Groups+Analysis+for+Iceland+Tourism+2022.pdf
+method: >-
+  Netkönnun Maskínu meðal 7.000 ferðalanga í 7 löndum (Bandaríkjunum, Kanada, Bretlandi, Þýskalandi, Frakklandi,
+  Danmörku og Svíþjóð) í mars 2022, þáttagreining; vinnustofur og viðtöl Íslandsstofu jan.–mars 2022.
+scope: >-
+  Markhópar fyrir Ísland í heild. Könnunin spyr ekki um Norðurland eða aðra landshluta.
+markets: [Bandaríkin, Kanada, Bretland, Þýskaland, Frakkland, Danmörk, Svíþjóð]
+groups:
+  - id: globetrotter
+    name: "Fun-Loving Globetrotter"
+    name_is: "Lífsglaði heimshornaflakkarinn"
+    share_all: 0.16
+    share_by_market: {Bandaríkin: 0.19, Kanada: 0.12, Bretland: 0.10, Þýskaland: 0.17, Frakkland: 0.17, Danmörk: 0.10, Svíþjóð: 0.13}
+    summary: >-
+      Yngri ferðalangar (flestir undir 45 ára), tæknivanir og ferðaglaðir. Velja frí með náttúru, göngum og
+      vistvænni ferðamennsku frekar en strönd eða borg, bóka snemma og vilja ósvikin kynni af heimafólki og menningu.
+      Ferðast oftast með fjölskyldu eða maka, sækja innblástur í umsagnavefi og samfélagsmiðla.
+    accommodation: "Gæði og nútímaleg gisting, helst með tengingu við svæðið eða sögu þess."
+    age: {"25–34": 0.34, "35–44": 0.34, "45–54": 0.21, "55+": 0.11}
+    married: 0.70
+    children_u18: 0.65
+    toddlers: 0.26
+    township: {"Stórborg": 0.47, "Minni borg/bær": 0.38, "Dreifbýli": 0.15}
+    income: {"Meðal": 0.58, "Yfir meðallagi": 0.22, "Há": 0.13, "Mjög há": 0.07}
+    travel_group: {"Með fjölskyldu": 0.37, "Með maka": 0.36, "Með vinum": 0.18, "Einn": 0.07, "Í hópferð": 0.02}
+    inspiration: {"Umsagnavefir": 0.47, "Ráð vina": 0.43, "Vefur/miðlar áfangastaðar": 0.40, "Vefur/miðlar hótels": 0.35, "Ferðamyndbönd á samfélagsmiðlum": 0.33, "Ferðaskrifstofa": 0.30, "Vefur/miðlar flugfélags": 0.28, "Sjónvarp": 0.21, "Blöð og tímarit": 0.20, "Áhrifavaldar": 0.19}
+    booking: {"Bókunarvélar á netinu": 0.55, "Beint hjá flugfélagi/hóteli": 0.42, "Ferðaskrifstofa/ferðahönnuður": 0.30, "Pakkaferð": 0.19, "Fyrirtækjaferðaþjónusta": 0.08}
+    social_daily: {Facebook: 0.70, YouTube: 0.61, Instagram: 0.54, WhatsApp: 0.52, Snapchat: 0.30, Twitter: 0.29, TikTok: 0.27, WeChat: 0.11}
+  - id: explorer
+    name: "Independent Explorer"
+    name_is: "Sjálfstæði landkönnuðurinn"
+    share_all: 0.14
+    share_by_market: {Bandaríkin: 0.07, Kanada: 0.09, Bretland: 0.11, Þýskaland: 0.22, Frakkland: 0.13, Danmörk: 0.17, Svíþjóð: 0.21}
+    summary: >-
+      Reyndir ferðalangar, flestir 45 ára og eldri. Vilja ekki þétta dagskrá, ferðast í litlum hópi, oftast með maka,
+      og leita að menningu, sögu og náttúru á eigin forsendum, án mikillar líkamlegrar áreynslu. Kunna vel við norðlæga
+      áfangastaði og þurfa ekki sól og hita. Nota samfélagsmiðla minna en hinn hópurinn og eru opnir fyrir viðkomu
+      (stop-over) á Íslandi.
+    accommodation: "Raunsæ: minni hótel eða gistiheimili með sérstöðu eða sögulega tengingu við svæðið."
+    age: {"25–34": 0.13, "35–44": 0.24, "45–54": 0.29, "55+": 0.34}
+    married: 0.64
+    children_u18: 0.35
+    toddlers: 0.18
+    township: {"Stórborg": 0.39, "Minni borg/bær": 0.35, "Dreifbýli": 0.26}
+    income: {"Meðal": 0.68, "Yfir meðallagi": 0.17, "Há": 0.10, "Mjög há": 0.05}
+    travel_group: {"Með maka": 0.50, "Með fjölskyldu": 0.25, "Með vinum": 0.13, "Einn": 0.11, "Í hópferð": 0.01}
+    inspiration: {"Umsagnavefir": 0.50, "Vefur/miðlar áfangastaðar": 0.48, "Ráð vina": 0.46, "Vefur/miðlar hótels": 0.27, "Blöð og tímarit": 0.26, "Ferðaskrifstofa": 0.23, "Vefur/miðlar flugfélags": 0.23, "Ferðamyndbönd á samfélagsmiðlum": 0.23, "Sjónvarp": 0.20, "Áhrifavaldar": 0.10}
+    booking: {"Bókunarvélar á netinu": 0.60, "Beint hjá flugfélagi/hóteli": 0.50, "Ferðaskrifstofa/ferðahönnuður": 0.18, "Pakkaferð": 0.11, "Fyrirtækjaferðaþjónusta": 0.03}
+    social_daily: {Facebook: 0.48, YouTube: 0.37, WhatsApp: 0.32, Instagram: 0.27, Twitter: 0.12, Snapchat: 0.07, TikTok: 0.06, WeChat: 0.01}
+# Markaðssnið (bls. 21–27). Ferðahópur á Íslandi úr könnun Maskínu 2021 (skv. heimildalínu síðnanna).
+market_profiles:
+  - {market: Bandaríkin, months: "jún.–okt.", group: {"Með maka": 0.37, "Með fjölskyldu": 0.34, "Með vinum": 0.16, "Einn": 0.09, "Í hópferð": 0.04}, funnel: {outbound_m: 33, positive_m: 13, likely_m: 11}}
+  - {market: Kanada, months: "maí–okt.", group: {"Með maka": 0.41, "Með fjölskyldu": 0.29, "Með vinum": 0.17, "Einn": 0.11, "Í hópferð": 0.02}, funnel: {outbound_m: 9, positive_m: 4, likely_m: 1.6}}
+  - {market: Bretland, months: "jan.–mars og okt.–des.", group: {"Með maka": 0.47, "Með fjölskyldu": 0.30, "Með vinum": 0.14, "Einn": 0.08, "Í hópferð": 0.01}, funnel: {outbound_m: 21, positive_m: 10, likely_m: 5.6}}
+  - {market: Þýskaland, months: "jún.–okt.", group: {"Með maka": 0.47, "Með fjölskyldu": 0.29, "Með vinum": 0.16, "Einn": 0.07, "Í hópferð": 0.01}, funnel: null, funnel_note: "Ekki notað: tölurnar á síðu Þýskalands (33/13/11 m., 5,2 nætur, 84%) eru nákvæmlega þær sömu og á síðu Bandaríkjanna, líklega afritunarvilla í skýrslunni."}
+  - {market: Frakkland, months: "jún.–ágú.", group: {"Með maka": 0.39, "Með fjölskyldu": 0.38, "Með vinum": 0.16, "Einn": 0.06, "Í hópferð": 0.01}, funnel: {outbound_m: 16.3, positive_m: 7.3, likely_m: 4.2}}
+  - {market: Danmörk, months: "mars–okt.", group: {"Með maka": 0.43, "Með fjölskyldu": 0.35, "Með vinum": 0.15, "Einn": 0.06, "Í hópferð": 0.01}, funnel: {outbound_m: 3.7, positive_m: 2.5, likely_m: 0.7}}
+  - {market: Svíþjóð, months: "apríl–nóv.", group: {"Með maka": 0.37, "Með fjölskyldu": 0.34, "Með vinum": 0.18, "Einn": 0.09, "Í hópferð": 0.02}, funnel: {outbound_m: 3.2, positive_m: 1.9, likely_m: 0.8}}
+caveats:
+  - "Könnunin nær til Íslands í heild og segir ekkert beint um Norðurland."
+  - "Gögnin eru frá mars 2022, rétt eftir heimsfaraldur. Ferðavilji og bókunarhegðun gætu hafa breyst."
+  - "Síða Þýskalands er afrit af síðu Bandaríkjanna (íbúafjöldi 83 m. en sömu 33/13/11 m., 5,2 nætur og 84%). Þær tölur eru ekki notaðar."
+  - "„Meðaldvalarlengd“ á markaðssíðum (2,2–5,2 nætur, breyting 2019–2020) er óskilgreind og fellur ekki að landamærarannsókn Ferðamálastofu (um 6–7 nætur). Hún er ekki notuð."
+  - "Heimildalína markaðssíðna segir könnun Maskínu 2021 en aðferðalýsingin mars 2022."
+  - "Í inngangi segir að hóparnir hafi hærri laun en flestir í báðum hópum eru í lægsta tekjuflokki könnunarinnar („Average“: 58% og 68%)."
+  - "Lýsing landkönnuðarins segir 40 ára eða eldri, en 37% hópsins eru 25–44 ára. Enginn aldursflokkur undir 25 ára er birtur."
+  - "Hvatavíddir (Discovery, Nature, Culture o.fl.) eru aðeins birtar sem myndir án talna og eru ekki skráðar hér."
