@@ -258,6 +258,14 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001
         print(f"  ! GA4 mistókst: {e}")
     try:
+        from . import markadssetning
+        mk = markadssetning.build(ROOT, payload)
+        if mk:
+            payload["markadssetning"] = json.loads(json.dumps(mk, default=str))
+    except Exception as e:  # noqa: BLE001
+        import traceback; traceback.print_exc()
+        print(f"  ! Leit og auglýsingar mistókst: {e}")
+    try:
         from . import findings
         with psycopg.connect(dsn) as c5:
             payload["findings"] = json.loads(json.dumps(findings.build(c5, payload), default=str))

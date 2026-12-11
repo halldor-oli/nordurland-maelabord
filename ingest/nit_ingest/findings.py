@@ -306,6 +306,22 @@ def build(conn, payload: dict) -> dict:
                 f"og {_f(lk.get('Staðir, náttúra og gönguleiðir', 0) * 100)}% á síðum um staði og gönguleiðir.", ["f"],
                 "Tilgáta til að prófa: skýrar, sértækar og uppfærðar síður eru frekar nefndar í svörum gervigreindar.", "ga4")
 
+    # ---------- Leit og auglýsingar ----------
+    mk = payload.get("markadssetning") or {}
+    sn = mk.get("gsc_sepnov") or {}
+    a25, a26 = sn.get("2025") or {}, sn.get("2026") or {}
+    if a25.get("clicks") and a26.get("clicks"):
+        add("markadssetning", _tone(a26["clicks"] / a25["clicks"] - 1),
+            f"Smellir úr Google á vef Markaðsstofunnar sept.–nóv. 2026: {_f(a26['clicks'])} ({_p(a26['clicks'] / a25['clicks'] - 1)} frá sama tíma 2025), "
+            f"en birtingar í leitarniðurstöðum {_p(a26['impr'] / a25['impr'] - 1)}.", ["f", "s"],
+            "Til umræðu: fleiri birtingar en færri smellir benda til þess að síður birtist víðar en neðar, eða að svör Google svari spurningunni án smells.",
+            "gsc")
+    me = mk.get("meta") or {}
+    if me.get("winter_share12") is not None and me.get("countries"):
+        top = me["countries"][0]
+        add("markadssetning", "neu", f"{_f(me['winter_share12'] * 100)}% erlends auglýsingafjár í Meta síðustu 12 mánuði fór í okt.–apríl og "
+            f"{_f(top['share12'] * 100)}% til {top['is']}.", ["f"], None, "meta")
+
     # ---------- Samkeppnishæfni ----------
     comp = payload.get("comp") or {}
     aud_by_topic = {"Störf": ["s", "r"], "Hótelnýting": ["f"], "Millilandaflug": ["f", "s", "r"], "Árstíðasveifla": ["f", "s"],
@@ -321,7 +337,7 @@ def build(conn, payload: dict) -> dict:
             "Fyrirtæki: lítill vöxtur kallar á áherslu á verð og nýtingu frekar en aukið framboð.", "SAM01102")
 
     # ---------- Yfirlit: mikilvægustu úr hverri síðu ----------
-    for page in ("gisting", "arstidir", "flug", "hafnir", "efnahagur", "sveitarfelog"):
+    for page in ("gisting", "arstidir", "flug", "markadssetning", "hafnir", "efnahagur", "sveitarfelog"):
         if out.get(page):
             out.setdefault("yfirlit", []).append({**out[page][0], "page": page})
     return out

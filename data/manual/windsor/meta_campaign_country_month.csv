@@ -1,0 +1,157 @@
+year_month,campaign,campaign_objective,country,spend,impressions,clicks,link_clicks
+202311,Beint flug frá Akureyri,OUTCOME_TRAFFIC,Iceland,103.37,50654,2102,1281
+202311,Event: Mannamót Markaðsstofa landshlutanna,LINK_CLICKS,Iceland,82.37,47627,356,180
+202311,"Post: ""Last night in North Iceland, all the photos were...""",POST_ENGAGEMENT,United Kingdom,4.74,1138,188,0
+202311,"Post: ""Skráning er hafin fyrir bæði gesti og sýnendur á...""",LINK_CLICKS,Iceland,100.0,30605,488,197
+202311,"Post: ""You're Due North this Christmas to meet the Yule...""",LINK_CLICKS,United Kingdom,18.37,3236,126,75
+202311,"Post: ""You're Due North to experience North Iceland on...""",POST_ENGAGEMENT,Iceland,100.0,32623,821,2
+202312,Event: Mannamót Markaðsstofa landshlutanna,LINK_CLICKS,Iceland,24.87,15222,95,54
+202312,"Post: ""After a day full of adventures and exploring...""",LINK_CLICKS,United Kingdom,80.0,20181,176,158
+202312,"Post: ""Discover amazing nature in North Iceland and feel...""",LINK_CLICKS,United Kingdom,80.0,19222,207,148
+202312,"Post: ""Fly directly from London to North Iceland, with...""",LINK_CLICKS,United Kingdom,74.99,12714,339,243
+202312,"Post: ""Last night in North Iceland, all the photos were...""",POST_ENGAGEMENT,United Kingdom,45.26,21178,2144,6
+202312,"Post: ""Looking for the Northern Lights? In North...""",LINK_CLICKS,United Kingdom,150.0,37630,734,294
+202312,"Post: ""North Iceland is known for its rich history and...""",LINK_CLICKS,United Kingdom,70.0,10190,184,140
+202312,"Post: ""Starfsmenn Jarðbaðanna hafa þegar tekið eftir...""",VIDEO_VIEWS,Iceland,39.99,12884,436,1
+202312,"Post: ""The Yule Lads live in North Iceland! Find your...""",LINK_CLICKS,United Kingdom,100.0,20096,291,182
+202312,"Post: ""Uppbygging í ferðaþjónustu er þolinmæðisverk,...""",VIDEO_VIEWS,Iceland,40.0,13471,117,0
+202312,"Post: ""You'll find plenty of winter activites in North...""",LINK_CLICKS,United Kingdom,80.0,22660,146,133
+202312,"Post: ""You're Due North for a Taste of North Iceland as...""",POST_ENGAGEMENT,United Kingdom,80.0,10454,620,1
+202312,"Post: ""You're Due North for a winter experience and now...""",LINK_CLICKS,United Kingdom,112.5,18220,344,252
+202312,"Post: ""You're Due North this Christmas to meet the Yule...""",LINK_CLICKS,United Kingdom,131.64,23893,776,670
+202312,"Post: ""„Mannamót urðu til þess að við erum á þeim stað...""",LINK_CLICKS,Iceland,40.0,10238,271,91
+202401,"Post: ""Mannamót Markaðsstofa landshlutanna 2024 voru...""",VIDEO_VIEWS,Iceland,60.0,17427,148,0
+202401,"Post: ""„Ég sendi allt teymið mitt, alltaf.“ segir Árný...""",LINK_CLICKS,Iceland,200.0,56135,1916,489
+202402,"Post: ""Discover amazing ski areas in North Iceland when...""",LINK_CLICKS,Germany,0.01,5,0,0
+202402,"Post: ""Discover amazing ski areas in North Iceland when...""",LINK_CLICKS,Netherlands,168.3,25684,538,444
+202402,"Post: ""Discover amazing ski areas in North Iceland when...""",LINK_CLICKS,Switzerland,8.44,3194,45,19
+202402,"Post: ""Discover amazing ski areas in North Iceland when...""",LINK_CLICKS,United Kingdom,85.75,25180,298,203
+202402,"Post: ""Experience the magic of winter in North Iceland -...""",LINK_CLICKS,United Kingdom,70.0,23111,548,311
+202402,"Post: ""Norðlensku skíðasvæðin taka vel á móti öllum...""",LINK_CLICKS,Iceland,140.8,38495,501,246
+202403,"Post: ""Norðlensku skíðasvæðin taka vel á móti öllum...""",LINK_CLICKS,Iceland,59.2,19727,134,121
+202403,"Post: ""Súpufundir MN hefjast í næstu viku á Húsavík og...""",LINK_CLICKS,Iceland,35.0,14255,510,174
+202403,"Post: ""Í vetur fór MN aftur af stað með verkefnið Okkar...""",POST_ENGAGEMENT,Iceland,35.0,8620,706,108
+202404,Event: Sögur í markaðsstarfi - vinnustofa,CONVERSIONS,Iceland,40.0,8068,324,30
+202404,"Post: ""Þriðjudaginn 30.apríl, kl.13:00-15:30 á Greifanum...""",POST_ENGAGEMENT,Iceland,49.0,11535,332,91
+202405,"Post: ""Go behind the scenes on the day that Olympic...""",POST_ENGAGEMENT,United Kingdom,25.0,3584,320,86
+202405,"Post: ""Mesmerizing beauty captured at Hraunhafnartangi,...""",POST_ENGAGEMENT,Iceland,40.0,15076,653,58
+202405,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,United Kingdom,14.47,3267,125,42
+202405,"Post: ""Whale watching is one of the most popular...""",POST_ENGAGEMENT,Belgium,2.27,5364,236,23
+202405,"Post: ""Whale watching is one of the most popular...""",POST_ENGAGEMENT,Denmark,0.32,477,38,4
+202405,"Post: ""Whale watching is one of the most popular...""",POST_ENGAGEMENT,France,7.19,15524,716,69
+202405,"Post: ""Whale watching is one of the most popular...""",POST_ENGAGEMENT,Germany,0.79,1597,86,8
+202405,"Post: ""Whale watching is one of the most popular...""",POST_ENGAGEMENT,Italy,2.9,6464,259,41
+202405,"Post: ""Whale watching is one of the most popular...""",POST_ENGAGEMENT,Netherlands,0.73,1124,89,4
+202405,"Post: ""Whale watching is one of the most popular...""",POST_ENGAGEMENT,Spain,9.59,20436,1120,123
+202405,"Post: ""Whale watching is one of the most popular...""",POST_ENGAGEMENT,Switzerland,0.26,1634,28,5
+202405,"Post: ""Whale watching is one of the most popular...""",POST_ENGAGEMENT,United Kingdom,0.43,1148,56,6
+202405,"Post: ""Whale watching is one of the most popular...""",POST_ENGAGEMENT,United States,0.5,4516,129,27
+202406,"Post: ""Markaðsstofa Norðurlands leitar að drífandi og...""",LINK_CLICKS,Iceland,150.0,78037,1281,416
+202406,"Post: ""The British airline easyJet announced today that...""",LINK_CLICKS,United Kingdom,132.52,44442,4676,1476
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,Belgium,0.0,1,0,0
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,Denmark,0.0,1,0,0
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,Finland,0.02,5,0,0
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,France,0.07,6,0,0
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,Germany,0.0,4,0,0
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,Iceland,0.0,15,0,0
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,Italy,0.05,13,0,0
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,Norway,0.16,6,0,0
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,Sweden,0.0,1,0,0
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,Switzerland,0.03,11,0,0
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,United Kingdom,185.17,32269,1704,542
+202406,"Post: ""Travellers and agencies will have plenty of new...""",LINK_CLICKS,United States,0.02,5,0,0
+202407,"Post: ""The British airline easyJet announced today that...""",LINK_CLICKS,United Kingdom,167.48,71909,5295,2058
+202407,"Post: ""Visit North Iceland will be attending Birdfair...."" – 2024",OUTCOME_ENGAGEMENT,United Kingdom,150.0,20466,120,0
+202410,Event: Uppskeruhátíð ferðaþjónustunnar á Norðurlandi 2024,LINK_CLICKS,Iceland,0.43,15,0,0
+202410,"Post: ""Dancing northern lights take stargazing to...""",POST_ENGAGEMENT,United Kingdom,52.5,33160,3421,0
+202410,"Post: ""The season of Northern Lights has started and...""",POST_ENGAGEMENT,United Kingdom,35.0,16998,1769,0
+202411,"Post: ""Skráning er hafin á ráðstefnuna Flug til...""",POST_ENGAGEMENT,Iceland,69.86,15593,398,140
+202411,"Post: ""Uppbygging í ferðaþjónustu er þolinmæðisverk,...""",VIDEO_VIEWS,Iceland,24.99,7011,70,0
+202411,"Post: ""Í morgun hófst áætlunarflug easyJet frá...""",POST_ENGAGEMENT,Iceland,81.89,17968,1942,349
+202411,Winter Manchester traffic,OUTCOME_TRAFFIC,Isle of Man,0.0,3,0,0
+202411,Winter Manchester traffic,OUTCOME_TRAFFIC,United Kingdom,14.4,14178,78,31
+202412,Event: Mannamót Markaðsstofa landshlutanna,LINK_CLICKS,Iceland,95.18,68159,663,260
+202412,"Post: ""Er þitt fyrirtæki skráð á Mannamót?""",VIDEO_VIEWS,Iceland,0.05,1,0,0
+202412,"Post: ""Fly directly from the UK to Akureyri in North...""",POST_ENGAGEMENT,United Kingdom,77.92,20538,1547,598
+202412,"Post: ""From Akureyri with love! Share your photos of the...""",POST_ENGAGEMENT,Iceland,52.32,12530,1026,2
+202412,"Post: ""From Akureyri with love! Share your photos of the...""",POST_ENGAGEMENT,unknown,0.0,1,0,0
+202412,"Post: ""Mannamót Markaðsstofa landshlutanna verður í...""",LINK_CLICKS,Iceland,148.89,37438,565,340
+202412,"Post: ""Northern Lights shining above Þrístapar, the...""",POST_ENGAGEMENT,United Kingdom,34.65,13564,1415,1
+202412,"Post: ""You're Due North for Christmas adventures. Fly...""",LINK_CLICKS,United Kingdom,35.0,4644,407,254
+202412,"Post: ""You're Due North for a cold December night in...""",POST_ENGAGEMENT,United Kingdom,34.88,8554,393,0
+202412,Winter Manchester traffic,OUTCOME_TRAFFIC,Isle of Man,0.08,68,0,0
+202412,Winter Manchester traffic,OUTCOME_TRAFFIC,United Kingdom,157.39,153043,1310,361
+202501,Event: Mannamót Markaðsstofa landshlutanna,LINK_CLICKS,Iceland,54.82,39946,503,232
+202501,"Post: ""Fly directly from the UK to Akureyri in North...""",POST_ENGAGEMENT,United Kingdom,41.97,13801,946,237
+202501,"Post: ""Mannamót Markaðsstofa landshlutanna verður í...""",LINK_CLICKS,Iceland,101.1,36133,677,369
+202501,"Post: ""Northern Lights shining above Þrístapar, the...""",POST_ENGAGEMENT,United Kingdom,35.28,18152,1727,0
+202501,"Post: ""Um 250 ferðaþjónustufyrirtæki frá öllu landinu...""",POST_ENGAGEMENT,Iceland,51.17,21377,1567,596
+202501,"Post: ""You're Due North for a cold December night in...""",POST_ENGAGEMENT,United Kingdom,35.04,11808,240,2
+202501,Winter Manchester traffic,OUTCOME_TRAFFIC,Isle of Man,0.12,110,1,0
+202501,Winter Manchester traffic,OUTCOME_TRAFFIC,United Kingdom,235.53,228698,2080,555
+202502,"Post: ""The last weekend brought a lot of snow all""",POST_ENGAGEMENT,United Kingdom,80.0,27121,3845,1
+202502,Winter Manchester traffic,OUTCOME_TRAFFIC,Isle of Man,0.04,28,0,0
+202502,Winter Manchester traffic,OUTCOME_TRAFFIC,United Kingdom,92.44,89821,738,232
+202504,"Post: """"Walking along Akureyri's harbour is to feel what...""",POST_ENGAGEMENT,United Kingdom,83.1,18687,167,1
+202504,"Post: ""For this year's edition of Eurovision,...""",POST_ENGAGEMENT,United Kingdom,50.41,8600,821,2
+202504,"Post: ""The Ring Road takes you through some amazing...""",POST_ENGAGEMENT,Belgium,3.74,2200,193,0
+202504,"Post: ""The Ring Road takes you through some amazing...""",POST_ENGAGEMENT,Canada,14.08,6514,846,0
+202504,"Post: ""The Ring Road takes you through some amazing...""",POST_ENGAGEMENT,Denmark,0.69,295,50,0
+202504,"Post: ""The Ring Road takes you through some amazing...""",POST_ENGAGEMENT,France,23.7,10698,756,2
+202504,"Post: ""The Ring Road takes you through some amazing...""",POST_ENGAGEMENT,Germany,6.55,2246,269,0
+202504,"Post: ""The Ring Road takes you through some amazing...""",POST_ENGAGEMENT,Italy,38.32,23190,1309,1
+202504,"Post: ""The Ring Road takes you through some amazing...""",POST_ENGAGEMENT,Netherlands,2.34,945,112,0
+202504,"Post: ""The Ring Road takes you through some amazing...""",POST_ENGAGEMENT,Spain,34.62,19314,1125,2
+202504,"Post: ""The Ring Road takes you through some amazing...""",POST_ENGAGEMENT,Switzerland,1.72,694,49,0
+202504,"Post: ""The Ring Road takes you through some amazing...""",POST_ENGAGEMENT,United Kingdom,7.01,2656,456,0
+202504,"Post: ""The Ring Road takes you through some amazing...""",POST_ENGAGEMENT,United States,17.23,5486,1067,0
+202505,"Post: """"Walking along Akureyri's harbour is to feel what...""",POST_ENGAGEMENT,United Kingdom,16.89,3571,16,1
+202505,"Post: ""For this year's edition of Eurovision,...""",POST_ENGAGEMENT,United Kingdom,99.27,14128,1348,3
+202505,"Post: ""Veitingar beint frá býli skapa sérstöðu""",VIDEO_VIEWS,Iceland,23.86,8669,202,0
+202505,"Post: ""Úr vannýttri auðlind í verðmæti""",VIDEO_VIEWS,Iceland,25.0,8113,141,0
+202505,"Post: ""„Við viljum vera með allt á hreinu“""",VIDEO_VIEWS,Iceland,27.98,3538,39,0
+202506,"Post: ""Veitingar beint frá býli skapa sérstöðu""",VIDEO_VIEWS,Iceland,11.12,5505,115,0
+202506,"Post: ""„Við viljum vera með allt á hreinu“""",VIDEO_VIEWS,Iceland,11.98,2031,14,0
+202507,"Post: ""Á Norðurlandi fá börn að leika sér frjálst og...""",LINK_CLICKS,Iceland,41.07,1669,38,8
+202511,2025 - 11 - Carousells - Traffic,OUTCOME_TRAFFIC,United Kingdom,63.19,7486,240,178
+202511,2025 - 11 - See the northen lights - Traffic,OUTCOME_TRAFFIC,United Kingdom,78.73,18815,281,164
+202511,"Post: ""Skráning er hafin á Mannamót Markaðsstofa...""",OUTCOME_TRAFFIC,Iceland,36.02,5024,122,47
+202512,2025 - 11 - Carousells - Traffic,OUTCOME_TRAFFIC,United Kingdom,461.49,87572,2471,2050
+202512,2025 - 11 - See the northen lights - Traffic,OUTCOME_TRAFFIC,United Kingdom,454.23,82485,2692,1103
+202512,"Post: ""Skráning er hafin á Mannamót Markaðsstofa...""",OUTCOME_TRAFFIC,Iceland,72.51,13333,316,153
+202601,2025 - 11 - Carousells - Traffic,OUTCOME_TRAFFIC,United Kingdom,308.09,88313,1911,1749
+202601,2025 - 11 - Carousells - Traffic,OUTCOME_TRAFFIC,unknown,0.0,1,0,0
+202601,2025 - 11 - See the northen lights - Traffic,OUTCOME_TRAFFIC,United Kingdom,307.58,83500,2275,1141
+202601,Event: Mannamót Markaðsstofa landshlutanna 2026,EVENT_RESPONSES,Iceland,17.89,6479,285,94
+202601,"Post: """"Það er gaman að koma og hitta alla, sjá hvað er...""",OUTCOME_TRAFFIC,Iceland,41.83,11818,320,137
+202601,"Post: ""„Hérna kemur allt fólkið saman í bransanum og nær...""",OUTCOME_TRAFFIC,Iceland,41.82,15419,445,162
+202601,"Post: ""„Við erum með mörg fyrirtæki sem við erum í...""",OUTCOME_TRAFFIC,Iceland,41.89,14683,417,138
+202601,"Post: ""„Við finnum rosalega fyrir því hvað fólk kemur...""",OUTCOME_TRAFFIC,Iceland,41.73,10851,507,192
+202602,2025 - 11 - Carousells - Traffic,OUTCOME_TRAFFIC,United Kingdom,279.48,85552,1686,1627
+202602,2025 - 11 - See the northen lights - Traffic,OUTCOME_TRAFFIC,United Kingdom,278.05,87626,1588,1336
+202603,2025 - 11 - Carousells - Traffic,OUTCOME_TRAFFIC,United Kingdom,310.01,60731,1464,1373
+202603,2025 - 11 - See the northen lights - Traffic,OUTCOME_TRAFFIC,United Kingdom,309.68,70811,1864,1713
+202604,2025 - 11 - Carousells - Traffic,OUTCOME_TRAFFIC,United Kingdom,291.47,56901,1584,1504
+202604,2025 - 11 - Carousells - Traffic,OUTCOME_TRAFFIC,unknown,0.02,1,0,0
+202604,2025 - 11 - See the northen lights - Traffic,OUTCOME_TRAFFIC,United Kingdom,291.29,83369,1878,1758
+202605,2026 - 05 - Summer activities - Carousell - Traffic,OUTCOME_TRAFFIC,United Kingdom,75.71,20768,509,468
+202605,A/B test,POST_ENGAGEMENT,Iceland,17.21,6200,1416,17
+202605,Event: Segjum sögur af fjárfestingum,EVENT_RESPONSES,Iceland,99.95,14703,284,113
+202606,2026 - 05 - Summer activities - Carousell - Traffic,OUTCOME_TRAFFIC,United Kingdom,149.0,37623,873,805
+202606,A/B test,POST_ENGAGEMENT,Iceland,12.7,4612,751,14
+202607,2026 - 05 - Summer activities - Carousell - Traffic,OUTCOME_TRAFFIC,United Kingdom,154.35,42256,978,897
+202608,2026 - 05 - Summer activities - Carousell - Traffic,OUTCOME_TRAFFIC,United Kingdom,155.64,45764,1037,947
+202609,2025 - 11 - Carousells - Traffic,OUTCOME_TRAFFIC,United Kingdom,402.51,95009,2420,2157
+202609,2025 - 11 - See the northen lights - Traffic,OUTCOME_TRAFFIC,United Kingdom,377.66,93909,2959,1503
+202609,2026 - 05 - Summer activities - Carousell - Traffic,OUTCOME_TRAFFIC,United Kingdom,31.65,9221,213,187
+202609,Event: Uppskeruhátíð ferðaþjónustunnar á Norðurlandi 2026,EVENT_RESPONSES,Iceland,6.51,1240,94,29
+202609,"Post: ""North Iceland may be closer than you think ✈️""",OUTCOME_TRAFFIC,United Kingdom,208.74,43823,1950,1531
+202610,2025 - 11 - Carousells - Traffic,OUTCOME_TRAFFIC,United Kingdom,493.04,100711,2753,2607
+202610,2025 - 11 - See the northen lights - Traffic,OUTCOME_TRAFFIC,United Kingdom,492.17,109507,3291,1708
+202610,Event: Markaðssókn í Ferðaþjónustu - Opinn kynningarfundur á Blönduósi,EVENT_RESPONSES,Iceland,78.26,11478,266,71
+202610,Event: Uppskeruhátíð ferðaþjónustunnar á Norðurlandi 2026,EVENT_RESPONSES,Iceland,92.6,16693,541,155
+202610,"Post: ""This is winter in North Iceland. ❄️✨""",OUTCOME_ENGAGEMENT,Iceland,209.27,33332,748,160
+202611,2025 - 11 - Carousells - Traffic,OUTCOME_TRAFFIC,United Kingdom,480.7,101930,2405,2210
+202611,2025 - 11 - See the northen lights - Traffic,OUTCOME_TRAFFIC,United Kingdom,483.28,100190,2688,1622
+202611,2025 - 11 - See the northen lights - Traffic,OUTCOME_TRAFFIC,unknown,0.0,0,1,1
+202611,Event: Mannamót Markaðsstofa landshlutanna 2027,EVENT_RESPONSES,Iceland,35.2,8165,270,92

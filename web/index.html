@@ -13,7 +13,7 @@ try{ if(localStorage.getItem('nit_gate')!=='f5eace5449bed1a0817138926b40ce178bf1
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23F2632C%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js" integrity="sha384-o5uz97et3bErHvpKfD4Jz4n0JfhJDWABFuF4NP+iEEDxE1VwMWJ19QGR0lqFZnr6" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
 :root{
@@ -154,6 +154,68 @@ html.locked #gate{display:flex;position:fixed;inset:0;z-index:99999;background:#
 .psw .rk{font-weight:700;color:var(--brand-purple);min-width:22px;font-size:15px}
 .psw .nm{font-weight:600;color:var(--ink);font-size:13.5px} .psw .mt{font-size:11.5px;color:var(--ink3);margin-top:2px}
 .psw .bd{display:inline-block;font-size:10.5px;border-radius:8px;padding:0 6px;margin-left:4px;vertical-align:1px}
+
+/* ===== Nýtt útlit (des. 2026): hliðarstika eftir spurningum, flatir fletir, eitt táknmál fyrir stöðu gagna ===== */
+:root{--ink:#26233A;--ink2:#5d5a72;--ink3:#8e8ba2;--line:#e3e0ec;--bg:#fff;--band:#F1EFF6;--disp:'Soho Gothic Pro','Raleway',sans-serif}
+body{background:#fff;font-size:15.5px}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--brand-purple);color:#fff;padding:26px 20px 30px;position:sticky;top:0;height:100vh;overflow:auto;display:block;margin:0}
+.rail .brand{display:flex;gap:10px;align-items:center;margin:0 0 26px;padding:0;border:0;opacity:1;color:#fff;text-decoration:none;white-space:normal}
+.rail .brand svg{flex:0 0 32px;height:32px}
+.rail .brand b{font-family:var(--disp);font-weight:800;font-size:15px;line-height:1.2}
+.rail .brand b span{display:block;font-family:var(--font);font-weight:400;font-size:12px;opacity:.72}
+.rail h2{font-family:var(--disp);font-weight:700;font-size:14px;color:#fff;margin:18px 0 4px;opacity:1}
+.rail a{display:block;color:#fff;opacity:.74;text-decoration:none;font-size:14px;font-weight:400;padding:3px 0 3px 12px;border-left:2px solid transparent;border-bottom:0;white-space:normal}
+.rail a:hover{opacity:1}
+.rail a.active{opacity:1;border-left-color:var(--brand-orange);font-weight:700;border-bottom:0}
+.rail-note{font-size:12px;opacity:.75;line-height:1.5;margin-top:28px}
+.rail-note .st{border-color:#fff}.rail-note .st.m{background:#fff}
+.menu{display:none}
+main{max-width:1240px;margin:0;padding:30px 44px 70px}
+.filters{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;background:#fff;margin:-30px 0 26px;padding-top:14px}
+.filters label{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+h2{font-family:var(--disp);font-size:30px;font-weight:700;letter-spacing:-.01em;margin:4px 0 8px}
+.lead{font-size:16px;color:var(--ink2);max-width:72ch}
+.grid{gap:28px 36px}
+.card{border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 0;background:transparent}
+.card h3{font-family:var(--disp);font-size:18px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.card .q{font-size:14px}
+.card[style*="border-top:3px"]{border-top:0!important;background:var(--band);padding:20px 22px;margin:8px 0 0}
+.card[style*="border-top:3px"] h3{font-size:22px!important;color:var(--brand-purple)!important}
+.kpi .label,.kpis .k .l,th,.ins .in .t{text-transform:none;letter-spacing:0}
+.kpi .label{font-size:13.5px;font-weight:600;color:var(--ink2)}
+.kpi .val,.kpis .k .v{font-family:var(--disp);font-weight:800;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+#kpis .card{border-top:0;border-left:1px solid var(--line);padding:4px 0 4px 18px}
+.kpis{gap:0}
+.kpis .k{background:transparent;border-radius:0;border-left:1px solid var(--line);padding:6px 16px}
+.kpis .k .l{font-size:13px;font-weight:600}
+.note{background:var(--band);border-left:0;border-radius:0;font-size:14px;padding:12px 16px}
+.note.warn{background:#FDF1EA;border-left:3px solid var(--brand-orange)}
+.badge{background:transparent;border:2px solid var(--ink);color:transparent;width:11px;height:11px;padding:0;border-radius:50%;font-size:0;vertical-align:1px;margin-left:4px}
+.badge::after{content:'';}
+.st{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:0;margin:0 3px 0 2px}
+.st.m{background:var(--ink)}.st.p{border:2px solid var(--ink)}.st.e{border:2px dashed var(--brand-orange)}
+.kf li,.ins .in{background:transparent!important;border-left:3px solid var(--line);border-radius:0}
+.kf li.pos,.ins .in.pos{border-left-color:var(--s4)}.kf li.neg,.ins .in.neg{border-left-color:var(--brand-orange)}
+.kf .aud button,.seg button{border-radius:3px}
+.seg{border-radius:3px}
+.opp,.rs,.psw .it,.prompt{border-radius:0;background:#fff}
+th{font-weight:600;font-size:12.5px}
+tbody tr:hover{background:var(--band)}
+footer{padding:24px 44px;text-align:left}
+#map-routes,#map-roads,#map-fs,#map-sites{border-radius:0!important}
+.ribbon-wrap{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:start}
+#ch-ribbon{height:470px}
+.margin-note{font-size:13px;color:var(--ink2);border-left:2px solid var(--brand-orange);padding-left:12px;margin-top:40px}
+.margin-note strong{display:block;font-family:var(--disp);font-size:30px;color:var(--ink);line-height:1.1;margin-bottom:4px}
+.lede{font-family:var(--disp);font-weight:700;font-size:32px;line-height:1.2;color:var(--brand-purple);max-width:24ch;margin:4px 0 12px;letter-spacing:-.01em}
+.rec{border-left:3px solid var(--brand-purple);padding:8px 14px;margin:0 0 10px;font-size:14.5px}
+.rec b{display:block;font-family:var(--disp);font-size:15.5px;margin-bottom:2px}
+.rec .why{color:var(--ink2);font-size:13.5px}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.rail{position:fixed;inset:0 30% 0 0;z-index:50;transform:translateX(-105%);transition:transform .2s}.rail.open{transform:none}
+ .menu{display:block;position:sticky;top:0;z-index:40;width:100%;border:0;border-radius:0;background:var(--brand-purple);color:#fff;padding:12px 20px;text-align:left;font-weight:700}
+ main{padding:20px 18px 60px}.filters{margin-top:0}.ribbon-wrap{grid-template-columns:1fr}.lede{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.rail{transition:none}}
 </style>
 </head>
 <body>
@@ -177,17 +239,24 @@ document.getElementById('gate-btn').addEventListener('click',tryOpen);
 inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();tryOpen();} });
 if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.focus(),50);
 })();</script>
-<header>
-  <div class="top">
-    <h1><span class="sun"></span>North Iceland Tourism Intelligence <span class="beta">(Beta)</span></h1>
-    <span class="sub">Gagnadrifið yfirlit yfir ferðaþjónustu á Norðurlandi · Markaðsstofa Norðurlands</span>
-  </div>
-  <nav id="nav">
-    <a href="#yfirlit">Yfirlit</a><a href="#leidir">Ferðamannaleiðir</a><a href="#gisting">Gisting</a><a href="#arstidir">Árstíðasveiflur</a>
-    <a href="#sveitarfelog">Sveitarfélög</a><a href="#stadir">Ferðamannastaðir</a><a href="#ferdamenn">Ferðamenn</a><a href="#efni">Gervigreind og efni</a><a href="#flug">Flug og aðgengi</a><a href="#umferd">Umferð</a><a href="#hafnir">Hafnir og skip</a>
-    <a href="#efnahagur">Efnahagur</a><a href="#samkeppni">Samkeppnishæfni</a><a href="#spa">Spá</a><a href="#gogn">Gagnaveitur og gæði</a>
-  </nav>
-</header>
+<div class="shell">
+<nav id="nav" class="rail" aria-label="Efnisyfirlit">
+  <a class="brand" href="#yfirlit" aria-label="Forsíða"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="22" cy="9" r="5" fill="#F2632C"/><path d="M2 24c5-6 10-6 15 0s10 6 15 0" stroke="#fff" stroke-width="3" fill="none"/></svg><b>Ferðaþjónusta á Norðurlandi<span>Markaðsstofa Norðurlands</span></b></a>
+  <h2>Hvernig gengur?</h2>
+  <a href="#yfirlit">Staðan</a><a href="#arstidir">Árstíðir</a><a href="#spa">Spá</a>
+  <h2>Hverjir koma?</h2>
+  <a href="#ferdamenn">Ferðamenn og markhópar</a><a href="#markadssetning">Leit og auglýsingar</a><a href="#efni">Gervigreind og efni</a><a href="#samkeppni">Samanburður</a>
+  <h2>Hvar eru þeir?</h2>
+  <a href="#gisting">Gisting</a><a href="#sveitarfelog">Sveitarfélög</a><a href="#stadir">Ferðamannastaðir</a><a href="#leidir">Ferðamannaleiðir</a>
+  <h2>Hvernig komast þeir?</h2>
+  <a href="#flug">Flug</a><a href="#umferd">Vegir</a><a href="#hafnir">Hafnir og skip</a>
+  <h2>Hverju skilar það?</h2>
+  <a href="#efnahagur">Störf og laun</a>
+  <h2>Um gögnin</h2>
+  <a href="#gogn">Heimildir og gæði</a>
+  <p class="rail-note">Opinber gögn og okkar eigin mælingar. Tákn við tölur: <i class="st m"></i> mælt, <i class="st p"></i> bráðabirgða, <i class="st e"></i> áætlun okkar.</p>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="const n=document.getElementById('nav');const o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Efnisyfirlit</button>
 <main>
   <div class="filters">
     <label>Svæði <select id="f-geo"><option value="nordurland">Norðurland</option><option value="ne">Norðurland eystra</option><option value="nv">Norðurland vestra</option></select></label>
@@ -201,9 +270,11 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
 
   <!-- YFIRLIT -->
   <section class="view" id="v-yfirlit">
-    <h2>Yfirlit</h2>
+    <p class="lede" id="lede-yfirlit"></p>
     <p class="lead" id="lead-yfirlit"></p>
     <div class="grid" id="kpis"></div>
+    <div class="card c12" style="border-top:3px solid var(--brand-purple);margin-top:22px"><h3>Árið á Norðurlandi, mánuð fyrir mánuð</h3><p class="q">Gistinætur á öllum skráðum gististöðum á völdu svæði. Hver lína er ár, dekkri reitur fleiri nætur. Til hægri: hlutfall ársins utan sumars (okt.–apríl).</p>
+      <div class="ribbon-wrap"><div id="ch-ribbon" role="img" aria-label="Gistinætur eftir mánuðum og árum"></div><div class="margin-note" id="ribbon-note"></div></div><div class="foot" data-src="SAM01601"></div></div>
     <div class="grid" style="margin-top:16px">
       <div class="card c8"><h3>Gistinætur – rúllandi 12 mánaða samtala</h3><p class="q">Er ferðaþjónusta á svæðinu að vaxa? Hver punktur er samtala síðustu 12 mánaða.</p><div class="chart" id="ch-r12"></div><div class="foot" data-src="SAM01601"></div></div>
       <div class="card c4"><h3>Hlutdeild Norðurlands af gistinóttum á Íslandi</h3><p class="q">Er hlutdeildin að aukast?</p><div class="chart" id="ch-share"></div><div class="foot" data-src="SAM01601"></div></div>
@@ -241,7 +312,7 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
       <div class="card c12" id="ld-sites-head"><h3>Helstu staðir á leiðunum</h3><p class="q">Hvaða mælingar ná til hvers staðar: gestatalning Ferðamálastofu á staðnum, umferðarteljari Vegagerðarinnar næst honum og leit að staðnum (á nordurland.is og á Google). Breyting er borin saman við sömu mánuði árið áður.</p><div class="tblwrap" style="max-height:none"><table id="ld-sites"></table></div><p class="q" id="ld-sites-note" style="margin-top:6px"></p><div class="foot" data-src="fms.teljarar + vegagerdin.stefnugreint + ga4 + google"></div></div>
       <div class="card c7"><h3>Gestir á talningarstöðum leiðanna</h3><p class="q">Talinn fjöldi á ári á teljurum Ferðamálastofu (báðar hliðar lagðar saman þar sem tveir teljarar eru). Síðasta ár er til og með síðasta heila mánuði.</p><div class="chart" id="ch-ld-sites"></div><div class="foot" data-src="fms.teljarar"></div></div>
       <div class="card c5"><h3>Mánaðarþróun <select id="ld-site-sel" style="margin-left:6px;max-width:240px"></select></h3><p class="q">Talinn fjöldi eftir mánuðum, síðustu ár.</p><div class="chart" id="ch-ld-sitemon"></div><div class="foot" data-src="fms.teljarar"></div></div>
-      <div class="card c12"><h3>Leitargreining</h3><p class="q">Tvær heimildir: <b>lífræn leit á nordurland.is</b> (GA4: heimsóknir sem hefjast á síðu um staðinn eftir leit í leitarvél) og <b>Google Trends</b> (hlutfallslegur leitaráhugi um allan heim, Akureyri = 100). Raunveruleg leitarorð notenda fást aðeins úr Google Search Console, sem er ekki tengt enn; tengdu leitirnar hér að neðan eru úr Google Trends.</p><div class="kpis" id="ld-search-kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div></div>
+      <div class="card c12"><h3>Leitargreining</h3><p class="q">Þrjár heimildir: <b>lífræn leit á nordurland.is</b> (GA4: heimsóknir sem hefjast á síðu um staðinn eftir leit í leitarvél) og <b>Google Trends</b> (hlutfallslegur leitaráhugi um allan heim, Akureyri = 100). Þriðja heimildin er <b>Google Search Console</b>: hve oft síður okkar birtust í leitarniðurstöðum Google fyrir leitarorð um staðinn, og hve oft var smellt. Tengdu leitirnar neðst eru úr Google Trends.</p><div class="kpis" id="ld-search-kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div></div>
       <div class="card c7"><h3>Lífræn leit að stöðum leiðanna á nordurland.is</h3><p class="q">Heimsóknir á mánuði sem hefjast á síðu um stað á leiðinni eftir leit. Húsavík er á báðum leiðum og telst með í báðum.</p><div class="chart" id="ch-ld-org"></div><div class="foot" data-src="ga4"></div></div>
       <div class="card c5"><h3>Leitaráhugi á Google</h3><p class="q">Síðustu 12 mánuðir, Akureyri = 100. Leiðaheitin sjálf eru neðst.</p><div class="chart" id="ch-ld-trends"></div><div class="foot" data-src="google"></div></div>
       <div class="card c12"><h3>Staðir: leit á vefnum okkar og á Google</h3><p class="q">Ef Google-áhugi er mikill en fáir koma á síðuna okkar úr leit nær efnið ekki til þeirra sem leita.</p><div class="tblwrap" style="max-height:640px"><table id="ld-search-tbl"></table></div><div class="foot" data-src="ga4 + google"></div></div>
@@ -346,6 +417,30 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
       <div class="card c7"><h3>Heimsóknir á nordurland.is eftir mánuðum</h3><p class="q">Íslenskar og erlendar heimsóknir; líkleg vélmennaumferð tekin út.</p><div class="chart" id="ch-ga4"></div><div class="foot" data-src="ga4"></div></div>
       <div class="card c5"><h3>Markaðir: heimsóknir á árinu</h3><p class="q" id="q-ga4-mk"></p><div class="tblwrap" style="max-height:360px"><table id="tbl-ga4" class="bm"></table></div><div class="foot" data-src="ga4"></div></div>
       <div class="card c12"><h3>Fyrirvarar</h3><div class="q" id="ferd-notes"></div></div>
+    </div>
+  </section>
+
+  <!-- LEIT OG AUGLÝSINGAR -->
+  <section class="view" id="v-markadssetning">
+    <h2>Leit og auglýsingar</h2>
+    <p class="lede" id="lede-mk"></p>
+    <p class="lead" id="lead-mk"></p>
+    <div class="grid">
+      <div class="card c12"><div class="kpis" id="kpi-mk"></div></div>
+      <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3>Tillögur út frá gögnunum</h3><p class="q">Hver tillaga segir hvaða tölur kveiktu á henni og eftir hvaða reglu. Tillögur eru til umræðu, ekki niðurstöður: þær segja hvar er rétt að skoða betur.</p><div id="mk-recs"></div></div>
+      <div class="card c12"><h3>Leit, heimsóknir og auglýsingar eftir mánuðum</h3><p class="q">Smellir úr Google (Search Console) og heimsóknir úr lífrænni leit á vefinn (GA4) eiga að fylgjast að; súlurnar sýna erlent auglýsingafé í Meta.</p><div class="chart" id="ch-mk-month"></div><div class="foot" data-src="gsc + ga4 + meta"></div></div>
+      <div class="card c12"><h3>Markaðir: allt á einum stað</h3><p class="q" id="q-mk-mk"></p><div class="tblwrap" style="max-height:620px"><table id="tbl-mk-mk"></table></div><div class="foot" data-src="SAM01601 + ga4 + gsc + meta + islandsstofa.markhopar"></div></div>
+      <div class="card c5"><h3>Hvað leitar fólk að?</h3><p class="q" id="q-mk-th"></p><div class="chart" id="ch-mk-th" style="height:380px"></div><div class="foot" data-src="gsc"></div></div>
+      <div class="card c7"><h3>Algengustu leitarorðin</h3><p class="q">Síðustu 12 mánuðir, raðað eftir smellum. Staða = meðalsæti í niðurstöðum Google.</p><div class="tblwrap" style="max-height:380px"><table id="tbl-mk-q" class="bm"></table></div><div class="foot" data-src="gsc"></div></div>
+      <div class="card c12"><h3>Nálægt toppnum: mikið birt en fáir smella</h3><p class="q">Leitarorð með a.m.k. 2.000 birtingar og meðalstöðu 4–15. Hér skilar betra efni mestu.</p><div class="tblwrap" style="max-height:420px"><table id="tbl-mk-near" class="bm"></table></div><div class="foot" data-src="gsc"></div></div>
+      <div class="card c6"><h3>Vaxandi leit (sept.–nóv.)</h3><p class="q" id="q-mk-yoy"></p><div class="tblwrap" style="max-height:380px"><table id="tbl-mk-up" class="bm"></table></div><div class="foot" data-src="gsc"></div></div>
+      <div class="card c6"><h3>Minnkandi leit (sept.–nóv.)</h3><p class="q">Sama tímabil, mest fækkun birtinga.</p><div class="tblwrap" style="max-height:380px"><table id="tbl-mk-down" class="bm"></table></div><div class="foot" data-src="gsc"></div></div>
+      <div class="card c12"><h3>Síður sem Google sendir fólk á</h3><p class="q" id="q-mk-pages"></p><div class="tblwrap" style="max-height:420px"><table id="tbl-mk-pages" class="bm"></table></div><div class="foot" data-src="gsc"></div></div>
+      <div class="card c12" style="border-top:3px solid var(--brand-purple)"><h3>Meta-auglýsingar</h3><p class="q" id="q-meta"></p></div>
+      <div class="card c7"><h3>Auglýsingafé eftir mánuðum</h3><p class="q">Erlendar herferðir (ferðamenn) og innlendar (fyrirtæki og viðburðir), USD.</p><div class="chart" id="ch-meta-month"></div><div class="foot" data-src="meta"></div></div>
+      <div class="card c5"><h3>Hverjir sjá auglýsingarnar?</h3><p class="q">Hlutfall birtinga umferðarherferða eftir aldri (súlur) og aldursdreifing markhópa Íslandsstofu (línur; flokkurinn 55+ er sýndur við 55–64). Auglýsingarnar ná ekki til yngri en 25 ára.</p><div class="chart" id="ch-meta-age"></div><div class="foot" data-src="meta + islandsstofa.markhopar"></div></div>
+      <div class="card c12"><h3>Herferðir</h3><div class="tblwrap" style="max-height:460px"><table id="tbl-meta-camp" class="bm"></table></div><div class="foot" data-src="meta"></div></div>
+      <div class="card c12"><h3>Fyrirvarar</h3><div class="q" id="mk-notes"></div></div>
     </div>
   </section>
 
@@ -565,6 +660,7 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
     <div class="card kf rsbox" id="research" style="margin-top:16px"></div>
   </section>
 </main>
+</div>
 <footer>North Iceland Tourism Intelligence · Gögn: Hagstofa Íslands, Ferðamálastofa, Isavia, Vegagerðin, DOKK, RMF, SSB, Statistics Finland, Eurostat, Landmælingar Íslands · Markaðsstofa Norðurlands</footer>
 
 <script>
@@ -584,6 +680,8 @@ const SRC = {
   'vegagerdin.lykilteljarar':['Vegagerðin – umferð á Hringvegi (lykilteljarar)','https://www.vegagerdin.is/media/2024/06/hringvegur-2026_netid.pdf'],
   'dokk.calls':['DOKK – bókunarkerfi hafna','https://portal.dokk.com/embed/calendar'],
   'rmf.beint_akureyri_2025':['RMF – Beint frá Akureyri (2025)','https://www.rmf.is/static/research/files/beint_fra_akureyri.pdf'],
+  'gsc':['Google Search Console – northiceland.is (Windsor.ai)','https://search.google.com/search-console'],
+  'meta':['Meta-auglýsingar Markaðsstofu Norðurlands (Windsor.ai)','https://adsmanager.facebook.com/'],
   'islandsstofa.markhopar':['Íslandsstofa – Target Group Analysis for Iceland Tourism 2022','https://travel-trade.cdn.prismic.io/travel-trade/6f62a764-dbd8-4eef-8694-d236431d6eec_Target+Groups+Analysis+for+Iceland+Tourism+2022.pdf'],
   'islandsstofa.soluadilar':['Íslandsstofa – Travel Trade Survey 2023–2026 (efnisbanki Visit Iceland)','https://traveltrade.visiticeland.com/content-bank/'],
   'fms.teljarar':['Ferðamálastofa – Mælaborð ferðaþjónustunnar, talning á áfangastöðum','https://www.maelabordferdathjonustunnar.is/fjoldi-ferdamanna-a-afangastodum'],
@@ -684,6 +782,7 @@ function renderYfirlit(){
     ['Launþegar í ferðaþjónustu '+wy, fmt(we), `meðaltal ársins · <b>${fmt(we/weAll*100,1)}%</b> allra launþega (búseta)`],
   ];
   document.getElementById('kpis').innerHTML=tiles.map(t=>`<div class="card kpi c4"><div class="label">${t[0]}</div><div class="val">${t[1]}</div><div class="delta">${t[2]}</div></div>`).join('');
+  try{ renderRibbon(g,y); }catch(e){ console.error('ribbon',e); }
   document.getElementById('lead-yfirlit').innerHTML=`Gistinætur á ${GEO_DAT[g]} voru <b>${fmt(v)}</b> árið ${y}, ${v>=v0?'aukning':'fækkun'} um ${fmt(Math.abs(v/v0-1)*100,1)}% frá ${p}. Hlutdeild svæðisins af gistinóttum á landinu var ${fmt(share*100,1)}%.`;
 
   const r=rolling12(ser).filter(d=>+d[0].slice(0,4)>=S.from);
@@ -1159,8 +1258,8 @@ function renderLdSearch(){
     rows.push({n,r,place:p.nafn,x,g:gt?.idx??(T.stadir_idx12||{})[n]??null}); })));
   rows.sort((a,b)=>b.x.org12-a.x.org12);
   const gap=z=>z.g!=null&&z.g>=2&&z.x.org12/Math.max(z.g,0.1)<15;
-  document.getElementById('ld-search-tbl').innerHTML=`<thead><tr><th>Leitarstaður</th><th>Leið</th><th class="n">Lífræn leit 12 mán.</th><th class="n">Fyrri 12 mán.</th><th class="n">Breyting</th><th class="n">Vetrarhlutfall</th><th class="n">Gervigreind</th><th class="n">Google (Ak.=100)</th><th>Athugasemd</th></tr></thead><tbody>`+
-    rows.map(z=>`<tr><td>${esc(z.n)}</td><td><span class="fl-sw" style="background:${z.r.color};width:10px"></span>${z.r.id==='demantshringurinn'?'DH':'NSL'} · ${esc(z.place)}</td><td class="n">${fmt(z.x.org12)}</td><td class="n">${fmt(z.x.org12_prev)}</td><td class="n">${pct(z.x.ch12)}</td><td class="n">${z.x.winter_share!=null?fmt(z.x.winter_share*100,0)+'%':'–'}</td><td class="n">${fmt(z.x.ai_all)}</td><td class="n">${z.g!=null?fmt(z.g,z.g<10?1:0):'–'}</td><td style="font-size:12.5px;color:${gap(z)?'#c04a1a':'var(--ink3)'}">${gap(z)?'Mikill Google-áhugi, lítil umferð til okkar':''}</td></tr>`).join('')+'</tbody>';
+  document.getElementById('ld-search-tbl').innerHTML=`<thead><tr><th>Leitarstaður</th><th>Leið</th><th class="n">Lífræn leit 12 mán.</th><th class="n">Fyrri 12 mán.</th><th class="n">Breyting</th><th class="n">Vetrarhlutfall</th><th class="n">Gervigreind</th><th class="n">Google (Ak.=100)</th><th class="n" title="Search Console, 12 mán.">Birtingar í Google</th><th class="n" title="Smellir ÷ birtingar">Smellihlutfall</th><th>Athugasemd</th></tr></thead><tbody>`+
+    rows.map(z=>`<tr><td>${esc(z.n)}</td><td><span class="fl-sw" style="background:${z.r.color};width:10px"></span>${z.r.id==='demantshringurinn'?'DH':'NSL'} · ${esc(z.place)}</td><td class="n">${fmt(z.x.org12)}</td><td class="n">${fmt(z.x.org12_prev)}</td><td class="n">${pct(z.x.ch12)}</td><td class="n">${z.x.winter_share!=null?fmt(z.x.winter_share*100,0)+'%':'–'}</td><td class="n">${fmt(z.x.ai_all)}</td><td class="n">${z.g!=null?fmt(z.g,z.g<10?1:0):'–'}</td>${gscCells(z.x.nafn||z.n)}<td style="font-size:12.5px;color:${gap(z)?'#c04a1a':'var(--ink3)'}">${gap(z)?'Mikill Google-áhugi, lítil umferð til okkar':''}</td></tr>`).join('')+'</tbody>';
   // tengdar leitir
   const rel=Object.entries(T.tengd||{}).filter(([,v])=>v.leid==='baedi'||R.some(r=>r.id===v.leid));
   document.getElementById('ld-related').innerHTML=rel.map(([k,v])=>{ const col=v.leid==='baedi'?C.ctx:FLR.routes.find(r=>r.id===v.leid)?.color;
@@ -2118,6 +2217,108 @@ function renderFerdamenn(){
   setFoot();
 }
 
+// --- LEIT OG AUGLÝSINGAR (Search Console + Meta) ---
+function gscCells(name){ const g=D.markadssetning?.gsc_places?.[name]; if(!g) return '<td class="n">–</td><td class="n">–</td>';
+  return `<td class="n" title="Algengasta leitarorð: ${esc(g.top_query||'')}">${fmt(g.impr)}</td><td class="n" style="color:${g.ctr<0.01&&g.impr>=20000?'#c04a1a':'inherit'}">${fmt(g.ctr*100,1)}%</td>`; }
+function renderMarkadssetning(){
+  const M=D.markadssetning; if(!M){ document.getElementById('lede-mk').textContent='Gögn úr Search Console og Meta hafa ekki verið flutt út.'; return; }
+  const T=M.gsc_total12, me=M.meta, P1=v=>v==null?'–':fmt(v*100,1)+'%', P0=v=>v==null?'–':fmt(v*100,0)+'%';
+  const per=`${MON[+M.gsc_period.from.slice(5)-1]}. ${M.gsc_period.from.slice(0,4)}–${MON[+M.gsc_period.to.slice(5)-1]}. ${M.gsc_period.to.slice(0,4)}`;
+  const sn=M.gsc_sepnov, snch=sn['2025'].clicks?sn['2026'].clicks/sn['2025'].clicks-1:null, snich=sn['2025'].impr?sn['2026'].impr/sn['2025'].impr-1:null;
+  document.getElementById('lede-mk').textContent=`Síður okkar birtust ${fmt(T.impr/1e6,1).replace(',0','')} milljón sinnum í Google á einu ári og fengu ${fmt(T.clicks)} smelli.`;
+  const an=(M.gsc_anomalies||[]).reduce((a,x)=>a+x.impr,0);
+  document.getElementById('lead-mk').innerHTML=`Tímabil: ${per}.${an?` Þar af eru ${fmt(an)} birtingar fyrir ${M.gsc_anomalies.map(x=>'„'+esc(x.q)+'“').join(', ')} sem skila nánast engum smellum og eru líklega frávik (sjá tillögur).`:''} Í sept.–nóv. 2026 fjölgaði birtingum um ${pct(snich,0)} frá sama tíma 2025 en smellum ${snch>=0?'fjölgaði':'fækkaði'} um ${fmt(Math.abs(snch)*100,0)}%. ${me?`Erlendar Meta-herferðir kostuðu ${fmt(me.total12.spend_erl)} USD á sama tímabili og skiluðu ${fmt(me.total12.link_erl)} smellum á tengla.`:''}`;
+  const k=(l,v,s,st='m')=>`<div class="k"><div class="l">${l}</div><div class="v"><i class="st ${st}"></i>${v}</div><div class="s">${s}</div></div>`;
+  document.getElementById('kpi-mk').innerHTML=k('Smellir úr Google',fmt(T.clicks),'12 mánuðir')+k('Birtingar í Google',fmt(T.impr),`smellihlutfall ${P1(T.ctr)}, meðalstaða ${fmt(T.pos,1)}`)+
+    k('Smellir frá Íslandi',P0(M.gsc_iceland_share),'af smellum úr Google')+(me?k('Erlent auglýsingafé Meta',fmt(me.total12.spend_erl)+' $',`${fmt(me.total12.spend_erl/me.total12.link_erl,2)} $ á smell á tengil`)+k('Í okt.–apríl',P0(me.winter_share12),'af erlendu auglýsingafé'):'');
+  // tillögur
+  document.getElementById('mk-recs').innerHTML=(M.recs||[]).map(r=>`<div class="rec"><b>${esc(r.title)}</b><span style="font-size:12px;color:var(--ink3)">${esc(r.area)}</span><div>${esc(r.do)}</div><div class="why"><i>Gögn:</i> ${esc(r.why)}</div><div class="why" style="font-size:12px">Regla: ${esc(r.rule)}</div></div>`).join('')||'<p class="q">Engin regla kveikti á tillögu.</p>';
+  // mánaðarrit
+  const months=[...new Set([...M.gsc_monthly.map(m=>m.p),...(me?.monthly||[]).map(m=>m.p)])].filter(p=>p>='2024-01').sort();
+  const ga=Object.fromEntries((D.ai_search?.monthly||[]).map(m=>[m.p,m.organic]));
+  const gs=Object.fromEntries(M.gsc_monthly.map(m=>[m.p,m])), mm=Object.fromEntries((me?.monthly||[]).map(m=>[m.p,m]));
+  const c=chart('ch-mk-month'), o=baseOpt(); o.xAxis={...o.xAxis,type:'category',data:months};
+  o.yAxis=[{...o.yAxis,type:'value'},{type:'value',splitLine:{show:false},axisLabel:{color:C.ink3,formatter:v=>fmt(v)+' $'}}];
+  o.series=[{name:'Meta, erlent fé (USD)',type:'bar',yAxisIndex:1,barMaxWidth:12,data:months.map(p=>mm[p]?+mm[p].spend_erl.toFixed(0):null),itemStyle:{color:'#d6d1ec'}},
+    line('Smellir úr Google',months.map(p=>gs[p]&&!gs[p].partial?gs[p].clicks:null),C.s1,{lineStyle:{width:2.4,color:C.s1}}),
+    line('Lífræn leit á vefinn (GA4)',months.map(p=>ga[p]??null),C.s3,{lineStyle:{width:1.6,color:C.s3,type:'dashed'}})];
+  c.setOption(o,true);
+  // markaðstafla
+  const mk=M.markets||[], Y=M.markets_year;
+  document.getElementById('q-mk-mk').innerHTML=`Hvert land: gistinætur á Norðurlandi ${Y} (Hagstofa), heimsóknir á vefinn og leit í Google síðustu 12 mánuði, auglýsingafé og vægi markhópa Íslandsstofu. Engum tölum er blandað saman; dálkarnir eru settir hlið við hlið svo hægt sé að sjá misræmi. „–“ = engin gögn.`;
+  const chc=v=>v==null?'var(--ink3)':v>0?'#008541':'#c04a1a';
+  document.getElementById('tbl-mk-mk').innerHTML=`<thead><tr><th>Land</th><th class="n">Gistinætur ${Y}</th><th class="n">Hlutur erl.</th><th class="n">Frá 2019</th><th class="n">Heimsóknir á vef</th><th class="n">Birtingar í Google</th><th class="n">Breyting sept.–nóv.</th><th class="n">Meta-fé (USD)</th><th class="n">Hlutur fjár</th><th class="n">Markhópar (H / L)</th></tr></thead><tbody>`+
+    mk.map(m=>`<tr><td><b>${esc(m.is)}</b></td><td class="n">${fmt(m.nights)}</td><td class="n">${P1(m.nights_share)}</td><td class="n" style="color:${chc(m.nights_ch19)}">${pct(m.nights_ch19,0)}</td><td class="n">${fmt(m.ga12)}</td><td class="n">${fmt(m.gsc_impr12)}</td><td class="n" style="color:${chc(m.gsc_sn_ch)}">${pct(m.gsc_sn_ch,0)}</td><td class="n">${fmt(m.meta_spend12)}</td><td class="n">${P0(m.meta_share12)}</td><td class="n">${m.mh?`${P0(m.mh.globetrotter)} / ${P0(m.mh.explorer)}`:'–'}</td></tr>`).join('')+
+    '</tbody>';
+  // þemu
+  const th=M.gsc_themes.slice().reverse(), ct=chart('ch-mk-th'), ot=baseOpt();
+  document.getElementById('q-mk-th').textContent=`Leitarorð flokkuð eftir efni (smellir, 12 mán.). Nær til ${fmt(M.gsc_query_coverage.n)} leitarorða með ≥100 birtingar, ${fmt(M.gsc_query_coverage.clicks/T.clicks*100,0)}% allra smella.`;
+  ot.yAxis={type:'category',data:th.map(x=>x.theme),axisLabel:{color:C.ink2},axisTick:{show:false},axisLine:{lineStyle:{color:C.line}}}; ot.xAxis={type:'value',axisLabel:{color:C.ink3,formatter:v=>fmt(v)},splitLine:{lineStyle:{color:'#f0eef5'}}};
+  ot.tooltip={...ot.tooltip,axisPointer:{type:'shadow'},formatter:p=>{const x=th[p[0].dataIndex]; return `${x.theme}<br>${fmt(x.clicks)} smellir · ${fmt(x.impr)} birtingar · ${fmt(x.ctr*100,1)}%`;}};
+  ot.legend.show=false; ot.series=[{type:'bar',barMaxWidth:14,data:th.map(x=>x.clicks),itemStyle:{color:C.s1},label:{show:true,position:'right',fontSize:11,color:C.ink2,formatter:p=>fmt(p.value)}}];
+  ct.setOption(ot,true);
+  const qrow=q=>`<tr><td>${esc(q.q)}${q.place?` <span class="tag">${esc(q.place)}</span>`:''}</td><td style="font-size:12px;color:var(--ink3)">${esc(q.theme)}</td><td class="n">${fmt(q.clicks)}</td><td class="n">${fmt(q.impr)}</td><td class="n">${fmt(q.ctr*100,1)}%</td><td class="n">${fmt(q.pos,1)}</td></tr>`;
+  const qh='<thead><tr><th>Leitarorð</th><th>Efni</th><th class="n">Smellir</th><th class="n">Birtingar</th><th class="n">Smellihl.</th><th class="n">Staða</th></tr></thead><tbody>';
+  document.getElementById('tbl-mk-q').innerHTML=qh+M.gsc_top_queries.map(qrow).join('')+'</tbody>';
+  document.getElementById('tbl-mk-near').innerHTML=qh+M.gsc_near_top.map(qrow).join('')+'</tbody>';
+  document.getElementById('q-mk-yoy').textContent=M.gsc_yoy_rule+' Raðað eftir fjölgun birtinga.';
+  const yrow=x=>`<tr><td>${esc(x.q)}</td><td style="font-size:12px;color:var(--ink3)">${esc(x.theme)}</td><td class="n">${fmt(x.impr25)}</td><td class="n">${fmt(x.impr26)}</td><td class="n">${fmt(x.clicks25)} → ${fmt(x.clicks26)}</td></tr>`;
+  const yh='<thead><tr><th>Leitarorð</th><th>Efni</th><th class="n">Birtingar 2025</th><th class="n">2026</th><th class="n">Smellir</th></tr></thead><tbody>';
+  document.getElementById('tbl-mk-up').innerHTML=yh+M.gsc_rising.map(yrow).join('')+'</tbody>';
+  document.getElementById('tbl-mk-down').innerHTML=yh+M.gsc_falling.map(yrow).join('')+'</tbody>';
+  const L=M.gsc_lang, lt=(L.en?.clicks||0)+(L.is?.clicks||0)+(L['annað']?.clicks||0);
+  document.getElementById('q-mk-pages').textContent=`Síður með ≥200 birtingar, 12 mán. Enskar síður (/en) fengu ${P0((L.en?.clicks||0)/lt)} smella, íslenskar (/is) ${P0((L.is?.clicks||0)/lt)}.`;
+  document.getElementById('tbl-mk-pages').innerHTML='<thead><tr><th>Síða</th><th class="n">Smellir</th><th class="n">Birtingar</th><th class="n">Smellihl.</th><th class="n">Staða</th></tr></thead><tbody>'+
+    M.gsc_pages.map(p=>`<tr><td style="font-size:12.5px"><a href="https://www.northiceland.is${esc(p.path)}" target="_blank" rel="noopener">${esc(p.path)}</a></td><td class="n">${fmt(p.clicks)}</td><td class="n">${fmt(p.impr)}</td><td class="n">${fmt(p.ctr*100,1)}%</td><td class="n">${fmt(p.pos,1)}</td></tr>`).join('')+'</tbody>';
+  // Meta
+  if(me){
+    const uk=me.countries[0];
+    document.getElementById('q-meta').innerHTML=`Tímabil ${me.period.from.slice(0,4)}-${me.period.from.slice(4)} til ${me.period.to.slice(0,4)}-${me.period.to.slice(4)}. Erlent fé: <b>${fmt(me.total12.spend_erl)} USD</b>, innlent: ${fmt(me.total12.spend_inn)} USD. ${uk?`${P0(uk.share12)} erlenda fjárins fór til ${esc(uk.is)}.`:''} ${esc(me.rule)} Upphæðir eru í gjaldmiðli auglýsingareikningsins (USD) og ekki umreiknaðar.`;
+    const ms=me.monthly.filter(m=>m.p>='2024-01'), cm=chart('ch-meta-month'), om=baseOpt();
+    om.xAxis={...om.xAxis,type:'category',data:ms.map(m=>m.p)}; om.yAxis={...om.yAxis,type:'value'}; om.tooltip.valueFormatter=v=>v==null?'–':fmt(v)+' $';
+    om.series=[{name:'Erlent',type:'bar',stack:'a',barMaxWidth:14,data:ms.map(m=>+m.spend_erl.toFixed(0)),itemStyle:{color:C.s1}},{name:'Innlent',type:'bar',stack:'a',barMaxWidth:14,data:ms.map(m=>+m.spend_inn.toFixed(0)),itemStyle:{color:'#cfc9ea'}}];
+    cm.setOption(om,true);
+    const ages=['25-34','35-44','45-54','55-64','65+'], tot=me.ages.reduce((a,x)=>a+x.impr,0), A=Object.fromEntries(me.ages.map(x=>[x.age,x.impr/tot]));
+    const G=D.markhopar?.groups||[]; const mhA=(g,a)=>{ const m={'25-34':'25–34','35-44':'35–44','45-54':'45–54'}; if(m[a]) return g.age[m[a]]; if(a==='55-64') return g.age['55+']; return null; };
+    const ca=chart('ch-meta-age'), oa=baseOpt(); oa.xAxis={...oa.xAxis,type:'category',data:['25–34','35–44','45–54','55–64','65+']}; oa.yAxis={...oa.yAxis,type:'value',axisLabel:{color:C.ink3,formatter:v=>v+'%'}};
+    oa.tooltip.valueFormatter=v=>v==null?'–':v+'%';
+    oa.series=[{name:'Birtingar Meta',type:'bar',barMaxWidth:20,data:ages.map(a=>Math.round((A[a]||0)*100)),itemStyle:{color:C.s1}},
+      ...G.map((g,i)=>({name:g.name+(i===0?'':''),type:'line',showSymbol:true,data:ages.map(a=>{const v=mhA(g,a); return v==null?null:Math.round(v*100);}),lineStyle:{color:[C.s2,C.s3][i],width:2},itemStyle:{color:[C.s2,C.s3][i]}}))];
+    ca.setOption(oa,true);
+    document.getElementById('tbl-meta-camp').innerHTML='<thead><tr><th>Herferð</th><th>Markhópur</th><th>Markmið</th><th>Tímabil</th><th class="n">Fé (USD)</th><th class="n">Birtingar</th><th class="n">Smellir á tengil</th><th class="n">$ á smell</th></tr></thead><tbody>'+
+      me.campaigns.map(x=>`<tr><td style="font-size:12.5px">${esc(x.name)}</td><td>${x.aud==='erlent'?'Erlendir ferðamenn':'Innlent'}</td><td style="font-size:12px;color:var(--ink3)">${esc((x.obj||'').replace('OUTCOME_','').toLowerCase())}</td><td style="font-size:12px">${x.first.slice(0,4)}-${x.first.slice(4)} – ${x.last.slice(0,4)}-${x.last.slice(4)}</td><td class="n">${fmt(x.spend)}</td><td class="n">${fmt(x.impr)}</td><td class="n">${fmt(x.link)}</td><td class="n">${x.cpl!=null?fmt(x.cpl,2):'–'}</td></tr>`).join('')+'</tbody>';
+  }
+  document.getElementById('mk-notes').innerHTML=`<ul style="margin:0;padding-left:18px">
+    <li>Search Console geymir aðeins 16 mánuði. Samanburður milli ára er því bundinn við sept.–nóv.; hann lengist mánaðarlega.</li>
+    <li>Search Console mælir síður á northiceland.is (íslenskar síður eru undir /is). Smellir úr Google eru ekki sama tala og heimsóknir í GA4 (GA4 mælir líka Bing o.fl. og missir þá sem hafna vafrakökum), en ferlarnir eiga að fylgjast að.</li>
+    <li>${esc(M.gsc_query_coverage.rule)}</li>
+    <li>Efnisflokkar leitarorða eru fundnir með orðalista (t.d. „camping“ → tjaldsvæði). Röng flokkun er möguleg í einstökum orðum.</li>
+    <li>Meta mælir smelli, ekki komur eða bókanir. Ekkert af þessu segir til um orsök: aukin leit í landi þar sem auglýst var getur átt sér aðrar skýringar (t.d. nýtt flug).</li>
+    <li>Sótt um Windsor.ai; uppfært mánaðarlega.</li></ul>`;
+  setFoot();
+}
+
+// --- ÁRSTÍÐABORÐI Á FORSÍÐU ---
+function renderRibbon(g,Y){
+  const ser=NM[g+'|Alls']; const full=yearsOf(ser).filter(y=>yearSum(ser,y)!=null&&y>=2010&&y<=Y);
+  const k=(y,m)=>`${y}-${String(m).padStart(2,'0')}`;
+  const off=y=>{ let s=0; for(const m of [1,2,3,4,10,11,12]) s+=ser[k(y,m)].v; return s/yearSum(ser,y); };
+  const v=yearSum(ser,Y), v0=yearSum(ser,Y-1);
+  document.getElementById('lede-yfirlit').textContent=`Gistinóttum á ${GEO_DAT[g]} ${v>=v0?'fjölgaði':'fækkaði'} um ${fmt(Math.abs(v/v0-1)*100,1)}% árið ${Y}. ${Math.round(off(Y)*100)}% þeirra voru utan sumars.`;
+  const data=[]; let mx=0; full.forEach((y,yi)=>{ for(let m=1;m<=12;m++){ const val=ser[k(y,m)].v; data.push([m-1,yi,val]); mx=Math.max(mx,val);} });
+  const MS=['jan','feb','mar','apr','maí','jún','júl','ágú','sep','okt','nóv','des'];
+  const c=chart('ch-ribbon');
+  c.setOption({animation:false,textStyle:{fontFamily:"'Nunito',sans-serif",color:C.ink2},grid:{left:46,right:64,top:22,bottom:8},
+    tooltip:{backgroundColor:'#fff',borderColor:C.line,textStyle:{color:C.ink},formatter:p=>p.seriesType!=='heatmap'?'':`${MON[p.value[0]]} ${full[p.value[1]]}<br><b>${fmt(p.value[2])}</b> gistinætur`},
+    xAxis:{type:'category',position:'top',data:MS,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:C.ink2}},
+    yAxis:{type:'category',data:full.map(String),inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:p=>p==String(Y)?C.s2:C.ink2,fontWeight:600}},
+    visualMap:{show:false,min:0,max:mx,seriesIndex:0,inRange:{color:['#F7F6FB','#C9C2E6','#8A7CC7','#40347E','#221a4d']}},
+    series:[{type:'heatmap',data,itemStyle:{borderColor:'#fff',borderWidth:2},emphasis:{itemStyle:{borderColor:C.s2,borderWidth:2}}},
+      {type:'scatter',symbolSize:0,silent:true,data:full.map((y,yi)=>[11,yi]),label:{show:true,position:'right',distance:22,formatter:p=>Math.round(off(full[p.value[1]])*100)+'%',color:C.ink,fontWeight:700,fontSize:12}}]},true);
+  const top=full.filter(y=>y!==2020&&y!==2021).reduce((a,y)=>off(y)>off(a)?y:a,full[0]);
+  document.getElementById('ribbon-note').innerHTML=`<strong>${Math.round(off(Y)*100)}%</strong>utan sumars ${Y}. Hæst var hlutfallið ${Math.round(off(top)*100)}% árið ${top} (faraldursárin 2020–2021 undanskilin).`;
+}
+
 // --- MARKHÓPAR ÍSLANDSSTOFU OG SÖLUAÐILAR ---
 function renderMarkhopar(){
   const M=D.markhopar; if(!M){ document.getElementById('q-mh').textContent='Markhópagögn hafa ekki verið flutt út.'; return; }
@@ -2257,8 +2458,8 @@ function renderPlaceSearch(){
     ['Leit að beinu flugi, vetur',tf?fmt(tf.orgw):'–',tf&&tf.orgw_prev?`${pc(tf.orgw/tf.orgw_prev-1)} frá vetrinum á undan`:'']].map(x=>`<div class="k"><div class="l">${x[0]}</div><div class="v" style="font-size:20px">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
   document.getElementById('q-ps-top').textContent=`Raðað eftir samsettu stigi (70% lífræn leit, 30% gervigreind), ${P.win12[0]} til ${P.win12[1]}. Breyting = miðað við 12 mánuðina á undan.`;
   const src=r=>Object.entries(r.ai_src||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,v])=>`${k} ${fmt(v)}`).join(', ');
-  document.getElementById('tbl-ps-top').innerHTML='<thead><tr><th>#</th><th>Staður</th><th>Sveitarfélag</th><th class="n">Lífræn leit 12 mán.</th><th class="n">Breyting</th><th class="n">Gervigreind</th><th>Helstu gervigreindir</th><th class="n" title="Google Trends, heimur, 12 mán.">Google Trends (Akureyri = 100)</th><th class="n">Vetraráhugi á Google '+GTW()+'</th></tr></thead><tbody>'+
-    P.top20.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.nafn)}</b><div style="font-size:11px;color:var(--ink3)">${esc(r.en||'')} · ${esc(r.tegund||'')}</div></td><td style="font-size:12px">${esc(r.svf||'')}</td><td class="n">${fmt(r.org12)}</td><td class="n" style="color:${col(r.ch12)}">${pc(r.ch12)}</td><td class="n">${fmt(r.ai_all)}</td><td style="font-size:11.5px;color:var(--ink3)">${esc(src(r))}</td>${gtCells(r.nafn)}</tr>`).join('')+'</tbody>';
+  document.getElementById('tbl-ps-top').innerHTML='<thead><tr><th>#</th><th>Staður</th><th>Sveitarfélag</th><th class="n">Lífræn leit 12 mán.</th><th class="n">Breyting</th><th class="n">Gervigreind</th><th>Helstu gervigreindir</th><th class="n" title="Google Trends, heimur, 12 mán.">Google Trends (Akureyri = 100)</th><th class="n">Vetraráhugi á Google '+GTW()+'</th><th class="n" title="Search Console, 12 mán.">Birtingar í Google</th><th class="n">Smellihlutfall</th></tr></thead><tbody>'+
+    P.top20.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.nafn)}</b><div style="font-size:11px;color:var(--ink3)">${esc(r.en||'')} · ${esc(r.tegund||'')}</div></td><td style="font-size:12px">${esc(r.svf||'')}</td><td class="n">${fmt(r.org12)}</td><td class="n" style="color:${col(r.ch12)}">${pc(r.ch12)}</td><td class="n">${fmt(r.ai_all)}</td><td style="font-size:11.5px;color:var(--ink3)">${esc(src(r))}</td>${gtCells(r.nafn)}${gscCells(r.nafn)}</tr>`).join('')+'</tbody>';
   // þemu
   const th=P.themes.slice().sort((a,b)=>a.orgw-b.orgw);
   document.getElementById('q-ps-th').textContent=`Heimsóknir úr leit á þemasíður, vetur ${P.winter[0]}–${P.winter[1]} borinn saman við veturinn á undan.`;
@@ -2315,7 +2516,7 @@ function renderEfni(){
     <li><b>Það sama sést á nordurland.is.</b> Heimsóknum úr Google-leit ${per} hefur fækkað um ${pct(Y.organic/Y.organic_prev2-1,0).replace('−','')} frá ${ly-2}, en heimsóknum frá gervigreind fjölgað úr ${fmt(Y.ai_prev2)} í ${fmt(Y.ai)}. Á sama tíma eru hótelgistinætur á Norðurlandi ${H?pct(H.ch):'–'} frá fyrra ári${kef?` og erlendir brottfararfarþegar um Keflavík ${pct(kef.ch)}`:''}: eftirspurnin hefur ekki dregist saman í takt við vefheimsóknir.</li>
     <li><b>Athyglin dreifist á fleiri og sértækari staði.</b> ${fmt((lkk['Fyrirtæki og afþreying']||0)*100,0)}% smella úr gervigreind lenda á síðum einstakra fyrirtækja og afþreyingar og ${fmt((lkk['Staðir, náttúra og gönguleiðir']||0)*100,0)}% á síðum um staði og gönguleiðir, oft minna þekkta (t.d. Kolugljúfur, Siglufjarðarskarð, Lýtingsstaðir), en aðeins ${fmt((lkk['Forsíða / óþekkt']||0)*100,0)}% á forsíðuna. Gervigreind svarar sértækum spurningum og vísar á þann sem hefur besta svarið.</li>
     <li><b>Fyrirvarar.</b> Ekki er hægt að mæla hve oft Norðurland er nefnt í svörum gervigreindar, aðeins þá sem smella. Hluti af fækkun leitarheimsókna getur stafað af minni áhuga eða breytingum hjá Google, og aðeins 8% bandarískra og breskra ferðamanna segjast treysta á spjallforrit við skipulag (${ln(3,'Expedia Group, 2026')}). Rökin hér sýna að minni vefumferð er ekki sönnun um minni athygli – ekki að athyglin sé örugglega jafn mikil.</li></ol>
-    <p class="q">Næsta skref til að mæla þetta betur: tengja Google Search Console (birtingar á móti smellum) og spyrja spjallforritin reglulega sömu spurninga um Norðurland og skrá hvort og hvernig svæðið er nefnt.</p>`;
+    <p class="q">Search Console er nú tengt: birtingar og smellir í Google eru á síðunni <a href="#markadssetning">Leit og auglýsingar</a>. Næsta skref er að spyrja spjallforritin reglulega sömu spurninga um Norðurland og skrá hvort og hvernig svæðið er nefnt.</p>`;
   // tegundir
   const KK=A.landing_kinds.slice().sort((a,b)=>a.share-b.share);
   const c3=chart('ch-efni-kinds'), o3=baseOpt(); o3.legend.show=false;
@@ -2343,15 +2544,15 @@ function renderEfni(){
   document.getElementById('efni-src').innerHTML='<b>Heimildir:</b> '+E.sources.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(' · ')+'. Vefgögn: Google Analytics 4 fyrir nordurland.is (um Windsor.ai), líkleg vélmennaumferð tekin út.';
 }
 
-const VIEWS={leidir:renderLeidir,efni:renderEfni,ferdamenn:renderFerdamenn,samkeppni:renderSamkeppni,yfirlit:renderYfirlit,gisting:renderGisting,arstidir:renderArstidir,sveitarfelog:renderSveitarfelog,flug:renderFlug,umferd:renderUmferd,hafnir:renderHafnir,stadir:renderStadir,spa:renderSpa,efnahagur:renderEfnahagur,gogn:renderGogn};
+const VIEWS={markadssetning:renderMarkadssetning,leidir:renderLeidir,efni:renderEfni,ferdamenn:renderFerdamenn,samkeppni:renderSamkeppni,yfirlit:renderYfirlit,gisting:renderGisting,arstidir:renderArstidir,sveitarfelog:renderSveitarfelog,flug:renderFlug,umferd:renderUmferd,hafnir:renderHafnir,stadir:renderStadir,spa:renderSpa,efnahagur:renderEfnahagur,gogn:renderGogn};
 // --- LYKILNIÐURSTÖÐUR (3 markhópar) ---
 const AUDN={f:'Fyrirtæki',s:'Sveitarfélög',r:'Ríki'}; let AUD='all';
 try{ AUD=localStorage.getItem('nit_aud')||'all'; }catch(e){}
-const PAGEN={gisting:'Gisting',arstidir:'Árstíðasveiflur',flug:'Flug og aðgengi',hafnir:'Hafnir og skip',efnahagur:'Efnahagur',sveitarfelog:'Sveitarfélög'};
+const PAGEN={markadssetning:'Leit og auglýsingar',gisting:'Gisting',arstidir:'Árstíðasveiflur',flug:'Flug og aðgengi',hafnir:'Hafnir og skip',efnahagur:'Efnahagur',sveitarfelog:'Sveitarfélög'};
 function renderFindings(view){
   const F=(D.findings||{})[view]; const sec=document.getElementById('v-'+view); if(!sec) return;
   let box=sec.querySelector('.kf:not(.rsbox)');
-  if(!F||!F.length||view==='samkeppni'){ if(box) box.remove(); return; }
+  if(!F||!F.length||view==='samkeppni'||view==='markadssetning'){ if(box) box.remove(); return; }
   if(!box){ box=document.createElement('div'); box.className='card c12 kf'; const g=sec.querySelector('.grid'); if(g) g.prepend(box); else sec.appendChild(box); }
   const list=F.filter(i=>AUD==='all'||i.aud.includes(AUD));
   box.innerHTML=`<div class="kfh"><h3>${view==='yfirlit'?'Mikilvægustu niðurstöðurnar':'Lykilniðurstöður'}</h3><span class="aud">${[['all','Allir'],...Object.entries(AUDN)].map(([k,l])=>`<button data-a="${k}" class="${AUD===k?'on':''}">${l}</button>`).join('')}</span></div>
