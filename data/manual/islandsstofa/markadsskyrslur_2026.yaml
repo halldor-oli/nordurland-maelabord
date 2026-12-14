@@ -83,7 +83,7 @@ markets:
       air_link:   # skv. skýrslunni (júlí 2026)
         - {route: "London Gatwick → Akureyri", freq: "2×/viku (þri., lau.)", season: "okt. 2026 – apr. 2027", seats: 11160}
         - {route: "Manchester → Akureyri", freq: "2×/viku (mán., fös.)", season: "okt. 2026 – mars 2027", seats: 8370}
-        - {route: "Zürich + Amsterdam (leiguflug)", freq: "1×/viku hvor", season: "jan. – mars 2027", seats: 2180}
+        - {route: "Zürich + Amsterdam (leiguflug)", freq: "1×/viku, 6 ferðir hvort (Amsterdam 10 ferðir 2026)", season: "jan. – mars 2027", seats: 2180}
       seats_total_winter: 21700
       seats_uk: 19500
       seats_uk_q4_2026: 8400
@@ -172,10 +172,10 @@ export_per_visitor_isk: 270000   # forsenda Íslandsstofu; 30% til ríkisins
 
 caveats:
   - "Skýrslurnar fjalla um Ísland í heild. Hlutfall sem heimsækir Norðurland kemur úr brottfararkönnun Ferðamálastofu 2025 og er það sama og mælaborðið sýnir úr töflusetti könnunarinnar (Breskt 15,8%, Bandarískt 27,3%)."
-  - "Brottfarir eru taldar um Keflavík. Farþegar beina flugsins til Akureyrar eru ekki í þeim tölum."
+  - "Brottfarir og brottfararkönnun Ferðamálastofu ná aðeins til Keflavíkur. Farþegar sem koma og fara beint um Akureyrarflugvöll eru ekki með, svo hlutur Breta sem heimsækir Norðurland (16%) er vanmetinn, mest yfir veturinn."
   - "Sætatölur 2026 eru skráðar áætlanir flugfélaga í júní 2026 og geta breyst."
-  - "Flugáætlun Manchester–Akureyri í skýrslunni (okt.–mars) er eldri en sú sem mælaborðið notar: Markaðsstofa Norðurlands greindi frá því í desember 2026 að flugið hæfist 2. nóv. og væri framlengt til 30. apríl 2027."
-  - "Skýrslan nefnir vetrarflug frá Zürich (Edelweiss/Kontiki) jan.–mars 2027 sem er ekki í flugáætlun mælaborðsins (config/flugframbod.yaml) og hefur ekki verið staðfest þar."
+  - "Flugáætlun Manchester–Akureyri í skýrslunni (okt.–mars) er eldri en sú sem mælaborðið notar: flugið hefst 2. nóv. og var framlengt til 30. apríl 2027."
+  - "Leiguflug veturinn 2026–27: Zürich (Kontiki) 1 ferð á viku í 6 vikur og Amsterdam (Voigt Travel) 6 ferðir, en Amsterdam var með 10 ferðir 2026 (Markaðsstofa Norðurlands, 14.12.2026). Það stemmir við ≈2.180 sæti í skýrslunni. Nákvæmar dagsetningar Zürich-flugsins eru forsenda í config/flugframbod.yaml."
   - "Nýja Hilton-hótelið (71 herbergi + 15 íbúðir) er ekki í opinberum tölum; staðsetning, opnunarmánuður og heilsársrekstur eru óstaðfest."
   - "Bókunarhlutdeild og fyrirvari bókana eru úr ForwardKeys og eru vísbendingar. Lággjaldaflug (easyJet, Jet2) er vantalið, svo hlutur Íslands á breska markaðnum er líklega hærri en 25%."
   - "Hópurinn Iceland Prospects (ætla að koma innan 24 mánaða og eru jákvæðir) er undirhópur: 391 svarandi í Bretlandi og 191 í Bandaríkjunum."

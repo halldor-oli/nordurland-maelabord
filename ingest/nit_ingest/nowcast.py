@@ -49,7 +49,7 @@ def flight_supply() -> dict:
         s = s if isinstance(s, dt.date) else dt.date.fromisoformat(str(s))
         e = e if isinstance(e, dt.date) else dt.date.fromisoformat(str(e))
         weeks = ((e - s).days // 7) + 1
-        flights = weeks * r["per_week"]
+        flights = int(r.get("flights") or weeks * r["per_week"])   # „flights“ = staðfestur heildarfjöldi ferða, ef gefinn
         st = flights * seats[r["carrier"]] * 2   # sæti í báðar áttir
         inbound = flights * seats[r["carrier"]]
         rows.append({**{k: (str(v) if isinstance(v, dt.date) else v) for k, v in r.items()},
@@ -57,10 +57,12 @@ def flight_supply() -> dict:
         if r["route"] in out_routes:
             continue
         by_season[r["season"]] = by_season.get(r["season"], 0) + inbound
-        d = s
-        while d <= e:  # skipta ferðum á mánuði
+        d, left = s, flights
+        while d <= e and left > 0:  # skipta ferðum á mánuði (vikulega frá upphafi þar til ferðafjölda er náð)
+            n = min(r["per_week"], left)
             key = f"{d.year}-{d.month:02d}"
-            by_month[key] = by_month.get(key, 0) + r["per_week"] * seats[r["carrier"]]
+            by_month[key] = by_month.get(key, 0) + n * seats[r["carrier"]]
+            left -= n
             d += dt.timedelta(days=7)
     yr = {}
     for k, v in by_month.items():

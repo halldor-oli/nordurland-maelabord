@@ -1,7 +1,7 @@
 # Beint millilandaflug um Akureyri – áætlanir eftir flugtímabilum.
 # Notað til að reikna sætaframboð og sviðsmynd í spá. Uppfærið þegar ný áætlun er kynnt.
 # seats_per_flight er FORSENDA (algeng sætafjöldi flugvélategundar) nema annað sé tekið fram.
-updated: 2026-12-07
+updated: 2026-12-14
 sources:
   - {name: "Visit Akureyri – millilandaflug", url: "https://www.visitakureyri.is/is/komdu-i-heimsokn/samgongur/how-to-get-there-international"}
   - {name: "Markaðsstofa Norðurlands – Manchester-flug framlengt (des. 2026)", url: "https://www.northiceland.is/is/moya/news/beint-flug-milli-manchester-og-akureyrar-framlengt"}
@@ -20,11 +20,12 @@ seats_per_flight:   # forsendur
 routes:
   - {season: "V25/26", route: "London Gatwick", carrier: easyjet, start: 2025-10-04, end: 2026-04-25, per_week: 2, status: staðfest}
   - {season: "V25/26", route: "Manchester", carrier: easyjet, start: 2025-11-01, end: 2026-03-28, per_week: 2, status: staðfest}
-  - {season: "V25/26", route: "Amsterdam (Voigt Travel)", carrier: transavia, start: 2026-01-10, end: 2026-03-28, per_week: 1, status: staðfest}
+  - {season: "V25/26", route: "Amsterdam (Voigt Travel)", carrier: transavia, start: 2026-01-10, end: 2026-03-28, per_week: 1, flights: 10, status: staðfest, note: "Leiguflug; 10 ferðir 2026 (Markaðsstofa Norðurlands, 14.12.2026)"}
   - {season: "S26", route: "Zürich", carrier: edelweiss, start: 2026-06-19, end: 2026-08-21, per_week: 1, status: staðfest}
   - {season: "V26/27", route: "London Gatwick", carrier: easyjet, start: 2026-10-03, end: 2027-04-24, per_week: 2, status: staðfest}
   - {season: "V26/27", route: "Manchester", carrier: easyjet, start: 2026-11-02, end: 2027-04-30, per_week: 2, status: staðfest, note: "Framlengt um 5 vikur til 30. apríl 2027 (áður 26. mars)"}
-  - {season: "V26/27", route: "Amsterdam (Voigt Travel)", carrier: transavia, start: 2027-01-09, end: 2027-03-27, per_week: 1, status: staðfest}
+  - {season: "V26/27", route: "Amsterdam (Voigt Travel)", carrier: transavia, start: 2027-01-09, end: 2027-03-27, per_week: 1, flights: 6, status: staðfest, note: "Leiguflug; 6 ferðir 2027, voru 10 árið 2026 (Markaðsstofa Norðurlands, 14.12.2026)"}
+  - {season: "V26/27", route: "Zürich (Kontiki, leiguflug)", carrier: edelweiss, start: 2027-02-06, end: 2027-03-13, per_week: 1, flights: 6, status: staðfest, note: "Leiguflug, 1 ferð á viku í 6 vikur (Markaðsstofa Norðurlands, 14.12.2026). Fjöldi staðfestur; nákvæmar dagsetningar eru FORSENDA (feb.–mars) og flugvél forsenda (A320)."}
   - {season: "S27", route: "Zürich", carrier: edelweiss, start: 2027-06-18, end: 2027-08-20, per_week: 1, status: óstaðfest, note: "Forsenda: sama áætlun og sumarið 2026"}
   - {season: "V27/28", route: "Tenerife", carrier: icelandair, start: 2027-10-19, end: 2028-04-18, per_week: 1, status: staðfest, note: "Einkum ferðir Íslendinga út – hefur lítil áhrif á erlenda gesti"}
 
