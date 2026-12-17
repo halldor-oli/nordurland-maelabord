@@ -222,6 +222,74 @@ footer{padding:24px 44px;text-align:left}
  .menu{display:block;position:sticky;top:0;z-index:40;width:100%;border:0;border-radius:0;background:var(--brand-purple);color:#fff;padding:12px 20px;text-align:left;font-weight:700}
  main{padding:20px 18px 60px}.filters{margin-top:0}.ribbon-wrap{grid-template-columns:1fr}.lede{font-size:26px}}
 @media (prefers-reduced-motion:reduce){.rail{transition:none}}
+/* ===== Sími (≤700px) ===== */
+@media(max-width:980px){.shell{grid-template-columns:minmax(0,1fr)}main{min-width:0}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr);gap:22px 0}.grid>*{grid-column:1/-1!important;min-width:0}}
+.rail-back{display:none}
+#f-toggle{display:none}
+@media(max-width:980px){
+ .rail-back{position:fixed;inset:0;background:rgba(24,18,52,.45);z-index:1050}
+ .rail{z-index:1100!important}
+ .menu{z-index:1000!important}
+ .rail.open ~ .rail-back{display:block}
+ .menu{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px;font-size:16px}
+ .menu img{width:26px;height:auto;display:block}
+ .menu .mp{flex:1;font-family:var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .menu .bg{font-size:24px;line-height:1;font-weight:400}
+ .rail a{padding:8px 0 8px 12px;font-size:15.5px}
+}
+@media(max-width:700px){
+ body{font-size:15.5px;-webkit-text-size-adjust:100%}
+ main{padding:14px 16px 50px}
+ .rail{inset:0 16% 0 0;padding-bottom:80px}
+ h2{font-size:24px}
+ .lede{font-size:23px;max-width:none}
+ .lead{font-size:15.5px}
+ select,button{min-height:40px}
+ select{font-size:16px;max-width:100%}
+ .seg button{padding:6px 12px}
+ .kf .aud{flex-wrap:wrap}
+ .kf .aud button{min-height:34px;padding:4px 12px;font-size:13px}
+ /* síur: samanbrotnar, opnast með hnappi */
+ .filters{position:static;margin:0 0 18px;padding:6px 0 10px;gap:10px 12px}
+ .filters>span[style*="flex:1"]{display:none}
+ #f-toggle{display:flex;align-items:center;gap:8px;width:100%;justify-content:space-between;background:var(--band);border:0;border-radius:8px;padding:8px 12px;font-weight:600;font-size:14.5px;text-align:left;color:var(--ink)}
+ #f-toggle .fs{color:var(--ink2);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .filters:not(.open)>label,.filters:not(.open) #f-note{display:none}
+ .filters.nofilt>label,.filters.nofilt #f-toggle{display:none}
+ .filters>label{flex-basis:100%;justify-content:space-between}
+ .filters>label.off{display:none}
+ #gen{flex-basis:100%;font-size:12.5px!important}
+ /* lykiltölur tvær í röð */
+ #kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}
+ #kpis>*{grid-column:auto!important}
+ #kpis>.kf{grid-column:1/-1!important}
+ #kpis .card{padding:4px 0 4px 12px}
+ .kpi .val{font-size:24px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 0}
+ .kpis .k{padding:6px 10px}
+ .kpis .k .v{font-size:22px}
+ /* töflur renna til hliðar, fyrsti dálkur fastur */
+ main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ main table th,main table td{white-space:nowrap}
+ main table tr>:first-child{position:sticky;left:0;background:#fff;z-index:1;white-space:normal;min-width:110px;max-width:46vw;box-shadow:1px 0 0 var(--line)}
+ main table thead tr>:first-child{z-index:2}
+ .tblwrap{max-height:none}
+ .tblwrap table{display:table}
+ .tblwrap{overflow-x:auto}
+ code{word-break:break-all;white-space:normal}
+ .map-legend{flex-wrap:wrap}
+ .map-legend .bar{width:120px}
+ #map-routes,#map-roads,#map-fs,#map-sites{height:60vh!important;min-height:320px}
+ #ch-ribbon{height:380px}
+ .ah4{grid-template-columns:1fr}.ah4>div{border-left:0;padding:8px 0}
+ .card[style*="border-top:3px"]{padding:16px 14px}
+ /* niðurstöður: fyrstu þrjár sýndar */
+ .kf ul:not(.all)>li:nth-child(n+4){display:none}
+ .kf .more{margin-top:8px;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;font-weight:600;color:var(--brand-purple)}
+ footer{padding:20px 16px}
+ .appinst{min-height:32px}
+}
 .appst{font-weight:700}.appst.on{color:#008541}.appst.off{color:#a06a00}.appinst{margin-left:8px;font:inherit;font-size:12px;border:1px solid var(--brand-purple);background:#fff;color:var(--brand-purple);border-radius:999px;padding:2px 10px;cursor:pointer}
 </style>
 </head>
@@ -263,9 +331,11 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
   <a href="#gogn">Heimildir og gæði</a>
   <p class="rail-note">Opinber gögn og okkar eigin mælingar. Tákn við tölur: <i class="st m"></i> mælt, <i class="st p"></i> bráðabirgða, <i class="st e"></i> áætlun okkar.</p>
 </nav>
-<button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="const n=document.getElementById('nav');const o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Efnisyfirlit</button>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav" onclick="mobNav()"><img src="merki.png" alt=""><span class="mp" id="menu-page">Efnisyfirlit</span><span class="bg" aria-hidden="true">☰</span><span class="sr" style="position:absolute;left:-9999px">Opna efnisyfirlit</span></button>
+<div class="rail-back" onclick="mobNav(false)"></div>
 <main>
   <div class="filters">
+    <button type="button" id="f-toggle" aria-expanded="false" onclick="const f=this.parentElement;const o=f.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span>Síur</span><span class="fs" id="f-sum"></span><span aria-hidden="true">▾</span></button>
     <label>Svæði <select id="f-geo"><option value="nordurland">Norðurland</option><option value="ne">Norðurland eystra</option><option value="nv">Norðurland vestra</option></select></label>
     <label>Þjóðerni <span class="seg" id="f-nat"><button data-v="Alls" class="on">Alls</button><button data-v="Útlendingar">Erlendir</button><button data-v="Ísland">Íslendingar</button></span></label>
     <label>Ár <select id="f-year"></select></label>
@@ -1052,7 +1122,7 @@ async function renderRoadMap(){
   if(typeof L==='undefined'){ document.getElementById('map-roads').innerHTML='<p class="q" style="padding:20px">Kortasafn (Leaflet) hlóðst ekki.</p>'; return; }
   if(!RDATA){ try{ RDATA=await (await fetch('data/vegakort.json',{cache:'no-cache'})).json(); }catch(e){ document.getElementById('map-roads').innerHTML='<p class="q" style="padding:20px">Kortagögn fundust ekki.</p>'; return; } }
   if(!RMAP){
-    RMAP=L.map('map-roads',{scrollWheelZoom:false,zoomSnap:0.25}).fitBounds([[64.85,-21.3],[66.6,-14.5]]);
+    RMAP=L.map('map-roads',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:!L.Browser.mobile,zoomSnap:0.25}).fitBounds([[64.85,-21.3],[66.6,-14.5]]);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Vegagerðin',maxZoom:13,className:'osm-gray'}).addTo(RMAP);
     L.geoJSON(RDATA.outline,{style:{color:'#40347E',weight:1,dashArray:'4 4',fill:false,opacity:.5},interactive:false}).addTo(RMAP);
     ['f-map-cmp','f-map-min','f-map-jump'].forEach(id=>document.getElementById(id).onchange=renderRoadMap);
@@ -1087,7 +1157,7 @@ async function renderRoutes(){
   const el=document.getElementById('map-routes');
   if(!FLR){ try{ FLR=await (await fetch('data/ferdaleidir.json',{cache:'no-cache'})).json(); }catch(e){ el.innerHTML='<p class="q" style="padding:20px">Gögn um ferðaleiðir fundust ekki.</p>'; return; } }
   if(typeof L!=='undefined' && !FLMAP){
-    FLMAP=L.map('map-routes',{scrollWheelZoom:false,zoomSnap:0.25}).fitBounds([[65.0,-21.0],[66.55,-14.6]]);
+    FLMAP=L.map('map-routes',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:!L.Browser.mobile,zoomSnap:0.25}).fitBounds([[65.0,-21.0],[66.55,-14.6]]);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Vegagerðin',maxZoom:13,className:'osm-gray'}).addTo(FLMAP);
     ['fl-cmp','fl-links','fl-ring','fl-st'].forEach(id=>document.getElementById(id).onchange=renderRoutes);
     document.querySelectorAll('#fl-route button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{ try{ renderLdSites(); renderLdSearch(); }catch(e){ console.error(e); } },0)));
@@ -1641,7 +1711,7 @@ function renderSiteMap(){
       return {...o,cur,n:have.length,chg:both.length>=6&&c0?c1/c0-1:null,co:CO[o.name]}; }).filter(o=>o.n>0);
   const shown=pts.filter(o=>o.co&&(SMAP_V==='all'||o.north));
   const miss=pts.filter(o=>!o.co&&(SMAP_V==='all'||o.north)).map(o=>o.name);
-  if(!SMAP){ SMAP=L.map('map-sites',{scrollWheelZoom:false,zoomSnap:0.25});
+  if(!SMAP){ SMAP=L.map('map-sites',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:!L.Browser.mobile,zoomSnap:0.25});
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Ferðamálastofa',maxZoom:13,className:'osm-gray'}).addTo(SMAP); }
   if(SLAYER) SLAYER.remove(); SLAYER=L.layerGroup().addTo(SMAP);
   const mx=Math.max(1,...shown.map(o=>o.cur)); const R=v=>4+Math.sqrt(v/mx)*30;
@@ -2057,7 +2127,7 @@ async function renderFramkv(){
   const sel=document.getElementById('f-fs-from');
   if(!sel.options.length){ [[2012,'Öll ár (2012–2026)'],[2019,'Frá 2019'],[2023,'Síðustu 4 ár (2023–2026)'],[2026,'Aðeins 2026']].forEach(([v,t])=>sel.add(new Option(t,v))); sel.onchange=renderFramkv; }
   const from=+sel.value;
-  if(!FSMAP){ FSMAP=L.map('map-fs',{scrollWheelZoom:false,zoomSnap:0.25}).fitBounds([[64.9,-21.2],[66.6,-14.6]]);
+  if(!FSMAP){ FSMAP=L.map('map-fs',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:!L.Browser.mobile,zoomSnap:0.25}).fitBounds([[64.9,-21.2],[66.6,-14.6]]);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Ferðamálastofa · LMÍ',maxZoom:13,className:'osm-gray'}).addTo(FSMAP); }
   const firstFs=!FSLAYER; if(FSLAYER) FSLAYER.remove(); FSLAYER=L.layerGroup().addTo(FSMAP);
   const P=FS.projects.filter(p=>p.north&&p.ar>=from);
@@ -2819,6 +2889,7 @@ function renderFindings(view){
     <ul>${list.map(i=>`<li class="${i.tone}">${i.tone==='pos'?'▲ ':i.tone==='neg'?'▼ ':''}${esc(i.text)}<span class="tags">${i.aud.map(a=>`<span>${AUDN[a]}</span>`).join('')}</span>${i.page?` <a href="#${i.page}" style="font-size:12px">${PAGEN[i.page]||''} →</a>`:''}${i.act?`<span class="act"><b>Til umræðu (túlkun, ekki gögn):</b> ${esc(i.act)}</span>`:''}</li>`).join('')||'<li>Engin niðurstaða fyrir þennan markhóp á þessari síðu.</li>'}</ul>
     <div class="kfn">Reiknað sjálfkrafa úr nýjustu gögnum. ▲ = jákvæð þróun, ▼ = neikvæð eða áhætta. Línur merktar „Til umræðu“ eru túlkun til að ræða, ekki niðurstöður úr gögnunum; fylgni segir ekki til um orsök.</div>`;
   box.querySelectorAll('.aud button').forEach(b=>b.onclick=()=>{ AUD=b.dataset.a; try{ localStorage.setItem('nit_aud',AUD); }catch(e){} renderFindings(view); });
+  const ul=box.querySelector('ul'); if(ul&&list.length>3){ const mb=document.createElement('button'); mb.type='button'; mb.className='more'; mb.textContent=`Sýna allar niðurstöður (${list.length})`; mb.onclick=()=>{ ul.classList.add('all'); mb.remove(); }; ul.after(mb); }
 }
 // Hvaða síur virka á hverri síðu (g=svæði, n=þjóðerni, y=ár, f=frá) og skýring á hinum
 const FILT={
@@ -2847,7 +2918,7 @@ function route(){
   const v=(location.hash||'#yfirlit').slice(1).split('?')[0]; const view=VIEWS[v]?v:'yfirlit';
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+view));
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+view));
-  applyFilterScope(view); VIEWS[view](); try{ renderFindings(view); }catch(e){ console.error('findings',e); } setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),0);
+  applyFilterScope(view); VIEWS[view](); try{ renderFindings(view); }catch(e){ console.error('findings',e); } try{ mobAfterRoute(view); }catch(e){} setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),0);
 }
 function syncUrl(){ try{ const q=new URLSearchParams({geo:S.geo,nat:S.nat,ar:S.year,fra:S.from}); history.replaceState(null,'',location.pathname+'?'+q+location.hash); }catch(e){} }
 
@@ -2869,6 +2940,21 @@ fetch('data/dashboard.json',{cache:'no-cache'}).then(r=>{ NIT_SRC={offline:r.hea
   route();
 }).catch(e=>{ document.querySelector('main').innerHTML='<div class="note warn">Gat ekki hlaðið gögnum (data/dashboard.json): '+e+'</div>'; });
 
+
+/* ---- Sími: efnisstika, síur og leiðsögn ---- */
+const PHONE=matchMedia('(max-width:980px)');
+function mobNav(open){ const n=document.getElementById('nav'), b=document.querySelector('.menu'); const o=n.classList.toggle('open',open===undefined?!n.classList.contains('open'):open); b.setAttribute('aria-expanded',o); document.body.style.overflow=o&&PHONE.matches?'hidden':''; }
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{ if(PHONE.matches){ mobNav(false); setTimeout(()=>window.scrollTo(0,0),0); } }));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') mobNav(false); });
+function mobAfterRoute(view){
+  const a=document.querySelector(`#nav a:not(.brand)[href="#${view}"]`); const mp=document.getElementById('menu-page'); if(mp&&a) mp.textContent=a.textContent;
+  const f=FILT[view]||{on:'gnyf'}, parts=[];
+  const geoN={nordurland:'Norðurland',ne:'Norðurland eystra',nv:'Norðurland vestra'}, natN={'Alls':'Allir','Útlendingar':'Erlendir','Ísland':'Íslendingar'};
+  if(f.on.includes('g')) parts.push(geoN[S.geo]||S.geo); if(f.on.includes('n')) parts.push(natN[S.nat]||S.nat);
+  if(f.on.includes('y')) parts.push(S.year); if(f.on.includes('f')) parts.push('frá '+S.from);
+  const fl=document.querySelector('.filters'); fl.classList.toggle('nofilt',!parts.length);
+  document.getElementById('f-sum').textContent=parts.join(' · ');
+}
 /* ---- Forrit: uppsetning og vinnsla án nettengingar (sjá sw.js) ---- */
 let NIT_SRC={offline:false,fetched:null}, NIT_PROMPT=null;
 function fmtWhen(iso){ const d=new Date(iso); if(isNaN(d)) return iso; const z=n=>String(n).padStart(2,'0'); return `${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()} kl. ${z(d.getHours())}:${z(d.getMinutes())}`; }
