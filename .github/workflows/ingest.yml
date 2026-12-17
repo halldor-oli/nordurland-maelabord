@@ -69,6 +69,7 @@ jobs:
 
       - name: Vista nýjar frumskrár
         run: |
+          git config user.name innsofnun; git config user.email actions@github.com
           git add data/inbox data/manual
           if ! git diff --cached --quiet; then
             git -c user.name="innsofnun" -c user.email="actions@github.com" commit -qm "Nýjar frumskrár $(date -u +%F)"
