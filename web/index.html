@@ -11,6 +11,9 @@ try{ if(localStorage.getItem('nit_gate')!=='f5eace5449bed1a0817138926b40ce178bf1
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://cdnjs.cloudflare.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#40347E">
+<link rel="apple-touch-icon" href="app/ikon-apple-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23F2632C%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -219,6 +222,7 @@ footer{padding:24px 44px;text-align:left}
  .menu{display:block;position:sticky;top:0;z-index:40;width:100%;border:0;border-radius:0;background:var(--brand-purple);color:#fff;padding:12px 20px;text-align:left;font-weight:700}
  main{padding:20px 18px 60px}.filters{margin-top:0}.ribbon-wrap{grid-template-columns:1fr}.lede{font-size:26px}}
 @media (prefers-reduced-motion:reduce){.rail{transition:none}}
+.appst{font-weight:700}.appst.on{color:#008541}.appst.off{color:#a06a00}.appinst{margin-left:8px;font:inherit;font-size:12px;border:1px solid var(--brand-purple);background:#fff;color:var(--brand-purple);border-radius:999px;padding:2px 10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2847,7 +2851,7 @@ function route(){
 }
 function syncUrl(){ try{ const q=new URLSearchParams({geo:S.geo,nat:S.nat,ar:S.year,fra:S.from}); history.replaceState(null,'',location.pathname+'?'+q+location.hash); }catch(e){} }
 
-fetch('data/dashboard.json',{cache:'no-cache'}).then(r=>r.json()).then(json=>{
+fetch('data/dashboard.json',{cache:'no-cache'}).then(r=>{ NIT_SRC={offline:r.headers.get('x-nit-offline')==='1', fetched:r.headers.get('x-nit-fetched')}; return r.json(); }).then(json=>{
   D=json; prep();
   const q=new URLSearchParams(location.search);
   const allYears=yearsOf(NM['nordurland|Alls']).filter(y=>yearSum(NM['nordurland|Alls'],y)!=null);
@@ -2860,10 +2864,33 @@ fetch('data/dashboard.json',{cache:'no-cache'}).then(r=>r.json()).then(json=>{
   ff.onchange=()=>{S.from=+ff.value; syncUrl(); route();};
   document.getElementById('f-geo').onchange=e=>{S.geo=e.target.value; syncUrl(); route();};
   document.querySelectorAll('#f-nat button').forEach(b=>b.onclick=()=>{S.nat=b.dataset.v; document.querySelectorAll('#f-nat button').forEach(x=>x.classList.toggle('on',x===b)); syncUrl(); route();});
-  document.getElementById('gen').textContent='Gögn uppfærð '+D.generated_at.slice(0,10);
+  appStatus();
   setFoot(); window.addEventListener('hashchange',route); window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));
   route();
 }).catch(e=>{ document.querySelector('main').innerHTML='<div class="note warn">Gat ekki hlaðið gögnum (data/dashboard.json): '+e+'</div>'; });
+
+/* ---- Forrit: uppsetning og vinnsla án nettengingar (sjá sw.js) ---- */
+let NIT_SRC={offline:false,fetched:null}, NIT_PROMPT=null;
+function fmtWhen(iso){ const d=new Date(iso); if(isNaN(d)) return iso; const z=n=>String(n).padStart(2,'0'); return `${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()} kl. ${z(d.getHours())}:${z(d.getMinutes())}`; }
+function appStatus(){
+  const el=document.getElementById('gen'); if(!el||!D) return;
+  const upd='Gögn uppfærð '+D.generated_at.slice(0,10);
+  const off=NIT_SRC.offline||!navigator.onLine;
+  el.innerHTML = off
+    ? `<span class="appst off">● Án nettengingar</span> ${upd} · vistað afrit${NIT_SRC.fetched?' sótt '+fmtWhen(NIT_SRC.fetched):''}${navigator.onLine?' · <a href="#" id="app-reload">Sækja nýjustu gögn</a>':''}`
+    : `<span class="appst on">● Tengt</span> ${upd}`;
+  const rl=document.getElementById('app-reload'); if(rl) rl.onclick=e=>{ e.preventDefault(); location.reload(); };
+  if(NIT_PROMPT){ const b=document.createElement('button'); b.className='appinst'; b.textContent='Setja upp sem forrit'; b.onclick=async()=>{ NIT_PROMPT.prompt(); await NIT_PROMPT.userChoice; NIT_PROMPT=null; appStatus(); }; el.append(' ',b); }
+}
+window.addEventListener('online',appStatus); window.addEventListener('offline',appStatus);
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); NIT_PROMPT=e; appStatus(); });
+window.addEventListener('appinstalled',()=>{ NIT_PROMPT=null; appStatus(); });
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(reg=>{
+    // Sækir líka kort og önnur gögn sem aðeins hlaðast á undirsíðum, svo þau séu til án nettengingar.
+    if(navigator.onLine && reg.active) reg.active.postMessage({type:'refresh'});
+  }).catch(e=>console.warn('Þjónustuþráður',e));
+}
 </script>
 </body>
 </html>

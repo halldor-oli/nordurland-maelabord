@@ -117,3 +117,16 @@ næsta keyrsla þáttar hana og varar við ef sniðið breytist.
 Sjá skjalið „Áfangi 1: Gagnakortlagning og högun“ (ákvarðanaskrá D1–D9). D9: fyrsta útgáfa mælaborðs
 er kyrrstæð síða (ECharts) sem les JSON-útflutning í stað Next.js-forrits – enginn þjónn, enginn
 rekstrarkostnaður, sama gagnasnið nýtist síðar í Next.js/FastAPI ef þörf krefur.
+
+## Forrit á tölvu (virkar án nettengingar)
+
+Mælaborðið er líka uppsetjanlegt forrit (PWA). Opnið síðuna í Edge eða Chrome og veljið
+„Setja upp sem forrit“ (hnappur efst á síðunni, eða tákn í vistfangastikunni). Forritið fær
+eigið tákn í upphafsvalmynd og á skjáborði og opnast í eigin glugga.
+
+- Þegar forritið er opnað sækir það nýjustu síðu og gögn (`data/*.json`), líka kort og
+  undirsíður, og geymir í skyndiminni tölvunnar.
+- Án nettengingar sýnir það síðustu gögn sem sótt voru og segir hvenær þau voru sótt.
+- Kortaflísar (OpenStreetMap) eru aðeins geymdar ef þær hafa sést áður.
+- Gögnin sjálf uppfærast í verkferlinu `innsofnun` (daglega 06:17 UTC); forritið sækir það sem þar er birt.
+- Kóði: `web/sw.js` (þjónustuþráður), `web/manifest.webmanifest`, tákn í `web/app/`.
