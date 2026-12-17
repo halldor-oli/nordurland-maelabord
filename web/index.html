@@ -61,6 +61,10 @@ h2{font-size:20px;margin:6px 0 4px;color:var(--brand-purple)}
 .foot{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;color:var(--ink3);margin-top:6px;flex-wrap:wrap}
 .foot a{color:var(--ink3)}
 .foot button{font-size:12px;padding:3px 8px}
+.foot .fh{font-size:12px;padding:0;border:0;background:none;color:var(--ink2);text-decoration:underline dotted;cursor:pointer;font-family:inherit}
+.foot .fh:hover{color:var(--ink)}
+.filters label.flash{animation:fhflash 2.2s ease}
+@keyframes fhflash{0%,60%{box-shadow:0 0 0 3px #F2632C;border-radius:6px}100%{box-shadow:0 0 0 0 transparent}}
 .kpi .label{font-size:12px;color:var(--ink2);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
 .kpi .val{font-size:30px;font-weight:800;color:var(--brand-purple);margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .kpi .delta{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
@@ -775,13 +779,13 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
 <script>
 const C = {s1:'#5B4BA8', s2:'#F2632C', s3:'#0072A9', s4:'#008541', ctx:'#878787', ink:'#1d1b2b', ink2:'#55536a', ink3:'#86849a', line:'#e6e4ee', purple:'#40347E'};
 const SRC = {
-  'SAM01601':['Hagstofa – SAM01601','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__Gisting__3_allartegundirgististada/SAM01601.px/'],
-  'SAM01603':['Hagstofa – SAM01603','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__Gisting__3_allartegundirgististada/SAM01603.px/'],
-  'SAM01102':['Hagstofa – SAM01102','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__Gisting__1_hotelgistiheimili/SAM01102.px/'],
-  'SAM01104':['Hagstofa – SAM01104','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__Gisting__1_hotelgistiheimili/SAM01104.px/'],
-  'SAM01602':['Hagstofa – SAM01602','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__Gisting__3_allartegundirgististada/SAM01602.px/'],
-  'MAN02005':['Hagstofa – MAN02005','https://px.hagstofa.is/pxis/pxweb/is/Ibuar/Ibuar__mannfjoldi__2_byggdir__sveitarfelog/MAN02005.px/'],
-  'TEK02004':['Hagstofa – TEK02004','https://px.hagstofa.is/pxis/pxweb/is/Samfelag/Samfelag__launogtekjur__3_tekjur__0_stadgreidsla/TEK02004.px/'],
+  'SAM01601':['Hagstofa – SAM01601: Gistinætur og gestakomur á öllum tegundum skráðra gististaða','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__Gisting__3_allartegundirgististada/SAM01601.px/'],
+  'SAM01603':['Hagstofa – SAM01603: Gistinætur og gestakomur á öllum tegundum gististaða eftir sveitarfélögum','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__Gisting__3_allartegundirgististada/SAM01603.px/'],
+  'SAM01102':['Hagstofa – SAM01102: Gistinætur á hótelum','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__Gisting__1_hotelgistiheimili/SAM01102.px/'],
+  'SAM01104':['Hagstofa – SAM01104: Nýting herbergja og rúma á hótelum','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__Gisting__1_hotelgistiheimili/SAM01104.px/'],
+  'SAM01602':['Hagstofa – SAM01602: Framboð gistirýmis á öllum tegundum gistingar','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__Gisting__3_allartegundirgististada/SAM01602.px/'],
+  'MAN02005':['Hagstofa – MAN02005: Mannfjöldi eftir kyni, aldri og sveitarfélögum','https://px.hagstofa.is/pxis/pxweb/is/Ibuar/Ibuar__mannfjoldi__2_byggdir__sveitarfelog/MAN02005.px/'],
+  'TEK02004':['Hagstofa – TEK02004: Staðgreiðsluskyldar launagreiðslur eftir atvinnugreinahópum og búsetu','https://px.hagstofa.is/pxis/pxweb/is/Samfelag/Samfelag__launogtekjur__3_tekjur__0_stadgreidsla/TEK02004.px/'],
   'isavia.annual':['Isavia – Flugtölur (ársyfirlit)','https://www.innanlandsflugvellir.is/media/1/flugtolur-2025-newlook.islenska.pdf'],
   'isavia.monthly':['Isavia – mánaðarskýrslur','https://www.innanlandsflugvellir.is/'],
   'vegagerdin.umferdvika':['Vegagerðin – umferðarteljarar (WFS)','https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/umferdateljarar'],
@@ -789,8 +793,8 @@ const SRC = {
   'vegagerdin.lykilteljarar':['Vegagerðin – umferð á Hringvegi (lykilteljarar)','https://www.vegagerdin.is/media/2024/06/hringvegur-2026_netid.pdf'],
   'dokk.calls':['DOKK – bókunarkerfi hafna','https://portal.dokk.com/embed/calendar'],
   'rmf.beint_akureyri_2025':['RMF – Beint frá Akureyri (2025)','https://www.rmf.is/static/research/files/beint_fra_akureyri.pdf'],
-  'hagstofa.tsa':['Hagstofa – ferðaþjónustureikningar (SAM08002, SAM08008, SAM08010)','https://px.hagstofa.is/pxis/pxweb/is/Efnahagur/Efnahagur__thjodhagsreikningar__ferdathjonustureikningar__ferdathjonustureikningar/'],
-  'SAM08050':['Hagstofa – SAM08050 (VSK-velta)','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__ferdaidnadurhagvisar/SAM08050.px/'],
+  'hagstofa.tsa':['Hagstofa – ferðaþjónustureikningar: SAM08002 Neysla í ferðaþjónustu eftir atvinnugreinum; SAM08008 Helstu niðurstöður ferðaþjónustureikninga; SAM08010 Vinnuafl í ferðaþjónustu','https://px.hagstofa.is/pxis/pxweb/is/Efnahagur/Efnahagur__thjodhagsreikningar__ferdathjonustureikningar__ferdathjonustureikningar/'],
+  'SAM08050':['Hagstofa – SAM08050: VSK-velta í einkennandi atvinnugreinum ferðaþjónustu','https://px.hagstofa.is/pxis/pxweb/is/Atvinnuvegir/Atvinnuvegir__ferdathjonusta__ferdaidnadurhagvisar/SAM08050.px/'],
   'gsc':['Google Search Console – northiceland.is (Windsor.ai)','https://search.google.com/search-console'],
   'meta':['Meta-auglýsingar Markaðsstofu Norðurlands (Windsor.ai)','https://adsmanager.facebook.com/'],
   'islandsstofa.markhopar':['Íslandsstofa – Target Group Analysis for Iceland Tourism 2022','https://travel-trade.cdn.prismic.io/travel-trade/6f62a764-dbd8-4eef-8694-d236431d6eec_Target+Groups+Analysis+for+Iceland+Tourism+2022.pdf'],
@@ -862,7 +866,13 @@ function monthsBetween(a,b){ const out=[]; let [y,m]=a.split('-').map(Number); c
 function rolling12(series){ const ks=Object.keys(series).sort(); const ms=monthsBetween(ks[0],ks[ks.length-1]); const out=[]; for(let i=0;i<ms.length;i++){ if(i<11){out.push([ms[i],null]);continue;} let s=0,ok=true; for(let j=i-11;j<=i;j++){const o=series[ms[j]]; if(!o||o.v==null){ok=false;break;} s+=o.v;} out.push([ms[i],ok?s:null]); } return out; }
 const lastFullYear = series => { const ys=yearsOf(series).reverse(); return ys.find(y=>yearSum(series,y)!=null); };
 
-function setFoot(){ document.querySelectorAll('.foot[data-src]').forEach(el=>{ const keys=el.dataset.src.split(' + '); const links=keys.map(k=>SRC[k]?`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`:k).join(' · '); el.innerHTML=`<span>Heimild: ${links}</span>`+(EMBED?'':`<button data-csv="${el.previousElementSibling.id}">Sækja CSV</button>`); }); }
+// Hvaða síur í síustikunni breyta hverri mynd/töflu – mælt í vafra (hver sía breytt ein og sér), lykill = fyrsta id í kortinu
+const FOOT_F={'q-comp-total':'ny','ch-comp-idx':'n','ch-comp-los':'ny','ch-comp-winter':'y','ch-comp-foreign':'y','h-comp-tbl':'y','ch-ribbon':'gy','ch-r12':'gf','ch-share':'gf','ch-monthly':'gnf','ch-index':'gnf','ch-hotel':'n','ch-occ':'f','ch-supply':'gf','ch-markets':'y','q-heat':'gnf','ch-summer':'gnf','ch-winter':'gnf','q-mun':'gny','ch-percap':'gny','tbl-mun':'gny','f-mun':'gny','ch-aey-year':'f','ch-aey-intl':'f','ch-earners':'gf','ch-wageshare':'gf','q-wagemun':'g'};
+const FH_NM={g:'Svæði',n:'Íslendingar/erlendir',y:'Ár',f:'Frá ári'}, FH_ID={g:'f-geo',n:'f-nat',y:'f-year',f:'f-from'};
+function footHint(el){ const card=el.closest('.card')||el.parentElement; const id=card.querySelector('[id]')?.id; const f=FOOT_F[id]; if(!f) return ''; return ` <span class="fhint">· Stillanlegt í síustiku: ${[...f].map(k=>`<button type="button" class="fh" data-k="${k}">${FH_NM[k]}</button>`).join(', ')}</span>`; }
+function flashFilter(k){ const fl=document.querySelector('.filters'); if(PHONE.matches&&!fl.classList.contains('open')) document.getElementById('f-toggle').click(); window.scrollTo({top:0,behavior:'smooth'}); const lab=document.getElementById(FH_ID[k])?.closest('label'); if(lab){ lab.classList.remove('flash'); void lab.offsetWidth; lab.classList.add('flash'); setTimeout(()=>lab.classList.remove('flash'),2200); } }
+document.addEventListener('click',e=>{ const b=e.target.closest('.fh'); if(b) flashFilter(b.dataset.k); });
+function setFoot(){ document.querySelectorAll('.foot[data-src]').forEach(el=>{ const keys=el.dataset.src.split(' + '); const links=keys.map(k=>SRC[k]?`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`:k).join(' · '); el.innerHTML=`<span>Heimild: ${links}${footHint(el)}</span>`+(EMBED?'':`<button data-csv="${el.previousElementSibling.id}">Sækja CSV</button>`); }); }
 function csvFor(id){ const c=charts[id]; if(!c)return; const o=c.getOption(); const xs=(o.xAxis?.[0]?.data)||(o.yAxis?.[0]?.data)||[]; let csv='';
   if(o.series[0]?.type==='heatmap'){ csv='ar;manudur;gildi\n'+o.series[0].data.map(d=>`${o.yAxis[0].data[d[1]]};${o.xAxis[0].data[d[0]]};${d[2]??''}`).join('\n'); }
   else { csv=['flokkur',...o.series.map(s=>s.name)].join(';')+'\n'; const n=Math.max(...o.series.map(s=>s.data.length)); for(let i=0;i<n;i++){ const row=o.series.map(s=>{const d=s.data[i]; const v=Array.isArray(d)?d[1]:(d&&typeof d==='object'?d.value:d); return v==null?'':String(v).replace('.',',');}); const x=xs[i]??(Array.isArray(o.series[0].data[i])?o.series[0].data[i][0]:i); csv+=[x,...row].join(';')+'\n'; } }
@@ -1567,7 +1577,7 @@ function renderCalc(){
   document.getElementById('calc-pub-note').innerHTML=`<b>Sundurliðun (öll útgjöld):</b> virðisaukaskattur ${mk(P1.vsk)}, gistináttaskattur ${mk(P1.gnt)}, tekjuskattur ríkis af launum ${mk(P1.tsk)}, tryggingagjald ${mk(P1.tryg)} – allt til ríkis; útsvar af launum ${mk(P1.utsv)} til sveitarfélaga. `+
     `Laun í ferðaþjónustu eru metin sem ${fmt(CALC.wage,1)}% af veltu án VSK (${mk(P1.w)}). Skattar af launum eru reiknaðir á meðallaun ${SK?.laun?fmt(SK.laun.medallaun_manadar)+' kr. á mánuði ('+SK.laun.ar+')':''} með staðgreiðslu 2026: útsvar ${fmt(L.virkt_utsvar*100,2)}%, tekjuskattur ríkis að frádregnum persónuafslætti ${fmt(L.virkur_tekjuskattur_rikis*100,1)}%, tryggingagjald ${fmt(tg*100,2)}%. `+
     `Útsvar rennur til sveitarfélagsins þar sem launþeginn býr, sem er ekki endilega á Norðurlandi. ${esc(SK?.ekki_med||'')} `+
-    `Heimildir: <a href="${SK?.vsk?.heimild_url||'#'}" target="_blank" rel="noopener">VSK í ferðaþjónustu</a> · <a href="${SK?.gistinattaskattur?.heimild_url||'#'}" target="_blank" rel="noopener">gistináttaskattur</a> · <a href="${SK?.stadgreidsla?.heimild_url||'#'}" target="_blank" rel="noopener">staðgreiðsla 2026</a> · Hagstofa TEK02004 og SAM08050.`;
+    `Heimildir: <a href="${SK?.vsk?.heimild_url||'#'}" target="_blank" rel="noopener">VSK í ferðaþjónustu</a> · <a href="${SK?.gistinattaskattur?.heimild_url||'#'}" target="_blank" rel="noopener">gistináttaskattur</a> · <a href="${SK?.stadgreidsla?.heimild_url||'#'}" target="_blank" rel="noopener">staðgreiðsla 2026</a> · Hagstofa TEK02004 (Staðgreiðsluskyldar launagreiðslur eftir atvinnugreinahópum og búsetu) og SAM08050 (VSK-velta í einkennandi atvinnugreinum ferðaþjónustu).`;
   document.getElementById('calc-note').innerHTML=`Reikniregla: gestir = farþegar × hlutur koma × hlutur erlendra; gistinætur = gestir × nætur; útgjöld = gistinætur × sólarhringsútgjöld. Sólarhringsútgjöldin í könnuninni ná yfir alla dvölina á Íslandi (5,2 nætur), en 88% gesta dvöldu eingöngu á Norðurlandi. Könnunin var gerð að vetri; sumargestir geta hagað sér öðruvísi. Útgjöldin eru á verðlagi febrúar 2025.`;
 }
 
@@ -1590,7 +1600,7 @@ function renderBenchmarks(f,yH){
     tr.map(r=>`<tr title="${r.note}"><td>${r.year}</td><td class="n">${fmt(r.forecast/1e6,2)} m.</td><td class="n">${fmt(r.actual/1e6,2)} m.${r.year>=2026?'*':''}</td><td class="n">${pct(r.forecast/r.actual-1)}</td></tr>`).join('')+'</tbody>';
   const E=B.etc;
   document.getElementById('etc-note').innerHTML=`* áætlun Isavia. <b>Evrópa (ETC):</b> jan.–maí 2026 fjölgaði komum um ${pct(E.q2_2026.europe_arrivals_ytd)} og gistinóttum um ${pct(E.q2_2026.europe_nights_ytd)}; í Norður-Evrópu um ${pct(E.q2_2026.northern_europe_arrivals_ytd)} og ${pct(E.q2_2026.northern_europe_nights_ytd)}. Sumarið 2026 jukust gistinætur í Norður-Evrópu um ${pct(E.q3_2026.northern_europe_nights_summer)}. Horfur: ${E.q3_2026.outlook}`;
-  document.getElementById('bm-src').innerHTML=`Heimildir: <a href="${B.isavia.url}" target="_blank" rel="noopener">Isavia – farþegaspá KEF 2027</a> · <a href="${E.q2_2026.url}" target="_blank" rel="noopener">ETC Q2/2026</a> · <a href="${E.q3_2026.url}" target="_blank" rel="noopener">ETC Q3/2026</a> · Hagstofa SAM01102, SAM02001`;
+  document.getElementById('bm-src').innerHTML=`Heimildir: <a href="${B.isavia.url}" target="_blank" rel="noopener">Isavia – farþegaspá KEF 2027</a> · <a href="${E.q2_2026.url}" target="_blank" rel="noopener">ETC Q2/2026</a> · <a href="${E.q3_2026.url}" target="_blank" rel="noopener">ETC Q3/2026</a> · Hagstofa SAM01102 (Gistinætur á hótelum), SAM02001 (Farþegar um Keflavíkurflugvöll eftir ríkisfangi og mánuðum)`;
 }
 
 function renderSpa(){
@@ -2902,7 +2912,7 @@ const FILT={
   ferdamenn:{on:'',why:'Landamærarannsóknin nær aðeins til erlendra ferðamanna á landinu öllu; vefgögn eru eftir löndum gesta.'},
   flug:{on:'f',why:'Flugtölur eru eftir flugvöllum, ekki landshlutum eða þjóðerni.'},
   leidir:{on:'',why:'Leiðirnar hafa sín eigin val (leið, mæling, samanburður).'},
-  umferd:{on:'f',why:'Umferðartölur eru ökutæki, án þjóðernis; kortið hefur sitt eigið samanburðarval.'},
+  umferd:{on:'',why:'Umferðartölur eru ökutæki, án þjóðernis; myndirnar og kortið hafa sín eigin val (mæling, samanburðarár, teljari).'},
   hafnir:{on:'',why:'Skipakomur eru eftir höfnum; tölur ná aðeins frá 2023.'},
   efnahagur:{on:'gf',why:'Þjóðerni á ekki við um efnahagstölur.'},
   samkeppni:{on:'ny',why:'Svæði: síðan ber Norðurland í heild saman við aðra; þjóðerni stýrir gistináttamyndum og dvalarlengd.'},
