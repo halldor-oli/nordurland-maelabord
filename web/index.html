@@ -83,6 +83,23 @@ tbody tr:hover{background:#faf9fd}
 footer{color:var(--ink3);font-size:12px;text-align:center;padding:20px}
 .assume{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:6px 0 14px}
 .assume input[type=range]{width:260px;accent-color:#40347E}
+/* Stefna */
+.sg-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.sg-mini{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.sg-mini:hover{border-color:var(--brand-purple)}
+.sg-mini .num,.sgoal h3 .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-purple);color:#fff;font-size:12px;font-weight:800;grid-row:span 3}
+.sg-mini .t{font-weight:700;font-size:14px;line-height:1.25}.sg-mini .k{font-size:12px;color:var(--ink3)}
+.sgoal h3{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:10px}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.sks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sk{background:#f6f5fb;border-radius:10px;padding:10px 12px}
+.sk .l{font-size:12px;color:var(--ink2);font-weight:700}.sk .v{font-size:24px;font-weight:800;color:var(--brand-purple);margin:3px 0;font-variant-numeric:tabular-nums}
+.sk .d{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}.sk .n{font-size:12px;color:var(--ink3);margin-top:4px}
+.sd{font-weight:700;white-space:nowrap}.sd.up{color:#008541}.sd.down{color:#c62828}.sd.flat{color:var(--ink2)}
+.sgoal .gap{margin-top:12px;background:#fff7ef;border-left:3px solid var(--brand-orange);border-radius:6px;padding:10px 14px;font-size:13.5px;color:var(--ink2)}
+.sgoal .gap ul{margin:6px 0 0;padding-left:18px}.sgoal .gap li{margin-bottom:3px}
+@media(max-width:980px){.sgrid{grid-template-columns:1fr}.sks{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.sks{grid-template-columns:1fr}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .kpis .k{background:#f6f5fb;border-radius:10px;padding:12px 14px}.kpis .k .l{font-size:12px;color:#55536a;text-transform:uppercase;letter-spacing:.04em}
 .kpis .k .v{font-size:26px;font-weight:700;color:#40347E;margin:4px 0}.kpis .k .s{font-size:13px;color:#55536a}
@@ -322,7 +339,7 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
 <nav id="nav" class="rail" aria-label="Efnisyfirlit">
   <a class="brand" href="#yfirlit" aria-label="Markaðsstofa Norðurlands – forsíða"><img src="merki.png" alt="" width="64" height="72"><b>Ferðaþjónusta á Norðurlandi<span>Markaðsstofa Norðurlands</span><em class="wip">(Í vinnslu)</em></b></a>
   <h2>Hvernig gengur?</h2>
-  <a href="#yfirlit">Staðan</a><a href="#arstidir">Árstíðir</a><a href="#spa">Spá</a>
+  <a href="#yfirlit">Staðan</a><a href="#stefna">Stefnan mæld</a><a href="#arstidir">Árstíðir</a><a href="#spa">Spá</a>
   <h2>Hverjir koma?</h2>
   <a href="#ferdamenn">Ferðamenn og markhópar</a><a href="#markadssetning">Leit og auglýsingar</a><a href="#efni">Gervigreind og efni</a><a href="#samkeppni">Samanburður</a>
   <h2>Hvar eru þeir?</h2>
@@ -360,6 +377,14 @@ if(document.documentElement.classList.contains('locked')) setTimeout(()=>inp.foc
       <div class="card c8"><h3>Gistinætur – rúllandi 12 mánaða samtala</h3><p class="q">Er ferðaþjónusta á svæðinu að vaxa? Hver punktur er samtala síðustu 12 mánaða.</p><div class="chart" id="ch-r12"></div><div class="foot" data-src="SAM01601"></div></div>
       <div class="card c4"><h3>Hlutdeild Norðurlands af gistinóttum á Íslandi</h3><p class="q">Er hlutdeildin að aukast?</p><div class="chart" id="ch-share"></div><div class="foot" data-src="SAM01601"></div></div>
     </div>
+  </section>
+  <!-- STEFNA -->
+  <section class="view" id="v-stefna">
+    <p class="lede">Langtímastefna ferðaþjónustu á Norðurlandi, mæld.</p>
+    <p class="lead">Hvert markmið hefur mælikvarða sem byggja á sömu gögnum og birtast annars staðar í mælaborðinu. Örin sýnir breytingu frá fyrra ári; til hliðar er staðan miðað við 2019, síðasta ár fyrir faraldur. Undir hverju markmiði stendur hvaða gögn vantar til að mæla það betur og setja betri KPI.</p>
+    <div class="sg-head" id="st-head"></div>
+    <div class="grid" id="st-goals" style="margin-top:16px"></div>
+    <div class="note" style="margin-top:16px">Breyting er sýnd sem ▲ (aukning), ▼ (samdráttur) eða ► (innan við ±0,5%). Fyrir öll markmiðin er aukning í rétta átt. Hlutföll eru borin saman í prósentustigum (pr.st.). Fjárhæðir eru á nafnvirði.</div>
   </section>
 
   <!-- FERÐAMANNALEIÐIR -->
@@ -872,7 +897,7 @@ const FH_NM={g:'Svæði',n:'Íslendingar/erlendir',y:'Ár',f:'Frá ári'}, FH_ID
 function footHint(el){ const card=el.closest('.card')||el.parentElement; const id=card.querySelector('[id]')?.id; const f=FOOT_F[id]; if(!f) return ''; return ` <span class="fhint">· Stillanlegt í síustiku: ${[...f].map(k=>`<button type="button" class="fh" data-k="${k}">${FH_NM[k]}</button>`).join(', ')}</span>`; }
 function flashFilter(k){ const fl=document.querySelector('.filters'); if(PHONE.matches&&!fl.classList.contains('open')) document.getElementById('f-toggle').click(); window.scrollTo({top:0,behavior:'smooth'}); const lab=document.getElementById(FH_ID[k])?.closest('label'); if(lab){ lab.classList.remove('flash'); void lab.offsetWidth; lab.classList.add('flash'); setTimeout(()=>lab.classList.remove('flash'),2200); } }
 document.addEventListener('click',e=>{ const b=e.target.closest('.fh'); if(b) flashFilter(b.dataset.k); });
-function setFoot(){ document.querySelectorAll('.foot[data-src]').forEach(el=>{ const keys=el.dataset.src.split(' + '); const links=keys.map(k=>SRC[k]?`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`:k).join(' · '); el.innerHTML=`<span>Heimild: ${links}${footHint(el)}</span>`+(EMBED?'':`<button data-csv="${el.previousElementSibling.id}">Sækja CSV</button>`); }); }
+function setFoot(){ document.querySelectorAll('.foot[data-src]').forEach(el=>{ const keys=el.dataset.src.split(' + '); const links=keys.map(k=>SRC[k]?`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`:k).join(' · '); el.innerHTML=`<span>Heimild: ${links}${footHint(el)}</span>`+(EMBED||!el.previousElementSibling?.id?'':`<button data-csv="${el.previousElementSibling.id}">Sækja CSV</button>`); }); }
 function csvFor(id){ const c=charts[id]; if(!c)return; const o=c.getOption(); const xs=(o.xAxis?.[0]?.data)||(o.yAxis?.[0]?.data)||[]; let csv='';
   if(o.series[0]?.type==='heatmap'){ csv='ar;manudur;gildi\n'+o.series[0].data.map(d=>`${o.yAxis[0].data[d[1]]};${o.xAxis[0].data[d[0]]};${d[2]??''}`).join('\n'); }
   else { csv=['flokkur',...o.series.map(s=>s.name)].join(';')+'\n'; const n=Math.max(...o.series.map(s=>s.data.length)); for(let i=0;i<n;i++){ const row=o.series.map(s=>{const d=s.data[i]; const v=Array.isArray(d)?d[1]:(d&&typeof d==='object'?d.value:d); return v==null?'':String(v).replace('.',',');}); const x=xs[i]??(Array.isArray(o.series[0].data[i])?o.series[0].data[i][0]:i); csv+=[x,...row].join(';')+'\n'; } }
@@ -2884,7 +2909,154 @@ function renderEfni(){
   document.getElementById('efni-src').innerHTML='<b>Heimildir:</b> '+E.sources.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(' · ')+'. Vefgögn: Google Analytics 4 fyrir nordurland.is (um Windsor.ai), líkleg vélmennaumferð tekin út.';
 }
 
-const VIEWS={ahrif:renderAhrif,markadssetning:renderMarkadssetning,leidir:renderLeidir,efni:renderEfni,ferdamenn:renderFerdamenn,samkeppni:renderSamkeppni,yfirlit:renderYfirlit,gisting:renderGisting,arstidir:renderArstidir,sveitarfelog:renderSveitarfelog,flug:renderFlug,umferd:renderUmferd,hafnir:renderHafnir,stadir:renderStadir,spa:renderSpa,efnahagur:renderEfnahagur,gogn:renderGogn};
+
+// --- STEFNA: mælanleg markmið langtímastefnu Markaðsstofu Norðurlands ---
+// Allir mælikvarðar eru reiknaðir úr sömu gögnum og aðrar síður nota (dashboard.json). Viðmið: fyrra ár og 2019 (fyrir faraldur).
+function renderStefna(){
+  const K=(y,m)=>`${y}-${String(m).padStart(2,'0')}`, WM=[1,2,3,4,10,11,12];
+  const N=NM['nordurland|Alls'], NF=NM['nordurland|Útlendingar'], NV=NM['nv|Alls'], NE=NM['ne|Alls'], IS=NM['is|Alls'];
+  const Y=lastFullYear(N);
+  const sumM=(ser,y,ms)=>{ let s=0; for(const m of ms){ const o=ser?.[K(y,m)]; if(!o||o.v==null) return null; s+=o.v; } return s; };
+  const offShare=(ser,y)=>{ const w=sumM(ser,y,WM), t=yearSum(ser,y); return w!=null&&t?w/t:null; };
+  const chg=(a,b)=>a!=null&&b?a/b-1:null;
+  // mælikvarði: [heiti, gildi(texti), breyting frá fyrra ári, breyting frá 2019, staða (m/p/e), skýring, eining fyrir breytingu ('%' eða 'pp')]
+  const P=v=>v==null?'–':fmt(v*100,1)+'%';
+  const dl=(v,unit)=>v==null||!isFinite(v)?'–':unit==='pp'?((v>0?'+':v<0?'−':'')+fmt(Math.abs(v*100),1)+' pr.st.'):pct(v);
+  const dir=v=>v==null||!isFinite(v)?'flat':v>0.005?'up':v<-0.005?'down':'flat';
+  const arrow={up:'▲',down:'▼',flat:'►'};
+
+  // 1. Fjölgun ferðamanna um allt Norðurland allt árið
+  const muns={}; MUNY.forEach(r=>{ if(r.measure!=='overnight_stays'||r.nationality!=='Alls')return; (muns[r.geo_id] ||= {})[r.y]=r.value; });
+  const MY=Math.max(...MUNY.map(r=>r.y)); const mList=Object.values(muns).filter(v=>v[MY]!=null&&v[MY-1]);
+  const mUp=mList.filter(v=>v[MY]>v[MY-1]).length;
+  const mUp19=Object.values(muns).filter(v=>v[MY]!=null&&v[2019]);
+  const nvS=y=>yearSum(NV,y)/yearSum(N,y);
+  // 2. Vetur
+  const occ=OCC['nordurland|room_occupancy']||{}, occI=OCC['is|room_occupancy']||{};
+  const occAvg=(o,y,ms)=>{ const v=ms.map(m=>o[K(y,m)]).filter(x=>x!=null); return v.length===ms.length?v.reduce((a,b)=>a+b,0)/v.length/100:null; };
+  const ann=(id,meas)=>{ const o={}; FL.filter(r=>r.dataset_id==='isavia.annual'&&r.geo_id===id&&r.measure===meas).forEach(r=>o[+r.p.slice(0,4)]=r.value); return o; };
+  const AEYi=ann('airport.AEY','international_passengers'), AEYd=ann('airport.AEY','domestic_passengers');
+  const aY=Math.max(...Object.keys(AEYi).map(Number));
+  const SEAT=D.nowcast?.flight_supply?.inbound_seats_by_season||{};
+  const vs=Object.keys(SEAT).filter(k=>k.startsWith('V')).sort(); const vNow=vs[vs.length-1], vPrev=vs[vs.length-2];
+  // 3. Störf
+  const T='Einkennandi greinar ferðaþjónustu';
+  const E=WAG[`nordurland|${T}|wage_earners`]||{}, WT=WAG[`nordurland|${T}|wages`]||{}, WA=WAG['nordurland|Alls|wages']||{}, EA=WAG['nordurland|Alls|wage_earners']||{};
+  const mv=(o,y)=>{ const v=[]; for(let m=1;m<=12;m++){ const x=o[K(y,m)]; if(x==null) return null; v.push(x); } return v; };
+  const avgY=(o,y)=>{ const v=mv(o,y); return v?v.reduce((a,b)=>a+b,0)/12:null; };
+  const sumY=(o,y)=>{ const v=mv(o,y); return v?v.reduce((a,b)=>a+b,0):null; };
+  const WY=[...new Set(Object.keys(E).map(k=>+k.slice(0,4)))].sort().reverse().find(y=>mv(E,y));
+  const even=y=>{ const v=mv(E,y); return v?Math.min(...v)/Math.max(...v):null; };
+  // 4. Innviðir – Framkvæmdasjóður
+  const FS={}; rows('fs_agg').forEach(r=>{ if(r.measure==='grant_amount') (FS[r.geo_id] ||= {})[r.y]=r.value; });
+  const fsY=Math.max(...Object.keys(FS.nordurland||{}).map(Number).filter(y=>y<=Y));
+  const fs3=(g,y)=>[y-2,y-1,y].reduce((a,x)=>a+(FS[g]?.[x]||0),0);
+  const nShare=y=>yearSum(N,y)/yearSum(IS,y);
+  // 5. Samgöngur – vetrar- og sumarumferð á vegum inn á Norðurland
+  const gate=(id,m)=>{ const o={}; GATES.filter(r=>r.geo_id===id&&r.measure===m).forEach(r=>o[r.y]=r.value); return o; };
+  const gIds=['gate.holtavorduheidi','gate.oxnadalsheidi','gate.holsfjoll'];
+  const gY=Math.max(...GATES.filter(r=>r.measure==='wdt'&&r.value!=null).map(r=>r.y));
+  const wsr=y=>{ let w=0,s=0; for(const id of gIds){ const a=gate(id,'wdt')[y], b=gate(id,'sdt')[y]; if(a==null||b==null) return null; w+=a; s+=b; } return w/s; };
+  const aadt=y=>{ let s=0; for(const id of gIds){ const a=gate(id,'aadt')[y]; if(a==null) return null; s+=a; } return s; };
+  // 6. Fjárfesting – gistirými
+  const SR={}; rows('supply').forEach(r=>{ if(r.geo_id!=='nordurland')return; const k=r.measure; (SR[k] ||= {})[r.p]=(SR[k][r.p]||0)+r.value; });
+  const supY=(m,y)=>{ const v=[]; for(let mm=1;mm<=12;mm++){ const x=SR[m]?.[K(y,mm)]; if(x!=null) v.push(x); } return v.length===12?v.reduce((a,b)=>a+b,0)/12:null; };
+  const SY=[...new Set(Object.keys(SR.rooms||{}).map(k=>+k.slice(0,4)))].sort().reverse().find(y=>supY('rooms',y));
+  const hotRooms=(y)=>{ const v=[]; rows('supply').forEach(r=>{ if(r.geo_id==='nordurland'&&r.measure==='rooms'&&r.t==='Hótel og gistiheimili'&&r.p.startsWith(y+'-')) v.push(r.value); }); return v.length===12?v.reduce((a,b)=>a+b,0)/12:null; };
+  // 7. Verðmæti
+  const SP={}; (D.ahrif?.north_spend_est||[]).forEach(r=>SP[r.y]=(r.north_f||0)+(r.north_d||0)+(r.north_cruise||0));
+  const spY=Math.max(...Object.keys(SP).map(Number));
+  const relPay=y=>{ const a=sumY(WT,y), b=avgY(E,y), c=sumY(WA,y), d=avgY(EA,y); return a&&b&&c&&d?(a/b)/(c/d):null; };
+
+  const G=[
+    {t:'Fjölgun ferðamanna um allt Norðurland allt árið', link:'yfirlit', src:'SAM01601 + SAM01603',
+     k:[['Gistinætur á Norðurlandi '+Y, fmt(yearSum(N,Y)), chg(yearSum(N,Y),yearSum(N,Y-1)), chg(yearSum(N,Y),yearSum(N,2019)),'m','Allar tegundir skráðra gististaða.'],
+        ['Erlendar gistinætur '+Y, fmt(yearSum(NF,Y)), chg(yearSum(NF,Y),yearSum(NF,Y-1)), chg(yearSum(NF,Y),yearSum(NF,2019)),'m',''],
+        ['Hlutur Norðurlands vestra '+Y, P(nvS(Y)), nvS(Y)-nvS(Y-1), nvS(Y)-nvS(2019),'m','Af gistinóttum á Norðurlandi. Hærra = jafnari dreifing milli landshlutanna.','pp'],
+        ['Sveitarfélög með fjölgun '+MY, `${mUp} af ${mList.length}`, null, null,'m',`Gistinætur fleiri en ${MY-1}. Frá 2019: ${mUp19.filter(v=>v[MY]>v[2019]).length} af ${mUp19.length}.`]],
+     chart:{type:'stack', title:'Gistinætur eftir landshlutum', data:()=>{ const ys=[]; for(let y=2012;y<=Y;y++) ys.push(y); return {x:ys, s:[['Norðurland eystra',ys.map(y=>yearSum(NE,y)),C.s1],['Norðurland vestra',ys.map(y=>yearSum(NV,y)),C.s2||'#F2632C']]}; }},
+     gap:['Gisting utan skráðra gististaða (heimagisting, Airbnb) eftir sveitarfélögum: nú vantar hana alveg.',
+          'Dagsgestir og ferðafólk í gegn: fastir teljarar vantar á fleiri stöðum (t.d. Vatnsnes, Melrakkaslétta, Ásbyrgi, Húsavík).',
+          'Gistinætur eftir sveitarfélögum eftir mánuðum. SAM01603 er aðeins birt fyrir heil ár, svo dreifing yfir árið sést ekki eftir sveitarfélögum.',
+          'KPI sem vantar: gestir á hvern íbúa eftir sveitarfélagi og mánuði; hlutur sveitarfélaga utan Akureyrar og Mývatnssveitar.']},
+    {t:'Uppbygging vetrarferðaþjónustu', link:'arstidir', src:'SAM01601 + SAM01104 + isavia.annual + flugframbod',
+     k:[['Gistinætur utan sumars '+Y, P(offShare(N,Y)), offShare(N,Y)-offShare(N,Y-1), offShare(N,Y)-offShare(N,2019),'m',`Okt.–apríl. Ísland: ${P(offShare(IS,Y))}.`,'pp'],
+        ['Gistinætur okt.–apríl '+Y, fmt(sumM(N,Y,WM)), chg(sumM(N,Y,WM),sumM(N,Y-1,WM)), chg(sumM(N,Y,WM),sumM(N,2019,WM)),'m','Innan sama almanaksárs.'],
+        ['Herbergjanýting hótela jan.–mars '+Y, P(occAvg(occ,Y,[1,2,3])), occAvg(occ,Y,[1,2,3])-occAvg(occ,Y-1,[1,2,3]), occAvg(occ,Y,[1,2,3])-occAvg(occ,2019,[1,2,3]),'m',`Ísland: ${P(occAvg(occI,Y,[1,2,3]))}.`,'pp'],
+        ['Sæti í vetrarflugi til AEY '+(vNow||''), fmt(SEAT[vNow]), chg(SEAT[vNow],SEAT[vPrev]), null,'e',`Sæti inn til landsins skv. flugáætlun. ${vPrev||''}: ${fmt(SEAT[vPrev])}.`]],
+     chart:{type:'line', title:'Hlutfall gistinátta utan sumars (okt.–apríl)', pct:true, data:()=>{ const ys=[]; for(let y=2010;y<=Y;y++) ys.push(y); return {x:ys, s:[['Norðurland',ys.map(y=>offShare(N,y)),C.s1],['Ísland',ys.map(y=>offShare(IS,y)),C.ctx]]}; }},
+     gap:['Komur erlendra ferðamanna um Akureyrarflugvöll eftir þjóðerni og mánuðum. Hlutur erlendra í beinu flugi er nú forsenda (60%).',
+          'Landamærarannsókn eða brottfararkönnun á AEY: könnunin í Leifsstöð nær ekki til þeirra sem fljúga beint norður.',
+          'Opnun fyrirtækja yfir veturinn: hve margir gististaðir og afþreyingarfyrirtæki hafa opið hvern mánuð.',
+          'KPI sem vantar: herbergjanýting allra gististaða að vetri eftir landshlutum og sala vetrarafþreyingar (bókanir).']},
+    {t:'Fleiri heilsársstörf', link:'efnahagur', src:'TEK02004',
+     k:[['Launþegar í ferðaþjónustu '+WY, fmt(avgY(E,WY)), chg(avgY(E,WY),avgY(E,WY-1)), chg(avgY(E,WY),avgY(E,2019)),'m','Ársmeðaltal, einkennandi greinar, eftir búsetu.'],
+        ['Jöfnuður starfa yfir árið '+WY, P(even(WY)), even(WY)-even(WY-1), even(WY)-even(2019),'m','Fæstir launþegar í mánuði sem hlutfall af flestum. 100% = jafnmörg störf allt árið.','pp'],
+        ['Hlutur ferðaþjónustu af launþegum '+WY, P(avgY(E,WY)/avgY(EA,WY)), avgY(E,WY)/avgY(EA,WY)-avgY(E,WY-1)/avgY(EA,WY-1), avgY(E,WY)/avgY(EA,WY)-avgY(E,2019)/avgY(EA,2019),'m','Af öllum launþegum með búsetu á Norðurlandi.','pp']],
+     chart:{type:'line', title:'Launþegar í ferðaþjónustu eftir mánuðum', data:()=>{ const ys=[WY-3,WY-2,WY-1,WY,WY+1]; return {x:MON, s:ys.map((y,i)=>[String(y),Array.from({length:12},(_,m)=>E[K(y,m+1)]??null),i===ys.length-2?C.s1:i===ys.length-1?(C.s2||'#F2632C'):C.ctx])}; }},
+     gap:['Störf eftir starfstíma: hve stór hluti starfa er heilsársstörf og hve stór hluti tímabundin. Staðgreiðsluskrá sýnir aðeins fjölda launþega í hverjum mánuði.',
+          'Launþegar eftir vinnustað, ekki aðeins eftir búsetu. Erlent starfsfólk sem býr tímabundið annars staðar telst nú ekki með.',
+          'Stöðugildi og vinnustundir eftir landshlutum. SAM08010 er aðeins birt fyrir landið allt.',
+          'KPI sem vantar: hlutfall heilsársstöðugilda í ferðaþjónustu á Norðurlandi og starfsmannavelta.']},
+    {t:'Uppbygging innviða í ferðaþjónustu', link:'sveitarfelog', src:'fms.framkvaemdasjodur + SAM01601',
+     k:[['Framkvæmdasjóður til Norðurlands '+(fsY-2)+'–'+fsY, fmt(fs3('nordurland',fsY)/1e6)+' m.kr.', chg(fs3('nordurland',fsY),fs3('nordurland',fsY-3)), null,'m','Styrkir Framkvæmdasjóðs ferðamannastaða, nafnvirði.','%',`frá ${fsY-5}–${fsY-3}`],
+        ['Hlutur Norðurlands af úthlutun '+(fsY-2)+'–'+fsY, P(fs3('nordurland',fsY)/fs3('is',fsY)), fs3('nordurland',fsY)/fs3('is',fsY)-fs3('nordurland',fsY-3)/fs3('is',fsY-3), null,'m',`Til samanburðar: hlutur af gistinóttum ${Y} var ${P(nShare(Y))}.`,'pp',`frá ${fsY-5}–${fsY-3}`],
+        ['Úthlutun '+fsY, fmt((FS.nordurland?.[fsY]||0)/1e6)+' m.kr.', chg(FS.nordurland?.[fsY],FS.nordurland?.[fsY-1]), chg(FS.nordurland?.[fsY],FS.nordurland?.[2019]),'m','Styrkir Framkvæmdasjóðs ferðamannastaða, nafnvirði.']],
+     chart:{type:'bar', title:'Úthlutun Framkvæmdasjóðs til Norðurlands (m.kr.)', data:()=>{ const ys=Object.keys(FS.nordurland||{}).map(Number).sort(); return {x:ys, s:[['Norðurland',ys.map(y=>FS.nordurland[y]/1e6),C.s1]]}; }},
+     gap:['Fjárfesting ríkis og sveitarfélaga í innviðum ferðamannastaða (bílastæði, salerni, göngustígar) úr ársreikningum sveitarfélaga og Vegagerðarinnar.',
+          'Ástand og álag á ferðamannastöðum: álagsmat Ferðamálastofu og gestafjöldi á hvern stað miðað við þolmörk.',
+          'Framkvæmd verkefna á landsáætlun: hvað er lokið, ekki aðeins hvað var úthlutað.',
+          'KPI sem vantar: hlutfall helstu áfangastaða með fullnægjandi aðstöðu allt árið og fjárfesting í innviðum á hvern gest.']},
+    {t:'Greiðar samgöngur allt árið', link:'umferd', src:'vegagerdin.adu + isavia.annual',
+     k:[['Vetrarumferð sem hlutfall af sumarumferð '+gY, P(wsr(gY)), wsr(gY)-wsr(gY-1), wsr(gY)-wsr(2019),'m','VDU/SDU á Holtavörðuheiði, Öxnadalsheiði og Hólsfjöllum samanlagt. Hærra = jafnari umferð.','pp'],
+        ['Meðalumferð á dag á sömu köflum '+gY, fmt(aadt(gY)), chg(aadt(gY),aadt(gY-1)), chg(aadt(gY),aadt(2019)),'m','ÁDU, samtala þriggja kafla.'],
+        ['Millilandafarþegar um AEY '+aY, fmt(AEYi[aY]), chg(AEYi[aY],AEYi[aY-1]), chg(AEYi[aY],AEYi[2019]),'m','Isavia, ársyfirlit.'],
+        ['Innanlandsfarþegar um AEY '+aY, fmt(AEYd[aY]), chg(AEYd[aY],AEYd[aY-1]), chg(AEYd[aY],AEYd[2019]),'m','']],
+     chart:{type:'line', title:'Vetrarumferð sem hlutfall af sumarumferð (VDU/SDU)', pct:true, data:()=>{ const ys=[]; for(let y=2010;y<=gY;y++) ys.push(y); return {x:ys, s:[['Þrír kaflar samanlagt',ys.map(y=>wsr(y)),C.s1]]}; }},
+     gap:['Dagar með lokun eða ófærð á lykilleiðum (Öxnadalsheiði, Holtavörðuheiði, Mývatns- og Möðrudalsöræfi) úr færðargögnum Vegagerðarinnar.',
+          'Stundvísi, aflýsingar og frávísanir flugs á Akureyrarflugvelli eftir mánuðum.',
+          'Ferjufarþegar Hríseyjar og Grímseyjar og farþegar almenningssamgangna milli landshluta.',
+          'KPI sem vantar: fjöldi ófærðardaga á vetri og hlutfall áætlaðra flugferða sem eru farnar.']},
+    {t:'Aukin fjárfesting ferðaþjónustufyrirtækja', link:'gisting', src:'SAM01602 + SAM01104',
+     k:[['Herbergi á gististöðum '+SY, fmt(supY('rooms',SY)), chg(supY('rooms',SY),supY('rooms',SY-1)), chg(supY('rooms',SY),supY('rooms',2019)),'m','Meðaltal mánaða, allar tegundir gististaða.'],
+        ['Herbergi á hótelum og gistiheimilum '+SY, fmt(hotRooms(SY)), chg(hotRooms(SY),hotRooms(SY-1)), chg(hotRooms(SY),hotRooms(2019)),'m',''],
+        ['Herbergjanýting hótela '+Y, P(occAvg(occ,Y,[1,2,3,4,5,6,7,8,9,10,11,12])), occAvg(occ,Y,[1,2,3,4,5,6,7,8,9,10,11,12])-occAvg(occ,Y-1,[1,2,3,4,5,6,7,8,9,10,11,12]), occAvg(occ,Y,[1,2,3,4,5,6,7,8,9,10,11,12])-occAvg(occ,2019,[1,2,3,4,5,6,7,8,9,10,11,12]),'m','Meðaltal mánaða. Nýting er forsenda arðsemi nýrrar fjárfestingar.','pp']],
+     chart:{type:'line', title:'Herbergi á gististöðum á Norðurlandi (meðaltal ársins)', data:()=>{ const ys=[]; for(let y=2012;y<=SY;y++) ys.push(y); return {x:ys, s:[['Allir gististaðir',ys.map(y=>supY('rooms',y)),C.s1],['Hótel og gistiheimili',ys.map(y=>hotRooms(y)),C.s2||'#F2632C']]}; }},
+     gap:['Fjárfesting ferðaþjónustufyrirtækja eftir landshlutum: Hagstofa birtir fjármunamyndun ekki eftir landshlutum.',
+          'Ársreikningar fyrirtækja á Norðurlandi í einkennandi greinum (ársreikningaskrá Skattsins eða Creditinfo): eignir, fjárfesting og afkoma.',
+          'Byggingarleyfi og fasteignamat gisti- og veitingahúsa (HMS) og lánveitingar Byggðastofnunar til ferðaþjónustu.',
+          'KPI sem vantar: árleg fjárfesting í ferðaþjónustu á Norðurlandi (m.kr.) og fjöldi nýrra eða stækkaðra gististaða og afþreyingarfyrirtækja.']},
+    {t:'Aukin verðmætasköpun', link:'ahrif', src:'hagstofa.tsa + SAM01601 + TEK02004',
+     k:[['Áætluð útgjöld ferðamanna '+spY, fmt(SP[spY]/1000,1)+' ma.kr.', chg(SP[spY],SP[spY-1]), chg(SP[spY],SP[2019]),'e','Stærðargráða, nafnvirði. Aðferð á síðunni Efnahagsleg áhrif.'],
+        ['Laun í ferðaþjónustu '+WY, fmt(sumY(WT,WY))+' m.kr.', chg(sumY(WT,WY),sumY(WT,WY-1)), chg(sumY(WT,WY),sumY(WT,2019)),'m','Einkennandi greinar, nafnvirði.'],
+        ['Laun á launþega miðað við aðrar greinar '+WY, P(relPay(WY)), relPay(WY)-relPay(WY-1), relPay(WY)-relPay(2019),'m','Árslaun á launþega í ferðaþjónustu sem hlutfall af öllum launþegum á Norðurlandi.','pp']],
+     chart:{type:'bar', title:'Áætluð útgjöld ferðamanna á Norðurlandi (ma.kr., nafnvirði)', data:()=>{ const ys=Object.keys(SP).map(Number).sort(); return {x:ys, s:[['Útgjöld',ys.map(y=>SP[y]/1000),C.s1]]}; }},
+     gap:['Kortavelta eftir landshlutum og þjóðerni korthafa: hún er ekki birt opinberlega eftir landshlutum.',
+          'VSK-velta ferðaþjónustu eftir landshlutum og gistináttaskattur eftir sveitarfélögum.',
+          'Meðalverð gistingar (ADR) og tekjur á herbergi (RevPAR) á Norðurlandi.',
+          'Landshlutareikningar (VLF eftir landshlutum). Nýjasta útgáfa Byggðastofnunar nær til 2017.',
+          'KPI sem vantar: útgjöld á hvern ferðamann á Norðurlandi og virðisauki ferðaþjónustu á Norðurlandi á föstu verðlagi.']},
+  ];
+
+  const tile=(k)=>{ const [l,v,d1,d2,st,note,u,lab]=k; const c=dir(d1);
+    return `<div class="sk"><div class="l">${l} <i class="st ${st}" title="${st==='m'?'mælt':st==='p'?'bráðabirgða':'áætlun'}"></i></div><div class="v">${v}</div>`+
+      (d1==null||!isFinite(d1)?'':`<div class="d"><span class="sd ${c}">${arrow[c]} ${dl(d1,u)}</span> ${lab||'frá fyrra ári'}${d2!=null&&isFinite(d2)?` · ${dl(d2,u)} frá 2019`:''}</div>`)+`${note?`<div class="n">${note}</div>`:''}</div>`; };
+  const head=G.map((g,i)=>{ const c=dir(g.k[0][2]); return `<a class="sg-mini" href="#stefna-${i+1}"><span class="num">${i+1}</span><span class="t">${g.t}</span><span class="sd ${c}">${arrow[c]} ${dl(g.k[0][2],g.k[0][6])}</span><span class="k">${g.k[0][0]}${g.k[0][7]?' · '+g.k[0][7]:''}</span></a>`; }).join('');
+  document.getElementById('st-head').innerHTML=head;
+  document.getElementById('st-goals').innerHTML=G.map((g,i)=>`<div class="card c12 sgoal" id="stefna-${i+1}"><h3><span class="num">${i+1}</span>${g.t}</h3>`+
+    `<div class="sgrid"><div class="sks">${g.k.map(tile).join('')}</div><div><div class="chart" id="ch-st-${i+1}" style="height:240px"></div><p class="q" style="margin:4px 0 0">${g.chart.title}. <a href="#${g.link}">Nánar á síðunni ${document.querySelector(`#nav a:not(.brand)[href="#${g.link}"]`)?.textContent||g.link}</a></p></div></div>`+
+    `<div class="gap"><b>Gögn sem vantar til að mæla betur og setja betri KPI:</b><ul>${g.gap.map(x=>`<li>${x}</li>`).join('')}</ul></div>`+
+    `<div class="foot" data-src="${g.src}"></div></div>`).join('');
+  setFoot();
+  G.forEach((g,i)=>{ const c=chart('ch-st-'+(i+1)), o=baseOpt(), dd=g.chart.data();
+    o.xAxis={...o.xAxis,type:'category',data:dd.x}; o.yAxis={...o.yAxis,type:'value',axisLabel:{...(o.yAxis?.axisLabel||{}),formatter:v=>g.chart.pct?fmt(v*100,0)+'%':fmt(v)}};
+    o.tooltip={trigger:'axis',valueFormatter:v=>v==null?'–':g.chart.pct?fmt(v*100,1)+'%':fmt(v,v<100?1:0)};
+    o.series=dd.s.map(([n,data,col])=>g.chart.type==='line'?line(n,data,col,{showSymbol:false}):{name:n,type:'bar',stack:g.chart.type==='stack'?'a':undefined,barMaxWidth:18,data,itemStyle:{color:col}});
+    if(g.chart.pct){ o.yAxis.min=v=>Math.max(0,Math.floor(v.min*20)/20); }
+    c.setOption(o,true); });
+}
+
+const VIEWS={stefna:renderStefna,ahrif:renderAhrif,markadssetning:renderMarkadssetning,leidir:renderLeidir,efni:renderEfni,ferdamenn:renderFerdamenn,samkeppni:renderSamkeppni,yfirlit:renderYfirlit,gisting:renderGisting,arstidir:renderArstidir,sveitarfelog:renderSveitarfelog,flug:renderFlug,umferd:renderUmferd,hafnir:renderHafnir,stadir:renderStadir,spa:renderSpa,efnahagur:renderEfnahagur,gogn:renderGogn};
 // --- LYKILNIÐURSTÖÐUR (3 markhópar) ---
 const AUDN={f:'Fyrirtæki',s:'Sveitarfélög',r:'Ríki'}; let AUD='all';
 try{ AUD=localStorage.getItem('nit_aud')||'all'; }catch(e){}
@@ -2903,6 +3075,7 @@ function renderFindings(view){
 }
 // Hvaða síur virka á hverri síðu (g=svæði, n=þjóðerni, y=ár, f=frá) og skýring á hinum
 const FILT={
+  stefna:{on:'',why:'Mælikvarðar stefnunnar eru fyrir Norðurland í heild og miðast við fast viðmið (fyrra ár og 2019).'},
   yfirlit:{on:'gyf',why:'Þjóðerni: yfirlitið sýnir alla gesti og hlutföll erlendra.'},
   gisting:{on:'gnyf'},
   arstidir:{on:'gnf',why:'Ár: myndirnar bera saman öll ár frá „Frá“.'},
